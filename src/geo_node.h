@@ -5,7 +5,7 @@
 #include "src/memory.h"
 
 typedef struct unk_func_80011B94 {
-    /* 0x00 */ DisplayNodeHeader display_node_header;
+    /* 0x00 */ GraphNode display_node_header;
     /* 0x18 */ Gfx* gfx;
 } unk_func_80011B94; // size = 0x1C
 

@@ -136,9 +136,9 @@ static u8 sArenaArchiveIndexByRule[] = {
 };
 
 static unk_D_8690A610 sArenaFogNode;
-static DisplayNodeHeader sArenaGeoNodeFile0;
-static DisplayNodeHeader sArenaGeoNodeFile1;
-static DisplayNodeHeader sArenaGeoNodeFile3;
+static GraphNode sArenaGeoNodeFile0;
+static GraphNode sArenaGeoNodeFile1;
+static GraphNode sArenaGeoNodeFile3;
 static u32 sArenaFillColor;
 static Color_RGBA8_u32 sArenaTint;
 static u8 sParticleSoundPlayed; // Set once sound 0x0110000F has played for the particle bursts

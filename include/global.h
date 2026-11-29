@@ -79,18 +79,20 @@ typedef struct ModelAssetNode {
     /* 0x28 */ ModelBankCallback getAnimationBank;
 } ModelAssetNode; // size >= 0x2C
 
-typedef struct DisplayNodeHeader {
-    // Layout-compatible with GraphNode; retain this view's legacy member types.
-    /* 0x00 */ u8 type;
-    /* 0x01 */ u8 flags;
-    /* 0x02 */ u8 renderFlags;
-    /* 0x03 */ u8 renderLayer;
-    /* 0x04 */ struct DisplayNodeHeader* prevSibling;
-    /* 0x08 */ struct DisplayNodeHeader* nextSibling;
-    /* 0x0C */ ModelAssetNode* children;
-    /* 0x10 */ ModelLoadContext* callback;
-    /* 0x14 */ intptr_t callbackArg; // Callback data/display-list address, or an integer selector.
-} DisplayNodeHeader; // size = 0x18
+struct GraphNode;
+typedef s32 (*GraphNodeCallback)(s32 event, struct GraphNode* node);
+
+typedef struct GraphNode {
+    /* 0x00 */ u8 type;        // Index into the geometry-node renderer dispatch table.
+    /* 0x01 */ u8 flags;       // Bit 0 enables rendering; initialized to 0x11.
+    /* 0x02 */ u8 renderFlags; // Type-dependent rendering options, not universal flags.
+    /* 0x03 */ u8 renderLayer; // Material/render-slot selector; may be remapped by material state.
+    /* 0x04 */ struct GraphNode* prevSibling;
+    /* 0x08 */ struct GraphNode* nextSibling;
+    /* 0x0C */ struct GraphNode* children; // First node of the circular child list (nextSibling/prevSibling).
+    /* 0x10 */ GraphNodeCallback callback;  // Events: 0 on installation, 2 on traversal, 5 on DL submission.
+    /* 0x14 */ intptr_t callbackArg;        // Callback data/display-list address, or an integer selector.
+} GraphNode;                                // size = 0x18
 
 typedef struct TransformAnimData {
     /* 0x00 */ s16 flags; // bit 0x2 clamps at the boundary; otherwise playback wraps
@@ -140,7 +142,7 @@ typedef struct ModelAnchor {
 
 // Animated model instance processed by Geo_NodeModelPart (node type 0x16).
 typedef struct DisplayObject {
-    /* 0x000 */ DisplayNodeHeader node;
+    /* 0x000 */ GraphNode node;
     /* 0x018 */ s16 rootId;
     /* 0x01A */ s16 objectType;
     /* 0x01C */ u8 textureMode;
@@ -172,20 +174,6 @@ typedef struct unk_D_86002F34_000_014 {
     /* 0x04 */ u8* unk_04;
 } unk_D_86002F34_000_014; // size >= 0x8
 
-struct GraphNode;
-typedef s32 (*GraphNodeCallback)(s32 event, struct GraphNode* node);
-
-typedef struct GraphNode {
-    /* 0x00 */ u8 type;        // Index into the geometry-node renderer dispatch table.
-    /* 0x01 */ u8 flags;       // Bit 0 enables rendering; initialized to 0x11.
-    /* 0x02 */ u8 renderFlags; // Type-dependent rendering options, not universal flags.
-    /* 0x03 */ u8 renderLayer; // Material/render-slot selector; may be remapped by material state.
-    /* 0x04 */ struct GraphNode* prevSibling;
-    /* 0x08 */ struct GraphNode* nextSibling;
-    /* 0x0C */ struct GraphNode* children; // First node of the circular child list (nextSibling/prevSibling).
-    /* 0x10 */ GraphNodeCallback callback;  // Events: 0 on installation, 2 on traversal, 5 on DL submission.
-    /* 0x14 */ void* callbackArg;           // Callback-owned data or selector, accessed through the node.
-} GraphNode;                                // size = 0x18
 
 // Geo_NodeCamera converts this pixel rectangle into an RSP viewport and RDP scissor.
 //@src/geo_render.c
@@ -292,7 +280,7 @@ typedef struct unk_D_8690A610_018 {
 
 // Fog node (type 0xA), built by GeoNode_CreateFog and drawn by Geo_NodeFog.
 typedef struct unk_D_8690A610 {
-    /* 0x00 */ DisplayNodeHeader node;
+    /* 0x00 */ GraphNode node;
     /* 0x18 */ unk_D_8690A610_018 unk_18;
 } unk_D_8690A610; // size = 0x20
 

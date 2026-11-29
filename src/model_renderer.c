@@ -12,8 +12,8 @@
 #include "hal_libc.h"
 #include "src/geo_render.h"
 
-struct DisplayNodeHeader D_800AC840;
-struct DisplayNodeHeader D_800AC858;
+GraphNode D_800AC840;
+GraphNode D_800AC858;
 
 void ModelRenderer_InitDisplayRoots(void) {
     GeoNode_CreateContainer(0, &D_800AC840);

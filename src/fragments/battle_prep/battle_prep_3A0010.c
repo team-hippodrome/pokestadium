@@ -413,7 +413,7 @@ void BattlePrepResultBanner_SpawnTrailCopy(ResultBannerStar* trail, ResultBanner
     trail->timer = 0;
     trail->mode = 1;
     trail->color = star->color;
-    Model_InitDisplayObject(trail->displayObject, 1, 0, &star->displayObject->node.children->node);
+    Model_InitDisplayObject(trail->displayObject, 1, 0, (ModelNodeView*)star->displayObject->node.children);
     trail->displayObject->node.callbackArg = trail;
     trail->displayObject->position = star->displayObject->position;
     trail->displayObject->scale = star->displayObject->scale;
@@ -429,7 +429,7 @@ void BattlePrepResultBanner_SpawnFlashCopy(ResultBannerStar* flash, ResultBanner
     flash->angle = star->angle + angle_offset;
 
     Color_SetRGBA(&flash->color, 0xFF, 0xFF, 0xFF, 0xFF);
-    Model_InitDisplayObject(flash->displayObject, 1, 0, &star->displayObject->node.children->node);
+    Model_InitDisplayObject(flash->displayObject, 1, 0, (ModelNodeView*)star->displayObject->node.children);
     flash->displayObject->node.callbackArg = flash;
     flash->displayObject->position = star->displayObject->position;
     Vec3f_SetComponentsDuplicate(&flash->displayObject->scale, 0.5f, 0.5f, 0.5f);
