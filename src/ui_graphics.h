@@ -35,4 +35,7 @@ void BattleHud_DrawHpBarTexture(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
 void BattleHud_DrawHpBar16x5(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void Text_LoadNameTable(void);
 
+// Defined in src/ui_graphics.c.
+extern s32 D_8006F7C0[];
+
 #endif // _20470_H_

@@ -3,19 +3,6 @@
 #include "src/text_system.h"
 #include "src/controller.h"
 
-extern u32 D_878067F0[];
-extern u32 D_87807690[];
-extern u32 D_87808530[];
-extern u32 D_878093D0[];
-extern u32 D_8780B110[];
-extern u32 D_8780BFB0[];
-extern u32 D_8780CE50[];
-extern u32 D_8780DCF0[];
-extern u32 D_8780A270[];
-extern u32 D_878064F0[];
-extern u32 D_87806670[];
-extern u32 D_878065B0[];
-extern u32 D_87806730[];
 
 #if !defined(VERSION_JP)
 char** gMinigameText = NULL;

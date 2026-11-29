@@ -1321,7 +1321,6 @@ s32 Audio_PlayDirectSoundCommand(s32 arg0, UNUSED s32 arg1, UNUSED s32 arg2) {
 }
 
 #if defined(VERSION_PAL)
-extern s32 D_800FF9B4;
 #endif
 
 s32 Audio_PlayCategory11SoundCommand(s32 arg0, s32 arg1, s32 arg2) {

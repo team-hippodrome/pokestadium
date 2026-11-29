@@ -177,13 +177,7 @@ s32 D_8122EEA4;
 GbApuStatusOverride sGbApuStatusOverride;
 OSMesgQueue sGbApuWriteQueue;
 OSMesg sGbApuWriteQueueMessages[GB_APU_WRITE_QUEUE_LEN + 1];
-extern volatile s32 sGbAudioFrameCount;
-extern s32 D_812346D0;
 extern s32 sGbAudioBufferIndex;
-extern s16* sGbAudioBuffers[3];
-extern s16 sGbAudioBufferLengths[3];
-extern u32 D_812346F4;
-extern volatile u32 D_812346FC;
 
 void GbAudio_RenderMenuSounds(s32 sample_count, s16* out);
 

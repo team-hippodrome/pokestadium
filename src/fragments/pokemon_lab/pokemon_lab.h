@@ -75,4 +75,7 @@ void Lab_DrawFrame(WidgetMainMenu* arg0);
 s32 Lab_RunFrameLoop(WidgetMainMenu* arg0);
 s32 Lab_Main(s32 arg0, UNUSED s32 arg1);
 
+// Defined in src/fragments/pokemon_lab/pokemon_lab_descriptions.c.
+extern char* sLabMachineDescriptions[];
+
 #endif // _FRAGMENT22_H_

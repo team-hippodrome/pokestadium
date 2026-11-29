@@ -7,6 +7,7 @@
 #include "src/audio_cache.h"
 #include "src/3D140.h"
 #include "src/audio_commands.h"
+#include "src/gb_audio_render.h"
 
 s32 D_800FF9B0;
 s32 D_800FF9B4; // music track id last started by Audio_StartMusicTrack
@@ -44,7 +45,6 @@ s32 D_80078ED4 = 0;
 s32 D_80078ED8 = 0;
 s32 D_80078EDC = 0;
 #else
-extern u8 D_80078EBC[0xC];
 #endif
 
 void Audio_SetMusicLoopPoint(s32 arg0) {

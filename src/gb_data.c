@@ -6,6 +6,7 @@
 #include "src/gb_tower.h"
 #include "src/hal_libc.h"
 #include "src/util.h"
+#include "src/status_icons.h"
 #if defined(VERSION_JP)
 #include "src/pokemon_stats.h"
 #endif
@@ -13,91 +14,6 @@
 #if !defined(VERSION_JP)
 // Name strings for these tables live in status_icons.c.
 extern const char sStatusNames[7][4];
-extern const char sTypeNames[17][4];
-extern const char sMoveNames[166][8];
-extern const char D_8007BB50[];
-extern const char D_8007BB60[];
-extern const char D_8007BB70[];
-extern const char D_8007BB80[];
-extern const char D_8007BB94[];
-extern const char D_8007BBA4[];
-extern const char D_8007BBB0[];
-extern const char D_8007BBBC[];
-extern const char D_8007BBCC[];
-extern const char D_8007BBDC[];
-extern const char D_8007BBE8[];
-extern const char D_8007BBF4[];
-extern const char D_8007BC04[];
-extern const char D_8007BC14[];
-extern const char D_8007BC24[];
-extern const char D_8007BC30[];
-extern const char D_8007BC44[];
-extern const char D_8007BC58[];
-extern const char D_8007BC6C[];
-extern const char D_8007BC7C[];
-extern const char D_8007BC88[];
-extern const char D_8007BC98[];
-extern const char D_8007BCA8[];
-extern const char D_8007BCB8[];
-extern const char D_8007BCCC[];
-extern const char D_8007BCDC[];
-extern const char D_8007BCEC[];
-extern const char D_8007BD00[];
-extern const char D_8007BD10[];
-extern const char D_8007BD20[];
-extern const char D_8007BD34[];
-extern const char D_8007BD44[];
-extern const char D_8007BD54[];
-extern const char D_8007BD64[];
-extern const char D_8007BD70[];
-extern const char D_8007BD80[];
-extern const char D_8007BD8C[];
-extern const char D_8007BD9C[];
-extern const char D_8007BDAC[];
-extern const char D_8007BDB8[];
-extern const char D_8007BDC8[];
-extern const char D_8007BDD8[];
-extern const char D_8007BDE8[];
-extern const char D_8007BDF8[];
-extern const char D_8007BE04[];
-extern const char D_8007BE14[];
-extern const char D_8007BE24[];
-extern const char D_8007BE34[];
-extern const char D_8007BE40[];
-extern const char D_8007BE4C[];
-extern const char D_8007BE5C[];
-extern const char D_8007BE70[];
-extern const char D_8007BE80[];
-extern const char D_8007BE90[];
-extern const char D_8007BEA4[];
-extern const char D_8007BEB8[];
-extern const char D_8007BECC[];
-extern const char D_8007BEE0[];
-extern const char D_8007BEF4[];
-extern const char D_8007BEFC[];
-extern const char D_8007BF0C[];
-extern const char D_8007BF1C[];
-extern const char D_8007BF2C[];
-extern const char D_8007BF3C[];
-extern const char D_8007BF4C[];
-extern const char D_8007BF5C[];
-extern const char D_8007BF6C[];
-extern const char D_8007BF78[];
-extern const char D_8007BF8C[];
-extern const char D_8007BF9C[];
-extern const char D_8007BFAC[];
-extern const char D_8007BFC0[];
-extern const char D_8007BFD0[];
-extern const char D_8007BFE0[];
-extern const char D_8007BFF4[];
-extern const char D_8007C008[];
-extern const char D_8007C018[];
-extern const char D_8007C028[];
-extern const char D_8007C038[];
-extern const char D_8007C048[];
-extern const char D_8007C058[];
-extern const char D_8007C06C[];
-extern const char D_8007C080[];
 
 SpeciesData gSpeciesData[152] = {
     { 1, 45, 49, 49, 45, 65, 22, 3, 45, 64, { 33, 45, 0, 0 }, 3, { 0xA4, 0x03, 0x38, 0xC0, 0x03, 0x08, 0x06 }, 0 },

@@ -121,4 +121,19 @@ void func_87804320(u8 arg0, s8 arg1, s8 arg2, s8 arg3, s8 arg4);
 void Widget_PauseMenuDrawPlayerIcons(s16 arg0);
 s32 Widget_PauseMenuUpdate(void);
 
+// Defined in src/fragments/minigame_hud/minigame_hud_pause_menu.c.
+extern u32 D_878064F0[];
+extern u32 D_878065B0[];
+extern u32 D_87806670[];
+extern u32 D_87806730[];
+extern u32 D_878067F0[];
+extern u32 D_87807690[];
+extern u32 D_87808530[];
+extern u32 D_878093D0[];
+extern u32 D_8780A270[];
+extern u32 D_8780B110[];
+extern u32 D_8780BFB0[];
+extern u32 D_8780CE50[];
+extern u32 D_8780DCF0[];
+
 #endif // _FRAGMENT2_H_

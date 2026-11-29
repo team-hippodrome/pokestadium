@@ -66,7 +66,6 @@ static s32 D_80077C74 = 0;
 static s32 D_80077C78 = 0;
 
 #if defined(VERSION_FR) || defined(VERSION_DE) || defined(VERSION_ES) || defined(VERSION_IT)
-extern s32 D_80078388;
 // The translated releases play these sounds 0x10 quieter while the battle music stream plays.
 #define SFX_STREAM_PLAYING() ((D_80078388 != 0) && (D_80078E78 == 0) && (sLoopPointTable[0] == 0))
 #define SFX_SET_VOLUME(volume)                     \

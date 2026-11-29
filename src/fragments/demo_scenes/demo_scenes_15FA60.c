@@ -28,12 +28,6 @@ typedef struct DioramaLight {
     /* 0x0A */ s16 rotationYStep;
 } DioramaLight; // size = 0xC
 
-extern u32 sDioramaSkyGradientTex[];
-extern DioramaObjectDef* sDioramaObjectDefs[];
-extern DioramaAnimData sDioramaAnimData[];
-extern DioramaPresetData sDioramaPresetData[];
-extern u32 sDioramaCloudLayerLayout[];
-extern u32 sDioramaWaterLayerLayout[];
 
 s32 Diorama_LightCallback(s32, GraphNode*);
 s32 Diorama_CloudLayerCallback(s32, GraphNode*);

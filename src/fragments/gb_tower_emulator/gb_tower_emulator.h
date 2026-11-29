@@ -44,4 +44,16 @@ s32 GbCpu_Execute(unk_D_8122B2C0*, s32);
 void GbSgb_RenderBorder(unk_D_8122B2C0*, void*);
 void GbAudio_RenderMenuSounds(s32, s16*);
 
+// Defined in src/fragments/1/fragment1_89010.c.
+extern s32 D_812286EC;
+extern s32 D_812286F0[];
+
+// Defined in src/fragments/gb_tower_emulator/gb_tower_emulator_86920.c.
+extern s32 D_812346D0;
+extern u32 D_812346F4;
+extern volatile u32 D_812346FC;
+extern s16 sGbAudioBufferLengths[3];
+extern s16* sGbAudioBuffers[3];
+extern volatile s32 sGbAudioFrameCount;
+
 #endif /* _FRAGMENT1_H_ */

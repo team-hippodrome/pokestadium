@@ -28,8 +28,6 @@ typedef struct unk_D_81234650 {
 } unk_D_81234650; // size = 0x8
 
 // .data
-extern s32 D_812286EC;
-extern s32 D_812286F0[]; // fragment1_89010.c; only the first word is read here
 
 // .bss
 u64 sGbAudioHeapMemory[0x640]; // arena for sGbAudioHeap
@@ -47,7 +45,7 @@ s16 sGbAudioBufferLengths[3]; // stereo sample pairs rendered into each buffer
 s16 D_812346F2; // only used as the end address of sGbAudioBufferLengths
 u32 D_812346F4; // folded from osGetCount and rendered samples each frame, never read
 s32 D_812346F8;
-volatile s32 D_812346FC; // once nonzero, counts up per frame and stops AI submission after 16
+volatile u32 D_812346FC; // once nonzero, counts up per frame and stops AI submission after 16
 s32 D_81234700;
 s32 D_81234704;
 s32 D_81234708;

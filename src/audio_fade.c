@@ -6,6 +6,7 @@
 #include "cry.h"
 #include "rom_device.h"
 #include "libnumus/player.h"
+#include "src/3D140.h"
 
 // D_800FC6F0 with its trailing per-file offset array.
 typedef struct unk_D_800FC6F0 {
@@ -16,12 +17,10 @@ typedef struct unk_D_800FC6F0 {
 } unk_D_800FC6F0; // size >= 0x10
 
 extern u8 D_800786FD[];
-extern u8 D_80078A20[16];
 #if defined(VERSION_PAL)
 extern u8 sMoveSoundBankStale;
 #endif
 #if defined(VERSION_FR) || defined(VERSION_DE) || defined(VERSION_ES) || defined(VERSION_IT)
-extern s32 D_80078388;
 #endif
 
 // .data

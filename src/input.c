@@ -5,8 +5,8 @@
 #include "src/dma.h"
 #include "src/leo.h"
 #include "src/graphics_textures.h"
+#include "src/ui_graphics.h"
 
-extern s32 D_8006F7C0[];
 s32 Audio_GetDiskReadyStatus(u8* status);
 void Audio_SetDiskReadyPolling(s32 enable);
 
