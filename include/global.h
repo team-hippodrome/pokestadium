@@ -18,7 +18,6 @@ typedef int intptr_t;
 #include "string.h"
 #include "math.h"
 
-struct ModelAssetNode;
 
 typedef union arg1_func_80010CA8 {
     struct {
@@ -36,7 +35,7 @@ typedef struct ModelAnimationBank {
     /* 0x04 */ u8 transformCount;
     /* 0x05 */ u8 eventTrackCount;
     /* 0x06 */ char pad6[2];
-    /* 0x08 */ struct ModelNodeView** nodes;
+    /* 0x08 */ struct GraphNode** nodes; // Geo layouts; Fragment_ProcessGeoLayout replaces each with its root node.
     /* 0x0C */ s32* transformTracks;
     /* 0x10 */ s32* eventTracks;
     /* 0x14 */ struct ModelAnimationBank* (*entryPoint)(s32, s32);
@@ -64,20 +63,6 @@ typedef struct ModelLoadContext {
     /* 0x68 */ OSMesg backgroundMessage;
     /* 0x6C */ char pad6C[0x4];
 } ModelLoadContext; // size = 0x70
-
-typedef struct ModelNodeView {
-    // Legacy graph-header view: preserve pointer declarations for matching.
-    // The four-slot overlay is also indexed by asset callers; its full role is unresolved.
-    /* 0x00 */ struct ModelNodeView* unk_00[4];
-    /* 0x10 */ struct ModelAssetNode* callback;
-    /* 0x14 */ ModelLoadContext* callbackArg;
-} ModelNodeView; // size >= 0x18
-
-typedef struct ModelAssetNode {
-    /* 0x00 */ ModelNodeView node;
-    /* 0x18 */ char unk_18[0x10];
-    /* 0x28 */ ModelBankCallback getAnimationBank;
-} ModelAssetNode; // size >= 0x2C
 
 struct GraphNode;
 typedef s32 (*GraphNodeCallback)(s32 event, struct GraphNode* node);
@@ -427,8 +412,6 @@ typedef struct unk_D_86002F34_alt24 {
     /* 0x28 */ Color_RGBA8_u32 unk_28;
 } unk_D_86002F34_alt24; // size = 0x2C
 
-typedef void* (*func_unk_D_800ABE10)(s32, s32);
-
 #define unk_D_86002F34_018_GFX_TYPE_1 1 // 8-bit per texel
 #define unk_D_86002F34_018_GFX_TYPE_2 2 // 16-bit per texel
 #define unk_D_86002F34_018_GFX_TYPE_3 3 // 32-bit per texel
@@ -456,7 +439,7 @@ typedef struct unk_D_86002F34 {
     /* 0x24 */ u8 unk_24;
     /* 0x25 */ u8 unk_25;
     /* 0x26 */ s16 unk_26;
-    /* 0x28 */ func_unk_D_800ABE10 unk_28;
+    /* 0x28 */ ModelBankCallback unk_28; // Set by Fragment_ProcessGeoLayout on a model's root node.
 } unk_D_86002F34; // size = 0x2C
 
 typedef ModelAnimationBank unk_D_86002F30;

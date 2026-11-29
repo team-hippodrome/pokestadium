@@ -205,7 +205,7 @@ void PokeIcon_RenderSlot(unk_func_8001A024* arg0, s32 arg1) {
     Vec3s sp38;
     CameraNode* sp34;
     unk_func_8001A024_008* temp_s1;
-    ModelNodeView* sp2C;
+    GraphNode* sp2C;
 
     sp34 = (CameraNode*)arg0->unk_0C->children;
     temp_s1 = &arg0->unk_08[arg1];

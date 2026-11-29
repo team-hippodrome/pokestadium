@@ -92,7 +92,7 @@ unk_D_86807558 D_86807558[4];
 s32 D_86808438[4];
 static s32 D_86808448;
 static Controller D_86808450;
-static ModelNodeView* D_86808474;
+static GraphNode* D_86808474;
 static s16 D_86808478;
 static s16 D_8680847A;
 static s16 D_8680847C;
@@ -1657,7 +1657,7 @@ void SushiGame_InitPlayerSlots(s32 arg0) {
     D_86807550 = Model_LoadByArchiveIndex(0xA0);
 
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
-    D_86808474 = (ModelNodeView*)process_geo_layout(temp_v0, &D_86807078);
+    D_86808474 = process_geo_layout(temp_v0, &D_86807078);
     MainPool_FinalizeAllocation(temp_v0);
     D_8680847A = 0;
     D_8680847E = 4 - D_8780FA2C;

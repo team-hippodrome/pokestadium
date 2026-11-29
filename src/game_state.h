@@ -133,7 +133,7 @@ typedef struct BattleSessionTeams {
     /* 0x08 */ TeamRoster* tagTeamMember[2];
     /* 0x10 */ ModelLoadContext* unk_10;
     /* 0x14 */ ModelAnimationBank* loadedModel;
-    /* 0x18 */ ModelNodeView* unk_18;
+    /* 0x18 */ GraphNode* unk_18;
     /* 0x1C */ u8 wonBattle; // Set by BattleScene_UpdateFrame from the battle result
     /* 0x1D */ u8 assetIsBusy;
     /* 0x1E */ u8 winCount; // Free Battle win tally; BattlePrep_DrawWinRecord shows it beside "Record"

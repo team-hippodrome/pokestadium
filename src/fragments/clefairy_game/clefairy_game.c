@@ -52,7 +52,7 @@ typedef struct unk_D_86106450 {
     /* 0x000 */ s16 unk_000;
     /* 0x002 */ s16 unk_002;
     /* 0x004 */ DisplayObject unk_004;
-    /* 0x16C */ ModelNodeView* unk_16C;
+    /* 0x16C */ GraphNode* unk_16C;
 } unk_D_86106450; // size = 0x170
 
 void ClefairyGame_DespawnPatternIcons(void);

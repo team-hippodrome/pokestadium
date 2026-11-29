@@ -284,7 +284,7 @@ f32 BattleScene_GetParticipantModelRadiusScaled(ActivePokemon* active_pokemon) {
     return BattleScene_GetParticipantModelWidth(active_pokemon) * active_pokemon->displayObject.scale.y;
 }
 
-ModelNodeView* Battle_GetLoadedModelNode(ActivePokemon* active_pokemon, s32 node_index) {
+GraphNode* Battle_GetLoadedModelNode(ActivePokemon* active_pokemon, s32 node_index) {
     return active_pokemon->sessionTeams->loadedModel->nodes[node_index];
 }
 
@@ -493,7 +493,7 @@ s32 BattleScene_GetParticipantDisplayPlayerNumber(ActivePokemon* active_pokemon)
 void BattleScene_ReinitParticipantBodyModel(ActivePokemon* owner, ActivePokemon* pokemon, s32 object_type,
                                             s32 mark_move_illegality) {
     UNUSED s32 pad;
-    ModelNodeView* model_node = Battle_GetLoadedModelNode(owner, 0);
+    GraphNode* model_node = Battle_GetLoadedModelNode(owner, 0);
 
     BattleScene_GetParticipantSideIndex(owner);
     ModelRenderer_ClearDisplayObject(&pokemon->displayObject);
@@ -527,7 +527,7 @@ void BattleScene_ReinitParticipantBodyModel(ActivePokemon* owner, ActivePokemon*
 }
 
 void BattleScene_ReinitParticipantThumbnailModel(ActivePokemon* pokemon, ThumbnailState* thumbnail, s16 object_type) {
-    ModelNodeView* model_node;
+    GraphNode* model_node;
 
     model_node = Battle_GetLoadedModelNode(pokemon, 0);
     ModelRenderer_ClearDisplayObject(&thumbnail->displayObject);
@@ -551,7 +551,7 @@ void BattleScene_ReinitParticipantThumbnailModel(ActivePokemon* pokemon, Thumbna
 
 void BattleScene_ReinitParticipantAfterimages(ActivePokemon* pokemon, s16 object_type) {
     s32 i;
-    ModelNodeView* model_node;
+    GraphNode* model_node;
     PokemonAfterimage* afterimage;
 
     model_node = Battle_GetLoadedModelNode(pokemon, 0);

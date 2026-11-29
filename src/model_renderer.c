@@ -33,7 +33,7 @@ void ModelRenderer_AttachSecondaryDisplayObject(DisplayObject* arg0) {
     arg0->node.flags &= ~1;
 }
 
-void Model_InitDisplayObject(DisplayObject* display_object, s16 root_id, s16 object_type, ModelNodeView* child) {
+void Model_InitDisplayObject(DisplayObject* display_object, s16 root_id, s16 object_type, GraphNode* child) {
     GraphNode_AppendChild(&display_object->node, child);
     MtxF_Identity(&display_object->matrix);
     display_object->rootId = root_id;
@@ -73,8 +73,8 @@ void ModelRenderer_ClearDisplayObject(DisplayObject* arg0) {
 }
 
 s32 ModelAnim_SetAnimation(DisplayObject* display_object, s32 id) {
-    ModelAssetNode* asset_node = display_object->node.children;
-    ModelAnimationBank* animation_bank = asset_node->getAnimationBank(0, 0);
+    unk_D_86002F34* asset_node = (unk_D_86002F34*)display_object->node.children;
+    ModelAnimationBank* animation_bank = asset_node->unk_28(0, 0);
 
     if (id == -1) {
         ModelAnim_ClearTransformChannel(display_object);
@@ -87,8 +87,8 @@ s32 ModelAnim_SetAnimation(DisplayObject* display_object, s32 id) {
 }
 
 s32 ModelAnim_SetEventTrack(DisplayObject* display_object, s32 track_id) {
-    ModelAssetNode* asset_node = display_object->node.children;
-    ModelAnimationBank* animation_bank = asset_node->getAnimationBank(0, 0);
+    unk_D_86002F34* asset_node = (unk_D_86002F34*)display_object->node.children;
+    ModelAnimationBank* animation_bank = asset_node->unk_28(0, 0);
 
     if (track_id == -1) {
         ModelAnim_ClearEventTrack(display_object);
@@ -125,9 +125,9 @@ ModelAnimationBank* ModelAnim_GetAnimationRecord(DisplayObject* arg0, s32 arg1) 
     }
 
     if (arg0 != NULL) {
-        ModelAssetNode* tmp = arg0->node.children;
+        unk_D_86002F34* tmp = (unk_D_86002F34*)arg0->node.children;
 
-        var_v1 = tmp->getAnimationBank(arg1, 0);
+        var_v1 = tmp->unk_28(arg1, 0);
     }
 
     return var_v1;

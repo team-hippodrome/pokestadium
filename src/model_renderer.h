@@ -14,7 +14,7 @@ typedef struct unk_func_8001C014 {
 void ModelRenderer_InitDisplayRoots(void);
 void ModelRenderer_AttachDisplayObject(DisplayObject* display_object);
 void ModelRenderer_AttachSecondaryDisplayObject(DisplayObject* arg0);
-void Model_InitDisplayObject(DisplayObject* display_object, s16 root_id, s16 object_type, ModelNodeView* child);
+void Model_InitDisplayObject(DisplayObject* display_object, s16 root_id, s16 object_type, GraphNode* child);
 void ModelRenderer_ClearDisplayObject(DisplayObject* arg0);
 s32 ModelAnim_SetAnimation(DisplayObject* display_object, s32 id);
 s32 ModelAnim_SetEventTrack(DisplayObject* display_object, s32 track_id);
