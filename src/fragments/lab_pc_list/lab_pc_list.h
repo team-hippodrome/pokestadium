@@ -429,16 +429,6 @@ typedef struct unk_func_8830867C_02C_0E4 {
     /* 0x1C */ s32 unk_1C;
 } unk_func_8830867C_02C_0E4; // size = 0x20
 
-typedef struct unk_func_8830867C_02C_0DC {
-    /* 0x00 */ s32* unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ char unk0C[0xC];
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ char unk1C[0xC];
-    /* 0x28 */ s32 unk_28;
-} unk_func_8830867C_02C_0DC; // size >= 0x2C
-
 typedef struct unk_func_8830867C_02C {
     /* 0x000 */ WidgetNode unk_000;
     /* 0x02C */ WidgetAnimatedPanel* unk_02C;
@@ -481,7 +471,7 @@ typedef struct unk_func_8830867C_02C {
     /* 0x0C8 */ unk_func_882173EC* unk_0C8;
     /* 0x0CC */ unk_func_88200FA0_030_038 unk_0CC;
     /* 0x0D8 */ s32 unk_0D8;
-    /* 0x0DC */ unk_func_8830867C_02C_0DC* unk_0DC;
+    /* 0x0DC */ s32* unk_0DC; // Column widths (D_8831721C).
     /* 0x0E0 */ s32 unk_0E0;
     /* 0x0E4 */ unk_func_8830867C_02C_0E4 unk_0E4[3];
     /* 0x144 */ unk_func_8830867C_02C_144 unk_144;

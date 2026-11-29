@@ -1620,7 +1620,7 @@ void func_88304850(s32 arg0, s32 arg1, unk_func_88304850_arg2* arg2, s32 arg3, s
 
         // Keep the assignment and loop header on one line for IDO matching.
         // clang-format off
-        var_s6 = temp_s5->unk_CD4[temp_s5->unk_CD0]; for (var_s1 = arg0 + 0x78; var_s1 < var_s7; var_s1 += ((s32*)temp_s5->unk_0DC)[var_s6], var_s6++) {
+        var_s6 = temp_s5->unk_CD4[temp_s5->unk_CD0]; for (var_s1 = arg0 + 0x78; var_s1 < var_s7; var_s1 += temp_s5->unk_0DC[var_s6], var_s6++) {
             // clang-format on
             s32 temp_a0_2;
 
@@ -1630,7 +1630,7 @@ void func_88304850(s32 arg0, s32 arg1, unk_func_88304850_arg2* arg2, s32 arg3, s
                         1;
             gDPPipeSync(gDisplayListHead++);
             gDPSetFillColor(gDisplayListHead++, (temp_a0_2 << 0x10) | temp_a0_2);
-            gDPFillRectangle(gDisplayListHead++, var_s1, arg1, (((s32*)temp_s5->unk_0DC)[var_s6] + var_s1) - 1,
+            gDPFillRectangle(gDisplayListHead++, var_s1, arg1, (temp_s5->unk_0DC[var_s6] + var_s1) - 1,
                              arg1 + 0x13);
         }
 
@@ -1654,7 +1654,7 @@ void func_88304850(s32 arg0, s32 arg1, unk_func_88304850_arg2* arg2, s32 arg3, s
         }
         Font_EndTexturedTextRendering();
         var_s6 = temp_s5->unk_CD4[temp_s5->unk_CD0];
-        for (var_s1 = arg0 + 0x78; var_s1 < var_s7; var_s1 += ((s32*)temp_s5->unk_0DC)[var_s6], var_s6++) {
+        for (var_s1 = arg0 + 0x78; var_s1 < var_s7; var_s1 += temp_s5->unk_0DC[var_s6], var_s6++) {
             switch (var_s6) {
                 case 0:
                     LabPCList_DrawPlainText(var_s1 + 6, arg1 + 2, arg2->unk_38, 0, 0);
@@ -1759,7 +1759,7 @@ void func_88304850(s32 arg0, s32 arg1, unk_func_88304850_arg2* arg2, s32 arg3, s
     gDPFillRectangle(gDisplayListHead++, arg0 + 0x26, arg1, arg0 + 0x81, arg1 + spA8);
     // Keep the assignment and loop header on one line for IDO matching.
     // clang-format off
-  var_s6 = temp_s5->unk_CD4[temp_s5->unk_CD0]; for (var_s1 = arg0 + 0x84; var_s1 < var_s7; var_s1 += ((s32 *) temp_s5->unk_0DC)[var_s6], var_s6++)
+  var_s6 = temp_s5->unk_CD4[temp_s5->unk_CD0]; for (var_s1 = arg0 + 0x84; var_s1 < var_s7; var_s1 += temp_s5->unk_0DC[var_s6], var_s6++)
     // clang-format on
     {
         temp_a0_2 = ((((((Color_RGBA8*)(((u8*)D_883172CC) + (temp_s7 * 8)))[var_s6 & 1].r << 8) & 0xF800) |
@@ -1768,7 +1768,7 @@ void func_88304850(s32 arg0, s32 arg1, unk_func_88304850_arg2* arg2, s32 arg3, s
                     1;
         gDPPipeSync(gDisplayListHead++);
         gDPSetFillColor(gDisplayListHead++, (temp_a0_2 << 0x10) | temp_a0_2);
-        gDPFillRectangle(gDisplayListHead++, var_s1, arg1, (((s32*)temp_s5->unk_0DC)[var_s6] + var_s1) - 1,
+        gDPFillRectangle(gDisplayListHead++, var_s1, arg1, (temp_s5->unk_0DC[var_s6] + var_s1) - 1,
                          arg1 + spA8);
     }
 
@@ -1794,7 +1794,7 @@ void func_88304850(s32 arg0, s32 arg1, unk_func_88304850_arg2* arg2, s32 arg3, s
     }
     Font_EndTexturedTextRendering();
     var_s6 = temp_s5->unk_CD4[temp_s5->unk_CD0];
-    for (var_s1 = arg0 + 0x84; var_s1 < var_s7; var_s1 += ((s32*)temp_s5->unk_0DC)[var_s6], var_s6++) {
+    for (var_s1 = arg0 + 0x84; var_s1 < var_s7; var_s1 += temp_s5->unk_0DC[var_s6], var_s6++) {
         switch (var_s6) {
             case 0:
                 LabPCList_DrawPlainText(var_s1 + spA8, arg1 + 2, mon->unk_38, 0);
@@ -1805,18 +1805,18 @@ void func_88304850(s32 arg0, s32 arg1, unk_func_88304850_arg2* arg2, s32 arg3, s
                 break;
 
             case 2:
-                temp_s7 = (((s32*)temp_s5->unk_0DC)[var_s6] - Font_MeasureTextExtent(0, 0, "WWWWWWW")) / 2;
+                temp_s7 = (temp_s5->unk_0DC[var_s6] - Font_MeasureTextExtent(0, 0, "WWWWWWW")) / 2;
                 LabPCList_DrawPlainText(var_s1 + temp_s7, arg1 + 2, mon->unk_43, 0);
                 break;
 
             case 3:
-                LabPCList_DrawAreaCell(var_s1, arg1, ((s32*)temp_s5->unk_0DC)[var_s6], mon);
+                LabPCList_DrawAreaCell(var_s1, arg1, temp_s5->unk_0DC[var_s6], mon);
                 break;
 
             case 4:
 
             case 5:
-                LabPCList_DrawTypeName(var_s1, arg1 + 2, ((s32*)temp_s5->unk_0DC)[var_s6], &mon->unk_08, var_s6 - 4);
+                LabPCList_DrawTypeName(var_s1, arg1 + 2, temp_s5->unk_0DC[var_s6], &mon->unk_08, var_s6 - 4);
                 break;
 
             case 6:
@@ -1826,43 +1826,43 @@ void func_88304850(s32 arg0, s32 arg1, unk_func_88304850_arg2* arg2, s32 arg3, s
             case 8:
 
             case 9:
-                LabPCList_DrawMoveNameCell(var_s1, arg1 + 2, ((s32*)temp_s5->unk_0DC)[var_s6], &mon->unk_08,
+                LabPCList_DrawMoveNameCell(var_s1, arg1 + 2, temp_s5->unk_0DC[var_s6], &mon->unk_08,
                                            var_s6 - 6);
                 break;
 
             case 10:
-                temp_s7 = ((s32*)temp_s5->unk_0DC)[var_s6] -
-                          ((((s32*)temp_s5->unk_0DC)[var_s6] - Font_MeasureTextExtent(0, 0, "000")) / 2);
+                temp_s7 = temp_s5->unk_0DC[var_s6] -
+                          ((temp_s5->unk_0DC[var_s6] - Font_MeasureTextExtent(0, 0, "000")) / 2);
                 LabPCList_DrawStatNumber(var_s1 + temp_s7, arg1 + 2, "%3d", mon->unk_2C, &mon->unk_08);
                 break;
 
             case 11:
-                temp_s7 = ((s32*)temp_s5->unk_0DC)[var_s6] -
-                          ((((s32*)temp_s5->unk_0DC)[var_s6] - Font_MeasureTextExtent(0, 0, "000")) / 2);
+                temp_s7 = temp_s5->unk_0DC[var_s6] -
+                          ((temp_s5->unk_0DC[var_s6] - Font_MeasureTextExtent(0, 0, "000")) / 2);
                 LabPCList_DrawStatNumber(var_s1 + temp_s7, arg1 + 2, "%3d", (u16)mon->unk_2E, &mon->unk_08);
                 break;
 
             case 12:
-                temp_s7 = ((s32*)temp_s5->unk_0DC)[var_s6] -
-                          ((((s32*)temp_s5->unk_0DC)[var_s6] - Font_MeasureTextExtent(0, 0, "000")) / 2);
+                temp_s7 = temp_s5->unk_0DC[var_s6] -
+                          ((temp_s5->unk_0DC[var_s6] - Font_MeasureTextExtent(0, 0, "000")) / 2);
                 LabPCList_DrawStatNumber(var_s1 + temp_s7, arg1 + 2, "%3d", (u16)mon->unk_30, &mon->unk_08);
                 break;
 
             case 13:
-                temp_s7 = ((s32*)temp_s5->unk_0DC)[var_s6] -
-                          ((((s32*)temp_s5->unk_0DC)[var_s6] - Font_MeasureTextExtent(0, 0, "000")) / 2);
+                temp_s7 = temp_s5->unk_0DC[var_s6] -
+                          ((temp_s5->unk_0DC[var_s6] - Font_MeasureTextExtent(0, 0, "000")) / 2);
                 LabPCList_DrawStatNumber(var_s1 + temp_s7, arg1 + 2, "%3d", (u16)mon->unk_32, &mon->unk_08);
                 break;
 
             case 14:
-                temp_s7 = ((s32*)temp_s5->unk_0DC)[var_s6] -
-                          ((((s32*)temp_s5->unk_0DC)[var_s6] - Font_MeasureTextExtent(0, 0, "000")) / 2);
+                temp_s7 = temp_s5->unk_0DC[var_s6] -
+                          ((temp_s5->unk_0DC[var_s6] - Font_MeasureTextExtent(0, 0, "000")) / 2);
                 LabPCList_DrawStatNumber(var_s1 + temp_s7, arg1 + 2, "%3d", (u16)mon->unk_34, &mon->unk_08);
                 break;
 
             case 15:
-                temp_s7 = ((s32*)temp_s5->unk_0DC)[var_s6] -
-                          ((((s32*)temp_s5->unk_0DC)[var_s6] - Font_MeasureTextExtent(0, 0, "000")) / 2);
+                temp_s7 = temp_s5->unk_0DC[var_s6] -
+                          ((temp_s5->unk_0DC[var_s6] - Font_MeasureTextExtent(0, 0, "000")) / 2);
                 LabPCList_DrawStatNumber(var_s1 + temp_s7, arg1 + 2, "%3d", (u16)mon->unk_36, &mon->unk_08);
                 break;
         }
@@ -2109,7 +2109,7 @@ void LabPCList_PerformMoveMon(unk_func_8830867C_02C* arg0, unk_func_8830867C_02C
 
     LabPCList_SwitchColumnPage(arg0);
 
-    sp78.unk_00 = arg0->unk_0DC->unk_08 + (s32)arg0->unk_0DC->unk_00 + arg0->unk_0DC->unk_04 + 0x84;
+    sp78.unk_00 = arg0->unk_0DC[0] + arg0->unk_0DC[1] + arg0->unk_0DC[2] + 0x84;
     sp78.unk_02 = arg0->unk_034->unk_5C - arg0->unk_034->unk_58;
 
     LabPCList_LocationCrossfadeWidget_Start(arg0->unk_0C8, sp80, sp7C, sp78);
@@ -2474,7 +2474,7 @@ void func_88305F28(unk_func_8830867C_02C* arg0) {
         arg0->unk_CD0 = 1;
         temp_v0_4(arg0->unk_038, 1);
 
-        spC8.unk_00 = (arg0->unk_0DC->unk_18 * spC0) + 0x84;
+        spC8.unk_00 = (arg0->unk_0DC[6] * spC0) + 0x84;
         spC8.unk_02 = arg0->unk_034->unk_5C - arg0->unk_034->unk_58;
 
         LabPCList_TextFadeWidget_Start(arg0->unk_0BC, spBC, sp34->unk_11, spC8);
@@ -2505,7 +2505,7 @@ void func_88305F28(unk_func_8830867C_02C* arg0) {
         arg0->unk_CD0 = 1;
         temp_v0_4(arg0->unk_038, 1);
 
-        spB8.unk_00 = (arg0->unk_0DC->unk_18 * spB4) + 0x84;
+        spB8.unk_00 = (arg0->unk_0DC[6] * spB4) + 0x84;
         spB8.unk_02 = arg0->unk_034->unk_5C - arg0->unk_034->unk_58;
         LabPCList_PpUpAnimWidget_Start(arg0->unk_0C0, spD8->unk_08.unk_09[spB4], spB0, spAC, spB8);
         LabPCList_SwitchColumnPage(arg0);
@@ -2519,7 +2519,7 @@ void func_88305F28(unk_func_8830867C_02C* arg0) {
         arg0->unk_CD0 = 2;
         temp_v0_4(arg0->unk_038, 2);
 
-        spA8.unk_00 = (arg0->unk_0DC->unk_28 * sp40) + 0x84;
+        spA8.unk_00 = (arg0->unk_0DC[10] * sp40) + 0x84;
         spA8.unk_02 = arg0->unk_034->unk_5C - arg0->unk_034->unk_58;
 
         LabPCList_TextCrossfadeWidget_Start(arg0->unk_0C4, sp48, sp44, spA8);
