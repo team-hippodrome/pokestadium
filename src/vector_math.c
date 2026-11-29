@@ -93,7 +93,8 @@ void Vec3f_NormalizeSafe(Vec3f* vec) {
         y = y / len;
         z = z / len;
     }
-#if defined(VERSION_US_REV2)
+#if defined(VERSION_US_REV2) || defined(VERSION_EU_REV1) || defined(VERSION_ES) || defined(VERSION_FR) || \
+    defined(VERSION_IT)
     else {
         rmonPrintf(D_8007C510);
     }

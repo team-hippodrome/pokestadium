@@ -28,10 +28,24 @@ VERSION_DEFINES = {
 # tracked for the US and English-language European builds; other regions do not count it.
 GALLERY_TRACKED_VERSIONS = frozenset({"us", "us_rev1", "us_rev2", "eu", "eu_rev1"})
 GALLERY_SOURCE = re.compile(r"^(?:src/)?(?:gallery$|gallery\.c$|fragments/(?:gallery|snap)_)")
+# Western-only C modules absent from JP or replaced by JP-specific sources
+# (src/fragments/gb_tower_emulator/jp/*.c).
+JP_EXCLUDED_US_SOURCES = frozenset({
+    "controller_ram",
+    "text_system",
+    "fragments/1/fragment1_89010",
+    "fragments/credits/credits_15A2A0",
+    "fragments/pikachu_reward/pikachu_reward",
+    "fragments/gb_tower_emulator/gb_tower_emulator_7F9A0",
+    "fragments/gb_tower_emulator/gb_tower_emulator_86920",
+})
 
 
 def counts_for_version(path: str, version: str) -> bool:
-    """False for gallery/snap station sources in versions that do not track them (path with or without src/ and .c)."""
+    """False for sources that do not apply to `version` (path with or without src/ and .c)."""
+    stem = re.sub(r"^src/", "", re.sub(r"\.c$", "", path))
+    if version == "jp" and stem in JP_EXCLUDED_US_SOURCES:
+        return False
     return version in GALLERY_TRACKED_VERSIONS or not GALLERY_SOURCE.match(path)
 
 
@@ -118,14 +132,28 @@ def c_files(yaml_path: Path):
     return set(CENTRY.findall(yaml_path.read_text(encoding="utf-8")))
 
 
-def other_versions(root: Path):
-    """Shared C files not yet built for each non-US region/revision.
+def _source_functions(src: Path):
+    text = src.read_text(encoding="utf-8", errors="replace")
+    return [n for _, n in PRAGMA.findall(text)] or [f for f in FUNC.findall(text) if f not in KEYWORDS]
 
-    A version's yaml lists the files it builds from C. Any file the US build
-    compiles from C that another version still builds from its own
+
+def other_versions(root: Path):
+    """Shared C code files not yet built for each non-US region/revision.
+
+    A version's yaml lists the files it builds from C. Any code-bearing file the
+    US build compiles from C (excluding data-only C files with no functions or
+    GLOBAL_ASM pragmas) that another version still builds from its own
     disassembly is an open candidate for that version.
     """
     us_all = c_files(root / "yamls/us/rom.yaml")
+    us_funcs = {}
+    for name in us_all:
+        src = root / "src" / f"{name}.c"
+        if not src.exists():
+            continue
+        names = _source_functions(src)
+        if names:
+            us_funcs[name] = names
     regions_path = root / "ci/regions.json"
     regions = json.loads(regions_path.read_text(encoding="utf-8")) if regions_path.exists() else {}
     versions = {k for k in regions if not k.startswith("_")} | {p.parent.name for p in (root / "yamls").glob("*/rom.yaml")}
@@ -133,16 +161,9 @@ def other_versions(root: Path):
     for version in sorted(versions - {"us"}):
         yaml_path = root / "yamls" / version / "rom.yaml"
         started = yaml_path.exists()
-        us = {n for n in us_all if counts_for_version(n, version)}
+        us = {n for n in us_funcs if counts_for_version(n, version)}
         built = c_files(yaml_path) if started else set()
-        open_files = {}
-        for name in sorted(us - built):
-            src = root / "src" / f"{name}.c"
-            if not src.exists():
-                continue
-            text = src.read_text(encoding="utf-8", errors="replace")
-            names = [n for _, n in PRAGMA.findall(text)] or [f for f in FUNC.findall(text) if f not in KEYWORDS]
-            open_files[f"src/{name}.c"] = names
+        open_files = {f"src/{name}.c": us_funcs[name] for name in sorted(us - built)}
         result[version] = (len(us & built), len(us), open_files, started)
     return result
 

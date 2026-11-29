@@ -1,4 +1,10 @@
 #include "gallery_album.h"
+
+#if defined(VERSION_PAL)
+s32 Gallery_AlbumMain(s32 arg0, s32 arg1) {
+    return 0;
+}
+#else
 #include "src/display_object_textures.h"
 #include "src/graphics_textures.h"
 #include "src/input.h"
@@ -1225,3 +1231,5 @@ s32 Gallery_AlbumMain(s32 arg0, s32 arg1) {
 
     return Gallery_AlbumGetResult(&D_83503FC8);
 }
+
+#endif

@@ -22,7 +22,8 @@
     - [0x11B0, pad]
     - [0x11C0, c, rsp] # rsp audio
     - [0x1A80, c, dma] # DMA transfer
-    - [0x1F70, asm, text_1F70]
+    - [0x1F70, pad]
+    - [0x1F80, c, dp_intro]
     - [0x28B0, c, memmap]
     - [0x2E90, c, memory_main] # handles the main global pool
     - [0x3610, c, memory] # memory_pool
@@ -45,7 +46,8 @@
     - [0xC3D0, hasm, exception_set] # exception functions
     - [0xC3F0, hasm, yay0] # Yay0 decoder
     - [0xC4A0, hasm, abs] # fabsf function; keep the data-section marker distinct from the code symbol
-    - [0xC4B0, asm, libleo/bootdisk]
+    - [0xC4B0, c, libleo/bootdisk]
+    - [0xC910, hasm, ../../src/libleo/bootstrap]
     - [0xC970, c, jpegutils]
     - [0xCE80, c, jpeg_decoder]
     - [0xD470, c, flash] #
@@ -77,7 +79,8 @@
     - [0x2E460, c, gb_save] # pkm lab pokedex code
     - [0x2FDC0, c, lab_item]
     - [0x2FEA0, c, minigame_dispatch] # minigames code
-    - [0x30640, asm, text_30640]
+    - [0x30640, c, gallery]
+    - [0x32080, c, vector_math]
     - [0x328A0, c, battle_hud]
     - [0x33060, c, model_renderer_callbacks]
     - [0x339C0, c, 33E30]
@@ -99,18 +102,19 @@
     - [0x42D20, c, 3D140]
     - [0x43E10, c, libnumus/player]
     - [0x483C0, c, libnaudio/n_auxbus]
-    - [0x48470, asm, libnaudio/n_drvrNew]
-    - [0x489B0, asm, libnaudio/n_env]
+    - [0x48470, c, libnaudio/n_drvrNew]
+    - [0x489B0, c, libnaudio/n_env]
     - [0x49410, c, libnaudio/n_load]
     - [0x49B50, c, libnaudio/n_mainbus]
-    - [0x49DD0, asm, libnaudio/n_resample]
-    - [0x49FA0, asm, libnaudio/n_reverb]
+    - [0x49DD0, c, libnaudio/n_resample]
+    - [0x49FA0, c, libnaudio/n_reverb]
     - [0x4AA20, c, libnaudio/n_save]
-    - [0x4AA70, asm, libnaudio/n_sl]
+    - [0x4AA70, c, libnaudio/n_sl]
     - [0x4AB00, c, libnaudio/n_synaddplayer]
     - [0x4AB60, c, libnaudio/n_synallocfx]
     - [0x4ABC0, c, libnaudio/n_synallocvoice]
-    - [0x4ADE0, asm, text_4ADE0]
+    - [0x4ADE0, c, libnaudio/n_syndelete]
+    - [0x4ADF0, asm, text_4ADF0]
     - [0x4AE00, c, libnaudio/n_synfreevoice]
     - [0x4AEA0, asm, text_4AEA0]
     - [0x4AFA0, c, libnaudio/n_synsetfxmix]
@@ -133,7 +137,8 @@
     - [0x51BB0, c, rom_device]
     - [0x51D00, asm, text_51D00]
     - [0x51DB0, c, libleo/readwrite]
-    - [0x51E40, asm, libleo/leofunc]
+    - [0x51E40, c, libleo/leofunc]
+    - [0x522B0, pad]
     - [0x522C0, c, libleo/leoint]
     - [0x52CB0, pad]
     - [0x52CC0, c, libleo/leocmdex]
@@ -269,7 +274,7 @@
     - [0x66E90, textbin, jpg/dspMain]
     - [0x68220, textbin, rsp/aspMain]
     - [0x68E80, textbin, rsp/3DEX2.fifo] # v2.06
-    - [0x69970, data, dp_intro]
+    - [0x69970, .data, dp_intro]
     - [0x69990, .data, util]
     - [0x699A0, .data, controller]
     - [0x699B0, .data, gfx_rect]
@@ -296,7 +301,7 @@
     - [0x766A0, .data, gb_save]
     - [0x76750, .data, lab_item]
     - [0x76C40, .data, minigame_dispatch]
-    - [0x76D80, data, gallery]
+    - [0x76D80, .data, gallery]
     - [0x77070, .data, model_renderer_callbacks]
     - [0x770F0, .data, 33E30]
     - [0x771B0, .data, 33FE0]
@@ -312,11 +317,14 @@
     - [0x79300, .data, 3D140_2]
     - [0x79A90, .data, 3D140]
     - [0x79B10, .data, libnumus/player]
-    - [0x79C10, data, libnaudio/n_drvrNew]
+    - [0x79C10, .data, libnaudio/n_drvrNew]
+    - [0x79DA0, .data, libnaudio/n_env]
+    - [0x79EA0, .data, libnaudio/n_reverb]
+    - [0x79EB0, .data, libnaudio/n_sl]
     - [0x79EC0, .data, gb_audio_render]
     - [0x7A2C0, .data, gb_audio]
     - [0x7A320, .data, audio_stream]
-    - [0x7A330, data, libleo/leofunc]
+    - [0x7A330, .data, libleo/leofunc]
     - [0x7A340, .data, libleo/leocmdex]
     - [0x7A3A0, .data, libleo/driverominit]
     - [0x7A3B0, .data, libleo/leord_diskid]
@@ -351,7 +359,7 @@
     - [0x7BCB0, data, lib/vimgr]
     - [0x7BCD0, data, lib/aisetnextbuf]
     - [0x7BCE0, .rodata, rsp]
-    - [0x7BD30, rodata, dp_intro]
+    - [0x7BD30, .rodata, dp_intro]
     - [0x7BD40, .rodata, util]
     - [0x7BD70, .rodata, jpeg_stream]
     - [0x7BDE0, .rodata, scheduler]
@@ -370,7 +378,7 @@
     - [0x7D240, .rodata, text_system]
     - [0x7D250, .rodata, gb_save]
     - [0x7D2A0, .rodata, minigame_dispatch]
-    - [0x7D300, rodata, vector_math]
+    - [0x7D300, .rodata, vector_math]
     - [0x7D370, .rodata, 33E30]
     - [0x7D3A0, .rodata, 33FE0]
     - [0x7D420, .rodata, audio_stored_fade]
@@ -384,13 +392,15 @@
     - [0x7E210, .rodata, 3D140_2]
     - [0x7E630, .rodata, 3D140]
     - [0x7E650, .rodata, libnumus/player]
-    - [0x7E6D0, rodata, libnaudio/n_drvrNew]
-    - [0x7E6F0, rodata, libnaudio/n_env]
+    - [0x7E6D0, .rodata, libnaudio/n_drvrNew]
+    - [0x7E6F0, .rodata, libnaudio/n_env]
+    - [0x7E740, .rodata, libnaudio/n_resample]
+    - [0x7E750, .rodata, libnaudio/n_reverb]
     - [0x7E780, .rodata, libnaudio/n_synthesizer]
     - [0x7E790, .rodata, gb_audio_render]
     - [0x7E7A0, .rodata, gb_audio]
     - [0x7E810, .rodata, audio_stream]
-    - [0x7E830, rodata, libleo/leofunc]
+    - [0x7E830, .rodata, libleo/leofunc]
     - [0x7E840, .rodata, libleo/leocmdex]
     - [0x7E8F0, .rodata, libleo/leord_diskid]
     - [0x7E900, .rodata, libleo/leomecha]
@@ -401,7 +411,7 @@
     - [0x7F010, rodata, lib/setintmask]
     - [0x7F090, rodata, lib/sinf]
     - [0x7F0E0, rodata, lib/exceptasm]
-    - [0x7F130, rodata, libnaudio/n_reverb]
+    - [0x7F130, rodata, rodata_7F130]
     - [0x7F160, rodata, lib/perspective]
     - [0x7F170, rodata, lib/devmgr]
     - [0x7F190, rodata, lib/xprintf]
@@ -421,7 +431,7 @@
     - [0x7FB80]
     - {vram: 0x8007EF80, type: .bss, name: main}
     - {vram: 0x80081B00, type: .bss, name: rsp}
-    - {vram: 0x80083EA0, type: bss, name: dp_intro}
+    - {vram: 0x80083EA0, type: .bss, name: dp_intro}
     - {vram: 0x800A5A70, type: .bss, name: memmap}
     - {vram: 0x800A6270, type: .bss, name: memory_main}
     - {vram: 0x800A62B0, type: .bss, name: util}
@@ -468,7 +478,7 @@
     - {vram: 0x800FF990, type: .bss, name: gb_audio}
     - {vram: 0x800FFB20, type: .bss, name: audio_stream}
     - {vram: 0x800FFBB0, type: .bss, name: rom_device}
-    - {vram: 0x800FFBD0, type: bss, name: libleo/leofunc}
+    - {vram: 0x800FFBD0, type: .bss, name: libleo/leofunc}
     - {vram: 0x801008C0, type: .bss, name: libleo/leocmdex}
     - {vram: 0x801008E0, type: .bss, name: libleo/leoint}
     - {vram: 0x80100930, type: .bss, name: libleo/leomecha}
@@ -1541,7 +1551,7 @@
     vram: 0x83300000
     subsegments:
     - [0x29E080, textbin,   fragments/gallery_snap/gallery_snap_header]
-    - [0x29E0A0, asm, fragment42_29E0A0]
+    - [0x29E0A0, c, fragments/gallery_snap/gallery_snap]
   - name: fragment42_relocs
     type: code
     bss_size: 0x0
@@ -1583,7 +1593,7 @@
     vram: 0x83500000
     subsegments:
     - [0x2A0670, textbin,   fragments/gallery_album/gallery_album_header]
-    - [0x2A0690, asm, fragment44_2A0690]
+    - [0x2A0690, c, fragments/gallery_album/gallery_album]
   - name: fragment44_relocs
     type: code
     bss_size: 0x0
@@ -1600,7 +1610,7 @@
     vram: 0x83600000
     subsegments:
     - [0x2A06B0, textbin,   fragments/gallery_film_select/gallery_film_select_header]
-    - [0x2A06D0, asm, fragment45_2A06D0]
+    - [0x2A06D0, c, fragments/gallery_film_select/gallery_film_select]
   - name: fragment45_relocs
     type: code
     bss_size: 0x0
@@ -1636,15 +1646,16 @@
     vram: 0x83800000
     subsegments:
     - [0x2A0D70, textbin,   fragments/gallery_rental_viewer/gallery_rental_viewer_header]
-    - [0x2A0D90, asm, fragment47_2A0D90]
+    - [0x2A0D90, c, fragments/gallery_rental_viewer/gallery_rental_viewer_2AD910]
+    - [0x2A0E00, c, fragments/gallery_rental_viewer/gallery_rental_viewer_2AE1F0]
     - [0x2A2820, c,      fragments/gallery_rental_viewer/gallery_rental_viewer_2AFDB0]
-    - [0x2A5010, data, fragments/gallery_rental_viewer/gallery_rental_viewer_2AD910]
-    - [0x2A5020, data, fragments/gallery_rental_viewer/gallery_rental_viewer_2AE1F0]
+    - [0x2A5010, .data, fragments/gallery_rental_viewer/gallery_rental_viewer_2AD910]
+    - [0x2A5020, .data, fragments/gallery_rental_viewer/gallery_rental_viewer_2AE1F0]
     - [0x2A58A0, .data,   fragments/gallery_rental_viewer/gallery_rental_viewer_2AFDB0]
-    - [0x2A58C0, rodata, fragments/gallery_rental_viewer/gallery_rental_viewer_2AE1F0]
+    - [0x2A58C0, .rodata, fragments/gallery_rental_viewer/gallery_rental_viewer_2AE1F0]
     - [0x2A5930, .rodata, fragments/gallery_rental_viewer/gallery_rental_viewer_2AFDB0]
-    - {vram: 0x83804BF0, type:  bss, name: fragments/gallery_rental_viewer/gallery_rental_viewer_2AD910}
-    - {vram: 0x83804C10, type:  bss, name: fragments/gallery_rental_viewer/gallery_rental_viewer_2AE1F0}
+    - {vram: 0x83804BF0, type: .bss, name: fragments/gallery_rental_viewer/gallery_rental_viewer_2AD910}
+    - {vram: 0x83804C10, type: .bss, name: fragments/gallery_rental_viewer/gallery_rental_viewer_2AE1F0}
     - {vram: 0x83805D90, type:  .bss, name: fragments/gallery_rental_viewer/gallery_rental_viewer_2AFDB0}
   - name: fragment47_relocs
     type: code

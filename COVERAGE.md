@@ -6,15 +6,15 @@
 - Functions with C implementations: **7,437 / 7,437 (100.0%)**
 - Remaining decompilable `GLOBAL_ASM` owners: **1** (across 1 source files; 0 in the US build, 1 version-only `asm/<version>/` pragmas)
 - Separately managed `hasm` assembly segments: **10**
-- `de`: **321 / 332** shared C files built, **47** functions open across 11 files
-- `es`: **320 / 332** shared C files built, **57** functions open across 12 files
-- `eu`: **333 / 349** shared C files built, **196** functions open across 16 files
-- `eu_rev1`: **331 / 349** shared C files built, **206** functions open across 18 files
-- `fr`: **320 / 332** shared C files built, **57** functions open across 12 files
-- `it`: **320 / 332** shared C files built, **57** functions open across 12 files
-- `jp`: **323 / 332** shared C files built, **89** functions open across 9 files
-- `us_rev1`: **349 / 349** shared C files built, **0** functions open across 0 files
-- `us_rev2`: **349 / 349** shared C files built, **0** functions open across 0 files
+- `de`: **330 / 330** shared C files built, **0** functions open across 0 files
+- `es`: **330 / 330** shared C files built, **0** functions open across 0 files
+- `eu`: **347 / 347** shared C files built, **0** functions open across 0 files
+- `eu_rev1`: **347 / 347** shared C files built, **0** functions open across 0 files
+- `fr`: **330 / 330** shared C files built, **0** functions open across 0 files
+- `it`: **330 / 330** shared C files built, **0** functions open across 0 files
+- `jp`: **323 / 323** shared C files built, **0** functions open across 0 files
+- `us_rev1`: **347 / 347** shared C files built, **0** functions open across 0 files
+- `us_rev2`: **347 / 347** shared C files built, **0** functions open across 0 files
 <!-- AUTO_COVERAGE:END -->
 
 The function denominator covers C source owners and `GLOBAL_ASM` stubs. `hasm` entries are deliberately managed assembly segments, not unported C-function owners, so they are reported separately and excluded from the decompilation backlog. Total function count is derived from the retail linker map and retained from the trusted baseline. Regenerate with:
@@ -32,17 +32,6 @@ Shared C files the US build compiles that `de` still builds from its own disasse
 
 | File | Open functions | Functions |
 | --- | ---: | --- |
-| `src/dp_intro.c` | 20 | `DisplayTask_Initialize`, `DisplayTask_Submit`, `Video_SetMode`, `DisplayWorker_SetBufferConfig`, `DisplayWorker_ProcessFrame`, `DisplayWorker_DrainEvents`, `DisplayWorker_ThreadMain`, `DisplayWorker_Initialize`, `Display_ClearFramebufferLine`, `Display_GetFramebufferClearColor`, `Display_IsCurrentFramebuffer`, `Display_WaitForCompletion`, `Display_QueueFramebufferRequest`, `Display_WaitForFrames`, `Display_SetBufferConfig`, `Display_GetWorkerStatus`, `Display_ApplyPendingVideoMode`, `Display_IsFrameReady`, `Display_EnableBlackout`, `Display_DisableBlackout` |
-| `src/fragments/battle_prep/battle_prep_data.c` | 0 |  |
-| `src/fragments/lab_pc/lab_pc_882181B0.c` | 0 |  |
-| `src/libleo/bootdisk.c` | 2 | `LeoBootGame`, `__LeoBootGame2` |
-| `src/libleo/leofunc.c` | 5 | `leoInitialize`, `leoCommand`, `LeoReset`, `__leoSetReset`, `LeoResetClear` |
-| `src/libnaudio/n_drvrNew.c` | 2 | `n_alFxNew`, `alN_PVoiceNew` |
-| `src/libnaudio/n_env.c` | 7 | `n_alEnvmixerPull`, `n_alEnvmixerParam`, `_pullSubFrame`, `_getRate`, `_getRate`, `_getVol`, `_getVol` |
-| `src/libnaudio/n_resample.c` | 2 | `n_alResamplePull`, `n_alResampleParam` |
-| `src/libnaudio/n_reverb.c` | 6 | `n_alFxPull`, `n_alFxParamHdl`, `_n_loadOutputBuffer`, `_n_loadBuffer`, `_n_saveBuffer`, `_n_filterBuffer` |
-| `src/libnaudio/n_sl.c` | 2 | `n_alInit`, `n_alClose` |
-| `src/libnaudio/n_syndelete.c` | 1 | `n_alSynDelete` |
 
 ## Open candidates for `es`
 
@@ -50,18 +39,6 @@ Shared C files the US build compiles that `es` still builds from its own disasse
 
 | File | Open functions | Functions |
 | --- | ---: | --- |
-| `src/dp_intro.c` | 20 | `DisplayTask_Initialize`, `DisplayTask_Submit`, `Video_SetMode`, `DisplayWorker_SetBufferConfig`, `DisplayWorker_ProcessFrame`, `DisplayWorker_DrainEvents`, `DisplayWorker_ThreadMain`, `DisplayWorker_Initialize`, `Display_ClearFramebufferLine`, `Display_GetFramebufferClearColor`, `Display_IsCurrentFramebuffer`, `Display_WaitForCompletion`, `Display_QueueFramebufferRequest`, `Display_WaitForFrames`, `Display_SetBufferConfig`, `Display_GetWorkerStatus`, `Display_ApplyPendingVideoMode`, `Display_IsFrameReady`, `Display_EnableBlackout`, `Display_DisableBlackout` |
-| `src/fragments/battle_prep/battle_prep_data.c` | 0 |  |
-| `src/fragments/lab_pc/lab_pc_882181B0.c` | 0 |  |
-| `src/libleo/bootdisk.c` | 2 | `LeoBootGame`, `__LeoBootGame2` |
-| `src/libleo/leofunc.c` | 5 | `leoInitialize`, `leoCommand`, `LeoReset`, `__leoSetReset`, `LeoResetClear` |
-| `src/libnaudio/n_drvrNew.c` | 2 | `n_alFxNew`, `alN_PVoiceNew` |
-| `src/libnaudio/n_env.c` | 7 | `n_alEnvmixerPull`, `n_alEnvmixerParam`, `_pullSubFrame`, `_getRate`, `_getRate`, `_getVol`, `_getVol` |
-| `src/libnaudio/n_resample.c` | 2 | `n_alResamplePull`, `n_alResampleParam` |
-| `src/libnaudio/n_reverb.c` | 6 | `n_alFxPull`, `n_alFxParamHdl`, `_n_loadOutputBuffer`, `_n_loadBuffer`, `_n_saveBuffer`, `_n_filterBuffer` |
-| `src/libnaudio/n_sl.c` | 2 | `n_alInit`, `n_alClose` |
-| `src/libnaudio/n_syndelete.c` | 1 | `n_alSynDelete` |
-| `src/vector_math.c` | 10 | `Mtx_BuildDirectionRotation`, `Math_AbsF32`, `Vec3f_CrossProductComponents`, `Vec3f_NormalizeComponents`, `Vec3f_CrossProductArrays`, `Vec3f_NormalizeSafe`, `Mtx_BuildTranslatedDirectionRotation`, `Math_ProjectPointOntoLine`, `MtxF_ExtractScale`, `MtxF_GetScaleVector` |
 
 ## Open candidates for `eu`
 
@@ -69,22 +46,6 @@ Shared C files the US build compiles that `eu` still builds from its own disasse
 
 | File | Open functions | Functions |
 | --- | ---: | --- |
-| `src/dp_intro.c` | 20 | `DisplayTask_Initialize`, `DisplayTask_Submit`, `Video_SetMode`, `DisplayWorker_SetBufferConfig`, `DisplayWorker_ProcessFrame`, `DisplayWorker_DrainEvents`, `DisplayWorker_ThreadMain`, `DisplayWorker_Initialize`, `Display_ClearFramebufferLine`, `Display_GetFramebufferClearColor`, `Display_IsCurrentFramebuffer`, `Display_WaitForCompletion`, `Display_QueueFramebufferRequest`, `Display_WaitForFrames`, `Display_SetBufferConfig`, `Display_GetWorkerStatus`, `Display_ApplyPendingVideoMode`, `Display_IsFrameReady`, `Display_EnableBlackout`, `Display_DisableBlackout` |
-| `src/fragments/gallery_album/gallery_album.c` | 30 | `Gallery_AlbumHandleGridInput`, `Gallery_AlbumInit`, `Gallery_AlbumDrawTileColumn`, `Gallery_AlbumDrawFilledPanel`, `Gallery_AlbumDrawEdgeBand`, `Gallery_AlbumDrawCornerMarkers`, `func_83500FE8`, `Gallery_AlbumDrawThumbnailFrame`, `Gallery_AlbumDrawStickerBadge`, `Gallery_AlbumComputeEnlargeMotion`, `func_83501718`, `Gallery_AlbumDrawThumbnails`, `Gallery_AlbumDrawTitleBar`, `Gallery_AlbumDrawEnlargeHint`, `Gallery_AlbumDrawGridPanel`, `Gallery_AlbumDrawGradientBackground`, `Gallery_AlbumDrawAnimatedOverlay`, `Gallery_AlbumDrawExitButton`, `Gallery_AlbumGetStatusText`, `Gallery_AlbumDrawStatusText`, `Gallery_AlbumPulseAlpha`, `Gallery_AlbumDrawCursor`, `Gallery_AlbumDraw`, `Gallery_AlbumAdvanceDeleteAnimation`, `Gallery_AlbumConfirmAndExit`, `Gallery_AlbumUpdate`, `Gallery_AlbumReadInput`, `Gallery_AlbumLoop`, `Gallery_AlbumGetResult`, `Gallery_AlbumMain` |
-| `src/fragments/gallery_film_select/gallery_film_select.c` | 26 | `Gallery_FilmSelectCommitPhotos`, `Gallery_FilmSelectHasUnsavedPhoto`, `Gallery_FilmSelectUpdatePageAvailability`, `Gallery_FilmSelectHandleInput`, `Gallery_FilmSelectInit`, `Gallery_FilmSelectDrawBandedStrip`, `Gallery_FilmSelectFillRectSolid`, `Gallery_FilmSelectDrawPhotoBadge`, `Gallery_FilmSelectDrawCounterBadge`, `Gallery_FilmSelectDrawPhotoGrid`, `Gallery_FilmSelectDrawSelectionCursor`, `Gallery_FilmSelectDrawBanner`, `Gallery_FilmSelectDrawActionPanel`, `Gallery_FilmSelectDrawBackgroundGradient`, `Gallery_FilmSelectGetHelpText`, `Gallery_FilmSelectDrawHelpText`, `Gallery_FilmSelectDrawPhotoCounter`, `Gallery_FilmSelectDrawIconLabel`, `Gallery_FilmSelectComputeScalePulse`, `Gallery_FilmSelectDraw`, `Gallery_FilmSelectHandleCancelInput`, `Gallery_FilmSelectUpdate`, `Gallery_FilmSelectReadInputs`, `Gallery_FilmSelectRunLoop`, `Gallery_FilmSelectFinalize`, `Gallery_FilmSelectMain` |
-| `src/fragments/gallery_rental_viewer/gallery_rental_viewer_2AD910.c` | 12 | `Gallery_RentalViewerInit`, `Gallery_RentalViewerSetFadeCounter`, `Gallery_RentalViewerDrawIcon`, `Gallery_RentalViewerDrawTitleBar`, `Gallery_RentalViewerDrawFrame`, `Gallery_RentalViewerLoadPort`, `Gallery_RentalViewerUpdateLoadConfirm`, `Gallery_RentalViewerHandleInput`, `Gallery_RentalViewerPollInput`, `Gallery_RentalViewerLoop`, `Gallery_RentalViewerGetResult`, `Gallery_RentalViewerMain` |
-| `src/fragments/gallery_rental_viewer/gallery_rental_viewer_2AE1F0.c` | 25 | `Gallery_RentalViewerNodePostCallback`, `Gallery_RentalViewerAnimateSlotScale`, `Gallery_RentalViewerAnimateSlotBob`, `Gallery_RentalViewerRefreshPortStatus`, `Gallery_RentalViewerUpdatePortIcons`, `Gallery_RentalViewerInitScene`, `Gallery_RentalViewerInitSlotModels`, `Gallery_RentalViewerBeginZoomIntro`, `Gallery_RentalViewerUpdateZoomIntro`, `Gallery_RentalViewerMoveCursorUp`, `Gallery_RentalViewerMoveCursorDown`, `Gallery_RentalViewerMoveCursorLeft`, `Gallery_RentalViewerMoveCursorRight`, `Gallery_RentalViewerUpdateSlotSelect`, `Gallery_RentalViewerBeginConfirmZoom`, `Gallery_RentalViewerFinishConfirmZoom`, `Gallery_RentalViewerCancelSelection`, `Gallery_RentalViewerUpdateBusyConfirm`, `Gallery_RentalViewerUpdate`, `Gallery_RentalViewerDrawCursorMarker`, `Gallery_RentalViewerDrawSlotFrame`, `Gallery_RentalViewerDrawSlotLabel`, `Gallery_RentalViewerDrawLabels`, `Gallery_RentalViewerDrawTeamList`, `Gallery_RentalViewerGetSelectedSlot` |
-| `src/fragments/gallery_snap/gallery_snap.c` | 27 | `Gallery_SnapDrawRoundedFrame`, `Gallery_SnapGetActiveGrid`, `Gallery_SnapUpdateMenuIconStates`, `Gallery_SnapConfirmSaveBackgrounds`, `Gallery_SnapUpdateMenuInput`, `Gallery_SnapResetToMenu`, `Gallery_SnapUpdateGridInput`, `Gallery_SnapDrawScaledImage`, `func_83301090`, `Gallery_SnapDrawTitleBar`, `Gallery_SnapDrawHintBox`, `Gallery_SnapInit`, `Gallery_SnapDrawGradientQuad`, `Gallery_SnapDrawBackgroundWipe`, `func_83302068`, `Gallery_SnapDrawCursor`, `Gallery_SnapDrawBackPrompt`, `Gallery_SnapDrawFrame`, `Gallery_SnapUpdatePasteConfirm`, `Gallery_SnapUpdateSaveConfirm`, `Gallery_SnapUpdateExitConfirm`, `Gallery_SnapUpdateExitDelay`, `Gallery_SnapUpdate`, `Gallery_SnapReadInput`, `Gallery_SnapLoop`, `Gallery_SnapGetResult`, `Gallery_SnapMain` |
-| `src/fragments/lab_pc/lab_pc_882181B0.c` | 0 |  |
-| `src/gallery.c` | 29 | `Gallery_Dispatch`, `Gallery_ResetActiveScene`, `Gallery_ClearPhotoRenderTarget`, `Gallery_GetPhotoPoseIndex`, `Gallery_GetPhotoScaleIndex`, `Gallery_GetPhotoVariantIndex`, `Gallery_GetScenePoseIndex`, `Gallery_ConfigurePhotoCamera`, `Gallery_SetScenePoseCamera`, `Gallery_SetCameraAngleOffsets`, `Gallery_SetCameraAngleOffsetsAlternate`, `Gallery_SetSceneModelNode`, `Gallery_SetSceneRenderState`, `Gallery_SetSceneGraphNode`, `Gallery_InitializePhotoGrid`, `func_800303C8`, `Gallery_CopyPhotoMonFromBattleMon`, `Gallery_CopyBattleMonFromPhotoMon`, `Geo_LoadSceneGraphNode`, `Geo_CreateSceneInstance`, `Gallery_InitializePhotoModel`, `Gallery_LoadPhotoSceneGraph`, `Gallery_ProcessSceneInstance`, `Gallery_IsSceneReady`, `Gallery_FindReadyScene`, `Gallery_GetActiveScene`, `Gallery_ClearActiveScene`, `Gallery_IsPhotoSpeciesValid`, `func_800318F0` |
-| `src/libleo/bootdisk.c` | 2 | `LeoBootGame`, `__LeoBootGame2` |
-| `src/libleo/leofunc.c` | 5 | `leoInitialize`, `leoCommand`, `LeoReset`, `__leoSetReset`, `LeoResetClear` |
-| `src/libnaudio/n_drvrNew.c` | 2 | `n_alFxNew`, `alN_PVoiceNew` |
-| `src/libnaudio/n_env.c` | 7 | `n_alEnvmixerPull`, `n_alEnvmixerParam`, `_pullSubFrame`, `_getRate`, `_getRate`, `_getVol`, `_getVol` |
-| `src/libnaudio/n_resample.c` | 2 | `n_alResamplePull`, `n_alResampleParam` |
-| `src/libnaudio/n_reverb.c` | 6 | `n_alFxPull`, `n_alFxParamHdl`, `_n_loadOutputBuffer`, `_n_loadBuffer`, `_n_saveBuffer`, `_n_filterBuffer` |
-| `src/libnaudio/n_sl.c` | 2 | `n_alInit`, `n_alClose` |
-| `src/libnaudio/n_syndelete.c` | 1 | `n_alSynDelete` |
 
 ## Open candidates for `eu_rev1`
 
@@ -92,24 +53,6 @@ Shared C files the US build compiles that `eu_rev1` still builds from its own di
 
 | File | Open functions | Functions |
 | --- | ---: | --- |
-| `src/dp_intro.c` | 20 | `DisplayTask_Initialize`, `DisplayTask_Submit`, `Video_SetMode`, `DisplayWorker_SetBufferConfig`, `DisplayWorker_ProcessFrame`, `DisplayWorker_DrainEvents`, `DisplayWorker_ThreadMain`, `DisplayWorker_Initialize`, `Display_ClearFramebufferLine`, `Display_GetFramebufferClearColor`, `Display_IsCurrentFramebuffer`, `Display_WaitForCompletion`, `Display_QueueFramebufferRequest`, `Display_WaitForFrames`, `Display_SetBufferConfig`, `Display_GetWorkerStatus`, `Display_ApplyPendingVideoMode`, `Display_IsFrameReady`, `Display_EnableBlackout`, `Display_DisableBlackout` |
-| `src/fragments/battle_prep/battle_prep_data.c` | 0 |  |
-| `src/fragments/gallery_album/gallery_album.c` | 30 | `Gallery_AlbumHandleGridInput`, `Gallery_AlbumInit`, `Gallery_AlbumDrawTileColumn`, `Gallery_AlbumDrawFilledPanel`, `Gallery_AlbumDrawEdgeBand`, `Gallery_AlbumDrawCornerMarkers`, `func_83500FE8`, `Gallery_AlbumDrawThumbnailFrame`, `Gallery_AlbumDrawStickerBadge`, `Gallery_AlbumComputeEnlargeMotion`, `func_83501718`, `Gallery_AlbumDrawThumbnails`, `Gallery_AlbumDrawTitleBar`, `Gallery_AlbumDrawEnlargeHint`, `Gallery_AlbumDrawGridPanel`, `Gallery_AlbumDrawGradientBackground`, `Gallery_AlbumDrawAnimatedOverlay`, `Gallery_AlbumDrawExitButton`, `Gallery_AlbumGetStatusText`, `Gallery_AlbumDrawStatusText`, `Gallery_AlbumPulseAlpha`, `Gallery_AlbumDrawCursor`, `Gallery_AlbumDraw`, `Gallery_AlbumAdvanceDeleteAnimation`, `Gallery_AlbumConfirmAndExit`, `Gallery_AlbumUpdate`, `Gallery_AlbumReadInput`, `Gallery_AlbumLoop`, `Gallery_AlbumGetResult`, `Gallery_AlbumMain` |
-| `src/fragments/gallery_film_select/gallery_film_select.c` | 26 | `Gallery_FilmSelectCommitPhotos`, `Gallery_FilmSelectHasUnsavedPhoto`, `Gallery_FilmSelectUpdatePageAvailability`, `Gallery_FilmSelectHandleInput`, `Gallery_FilmSelectInit`, `Gallery_FilmSelectDrawBandedStrip`, `Gallery_FilmSelectFillRectSolid`, `Gallery_FilmSelectDrawPhotoBadge`, `Gallery_FilmSelectDrawCounterBadge`, `Gallery_FilmSelectDrawPhotoGrid`, `Gallery_FilmSelectDrawSelectionCursor`, `Gallery_FilmSelectDrawBanner`, `Gallery_FilmSelectDrawActionPanel`, `Gallery_FilmSelectDrawBackgroundGradient`, `Gallery_FilmSelectGetHelpText`, `Gallery_FilmSelectDrawHelpText`, `Gallery_FilmSelectDrawPhotoCounter`, `Gallery_FilmSelectDrawIconLabel`, `Gallery_FilmSelectComputeScalePulse`, `Gallery_FilmSelectDraw`, `Gallery_FilmSelectHandleCancelInput`, `Gallery_FilmSelectUpdate`, `Gallery_FilmSelectReadInputs`, `Gallery_FilmSelectRunLoop`, `Gallery_FilmSelectFinalize`, `Gallery_FilmSelectMain` |
-| `src/fragments/gallery_rental_viewer/gallery_rental_viewer_2AD910.c` | 12 | `Gallery_RentalViewerInit`, `Gallery_RentalViewerSetFadeCounter`, `Gallery_RentalViewerDrawIcon`, `Gallery_RentalViewerDrawTitleBar`, `Gallery_RentalViewerDrawFrame`, `Gallery_RentalViewerLoadPort`, `Gallery_RentalViewerUpdateLoadConfirm`, `Gallery_RentalViewerHandleInput`, `Gallery_RentalViewerPollInput`, `Gallery_RentalViewerLoop`, `Gallery_RentalViewerGetResult`, `Gallery_RentalViewerMain` |
-| `src/fragments/gallery_rental_viewer/gallery_rental_viewer_2AE1F0.c` | 25 | `Gallery_RentalViewerNodePostCallback`, `Gallery_RentalViewerAnimateSlotScale`, `Gallery_RentalViewerAnimateSlotBob`, `Gallery_RentalViewerRefreshPortStatus`, `Gallery_RentalViewerUpdatePortIcons`, `Gallery_RentalViewerInitScene`, `Gallery_RentalViewerInitSlotModels`, `Gallery_RentalViewerBeginZoomIntro`, `Gallery_RentalViewerUpdateZoomIntro`, `Gallery_RentalViewerMoveCursorUp`, `Gallery_RentalViewerMoveCursorDown`, `Gallery_RentalViewerMoveCursorLeft`, `Gallery_RentalViewerMoveCursorRight`, `Gallery_RentalViewerUpdateSlotSelect`, `Gallery_RentalViewerBeginConfirmZoom`, `Gallery_RentalViewerFinishConfirmZoom`, `Gallery_RentalViewerCancelSelection`, `Gallery_RentalViewerUpdateBusyConfirm`, `Gallery_RentalViewerUpdate`, `Gallery_RentalViewerDrawCursorMarker`, `Gallery_RentalViewerDrawSlotFrame`, `Gallery_RentalViewerDrawSlotLabel`, `Gallery_RentalViewerDrawLabels`, `Gallery_RentalViewerDrawTeamList`, `Gallery_RentalViewerGetSelectedSlot` |
-| `src/fragments/gallery_snap/gallery_snap.c` | 27 | `Gallery_SnapDrawRoundedFrame`, `Gallery_SnapGetActiveGrid`, `Gallery_SnapUpdateMenuIconStates`, `Gallery_SnapConfirmSaveBackgrounds`, `Gallery_SnapUpdateMenuInput`, `Gallery_SnapResetToMenu`, `Gallery_SnapUpdateGridInput`, `Gallery_SnapDrawScaledImage`, `func_83301090`, `Gallery_SnapDrawTitleBar`, `Gallery_SnapDrawHintBox`, `Gallery_SnapInit`, `Gallery_SnapDrawGradientQuad`, `Gallery_SnapDrawBackgroundWipe`, `func_83302068`, `Gallery_SnapDrawCursor`, `Gallery_SnapDrawBackPrompt`, `Gallery_SnapDrawFrame`, `Gallery_SnapUpdatePasteConfirm`, `Gallery_SnapUpdateSaveConfirm`, `Gallery_SnapUpdateExitConfirm`, `Gallery_SnapUpdateExitDelay`, `Gallery_SnapUpdate`, `Gallery_SnapReadInput`, `Gallery_SnapLoop`, `Gallery_SnapGetResult`, `Gallery_SnapMain` |
-| `src/fragments/lab_pc/lab_pc_882181B0.c` | 0 |  |
-| `src/gallery.c` | 29 | `Gallery_Dispatch`, `Gallery_ResetActiveScene`, `Gallery_ClearPhotoRenderTarget`, `Gallery_GetPhotoPoseIndex`, `Gallery_GetPhotoScaleIndex`, `Gallery_GetPhotoVariantIndex`, `Gallery_GetScenePoseIndex`, `Gallery_ConfigurePhotoCamera`, `Gallery_SetScenePoseCamera`, `Gallery_SetCameraAngleOffsets`, `Gallery_SetCameraAngleOffsetsAlternate`, `Gallery_SetSceneModelNode`, `Gallery_SetSceneRenderState`, `Gallery_SetSceneGraphNode`, `Gallery_InitializePhotoGrid`, `func_800303C8`, `Gallery_CopyPhotoMonFromBattleMon`, `Gallery_CopyBattleMonFromPhotoMon`, `Geo_LoadSceneGraphNode`, `Geo_CreateSceneInstance`, `Gallery_InitializePhotoModel`, `Gallery_LoadPhotoSceneGraph`, `Gallery_ProcessSceneInstance`, `Gallery_IsSceneReady`, `Gallery_FindReadyScene`, `Gallery_GetActiveScene`, `Gallery_ClearActiveScene`, `Gallery_IsPhotoSpeciesValid`, `func_800318F0` |
-| `src/libleo/bootdisk.c` | 2 | `LeoBootGame`, `__LeoBootGame2` |
-| `src/libleo/leofunc.c` | 5 | `leoInitialize`, `leoCommand`, `LeoReset`, `__leoSetReset`, `LeoResetClear` |
-| `src/libnaudio/n_drvrNew.c` | 2 | `n_alFxNew`, `alN_PVoiceNew` |
-| `src/libnaudio/n_env.c` | 7 | `n_alEnvmixerPull`, `n_alEnvmixerParam`, `_pullSubFrame`, `_getRate`, `_getRate`, `_getVol`, `_getVol` |
-| `src/libnaudio/n_resample.c` | 2 | `n_alResamplePull`, `n_alResampleParam` |
-| `src/libnaudio/n_reverb.c` | 6 | `n_alFxPull`, `n_alFxParamHdl`, `_n_loadOutputBuffer`, `_n_loadBuffer`, `_n_saveBuffer`, `_n_filterBuffer` |
-| `src/libnaudio/n_sl.c` | 2 | `n_alInit`, `n_alClose` |
-| `src/libnaudio/n_syndelete.c` | 1 | `n_alSynDelete` |
-| `src/vector_math.c` | 10 | `Mtx_BuildDirectionRotation`, `Math_AbsF32`, `Vec3f_CrossProductComponents`, `Vec3f_NormalizeComponents`, `Vec3f_CrossProductArrays`, `Vec3f_NormalizeSafe`, `Mtx_BuildTranslatedDirectionRotation`, `Math_ProjectPointOntoLine`, `MtxF_ExtractScale`, `MtxF_GetScaleVector` |
 
 ## Open candidates for `fr`
 
@@ -117,18 +60,6 @@ Shared C files the US build compiles that `fr` still builds from its own disasse
 
 | File | Open functions | Functions |
 | --- | ---: | --- |
-| `src/dp_intro.c` | 20 | `DisplayTask_Initialize`, `DisplayTask_Submit`, `Video_SetMode`, `DisplayWorker_SetBufferConfig`, `DisplayWorker_ProcessFrame`, `DisplayWorker_DrainEvents`, `DisplayWorker_ThreadMain`, `DisplayWorker_Initialize`, `Display_ClearFramebufferLine`, `Display_GetFramebufferClearColor`, `Display_IsCurrentFramebuffer`, `Display_WaitForCompletion`, `Display_QueueFramebufferRequest`, `Display_WaitForFrames`, `Display_SetBufferConfig`, `Display_GetWorkerStatus`, `Display_ApplyPendingVideoMode`, `Display_IsFrameReady`, `Display_EnableBlackout`, `Display_DisableBlackout` |
-| `src/fragments/battle_prep/battle_prep_data.c` | 0 |  |
-| `src/fragments/lab_pc/lab_pc_882181B0.c` | 0 |  |
-| `src/libleo/bootdisk.c` | 2 | `LeoBootGame`, `__LeoBootGame2` |
-| `src/libleo/leofunc.c` | 5 | `leoInitialize`, `leoCommand`, `LeoReset`, `__leoSetReset`, `LeoResetClear` |
-| `src/libnaudio/n_drvrNew.c` | 2 | `n_alFxNew`, `alN_PVoiceNew` |
-| `src/libnaudio/n_env.c` | 7 | `n_alEnvmixerPull`, `n_alEnvmixerParam`, `_pullSubFrame`, `_getRate`, `_getRate`, `_getVol`, `_getVol` |
-| `src/libnaudio/n_resample.c` | 2 | `n_alResamplePull`, `n_alResampleParam` |
-| `src/libnaudio/n_reverb.c` | 6 | `n_alFxPull`, `n_alFxParamHdl`, `_n_loadOutputBuffer`, `_n_loadBuffer`, `_n_saveBuffer`, `_n_filterBuffer` |
-| `src/libnaudio/n_sl.c` | 2 | `n_alInit`, `n_alClose` |
-| `src/libnaudio/n_syndelete.c` | 1 | `n_alSynDelete` |
-| `src/vector_math.c` | 10 | `Mtx_BuildDirectionRotation`, `Math_AbsF32`, `Vec3f_CrossProductComponents`, `Vec3f_NormalizeComponents`, `Vec3f_CrossProductArrays`, `Vec3f_NormalizeSafe`, `Mtx_BuildTranslatedDirectionRotation`, `Math_ProjectPointOntoLine`, `MtxF_ExtractScale`, `MtxF_GetScaleVector` |
 
 ## Open candidates for `it`
 
@@ -136,18 +67,6 @@ Shared C files the US build compiles that `it` still builds from its own disasse
 
 | File | Open functions | Functions |
 | --- | ---: | --- |
-| `src/dp_intro.c` | 20 | `DisplayTask_Initialize`, `DisplayTask_Submit`, `Video_SetMode`, `DisplayWorker_SetBufferConfig`, `DisplayWorker_ProcessFrame`, `DisplayWorker_DrainEvents`, `DisplayWorker_ThreadMain`, `DisplayWorker_Initialize`, `Display_ClearFramebufferLine`, `Display_GetFramebufferClearColor`, `Display_IsCurrentFramebuffer`, `Display_WaitForCompletion`, `Display_QueueFramebufferRequest`, `Display_WaitForFrames`, `Display_SetBufferConfig`, `Display_GetWorkerStatus`, `Display_ApplyPendingVideoMode`, `Display_IsFrameReady`, `Display_EnableBlackout`, `Display_DisableBlackout` |
-| `src/fragments/battle_prep/battle_prep_data.c` | 0 |  |
-| `src/fragments/lab_pc/lab_pc_882181B0.c` | 0 |  |
-| `src/libleo/bootdisk.c` | 2 | `LeoBootGame`, `__LeoBootGame2` |
-| `src/libleo/leofunc.c` | 5 | `leoInitialize`, `leoCommand`, `LeoReset`, `__leoSetReset`, `LeoResetClear` |
-| `src/libnaudio/n_drvrNew.c` | 2 | `n_alFxNew`, `alN_PVoiceNew` |
-| `src/libnaudio/n_env.c` | 7 | `n_alEnvmixerPull`, `n_alEnvmixerParam`, `_pullSubFrame`, `_getRate`, `_getRate`, `_getVol`, `_getVol` |
-| `src/libnaudio/n_resample.c` | 2 | `n_alResamplePull`, `n_alResampleParam` |
-| `src/libnaudio/n_reverb.c` | 6 | `n_alFxPull`, `n_alFxParamHdl`, `_n_loadOutputBuffer`, `_n_loadBuffer`, `_n_saveBuffer`, `_n_filterBuffer` |
-| `src/libnaudio/n_sl.c` | 2 | `n_alInit`, `n_alClose` |
-| `src/libnaudio/n_syndelete.c` | 1 | `n_alSynDelete` |
-| `src/vector_math.c` | 10 | `Mtx_BuildDirectionRotation`, `Math_AbsF32`, `Vec3f_CrossProductComponents`, `Vec3f_NormalizeComponents`, `Vec3f_CrossProductArrays`, `Vec3f_NormalizeSafe`, `Mtx_BuildTranslatedDirectionRotation`, `Math_ProjectPointOntoLine`, `MtxF_ExtractScale`, `MtxF_GetScaleVector` |
 
 ## Open candidates for `jp`
 
@@ -155,15 +74,6 @@ Shared C files the US build compiles that `jp` still builds from its own disasse
 
 | File | Open functions | Functions |
 | --- | ---: | --- |
-| `src/controller_ram.c` | 4 | `System_DelayMilliseconds`, `Controller_CheckAccessoryEeprom`, `Controller_ReadAccessoryStatus`, `Controller_WriteAccessoryStatus` |
-| `src/fragments/1/fragment1_89010.c` | 1 | `func_81209690` |
-| `src/fragments/battle_prep/battle_prep_data.c` | 0 |  |
-| `src/fragments/credits/credits_15A2A0.c` | 1 | `Credits_GetRoleLineCount` |
-| `src/fragments/gb_tower_emulator/gb_tower_emulator_7F9A0.c` | 43 | `GbPak_CheckConnectorReady`, `GbPak_WriteFilledRegisterBlock`, `GbPak_InitializeCartridgeMapper`, `GbPak_CheckTransferStatus`, `GbPak_SelectRomAddress`, `GbPak_SelectRamBank`, `GbPak_VerifyProbeBlock`, `GbPak_PrepareProbeBlock`, `GbPak_VerifyWritableProbeBlock`, `GbPak_ProbeCartridge`, `GbPak_ReadRomAndChecksum`, `GbPak_TransferBankedRam`, `GbPak_DetectSupportedCartridgeVariant`, `GbPak_ServiceThread`, `GbEmu_DrawTextCommands`, `GbEmu_PixelOpDitherA`, `GbEmu_PixelOpDitherB`, `GbEmu_PixelOpAverage555`, `GbEmu_PixelOpReplace`, `GbEmu_BlitWithPixelOp`, `GbEmu_DrawFramedPanel`, `GbEmu_BlitTinted`, `GbEmu_BlendColorWithAlphaMap`, `GbEmu_DrawStretchedBorderRow`, `GbEmu_DrawAccessIcon`, `GbEmu_DrawAccessOverlay`, `GbEmu_DrawStatusBar`, `GbEmu_DrawTransferAnimation`, `GbEmu_DrawLoadingScreen`, `GbEmu_BlendScrollingLayer`, `GbEmu_AnimateLoadingScreen`, `GbEmu_ResetEmulatorState`, `GbEmu_ClearFramebuffers`, `GbEmu_Delay`, `GbEmu_InitSession`, `GbEmu_LoadStoredRomBanks`, `GbEmu_ApplyButtonMapping`, `GbEmu_UpdatePauseMenu`, `GbEmu_DrawPauseMenu`, `GbEmu_UpdateFrame`, `GbEmu_Init`, `GbEmu_RunFrame`, `GbEmu_AudioVideoTick` |
-| `src/fragments/gb_tower_emulator/gb_tower_emulator_86920.c` | 4 | `GbApu_AllocZeroed`, `GbApu_Alloc`, `GbApu_InitAllocator`, `GbAudio_InitOutput` |
-| `src/fragments/lab_pc/lab_pc_882181B0.c` | 0 |  |
-| `src/fragments/pikachu_reward/pikachu_reward.c` | 29 | `PikachuReward_PositionSurfingPikachuModel`, `PikachuReward_CheckNoSpecialMove`, `PikachuReward_CheckEligibleForSurf`, `PikachuReward_SearchDeckForPikachu`, `PikachuReward_FindPikachuOnCart`, `PikachuReward_CountKnownMoves`, `PikachuReward_UpdateLeadPikachuAnimation`, `PikachuReward_UpdateFollowerVisibility`, `PikachuReward_RenderFrame`, `PikachuReward_DrawBlinkingStarIcon`, `PikachuReward_DrawTextBoxPanel`, `PikachuReward_DrawSelectionCursor`, `PikachuReward_ShowTextForFrames`, `PikachuReward_ShowTextWaitForA`, `PikachuReward_ScrollTextIn`, `PikachuReward_ConfirmYesNoPrompt`, `PikachuReward_SelectMoveToForget`, `PikachuReward_ShowDeclinedEnding`, `PikachuReward_ShowSuccessEnding`, `PikachuReward_PlayIntroCamera`, `PikachuReward_ShowIntroAndConfirm`, `PikachuReward_ResolveMoveSlot`, `PikachuReward_ShowSaveStatusScreen`, `PikachuReward_SaveToCartridge`, `PikachuReward_TeachSurfToPikachu`, `PikachuReward_RunSequence`, `PikachuReward_SetupFollowerModel`, `PikachuReward_SetupScene`, `Stadium_BonusPikachuReward` |
-| `src/text_system.c` | 7 | `Text_InitStringTables`, `Text_GetStringTable`, `Text_SetStringToken`, `Text_SetNumberToken`, `Text_SubstituteTokens`, `Text_GetString`, `Text_CountLines` |
 
 ## Open candidates for `us_rev1`
 

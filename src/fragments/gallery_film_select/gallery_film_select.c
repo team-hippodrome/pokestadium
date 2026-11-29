@@ -1,4 +1,10 @@
 #include "gallery_film_select.h"
+
+#if defined(VERSION_PAL)
+s32 Gallery_FilmSelectMain(s32 arg0, s32 arg1) {
+    return 0;
+}
+#else
 #include "src/display_object_textures.h"
 #include "src/graphics_textures.h"
 #include "src/input.h"
@@ -910,3 +916,5 @@ s32 Gallery_FilmSelectMain(s32 arg0, UNUSED s32 arg1) {
 
     return Gallery_FilmSelectFinalize(&D_83603300);
 }
+
+#endif

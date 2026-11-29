@@ -230,6 +230,7 @@ s32 Gallery_RentalViewerNodePostCallback(s32 arg0, GraphNode* arg1) {
     u8* var_a3;
 
     if (arg0 == 5) {
+#if !defined(VERSION_PAL)
         switch (D_8006F09C->node.callbackArg) {
             case 0:
                 // clang-format off
@@ -272,6 +273,7 @@ s32 Gallery_RentalViewerNodePostCallback(s32 arg0, GraphNode* arg1) {
         gSPDisplayList(gDisplayListHead++, arg1->callbackArg);
 
         GeoRender_ApplyMaterialState();
+#endif
     }
     return 0;
 }
