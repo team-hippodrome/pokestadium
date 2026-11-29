@@ -153,7 +153,7 @@ s32 BattlePrepBadgeAward_DrawPlate(s32 callback_phase, unk_func_80011B94* node) 
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F,
                    (u32)Memmap_GetSegmentVaddr(*(s32*)(badge_award->plateTextures + plate_index * 4)) & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }
@@ -175,7 +175,7 @@ s32 BattlePrepBadgeAward_DrawMedal(s32 callback_phase, unk_func_80011B94* node) 
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F,
                    (u32)Memmap_GetSegmentVaddr(*(s32*)(badge_award->medalTextures + medal_index * 4)) & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }
@@ -199,7 +199,7 @@ s32 BattlePrepBadgeAward_DrawSmokePuff(s32 callback_phase, unk_func_80011B94* no
             gDPPipeSync(gDisplayListHead++);
             gSPSegment(gDisplayListHead++, 0x0F,
                        (u32)Memmap_GetSegmentVaddr(badge_award->smokePuffTextures[badge_award->smokePuffFrames[puff_index]]) & 0x1FFFFFFF);
-            gSPDisplayList(gDisplayListHead++, node->display_node_header.callbackArg);
+            gSPDisplayList(gDisplayListHead++, node->node.callbackArg);
 
             GeoRender_ApplyMaterialState();
 
@@ -231,7 +231,7 @@ s32 BattlePrepBadgeAward_DrawShockwave(s32 callback_phase, unk_func_80011B94* no
 
             gDPPipeSync(gDisplayListHead++);
             gDPSetEnvColor(gDisplayListHead++, 0, 0, 255, alpha);
-            gSPDisplayList(gDisplayListHead++, node->display_node_header.callbackArg);
+            gSPDisplayList(gDisplayListHead++, node->node.callbackArg);
 
             GeoRender_ApplyMaterialState();
         }

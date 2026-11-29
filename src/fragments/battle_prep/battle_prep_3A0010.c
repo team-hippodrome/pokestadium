@@ -225,7 +225,7 @@ s32 BattlePrepResultBanner_DrawWinOrLoseLabel(s32 callback_phase, unk_func_80011
 
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F, (u32)Memmap_GetSegmentVaddr(texture) & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }
@@ -246,7 +246,7 @@ s32 BattlePrepResultBanner_DrawWinOrLoseLabel(s32 callback_phase, unk_func_80011
 
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F, (u32)Memmap_GetSegmentVaddr(texture) & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }
@@ -281,7 +281,7 @@ s32 BattlePrepResultBanner_DrawTieLabel(s32 callback_phase, unk_func_80011B94* n
 
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F, (u32)Memmap_GetSegmentVaddr(texture) & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }
@@ -294,7 +294,7 @@ s32 BattlePrepResultBanner_DrawTieLabel(s32 callback_phase, unk_func_80011B94* n
     if (callback_phase == 5) {
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F, (u32)Memmap_GetSegmentVaddr(D_3020800) & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }
@@ -315,7 +315,7 @@ s32 BattlePrepResultBanner_DrawSmokePuff(s32 callback_phase, unk_func_80011B94* 
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F, (u32)smoke_puff->texture & 0x1FFFFFFF);
         gDPSetEnvColor(gDisplayListHead++, smoke_puff->color.r, smoke_puff->color.g, smoke_puff->color.b, 255);
-        gSPDisplayList(gDisplayListHead++, node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }
@@ -378,7 +378,7 @@ s32 BattlePrepResultBanner_DrawStarParticle(s32 callback_phase, unk_func_80011B9
 
         gDPPipeSync(gDisplayListHead++);
         gDPSetEnvColor(gDisplayListHead++, star->color.r, star->color.g, star->color.b, star->color.a);
-        gSPDisplayList(gDisplayListHead++, node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }

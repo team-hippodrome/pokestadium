@@ -701,7 +701,7 @@ s32 BattlePrepBanner_DrawPlate(s32 event, unk_func_80011B94* display_node) {
 
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F, (u32)banner->plateTexture & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, display_node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, display_node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }
@@ -721,7 +721,7 @@ s32 BattlePrepBanner_DrawTitle(s32 event, unk_func_80011B94* display_node) {
 
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F, (u32)banner->titleTexture & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, display_node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, display_node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }
@@ -742,7 +742,7 @@ s32 BattlePrepBanner_DrawRoundLabel(s32 event, unk_func_80011B94* display_node) 
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F, (u32)banner->roundLabelTexture & 0x1FFFFFFF);
         gSPSegment(gDisplayListHead++, 0x0E, (u32)banner->roundNumberTexture & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, display_node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, display_node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }
@@ -761,7 +761,7 @@ s32 BattlePrepBanner_DrawDivision(s32 event, unk_func_80011B94* display_node) {
 
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F, (u32)banner->divisionTexture & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, display_node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, display_node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }

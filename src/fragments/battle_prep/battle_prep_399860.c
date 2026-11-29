@@ -42,7 +42,7 @@ s32 OpponentLadder_DrawCupSlot(s32 event, unk_func_80011B94* display_node) {
     if (event == 5) {
         ladder = (OpponentLadder*)D_8006F09C->node.callbackArg;
         column = ((D_8006F09C->effectSlot - ladder->displayObjects->effectSlot) % 8) - 4;
-        slot = (display_node->display_node_header.callbackArg * 4) + column;
+        slot = (display_node->node.callbackArg * 4) + column;
 
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F, (u32)ladder->portraits[slot] & 0x1FFFFFFF);
@@ -68,7 +68,7 @@ s32 OpponentLadder_DrawCupHighlight(s32 event, unk_func_80011B94* display_node) 
     if (event == 5) {
         ladder = (OpponentLadder*)D_8006F09C->node.callbackArg;
         column = ((D_8006F09C->effectSlot - ladder->displayObjects->effectSlot) % 8) - 4;
-        slot = column + display_node->display_node_header.callbackArg * 4;
+        slot = column + display_node->node.callbackArg * 4;
 
         if ((ladder->highlightCurrent != 0) && ((slot + 1) == gSessionContext.roundOrDemoId)) {
             // clang-format off
@@ -106,7 +106,7 @@ s32 OpponentLadder_DrawCastleSlot(s32 event, unk_func_80011B94* display_node) {
         gDPPipeSync(gDisplayListHead++);
 
         gSPSegment(gDisplayListHead++, 0x0F, (u32)ladder->castleCards[slot]->img_p & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, display_node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, display_node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }
@@ -140,7 +140,7 @@ s32 OpponentLadder_DrawCastleHighlight(s32 event, unk_func_80011B94* display_nod
 
             gDPSetPrimColor(gDisplayListHead++, 0, D_8006F09C->lodFraction, 200, 200, 30, alpha); // #C8C81E
             gDPSetEnvColor(gDisplayListHead++, 200, 30, 30, alpha);                               // #C81E1E
-            gSPDisplayList(gDisplayListHead++, display_node->display_node_header.callbackArg);
+            gSPDisplayList(gDisplayListHead++, display_node->node.callbackArg);
 
             GeoRender_ApplyMaterialState();
             D_84B11C1C += 0x800;

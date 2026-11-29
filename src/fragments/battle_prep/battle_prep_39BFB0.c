@@ -397,7 +397,7 @@ s32 BattlePrepTeamIcons_DrawTrainerCard(s32 phase, unk_func_80011B94* display_no
 
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F, (u32)card_image & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, display_node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, display_node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }
@@ -427,14 +427,14 @@ s32 BattlePrepTeamIcons_DrawIconCardSingle(s32 phase, unk_func_80011B94* display
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F, (u32)PokeIcon_GetImage(team_icons->iconRenderList, slot - 1) & 0x1FFFFFFF);
         gSPSegment(gDisplayListHead++, 0x0E, (u32)Memmap_GetSegmentVaddr(panel_texture) & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, display_node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, display_node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
 
         if (team_icons->isFaintMarked[slot - 1] != 0) {
-            display_node->display_node_header.nextSibling->flags |= 1;
+            display_node->node.nextSibling->flags |= 1;
         } else {
-            display_node->display_node_header.nextSibling->flags &= ~1;
+            display_node->node.nextSibling->flags &= ~1;
         }
     }
     return 0;
@@ -462,7 +462,7 @@ s32 BattlePrepTeamIcons_DrawFaintedFaceSingle(s32 phase, unk_func_80011B94* disp
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F, (u32)team_icons->modelTextures[slot - 1] & 0x1FFFFFFF);
         gSPSegment(gDisplayListHead++, 0x0E, (u32)Memmap_GetSegmentVaddr(panel_texture) & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, display_node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, display_node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }
@@ -499,14 +499,14 @@ s32 BattlePrepTeamIcons_DrawIconCardDouble(s32 phase, unk_func_80011B94* display
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F, (u32)PokeIcon_GetImage(team_icons->iconRenderList, slot) & 0x1FFFFFFF);
         gSPSegment(gDisplayListHead++, 0x0E, (u32)Memmap_GetSegmentVaddr(panel_texture) & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, display_node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, display_node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
 
         if (team_icons->isFaintMarked[slot] != 0) {
-            display_node->display_node_header.nextSibling->flags |= 1;
+            display_node->node.nextSibling->flags |= 1;
         } else {
-            display_node->display_node_header.nextSibling->flags &= ~1;
+            display_node->node.nextSibling->flags &= ~1;
         }
     }
     return 0;
@@ -540,7 +540,7 @@ s32 BattlePrepTeamIcons_DrawFaintedFaceDouble(s32 phase, unk_func_80011B94* disp
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F, (u32)team_icons->modelTextures[slot] & 0x1FFFFFFF);
         gSPSegment(gDisplayListHead++, 0x0E, (u32)Memmap_GetSegmentVaddr(panel_texture) & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, display_node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, display_node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }

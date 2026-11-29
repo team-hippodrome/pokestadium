@@ -278,6 +278,12 @@ typedef struct unk_D_8690A610_018 {
     /* 0x04 */ Color_RGBA8_u32 unk_04;
 } unk_D_8690A610_018; // size = 0x8
 
+// Display-list node (type 0x19), built by GeoNode_CreateDisplayList and drawn by Geo_NodeDisplayList.
+typedef struct unk_func_80011B94 {
+    /* 0x00 */ GraphNode node;
+    /* 0x18 */ Gfx* gfx;
+} unk_func_80011B94; // size = 0x1C
+
 // Fog node (type 0xA), built by GeoNode_CreateFog and drawn by Geo_NodeFog.
 typedef struct unk_D_8690A610 {
     /* 0x00 */ GraphNode node;

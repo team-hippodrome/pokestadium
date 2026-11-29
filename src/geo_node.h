@@ -4,11 +4,6 @@
 #include "global.h"
 #include "src/memory.h"
 
-typedef struct unk_func_80011B94 {
-    /* 0x00 */ GraphNode display_node_header;
-    /* 0x18 */ Gfx* gfx;
-} unk_func_80011B94; // size = 0x1C
-
 void GeoNode_Init(GraphNode* arg0, u8 arg1);
 void GeoNode_SetCallback(GraphNode* arg0, GraphNodeCallback arg1, void* arg2);
 GraphNode* GeoNode_CreateContainer(MainPoolState* arg0, GraphNode* arg1);

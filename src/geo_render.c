@@ -896,14 +896,14 @@ void Geo_NodeScale(GraphNode* arg0) {
 }
 
 void Geo_NodeDisplayList(GraphNode* arg0) {
-    unk_D_86002F34_alt9* arg = (unk_D_86002F34_alt9*)arg0;
+    unk_func_80011B94* arg = (unk_func_80011B94*)arg0;
 
-    if ((arg->unk_18 != NULL) || (arg->node.callback != NULL)) {
+    if ((arg->gfx != NULL) || (arg->node.callback != NULL)) {
         GeoRender_SubmitMaterial(arg->node.renderLayer, D_800AA8C8.unk_1000[D_800AA8C8.unk_10A0]);
         if (arg->node.callback != NULL) {
             arg->node.callback(5, arg0);
         }
-        GeoRender_SubmitDisplayList(arg->unk_18, (arg->node.renderFlags & 4) != 0);
+        GeoRender_SubmitDisplayList(arg->gfx, (arg->node.renderFlags & 4) != 0);
     }
     Geo_ProcessNodeChildren(arg0);
 }
