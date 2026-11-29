@@ -4,6 +4,20 @@
 #include "global.h"
 #include "src/gb_tower_audio.h"
 
+// N64 audio interface (AI) output settings, filled in by GbAudio_InitOutput.
+typedef struct GbAudioOutputConfig {
+    /* 0x00 */ u8 pad0[2];
+    /* 0x02 */ u16 frequency;          // requested AI sample rate (48000 Hz)
+    /* 0x04 */ s16 actualFrequency;    // rate returned by osAiSetFrequency
+    /* 0x06 */ s16 samplesPerFrame;    // frequency / sGbAudioFrameRate, rounded up to 16 (800)
+    /* 0x08 */ s16 maxSamplesPerFrame; // samplesPerFrame + 16
+    /* 0x0A */ s16 minSamplesPerFrame; // samplesPerFrame - 16
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ u8 pad0E[0x2A];
+} GbAudioOutputConfig; // size = 0x38
+
+extern GbAudioOutputConfig sGbAudioOutputConfig; // gb_tower_emulator_86920.c
+
 // Yay0 files in fragment1_misc_yay0 (retail ROM 0xADC80), named by their retail ROM address.
 // Offsets from the segment rather than fixed addresses, so they follow it when an earlier
 // segment changes size.
@@ -21,7 +35,7 @@ extern u8 D_102BA0_END[];
 void GbEmu_Init(unk_D_800AA660*);
 void GbEmu_RunFrame(unk_D_800AA660*);
 void GbEmu_AudioVideoTick(unk_D_800AA664*);
-void GbAudio_UpdateFrame();
+s32 GbAudio_UpdateFrame(void);
 void GbEmu_InitContext(unk_D_8122B2C0*);
 s32 osGbSetNextBuffer(void*, s32);
 void GbAudio_PlayMenuSound(s32);
