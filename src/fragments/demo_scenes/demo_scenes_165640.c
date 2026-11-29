@@ -29,7 +29,6 @@ extern u8 D_3001B80[];
 extern u8 D_30024E0[];
 extern u8 D_30032A0[];
 extern u8 D_3004060[];
-extern u8 D_3004E20[];
 extern u8 D_3005780[];
 extern u8 D_30060E0[];
 extern u8 D_3006B80[];
