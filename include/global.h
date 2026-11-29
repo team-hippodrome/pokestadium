@@ -284,19 +284,17 @@ typedef struct unk_D_86002F34_alt2 {
     /* 0x18 */ GraphNode* unk_18;
 } unk_D_86002F34_alt2; // size >= 0x1C
 
-typedef struct unk_D_86002F34_alt3 {
-    /* 0x00 */ GraphNode node;
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-    /* 0x1C */ s32 unk_1C;
-} unk_D_86002F34_alt3; // size >= 0x20
+typedef struct unk_D_8690A610_018 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ Color_RGBA8_u32 unk_04;
+} unk_D_8690A610_018; // size = 0x8
 
-typedef struct unk_D_86002F34_alt4 {
-    /* 0x00 */ GraphNode node;
-    /* 0x18 */ Color_RGBA8_u32 unk_18;
-    /* 0x1C */ u16 unk_1C;
-    /* 0x1E */ u16 unk_1E;
-} unk_D_86002F34_alt4; // size >= 0x20
+// Fog node (type 0xA), built by GeoNode_CreateFog and drawn by Geo_NodeFog.
+typedef struct unk_D_8690A610 {
+    /* 0x00 */ DisplayNodeHeader node;
+    /* 0x18 */ unk_D_8690A610_018 unk_18;
+} unk_D_8690A610; // size = 0x20
 
 typedef struct unk_D_86002F34_alt5 {
     /* 0x00 */ GraphNode node;
@@ -387,21 +385,18 @@ typedef struct unk_D_86002F34_alt17 {
     /* 0x00 */ GraphNode node;
 } unk_D_86002F34_alt17; // size = 0x18
 
+// Light node (type 0xB), built by GeoNode_CreateLight and drawn by func_80013D34.
 typedef struct unk_D_86002F34_alt18 {
     /* 0x00 */ GraphNode node;
-    /* 0x18 */ u8 r;
-    /* 0x19 */ u8 g;
-    /* 0x1A */ u8 b;
-    /* 0x1B */ u8 a;
+    /* 0x18 */ Color_RGBA8_u32 unk_18;
     /* 0x1C */ s16 unk_1C;
     /* 0x1E */ s16 unk_1E;
 } unk_D_86002F34_alt18; // size = 0x20
 
+// Ambient light node (type 0xD), built by GeoNode_CreateAmbientLight and drawn by Geo_NodeAmbientLight.
 typedef struct unk_D_86002F34_alt19 {
     /* 0x00 */ GraphNode node;
-    /* 0x18 */ u8 r;
-    /* 0x19 */ u8 g;
-    /* 0x1A */ u8 b;
+    /* 0x18 */ Color_RGBA8_u32 unk_18; // alpha byte unused
 } unk_D_86002F34_alt19; // size = 0x1C
 
 typedef struct unk_D_86002F34_alt20 {

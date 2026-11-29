@@ -174,10 +174,10 @@ unk_D_86002F34_alt18* GeoNode_CreateLight(MainPoolState* arg0, unk_D_86002F34_al
     }
 
     if (arg1 != NULL) {
-        arg1->r = r;
-        arg1->g = g;
-        arg1->b = b;
-        arg1->a = a;
+        arg1->unk_18.r = r;
+        arg1->unk_18.g = g;
+        arg1->unk_18.b = b;
+        arg1->unk_18.a = a;
         arg1->unk_1C = arg2;
         arg1->unk_1E = arg3;
         GeoNode_Init(arg1, 0xB);
@@ -192,9 +192,9 @@ unk_D_86002F34_alt19* GeoNode_CreateAmbientLight(MainPoolState* arg0, unk_D_8600
     }
 
     if (arg1 != NULL) {
-        arg1->r = r;
-        arg1->g = g;
-        arg1->b = b;
+        arg1->unk_18.r = r;
+        arg1->unk_18.g = g;
+        arg1->unk_18.b = b;
         GeoNode_Init(arg1, 0xD);
     }
 

@@ -160,10 +160,10 @@ s32 Diorama_LightCallback(s32 arg0, GraphNode* arg1) {
 
         ptr->unk_1C = sDioramaLight->rotationX;
         ptr->unk_1E = sDioramaLight->rotationY;
-        ptr->r = sDioramaLight->r;
-        ptr->g = sDioramaLight->g;
-        ptr->b = sDioramaLight->b;
-        ptr->a = sDioramaLight->a;
+        ptr->unk_18.r = sDioramaLight->r;
+        ptr->unk_18.g = sDioramaLight->g;
+        ptr->unk_18.b = sDioramaLight->b;
+        ptr->unk_18.a = sDioramaLight->a;
     }
 
     return 0;

@@ -1834,10 +1834,10 @@ s32 VictoryPalace_UpdateLeftPillarGlow(s32 arg0, unk_D_86002F34_alt18* arg1) {
             D_82608550--;
         }
 
-        arg1->r = (D_82608550 * 0xFF) / 5;
-        arg1->g = (D_82608550 * 0xFF) / 5;
-        arg1->b = (D_82608550 * 0x96) / 5;
-        arg1->a = (D_82608550 * 0x28) / 5;
+        arg1->unk_18.r = (D_82608550 * 0xFF) / 5;
+        arg1->unk_18.g = (D_82608550 * 0xFF) / 5;
+        arg1->unk_18.b = (D_82608550 * 0x96) / 5;
+        arg1->unk_18.a = (D_82608550 * 0x28) / 5;
 
         *ptr = (D_82608550 * 0xFF) / 5;
         D_826083D0.effectSlot = *ptr;
@@ -1858,10 +1858,10 @@ s32 VictoryPalace_UpdateRightPillarGlow(s32 arg0, unk_D_86002F34_alt18* arg1) {
         arg1->unk_1C = -0x2000 - sp2E;
         arg1->unk_1E = sp2C + 0x6000;
 
-        arg1->r = (((D_82608550 * 0x96) - (D_82608550 * 0xA)) + 0x32) / 5;
-        arg1->g = (((D_82608550 * 0x96) - (D_82608550 * 0x64)) + 0x1F4) / 5;
-        arg1->b = (((D_82608550 * 0x64) - (D_82608550 * 0xFF)) + 0x4FB) / 5;
-        arg1->a = (((D_82608550 * 0x28) - (D_82608550 * 0xFF)) + 0x4FB) / 5;
+        arg1->unk_18.r = (((D_82608550 * 0x96) - (D_82608550 * 0xA)) + 0x32) / 5;
+        arg1->unk_18.g = (((D_82608550 * 0x96) - (D_82608550 * 0x64)) + 0x1F4) / 5;
+        arg1->unk_18.b = (((D_82608550 * 0x64) - (D_82608550 * 0xFF)) + 0x4FB) / 5;
+        arg1->unk_18.a = (((D_82608550 * 0x28) - (D_82608550 * 0xFF)) + 0x4FB) / 5;
     }
     return 0;
 }

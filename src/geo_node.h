@@ -9,17 +9,6 @@ typedef struct unk_func_80011B94 {
     /* 0x18 */ Gfx* gfx;
 } unk_func_80011B94; // size = 0x1C
 
-typedef struct unk_D_8690A610_018 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ Color_RGBA8_u32 unk_04;
-} unk_D_8690A610_018; // size = 0x8
-
-typedef struct unk_D_8690A610 {
-    /* 0x00 */ DisplayNodeHeader node;
-    /* 0x18 */ unk_D_8690A610_018 unk_18;
-} unk_D_8690A610; // size = 0x20
-
 void GeoNode_Init(GraphNode* arg0, u8 arg1);
 void GeoNode_SetCallback(GraphNode* arg0, GraphNodeCallback arg1, void* arg2);
 GraphNode* GeoNode_CreateContainer(MainPoolState* arg0, GraphNode* arg1);

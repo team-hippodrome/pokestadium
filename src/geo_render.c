@@ -592,18 +592,18 @@ void Geo_NodeType9Empty(UNUSED GraphNode* arg0) {
 }
 
 void Geo_NodeFog(GraphNode* arg0) {
-    unk_D_86002F34_alt3* arg = (unk_D_86002F34_alt3*)arg0;
+    unk_D_8690A610* arg = (unk_D_8690A610*)arg0;
 
     D_8006F090->unk_1D = 1;
-    D_8006F090->unk_20 = arg->unk_1C;
+    D_8006F090->unk_20 = arg->unk_18.unk_04.rgba;
 
-    gSPFogPosition(gDisplayListHead++, arg->unk_18, arg->unk_1A);
+    gSPFogPosition(gDisplayListHead++, arg->unk_18.unk_00, arg->unk_18.unk_02);
     gSPSetGeometryMode(gDisplayListHead++, G_FOG);
-    gDPSetColor(gDisplayListHead++, G_SETFOGCOLOR, arg->unk_1C);
+    gDPSetColor(gDisplayListHead++, G_SETFOGCOLOR, arg->unk_18.unk_04.rgba);
 }
 
 void func_80013D34(GraphNode* arg0) {
-    unk_D_86002F34_alt4* arg = (unk_D_86002F34_alt4*)arg0;
+    unk_D_86002F34_alt18* arg = (unk_D_86002F34_alt18*)arg0;
     Light* light;
     Ambient* ambient;
 
@@ -643,7 +643,7 @@ void Geo_NodeType12Empty(UNUSED GraphNode* arg0) {
 }
 
 void Geo_NodeAmbientLight(GraphNode* arg0) {
-    unk_D_86002F34_alt4* arg = (unk_D_86002F34_alt4*)arg0;
+    unk_D_86002F34_alt19* arg = (unk_D_86002F34_alt19*)arg0;
     s32 i;
     Lights7* lights;
 
@@ -694,7 +694,7 @@ void Geo_NodeShadowContext(GraphNode* arg0) {
 }
 
 void Geo_NodeCullDistance(GraphNode* arg0) {
-    unk_D_86002F34_alt3* arg = (unk_D_86002F34_alt3*)arg0;
+    unk_D_86002F34_alt20* arg = (unk_D_86002F34_alt20*)arg0;
     MtxF* mtx2 = &D_8006F088->view.floatMatrix;
     f32 a = D_800AA8C8.unk_0000[D_800AA8C8.unk_10A0].mf[3][0];
     f32 b = D_800AA8C8.unk_0000[D_800AA8C8.unk_10A0].mf[3][1];
@@ -707,7 +707,7 @@ void Geo_NodeCullDistance(GraphNode* arg0) {
 }
 
 void Geo_NodeSwitchCase(GraphNode* arg0) {
-    unk_D_86002F34_alt3* arg = (unk_D_86002F34_alt3*)arg0;
+    unk_D_86002F34_alt21* arg = (unk_D_86002F34_alt21*)arg0;
     s32 i;
     GraphNode* var_a1 = arg->node.children;
 
@@ -962,7 +962,7 @@ void GeoRender_RecordAnchorPosition(s32 arg0) {
 }
 
 void Geo_NodeAnchor(GraphNode* arg0) {
-    unk_D_86002F34_alt3* arg = (unk_D_86002F34_alt3*)arg0;
+    unk_D_86002F34_alt23* arg = (unk_D_86002F34_alt23*)arg0;
 
     GeoRender_RecordAnchorPosition(arg->unk_18);
     Geo_ProcessNodeChildren(arg0);
