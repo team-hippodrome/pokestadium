@@ -196,11 +196,10 @@ typedef struct CameraOrthographic {
 } CameraOrthographic; // size = 0x20
 
 // guLookAtReflectF builds floatMatrix from these eye, target and up vectors.
-// MtxF_ToFixed writes packed 16.16 words through fixedMatrix's legacy MtxF* type.
 //@src/geo_render.c
 //@src/matrix.c
 typedef struct CameraView {
-    /* 0x00 */ MtxF* fixedMatrix;
+    /* 0x00 */ Mtx* fixedMatrix; // floatMatrix converted by MtxF_ToFixed
     /* 0x04 */ MtxF floatMatrix;
     /* 0x44 */ LookAt* unk_44;
     /* 0x48 */ Vec3f eyePosition;

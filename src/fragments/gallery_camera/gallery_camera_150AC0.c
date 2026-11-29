@@ -184,14 +184,14 @@ void GalleryUI_DrawRotatedSprite(u8* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg
     UNUSED s32 pad;
     DepthBuffer* spB8;
     Vtx* spB4;
-    MtxF* spB0;
+    Mtx* spB0;
     Mtx* spAC;
     MtxF* spA8;
     Vp* spA4;
 
     spB8 = GfxImage_GetCurrent();
     spB4 = Gfx_AllocDisplayList(sizeof(Vtx) * 4);
-    spB0 = Gfx_AllocDisplayList(sizeof(MtxF) * 1);
+    spB0 = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
     spAC = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
     spA8 = Gfx_AllocDisplayList(sizeof(MtxF) * 1);
     spA4 = Gfx_AllocDisplayList(sizeof(Vp) * 1);

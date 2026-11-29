@@ -244,7 +244,7 @@ typedef struct ParticleRenderContext {
 } ParticleRenderContext; // size = 0x8C
 
 typedef struct ParticleMatrixPool {
-    /* 0x0000 */ MtxF unk_0000[364]; // fixed-point storage despite the legacy MtxF declaration
+    /* 0x0000 */ Mtx unk_0000[364]; // filled by MtxF_ToFixed in ParticleGfx_PushMatrix
     /* 0x5B00 */ char unk5B00[0x80];
     /* 0x5B80 */ Mtx unk_5B80;
     /* 0x5BC0 */ char unk5BC0[0x20];

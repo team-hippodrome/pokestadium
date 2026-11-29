@@ -596,7 +596,7 @@ void MtxF_TransformVec3s(MtxF* matrix, Vec3s* dest) {
 #define GET_HIGH_S16_OF_32(var) (((s16*)&(var))[0])
 #define GET_LOW_S16_OF_32(var) (((s16*)&(var))[1])
 
-void MtxF_ToFixed(MtxF* dest, MtxF* src) {
+void MtxF_ToFixed(Mtx* dest, MtxF* src) {
     s32 asFixedPoint;
     s32 i;
     s16* a3 = (s16*)dest;      // all integer parts stored in first 16 bytes

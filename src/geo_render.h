@@ -20,7 +20,7 @@ typedef struct unk_D_800ABB28 {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ Gfx* unk_04;
     /* 0x08 */ Gfx* unk_08;
-    /* 0x0C */ MtxF* unk_0C;
+    /* 0x0C */ Mtx* unk_0C;
     /* 0x10 */ Color_RGBA8_u32 unk_10;
     /* 0x14 */ Color_RGBA8_u32 unk_14;
     /* 0x18 */ unk_D_86002F34_018* unk_18;
@@ -120,7 +120,7 @@ void GeoRender_EnableTextureGeneration(UNUSED unk_D_800ABB10* arg0);
 void GeoRender_SelectMaterialSlot(s16 arg0);
 void GeoRender_SetTextureMode(s16 arg0);
 s16 GeoRender_NormalizeTextureFormat(s16 arg0);
-void GeoRender_SubmitMaterial(s16 arg0, MtxF* arg1);
+void GeoRender_SubmitMaterial(s16 arg0, Mtx* arg1);
 void GeoRender_SubmitDisplayList(Gfx* arg0, s32 arg1);
 void GeoRender_SetMaterialParams(Color_RGBA8_u32 arg0, u8 arg1, u32 arg2);
 void GeoRender_SetMaterialTexture(s32 arg0, Color_RGBA8_u32 arg1, unk_D_86002F34_018* arg2, unk_D_86002F34_01C* arg3,

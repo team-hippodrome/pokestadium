@@ -16,7 +16,7 @@ typedef void (*func_D_8006F0A4)(GraphNode* arg0);
 
 typedef struct unk_D_800AA8C8 {
     /* 0x0000 */ MtxF unk_0000[64];
-    /* 0x1000 */ MtxF* unk_1000[32];
+    /* 0x1000 */ Mtx* unk_1000[32]; // unk_0000 entries converted by MtxF_ToFixed
     /* 0x1080 */ s8 unk_1080[32];
     /* 0x10A0 */ s32 unk_10A0;
 } unk_D_800AA8C8; // size >= 0x10A4
@@ -135,7 +135,7 @@ static s16 D_8006F2A4[] = { 16, 8, 4, 2, 0, 0 };
 
 static s32 D_800AA6C0;
 // Fixed-point matrix per animated-part index (unk_D_86002F34_alt6.unk_30, a u8).
-static MtxF* D_800AA6C8[128];
+static Mtx* D_800AA6C8[128];
 static unk_D_800AA8C8 D_800AA8C8;
 static unk_D_800AB970 D_800AB970;
 static s32 D_800ABB00;
@@ -458,7 +458,7 @@ void Geo_NodeCamera(GraphNode* arg0) {
     temp_s0->rspViewport = Gfx_AllocDisplayList(sizeof(Vp) * 1);
     temp_s2->unk_00 = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
     sp48->projectionMatrix = Gfx_AllocDisplayList(sizeof(MtxF) * 1);
-    temp_s1->fixedMatrix = Gfx_AllocDisplayList(sizeof(MtxF) * 1);
+    temp_s1->fixedMatrix = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
     temp_s1->unk_44 = Gfx_AllocDisplayList(sizeof(LookAt) * 1);
 
     temp_s0->rspViewport->vp.vtrans[0] = (temp_s0->x * 4) + (temp_s0->width * 2);
@@ -1366,7 +1366,7 @@ s16 GeoRender_NormalizeTextureFormat(s16 arg0) {
     return var_v1;
 }
 
-void GeoRender_SubmitMaterial(s16 arg0, MtxF* arg1) {
+void GeoRender_SubmitMaterial(s16 arg0, Mtx* arg1) {
     if ((D_8006F120 != 0) && !(D_800ABB04 & 2) && (D_800ABB10.unk_01 > 0)) {
         GeoRender_SetTextureMode(arg0);
         GeoRender_SelectMaterialSlot(GeoRender_NormalizeTextureFormat(arg0));
