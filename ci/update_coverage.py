@@ -24,6 +24,17 @@ VERSION_DEFINES = {
     "it": {"VERSION_PAL", "VERSION_PAL_LATE", "VERSION_IT"},
     "jp": {"VERSION_JP"},
 }
+# Gallery (src/gallery.c, src/fragments/gallery_*) and snap station (src/fragments/snap_*) code is only
+# tracked for the US and English-language European builds; other regions do not count it.
+GALLERY_TRACKED_VERSIONS = frozenset({"us", "us_rev1", "us_rev2", "eu", "eu_rev1"})
+GALLERY_SOURCE = re.compile(r"^(?:src/)?(?:gallery$|gallery\.c$|fragments/(?:gallery|snap)_)")
+
+
+def counts_for_version(path: str, version: str) -> bool:
+    """False for gallery/snap station sources in versions that do not track them (path with or without src/ and .c)."""
+    return version in GALLERY_TRACKED_VERSIONS or not GALLERY_SOURCE.match(path)
+
+
 TOTAL = re.compile(r'\*\*[0-9,]+ / ([0-9,]+) \(')
 HASM = re.compile(r'^\s*-\s*\[(0x[0-9A-Fa-f]+),\s*hasm(?:,\s*([^\]]+?))?\]\s*(?:#\s*(.*))?$', re.MULTILINE)
 
@@ -114,7 +125,7 @@ def other_versions(root: Path):
     compiles from C that another version still builds from its own
     disassembly is an open candidate for that version.
     """
-    us = c_files(root / "yamls/us/rom.yaml")
+    us_all = c_files(root / "yamls/us/rom.yaml")
     regions_path = root / "ci/regions.json"
     regions = json.loads(regions_path.read_text(encoding="utf-8")) if regions_path.exists() else {}
     versions = {k for k in regions if not k.startswith("_")} | {p.parent.name for p in (root / "yamls").glob("*/rom.yaml")}
@@ -122,6 +133,7 @@ def other_versions(root: Path):
     for version in sorted(versions - {"us"}):
         yaml_path = root / "yamls" / version / "rom.yaml"
         started = yaml_path.exists()
+        us = {n for n in us_all if counts_for_version(n, version)}
         built = c_files(yaml_path) if started else set()
         open_files = {}
         for name in sorted(us - built):
@@ -152,7 +164,7 @@ def render(root: Path, baseline: Path) -> str:
         for v, defines in VERSION_DEFINES.items():
             if v == "us":
                 continue
-            functions = active_pragmas(text, frozenset(defines), v)
+            functions = active_pragmas(text, frozenset(defines), v) if counts_for_version(rel, v) else []
             if functions:
                 version_owners.setdefault(v, {})[rel] = functions
     us_remaining = sum(len(functions) for functions in owners.values()); covered = total - us_remaining
