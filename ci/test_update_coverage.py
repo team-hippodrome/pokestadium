@@ -41,5 +41,17 @@ class FloorPercent(unittest.TestCase):
         self.assertEqual(floor_percent(0, 0), "0.0%")
 
 
+class GalleryScope(unittest.TestCase):
+    def test_gallery_and_snap_only_count_for_us_and_english_europe(self):
+        from update_coverage import counts_for_version
+        for path in ("gallery", "src/gallery.c", "fragments/gallery_snap/gallery_snap",
+                     "src/fragments/snap_print_club_print_seals/snap_print_club_print_seals.c"):
+            for v in ("us", "us_rev1", "us_rev2", "eu", "eu_rev1"):
+                self.assertTrue(counts_for_version(path, v), (path, v))
+            for v in ("fr", "de", "es", "it", "jp"):
+                self.assertFalse(counts_for_version(path, v), (path, v))
+        self.assertTrue(counts_for_version("src/dp_intro.c", "jp"))
+
+
 if __name__ == "__main__":
     unittest.main()
