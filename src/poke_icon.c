@@ -37,7 +37,7 @@ void PokeIcon_InitRenderScene(unk_func_8001A024* arg0, s16 arg1, s16 arg2) {
     arg0->unk_0C = process_geo_layout(sp20, D_8006F350);
     arg0->unk_10 = D_800ABE10.unk_A04.unk_0C;
     MainPool_FinalizeAllocation(sp20);
-    sp24 = arg0->unk_0C->children;
+    sp24 = (CameraNode*)arg0->unk_0C->children;
     GeoCamera_SetViewport(sp24, 0, 0, arg1, arg2);
     GeoCamera_SetPerspective(sp24, 30.0f, 100.0f, 12800.0f);
 }
@@ -207,7 +207,7 @@ void PokeIcon_RenderSlot(unk_func_8001A024* arg0, s32 arg1) {
     unk_func_8001A024_008* temp_s1;
     ModelNodeView* sp2C;
 
-    sp34 = arg0->unk_0C->children;
+    sp34 = (CameraNode*)arg0->unk_0C->children;
     temp_s1 = &arg0->unk_08[arg1];
     sp2C = arg0->unk_04->loadedModel->nodes[0];
 

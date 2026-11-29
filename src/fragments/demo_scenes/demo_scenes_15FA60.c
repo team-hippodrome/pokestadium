@@ -508,7 +508,7 @@ void Diorama_InitSceneState(void) {
     sDioramaLight = main_pool_alloc(sizeof(DioramaLight), 0);
     bzero(sDioramaLight, sizeof(DioramaLight));
 
-    sDioramaScene->camera = sDioramaRootNode->children;
+    sDioramaScene->camera = (CameraNode*)sDioramaRootNode->children;
 
     sDioramaScene->camera->perspective.nearPlane = 50.0f;
     sDioramaScene->camera->perspective.farPlane = 8400.0f;

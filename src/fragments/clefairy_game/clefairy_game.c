@@ -546,7 +546,7 @@ void ClefairyGame_PollInputs(void) {
 }
 
 void ClefairyGame_InitCamera(void) {
-    D_86105488 = D_86105484->node.children;
+    D_86105488 = (CameraNode*)D_86105484->node.children;
     MiniCam_SetActive(D_86105488);
 
     D_86105490 = 0x600;

@@ -441,7 +441,7 @@ s32 BattlePrep_ShowVersusIntro(void) {
     s32 roster_frames = 0;
 
     Team_LoadOpponentPreset();
-    BattlePrepRoster_Init(&sRoster, sBattlePrepState.rootNode->children);
+    BattlePrepRoster_Init(&sRoster, (CameraNode*)sBattlePrepState.rootNode->children);
     BattlePrepRoster_Load(&sRoster, sBattlePrepState.portraitArchive);
     Audio_PlayMusicIfChanged(0x31);
 
@@ -500,7 +500,7 @@ void BattlePrep_UpdateRoundIntroFrame(void) {
 void BattlePrep_InitRoundIntroScene(void) {
     BattlePrepBanner_Init(&sBanner);
     OpponentLadder_Init(&sOpponentLadder, sBattlePrepState.trainerDataArchive, sBattlePrepState.portraitArchive);
-    BattlePrepRoster_Init(&sRoster, sBattlePrepState.rootNode->children);
+    BattlePrepRoster_Init(&sRoster, (CameraNode*)sBattlePrepState.rootNode->children);
 }
 
 /**
@@ -1418,7 +1418,7 @@ void BattlePrep_InitScene(void) {
     sBattlePrepState.rootNode = process_geo_layout(memory_block, &sSceneGeoLayout);
     MainPool_FinalizeAllocation(memory_block);
 
-    camera = sBattlePrepState.rootNode->children;
+    camera = (CameraNode*)sBattlePrepState.rootNode->children;
     camera->perspective.nearPlane = 10.0f;
     camera->perspective.farPlane = 6000.0f;
 

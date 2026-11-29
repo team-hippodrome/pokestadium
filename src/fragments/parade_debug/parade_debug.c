@@ -35,7 +35,7 @@ void ParadeDebug_ReadInput(void) {
 }
 
 void ParadeDebug_InitCamera(void) {
-    sParadeCamera = sParadeRootNode->children;
+    sParadeCamera = (CameraNode*)sParadeRootNode->children;
     sParadeCameraPitch = 0x200;
     sParadeCameraYaw = 0;
     sParadeCameraDistance = 100;

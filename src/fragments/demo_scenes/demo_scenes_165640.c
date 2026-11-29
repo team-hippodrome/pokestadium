@@ -648,7 +648,7 @@ void ClearCeremony_StartPartyShowcase(void) {
  * with ClearCeremony_SetupOrbitCamera.
  */
 void ClearCeremony_BeginOrbitCamera(void) {
-    sCeremonyCamera->camera = D_87906050->node.children;
+    sCeremonyCamera->camera = (CameraNode*)D_87906050->node.children;
     D_87906054 = sCeremonyCamera->camera;
     ClearCeremony_SetupOrbitCamera();
 }
@@ -671,7 +671,7 @@ void ClearCeremony_StartTrophyShowcase(void) {
  * ClearCeremony_SetupTrophyCamera.
  */
 void ClearCeremony_BeginTrophyCamera(void) {
-    sCeremonyCamera->camera = D_87906050->node.children;
+    sCeremonyCamera->camera = (CameraNode*)D_87906050->node.children;
     D_87906054 = sCeremonyCamera->camera;
     ClearCeremony_SetupTrophyCamera();
 }

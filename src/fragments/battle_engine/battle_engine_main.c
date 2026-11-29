@@ -325,7 +325,7 @@ void Battle_DrawStageBackdrop(void) {
 // Capture only when camera flag 0x10 requests a refresh. Restoring the viewport
 // keeps the camera's on-screen placement separate from its off-screen render size.
 void Battle_RenderActivePokemonThumbnail(GraphNode* thumbnail_root, DepthBuffer* thumbnail) {
-    CameraNode* camera_node = thumbnail_root->children;
+    CameraNode* camera_node = (CameraNode*)thumbnail_root->children;
     CameraViewport viewport;
 
     if (camera_node->node.flags & 0x10) {
@@ -390,8 +390,8 @@ void Battle_DrawTexturedRectSegment(s32 x1, s32 y1, s32 draw_width, s32 height, 
 void Battle_FillActivePokemonThumbnail(GraphNode* thumbnail_root, DepthBuffer* thumbnail) {
     s32 x;
     s32 y;
-    CameraNode* camera_node = thumbnail_root->children;
-    CameraViewport* viewport = &thumbnail_root->children->viewport;
+    CameraNode* camera_node = (CameraNode*)thumbnail_root->children;
+    CameraViewport* viewport = &((CameraNode*)thumbnail_root->children)->viewport;
     s32 image_address;
 
     x = viewport->x;

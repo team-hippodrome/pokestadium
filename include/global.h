@@ -182,7 +182,7 @@ typedef struct GraphNode {
     /* 0x03 */ u8 renderLayer; // Material/render-slot selector; may be remapped by material state.
     /* 0x04 */ struct GraphNode* prevSibling;
     /* 0x08 */ struct GraphNode* nextSibling;
-    /* 0x0C */ struct CameraNode* children; // Circular list of graph nodes through a legacy camera view.
+    /* 0x0C */ struct GraphNode* children; // First node of the circular child list (nextSibling/prevSibling).
     /* 0x10 */ GraphNodeCallback callback;  // Events: 0 on installation, 2 on traversal, 5 on DL submission.
     /* 0x14 */ void* callbackArg;           // Callback-owned data or selector, accessed through the node.
 } GraphNode;                                // size = 0x18

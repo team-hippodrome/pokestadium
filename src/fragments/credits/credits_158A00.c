@@ -547,7 +547,7 @@ void Credits_OutroLoop(void) {
  * (rotationX 0x100, rotationY 0, distance 120) and clip planes.
  */
 void Credits_InitCamera(void) {
-    sArenaCamera = sArenaRoot->children;
+    sArenaCamera = (CameraNode*)sArenaRoot->children;
     sCameraRotationX = 0x100;
     sCameraRotationY = 0;
     sCameraDistance = 0x78;

@@ -1322,7 +1322,7 @@ void miniUpdateRocksPositions(void) {
 }
 
 void MetapodGame_InitCamera(void) {
-    D_87906054 = D_87906050->node.children;
+    D_87906054 = (CameraNode*)D_87906050->node.children;
 
     miniCameraXRot = -0x200;
     miniCameraYRot = 0;

@@ -2086,7 +2086,7 @@ void SandshrewGame_UpdateGeisers(void) {
 }
 
 void SandshrewGame_InitCamera(void) {
-    D_87906054 = D_87906050->node.children;
+    D_87906054 = (CameraNode*)D_87906050->node.children;
 
     miniCameraXRot = 0x1600;
     miniCameraYRot = 0;

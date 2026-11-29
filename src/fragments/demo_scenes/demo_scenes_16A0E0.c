@@ -81,7 +81,7 @@ static FirstClearBonusDialog sDialog;
  * Places the camera 120 units from its look-at with clip range 50..6400.
  */
 void FirstClearBonus_InitCamera(void) {
-    sGameBoyCamera = sGameBoySceneRoot->children;
+    sGameBoyCamera = (CameraNode*)sGameBoySceneRoot->children;
 
     sCameraRotationX = 0;
     sCameraRotationY = 0;

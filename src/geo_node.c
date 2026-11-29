@@ -569,19 +569,19 @@ void GraphNode_AppendChild(GraphNode* arg0, GraphNode* arg1) {
 void GraphNode_RemoveChild(GraphNode* arg0, GraphNode* arg1) {
     arg1->prevSibling->nextSibling = arg1->nextSibling;
     arg1->nextSibling->prevSibling = arg1->prevSibling;
-    if ((CameraNode*)arg1 == arg0->children) {
+    if (arg1 == arg0->children) {
         if (arg1 == arg1->nextSibling) {
             arg0->children = NULL;
             return;
         }
-        arg0->children = (CameraNode*)arg1->nextSibling;
+        arg0->children = arg1->nextSibling;
     }
 }
 
 GraphNode* GraphNode_GetChildAtIndex(GraphNode* arg0, s32 arg1) {
     GraphNode* var_v1;
     s32 i;
-    var_v1 = (GraphNode*)arg0->children;
+    var_v1 = arg0->children;
     if (var_v1 != NULL) {
         for (i = 0; i < arg1; i++) {
             var_v1 = var_v1->nextSibling;
