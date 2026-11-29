@@ -6,6 +6,7 @@
 - Functions with C implementations: **7,437 / 7,437 (100.0%)**
 - Remaining decompilable `GLOBAL_ASM` owners: **1** (across 1 source files; 0 in the US build, 1 version-only `asm/<version>/` pragmas)
 - Separately managed `hasm` assembly segments: **10**
+- Gallery and Snap Station functions (`src/gallery.c`, `gallery_*` and `snap_*` fragments): **345** across 17 files, **0** still `GLOBAL_ASM`
 - `de`: **332 / 349** shared C files built, **196** functions open across 17 files
 - `es`: **331 / 349** shared C files built, **206** functions open across 18 files
 - `eu`: **333 / 349** shared C files built, **196** functions open across 16 files
@@ -218,6 +219,30 @@ Shared C files the US build compiles that `us_rev2` still builds from its own di
 
 | File | Open functions | Functions |
 | --- | ---: | --- |
+
+## Gallery and Snap Station functions
+
+Every function defined in `src/gallery.c` and in any `gallery_*` or `snap_*` fragment, counted from the source (approximate) regardless of version.
+
+| File | Functions | Remaining `GLOBAL_ASM` |
+| --- | ---: | ---: |
+| `src/gallery.c` | 29 | 0 |
+| `src/fragments/gallery_album/gallery_album.c` | 30 | 0 |
+| `src/fragments/gallery_backgrounds/gallery_backgrounds_2A1B50.c` | 42 | 0 |
+| `src/fragments/gallery_backgrounds/gallery_backgrounds_2A3E70.c` | 5 | 0 |
+| `src/fragments/gallery_backgrounds/gallery_backgrounds_2A3F60.c` | 13 | 0 |
+| `src/fragments/gallery_camera/gallery_camera_14CA70.c` | 35 | 0 |
+| `src/fragments/gallery_camera/gallery_camera_14EC80.c` | 17 | 0 |
+| `src/fragments/gallery_camera/gallery_camera_150AC0.c` | 20 | 0 |
+| `src/fragments/gallery_debugger/gallery_debugger.c` | 12 | 0 |
+| `src/fragments/gallery_enlarge/gallery_enlarge.c` | 8 | 0 |
+| `src/fragments/gallery_film_select/gallery_film_select.c` | 26 | 0 |
+| `src/fragments/gallery_rental_viewer/gallery_rental_viewer_2AD910.c` | 12 | 0 |
+| `src/fragments/gallery_rental_viewer/gallery_rental_viewer_2AE1F0.c` | 25 | 0 |
+| `src/fragments/gallery_rental_viewer/gallery_rental_viewer_2AFDB0.c` | 30 | 0 |
+| `src/fragments/gallery_snap/gallery_snap.c` | 27 | 0 |
+| `src/fragments/snap_print_club_background_select/snap_print_club_background_select.c` | 10 | 0 |
+| `src/fragments/snap_print_club_print_seals/snap_print_club_print_seals.c` | 4 | 0 |
 
 ## Separately managed assembly segments
 
