@@ -56,14 +56,14 @@ void DisplayList_BuildScrollingDualPanel(Gfx* gfx, DisplayListAddresses* address
  * Geo callback (jump-table slot 0x100). Builds DisplayList_BuildScrollingDualPanel on the build
  * pass. Referenced by the Grimer and Muk models; the debugger hit it for both in battle (sludge surface).
  */
-void DisplayList_InitScrollingDualPanel(s32 arg0, DisplayListState* state) {
+void DisplayList_InitScrollingDualPanel(s32 arg0, unk_func_80011B94* display_node) {
     Gfx* gfx;
     DisplayListAddresses* addresses;
 
     if (arg0 == 2) {
-        addresses = state->addresses;
+        addresses = (DisplayListAddresses*)display_node->node.callbackArg;
         gfx = Gfx_AllocDisplayList(0xF0);
-        state->gfx = gfx;
+        display_node->gfx = gfx;
         DisplayList_BuildScrollingDualPanel(gfx, addresses);
     }
 }

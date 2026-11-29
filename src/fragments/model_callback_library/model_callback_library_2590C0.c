@@ -83,12 +83,12 @@ void DisplayList_SetFlagOutOfRange(s32 arg0, AnimationRangeFlagState* arg1) {
  * Geo callback (jump-table slot 0x1F8). Enables noise alpha dither and sets a dark primitive
  * color whose alpha is the current display object's effectSlot, plus a fixed environment color.
  */
-void DisplayList_InitDitheredPrimColorSegment(s32 arg0, DisplayListState* state) {
+void DisplayList_InitDitheredPrimColorSegment(s32 arg0, unk_func_80011B94* display_node) {
     Gfx* gfx;
 
     if (arg0 == 2) {
         gfx = Gfx_AllocDisplayList(0xA0);
-        state->gfx = gfx;
+        display_node->gfx = gfx;
         gDPSetAlphaDither(gfx++, G_AD_NOISE);
         gDPSetPrimColor(gfx++, 0, 0, 10, 10, 10, D_8006F09C->effectSlot & 0xFF);
         gDPSetEnvColor(gfx++, 0x37, 0x14, 0x14, 0xB4);

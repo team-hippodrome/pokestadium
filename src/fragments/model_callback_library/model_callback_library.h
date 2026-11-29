@@ -27,12 +27,6 @@ typedef struct DisplayListAddresses {
     /* 0x08 */ u32 textures[1];
 } DisplayListAddresses; // size = 0xC
 
-typedef struct DisplayListState {
-    /* 0x00 */ char unk00[0x14];
-    /* 0x14 */ DisplayListAddresses* addresses;
-    /* 0x18 */ Gfx* gfx;
-} DisplayListState; // size = 0x1C
-
 // The object passed to Particle31_UnpackSlotData; only its objectType (species) is read.
 typedef struct ParticleSnapshotObject {
     /* 0x00 */ char unk00[0x1A];

@@ -9,18 +9,6 @@ typedef struct AnimatedFrameTextures {
     /* 0x04 */ s32 frames[6];
 } AnimatedFrameTextures; // size = 0x1C
 
-typedef struct AnimatedFrameState {
-    /* 0x00 */ char unk00[0x14];
-    /* 0x14 */ u32* frameTextures;
-    /* 0x18 */ Gfx* gfx;
-} AnimatedFrameState; // size = 0x1C
-
-typedef struct TextureState {
-    /* 0x00 */ char unk00[0x14];
-    /* 0x14 */ u32* textures;
-    /* 0x18 */ Gfx* gfx;
-} TextureState; // size = 0x1C
-
 /**
  * Loads one of the 64x32 RGBA16 texture frames in arg1->frames (picked by D_800AF7AE & 7) and
  * scrolls its S coordinate by scrollStep * D_800AF7AE. Skipped while textureMode != 0.
@@ -51,14 +39,14 @@ void DisplayList_BuildAnimatedFrameSegment(Gfx* gfx, AnimatedFrameTextures* arg1
  * build pass. Referenced many times by the Ponyta, Rapidash and Moltres models (flame mane and tail);
  * the debugger hit it for all three.
  */
-void DisplayList_InitAnimatedFrameSegment(s32 arg0, AnimatedFrameState* arg1) {
+void DisplayList_InitAnimatedFrameSegment(s32 arg0, unk_func_80011B94* display_node) {
     s32 temp_v0;
     s32 sp18;
 
     if (arg0 == 2) {
-        sp18 = arg1->frameTextures;
+        sp18 = (u32*)display_node->node.callbackArg;
         temp_v0 = Gfx_AllocDisplayList(0x50);
-        arg1->gfx = temp_v0;
+        display_node->gfx = temp_v0;
         DisplayList_BuildAnimatedFrameSegment(temp_v0, sp18);
     }
 }
@@ -79,13 +67,13 @@ Gfx* DisplayList_BuildSelectedTextureSegment(Gfx* gfx, u32* textures, s32 index)
  * of animations 0 and 1 map to textures 0-7, everything else to texture 0. Other models cycle with
  * D_8006F084 & 7. The debugger hit it for Grimer in battle.
  */
-void DisplayList_InitSelectedTextureSegment(s32 arg0, TextureState* state) {
+void DisplayList_InitSelectedTextureSegment(s32 arg0, unk_func_80011B94* display_node) {
     s32 index;
     u32* textures;
 
     if (arg0 == 2) {
-        textures = state->textures;
-        state->gfx = (Gfx*)Gfx_AllocDisplayList(0x50);
+        textures = (u32*)display_node->node.callbackArg;
+        display_node->gfx = (Gfx*)Gfx_AllocDisplayList(0x50);
         if (D_8006F09C->objectType == 0x58) {
             index = (s32)D_8006F09C->transformAnim.frameFixed >> 0x10;
             if (index >= 0x42) {
@@ -102,6 +90,6 @@ void DisplayList_InitSelectedTextureSegment(s32 arg0, TextureState* state) {
         } else {
             index = D_8006F084 & 7;
         }
-        DisplayList_BuildSelectedTextureSegment(state->gfx, textures, index);
+        DisplayList_BuildSelectedTextureSegment(display_node->gfx, textures, index);
     }
 }

@@ -18,14 +18,14 @@ void DisplayList_BuildOptionalPlusSegment(Gfx* gfx, DisplayListAddresses* addres
  * pass. Referenced by the Weedle, Diglett, Dugtrio, Magnemite, Magneton, Voltorb, Kabuto and Dragonair
  * models (not tested in the debugger).
  */
-void DisplayList_InitOptionalPlusSegment(s32 arg0, DisplayListState* state) {
+void DisplayList_InitOptionalPlusSegment(s32 arg0, unk_func_80011B94* display_node) {
     Gfx* gfx;
     DisplayListAddresses* addresses;
 
     if (arg0 == 2) {
-        addresses = state->addresses;
+        addresses = (DisplayListAddresses*)display_node->node.callbackArg;
         gfx = Gfx_AllocDisplayList(0x50);
-        state->gfx = gfx;
+        display_node->gfx = gfx;
         DisplayList_BuildOptionalPlusSegment(gfx, addresses);
     }
 }
