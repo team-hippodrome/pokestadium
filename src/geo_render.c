@@ -134,8 +134,8 @@ static u8 D_8006F1B4[15][16] = {
 static s16 D_8006F2A4[] = { 16, 8, 4, 2, 0, 0 };
 
 static s32 D_800AA6C0;
-static MtxF* D_800AA6C8[8];
-static u8 pad_D_800AA6E8[0x1E0];
+// Fixed-point matrix per animated-part index (unk_D_86002F34_alt6.unk_30, a u8).
+static MtxF* D_800AA6C8[128];
 static unk_D_800AA8C8 D_800AA8C8;
 static unk_D_800AB970 D_800AB970;
 static s32 D_800ABB00;

@@ -3,9 +3,9 @@
 
 #include "global.h"
 
+// Scale stack: GeoRender_PushScale writes entry unk_180 + 1 and Geo_NodeAnimatedPart pops it.
 typedef struct unk_D_800AB970 {
-    /* 0x000 */ Vec3f unk_000[1];
-    /* 0x00C */ char unk00C[0x174];
+    /* 0x000 */ Vec3f unk_000[32];
     /* 0x180 */ s32 unk_180;
     /* 0x184 */ char unk184[0xC];
 } unk_D_800AB970; // size = 0x190?
