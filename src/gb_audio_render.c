@@ -783,7 +783,7 @@ s16 func_8004A89C(void) {
 
     ent = (unk_D_800FC6CC*)((u32*)D_800FC6CC + (D_800FCFD8.unk_04 << 1));
     if (1) {}
-    sample = ((s16*)D_800FC6D0)[D_800FCFD8.unk_08];
+    sample = D_800FC6D0[D_800FCFD8.unk_08];
     D_800FCFD8.unk_10 += 1.0f;
     if (D_800FCFD8.unk_0C <= D_800FCFD8.unk_10) {
         D_800FCFD8.unk_08++;
