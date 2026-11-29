@@ -16,7 +16,7 @@ It builds the following ROMs:
 * US 1.0 (`VERSION=us`, default): `build/pokestadium-us.z64`, `md5: ed1378bc12115f71209a77844965ba50` (Full Match)
 * US Rev. 1 / 1.1 (`VERSION=us_rev1`): `build/us_rev1/pokestadium-us_rev1.z64`, `md5: 40e03eda831c01e0a12294287fd240e2` (Full Match)
 * US Rev. 2 / 1.2 (`VERSION=us_rev2`): `build/us_rev2/pokestadium-us_rev2.z64`, `md5: 6dc6820cef755fc1253d06df45c9bd2a` (Full Match)
-* Japan, ポケモンスタジアム２ / Pocket Monsters Stadium 2 (`VERSION=jp`, `CP2J`): `build/jp/pokestadium-jp.z64`, `md5: 2449bb712a64e3363a6cbd56f5adeda5`
+* Japan, ポケモンスタジアム２ / Pocket Monsters Stadium 2 (`VERSION=jp`, `CP2J`): `build/jp/pokestadium-jp.z64`, `md5: 2449bb712a64e3363a6cbd56f5adeda5` (Full Match)
 * Europe (`VERSION=eu`, `NPOP`): `build/eu/pokestadium-eu.z64`, `md5: 2859090d78581e0925a3af8045e81e4b` (Full Match)
 * Europe Rev. 1 (`VERSION=eu_rev1`, `NPOP` rev 1): `build/eu_rev1/pokestadium-eu_rev1.z64`, `md5: 31ee2de8e65e30f5934c450dbaa924f0` (Full Match)
 * France (`VERSION=fr`, `NPOF`): `build/fr/pokestadium-fr.z64`, `md5: 0e85a098d0f0e8a7eb572a69612a6873` (Full Match)
