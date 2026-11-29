@@ -18,7 +18,7 @@ void func_80018C40(unk_D_86002F34* arg0, arg1_func_80010CA8 arg1) {
     unk_D_86002F34_01C* var_s4 = arg0->unk_1C;
 
     for (i = 0; i < arg0->unk_24; i++, var_s2++) {
-        if (var_s2->unk_00 == 0) {
+        if (var_s2->fmt == 0) {
             if (var_s2->type == unk_D_86002F34_018_GFX_TYPE_2) {
                 u16* var_s1 = (u16*)var_s2->texture;
                 for (j = 0; j < var_s2->num_texels; j++, var_s1++)

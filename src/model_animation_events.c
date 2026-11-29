@@ -73,7 +73,7 @@ void ModelAnim_EndEventContext(void) {
     }
 }
 
-void ModelAnim_GetEventAtFrame(unk_D_86002F34_alt11_018** arg0, unk_D_86002F34_alt11_018* arg1, s32 arg2) {
+void ModelAnim_GetEventAtFrame(unk_D_86002F34_018** arg0, unk_D_86002F34_018* arg1, s32 arg2) {
     unk_D_800ABD00* sp1C;
 
     if ((D_800ABD20 >= 0) && (D_800ABD20 < 2)) {

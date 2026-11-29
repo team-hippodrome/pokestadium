@@ -320,20 +320,6 @@ typedef struct unk_D_86002F34_alt10 {
     /* 0x24 */ Color_RGBA8_u32 unk_24;
 } unk_D_86002F34_alt10; // size >= 0x28
 
-typedef struct unk_D_86002F34_alt11_018 {
-    /* 0x00 */ u8 fmt;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ char unk04[0x4];
-    /* 0x08 */ u8* texture;
-} unk_D_86002F34_alt11_018; // size >= 0xC
-
-typedef struct unk_D_86002F34_alt11 {
-    /* 0x00 */ GraphNode node;
-    /* 0x18 */ unk_D_86002F34_alt11_018* unk_18;
-    /* 0x1C */ unk_D_86002F34_alt11_018* unk_1C;
-} unk_D_86002F34_alt11; // size >= 0x20
-
 typedef struct unk_D_86002F34_alt12 {
     /* 0x00 */ GraphNode node;
     /* 0x18 */ s16 unk_18;
@@ -416,8 +402,10 @@ typedef struct unk_D_86002F34_alt24 {
 #define unk_D_86002F34_018_GFX_TYPE_2 2 // 16-bit per texel
 #define unk_D_86002F34_018_GFX_TYPE_3 3 // 32-bit per texel
 
+// Texture record of a shadow-context node; GeoRender_BindTexture passes fmt, type and width to
+// gDPSetTextureImage as the image format, pixel size and width.
 typedef struct unk_D_86002F34_018 {
-    /* 0x00 */ u8 unk_00;
+    /* 0x00 */ u8 fmt;
     /* 0x01 */ u8 type;
     /* 0x02 */ s16 width;
     /* 0x04 */ s16 height;
@@ -425,10 +413,12 @@ typedef struct unk_D_86002F34_018 {
     /* 0x08 */ u32* texture;
 } unk_D_86002F34_018; // size = 0xC
 
+// Palette record of a shadow-context node: func_80018C40 recolors unk_00 RGBA5551 entries at
+// unk_04, and GeoRender_BindTexture runs unk_08 before loading the texture.
 typedef struct unk_D_86002F34_01C {
     /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s16* unk_04;
-    /* 0x08 */ char unk08[0x4];
+    /* 0x04 */ u16* unk_04;
+    /* 0x08 */ Gfx* unk_08;
 } unk_D_86002F34_01C; // size = 0xC
 
 typedef struct unk_D_86002F34 {

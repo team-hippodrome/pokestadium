@@ -29,7 +29,7 @@ unk_D_86002F34_alt1* D_8006F090 = NULL;
 CameraNode* D_8006F094 = NULL;
 unk_D_86002F34_alt1* D_8006F098 = NULL;
 DisplayObject* D_8006F09C = NULL;
-unk_D_86002F34_alt11* D_8006F0A0 = NULL;
+unk_D_86002F34* D_8006F0A0 = NULL;
 static func_D_8006F0A4 D_8006F0A4[] = {
     Geo_ProcessNodeChildren,
     Geo_NodeReference,
@@ -669,7 +669,7 @@ void Geo_NodeAmbientLight(GraphNode* arg0) {
 }
 
 void Geo_NodeShadowContext(GraphNode* arg0) {
-    unk_D_86002F34_alt11* arg = (unk_D_86002F34_alt11*)arg0;
+    unk_D_86002F34* arg = (unk_D_86002F34*)arg0;
     MtxF* temp_v0 = &D_800AA8C8.unk_0000[D_800AA8C8.unk_10A0];
     Vec3f sp2C;
     Vec3s sp24;
@@ -911,9 +911,9 @@ void Geo_NodeDisplayList(GraphNode* arg0) {
 void Geo_NodeShadowTexture(GraphNode* arg0) {
     Color_RGBA8_u32 sp44;
     unk_D_86002F34_alt10* arg = (unk_D_86002F34_alt10*)arg0;
-    unk_D_86002F34_alt11_018* sp3C;
-    unk_D_86002F34_alt11_018* sp38;
-    s32 sp34;
+    unk_D_86002F34_018* sp3C;
+    unk_D_86002F34_01C* sp38;
+    Gfx* sp34;
 
     sp3C = NULL;
     sp38 = NULL;
@@ -1259,7 +1259,7 @@ void GeoRender_DisableTexture(UNUSED unk_D_800ABB10* arg0) {
 }
 
 void GeoRender_BindTexture(unk_D_800ABB10* arg0) {
-    unk_D_86002F34_alt11_018* temp_t0;
+    unk_D_86002F34_018* temp_t0;
     s32 var_a3;
 
     if (D_800ABCB8->unk_18 == NULL) {
@@ -1275,15 +1275,15 @@ void GeoRender_BindTexture(unk_D_800ABB10* arg0) {
             gDPSetTextureLUT(gDisplayListHead++, G_TT_NONE);
         }
 
-        if (temp_t0->unk_01 == 0) {
-            if ((temp_t0->unk_02 % D_8006F2A4[0]) == 0) {
+        if (temp_t0->type == 0) {
+            if ((temp_t0->width % D_8006F2A4[0]) == 0) {
                 gDPSetTextureImage(gDisplayListHead++, temp_t0->fmt, G_IM_SIZ_16b, 1, temp_t0->texture);
             } else {
-                gDPSetTextureImage(gDisplayListHead++, temp_t0->fmt, G_IM_SIZ_8b, temp_t0->unk_02 >> 1,
+                gDPSetTextureImage(gDisplayListHead++, temp_t0->fmt, G_IM_SIZ_8b, temp_t0->width >> 1,
                                    temp_t0->texture);
             }
-        } else if ((temp_t0->unk_02 % D_8006F2A4[temp_t0->unk_01]) == 0) {
-            if (temp_t0->unk_01 == 3) {
+        } else if ((temp_t0->width % D_8006F2A4[temp_t0->type]) == 0) {
+            if (temp_t0->type == 3) {
                 var_a3 = 3;
             } else {
                 var_a3 = 2;
@@ -1291,7 +1291,7 @@ void GeoRender_BindTexture(unk_D_800ABB10* arg0) {
 
             gDPSetTextureImage(gDisplayListHead++, temp_t0->fmt, var_a3, 1, temp_t0->texture);
         } else {
-            gDPSetTextureImage(gDisplayListHead++, temp_t0->fmt, temp_t0->unk_01, temp_t0->unk_02, temp_t0->texture);
+            gDPSetTextureImage(gDisplayListHead++, temp_t0->fmt, temp_t0->type, temp_t0->width, temp_t0->texture);
         }
 
         gSPDisplayList(gDisplayListHead++, arg0->unk_14);
@@ -1430,8 +1430,8 @@ void GeoRender_SetMaterialParams(Color_RGBA8_u32 arg0, u8 arg1, u32 arg2) {
     D_800ABB10.unk_02 = arg2;
 }
 
-void GeoRender_SetMaterialTexture(s32 arg0, Color_RGBA8_u32 arg1, unk_D_86002F34_alt11_018* arg2,
-                                  unk_D_86002F34_alt11_018* arg3, s32 arg4) {
+void GeoRender_SetMaterialTexture(s32 arg0, Color_RGBA8_u32 arg1, unk_D_86002F34_018* arg2, unk_D_86002F34_01C* arg3,
+                                  Gfx* arg4) {
     D_800ABB10.unk_00 = arg0;
     D_800ABB10.unk_04.rgba = arg1.rgba;
     D_800ABB10.unk_0C = arg2;
