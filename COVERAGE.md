@@ -4,7 +4,7 @@
 
 <!-- AUTO_COVERAGE:START -->
 - Functions with C implementations: **7,437 / 7,437 (100.0%)**
-- Remaining decompilable `GLOBAL_ASM` owners: **1** (across 1 source files; 0 in the US build, 1 version-only `asm/<version>/` pragmas)
+- Remaining decompilable `GLOBAL_ASM` owners: **0** (across 0 source files; 0 in the US build, 0 version-only `asm/<version>/` pragmas)
 - Separately managed `hasm` assembly segments: **10**
 - `de`: **330 / 330** shared C files built, **0** functions open across 0 files
 - `es`: **330 / 330** shared C files built, **0** functions open across 0 files
@@ -24,7 +24,6 @@ The function denominator covers C source owners and `GLOBAL_ASM` stubs. `hasm` e
 
 | File | Remaining owners | Functions |
 | --- | ---: | --- |
-| `src/fragments/gb_tower_emulator/jp/gb_emu_pak.c` | 1 | `GbEmu_LoadCartridge (jp)` |
 
 ## Open candidates for `de`
 

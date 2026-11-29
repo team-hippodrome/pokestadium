@@ -1840,23 +1840,20 @@ void func_81218120_jp(GbEmuState*);
  * reaches 0x100 while banks are still loading.
  */
 s32 GbEmu_LoadCartridge(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8* arg4);
-#ifdef NON_MATCHING
-// Matches retail except for register allocation in the Yellow XOR-patch loop (the *q count
-// and q[2] land in a2/a1 instead of a1/t2) and the stack slot of q.
 s32 GbEmu_LoadCartridge(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8* arg4) {
-    GbPakChannel* cur;
+    s32 off;
+    u8* dst;
+    s32 k;
     GbPakChannel* slot;
     u8* buf;
     s32 i;
+    GbPakChannel* cur;
     u32 j;
-    u8* p;
-    GbYellowBank* bank;
-    u8* dst;
-    u8* q;
-    s32 off;
     s32 n;
     s32 cnt;
-    s32 k;
+    u8* q;
+    u8* p;
+    GbYellowBank* bank;
 
     D_81259A58 = 0;
     D_81259A50 = arg1;
@@ -2008,9 +2005,9 @@ s32 GbEmu_LoadCartridge(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8* arg4) {
                 q = dst + 0x4000;
                 for (cnt = cur->maskRomVersion; cnt != 0; cnt--) {
                     while (*q != 0) {
-                        j = q[2];
-                        p = (j << 8) + q[1] + dst;
                         k = *q;
+                        p = q[1] + (q[2] << 8) + dst;
+                        j = q[2];
                         q += 3;
                         for (; k != 0; k--) {
                             *p++ ^= *q++;
@@ -2060,11 +2057,6 @@ s32 GbEmu_LoadCartridge(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8* arg4) {
     osViBlack(0);
     return 0;
 }
-#else
-// clang-format off
-#pragma GLOBAL_ASM("asm/jp/nonmatchings/fragments/gb_tower_emulator/jp/gb_emu_pak/GbEmu_LoadCartridge.s")
-// clang-format on
-#endif
 
 /* Fixed-layout split at GbEmu_UpdateFrame so its jump table lands at 0x81154258. */
 /* The US and PAL builds have this code in src/fragments/gb_tower_emulator/gb_tower_emulator_7F9A0.c. */
