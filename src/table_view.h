@@ -32,12 +32,6 @@ typedef struct unk_func_88201DA0_038 {
     /* 0x0C */ s32 unk_0C;
 } unk_func_88201DA0_038; // size = 0x10
 
-typedef struct unk_func_88205880_A030 {
-    /* 0x00 */ unk_func_88205880_00D0** unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-} unk_func_88205880_A030; // size = 0xC
-
 typedef struct unk_func_8820BE14_06C_000 {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ unk_func_88200FA0_030_038 unk_04;
@@ -46,7 +40,7 @@ typedef struct unk_func_8820BE14_06C_000 {
 typedef struct unk_func_8820BE14_06C_000_alt {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ unk_func_88200FA0_030_038 unk_04;
-    /* 0x10 */ unk_func_88205880_A030 unk_10;
+    /* 0x10 */ unk_func_88200FA0_030_038 unk_10;
 } unk_func_8820BE14_06C_000_alt; // size = 0x1C
 
 typedef struct unk_func_8820BE14_06C {
@@ -146,7 +140,7 @@ void ByteMatrix_Allocate(unk_func_8820BE14_06C*, s32, s32, MemoryPool*);
 s32 ByteMatrix_InsertRow(unk_func_8820BE14_06C*, s8*, s32);
 s32 ByteMatrix_RemoveRow(unk_func_8820BE14_06C*, s32);
 s32 WordList_Remove(unk_func_8830867C_04C_030_02C_000_000_00C*, s32);
-void PointerList_Initialize(unk_func_88205880_A030*, void**, s32, s32);
+void PointerList_Initialize(unk_func_88200FA0_030_038*, void**, s32, s32);
 void PointerList_Allocate(unk_func_88200FA0_030_038*, s32, MemoryPool*);
 void PointerList_Insert(unk_func_88200FA0_030_038*, char*, s32);
 void PointerList_Remove(unk_func_8830867C_02C_0CC*, s32);

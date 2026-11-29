@@ -229,7 +229,7 @@ typedef struct unk_func_88200FA0_030_030 {
 // Copy of above with unk_2C changed just for fragment23_1AE680
 typedef struct unk_func_88200FA0_030_030_1AE680 {
     /* 0x00 */ WidgetNode unk_00;
-    /* 0x2C */ unk_func_88205880_A030* unk_2C;
+    /* 0x2C */ unk_func_88200FA0_030_038* unk_2C;
     /* 0x30 */ s32 unk_30;
     /* 0x34 */ u16* unk_34;
     /* 0x38 */ s32 unk_38;

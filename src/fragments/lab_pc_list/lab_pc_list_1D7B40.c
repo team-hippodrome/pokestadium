@@ -224,15 +224,10 @@ void BattleMoveListWidget_SetMoves(unk_func_8830867C_04C_078* arg0, BattleMon* a
     ((func88506BFC)Memmap_GetFragmentVaddr(WidgetTree_SetPagedGridSelection))(arg0->unk_30, sp34);
 }
 
-typedef struct unk_func_88309614 {
-    /* 0x00 */ char unk00[0x8];
-    /* 0x08 */ s32 unk_08;
-} unk_func_88309614; // size >= 0xC
-
 void BattleMoveListWidget_DisableUnavailableMoves(unk_func_8830867C_04C_078* arg0) {
     s32 i;
 
-    for (i = 0; i < ((unk_func_88309614*)arg0->unk_30->unk_2C)->unk_08; i++) {
+    for (i = 0; i < arg0->unk_30->unk_2C->unk_08; i++) {
         if ((Move_GetDisplayInfo(arg0->unk_44[i].unk_00) == NULL) || (arg0->unk_44[i].unk_04 >= 0xC0)) {
             arg0->unk_30->unk_34[i] |= 4;
         }
@@ -3481,7 +3476,7 @@ s32 func_88310854(unk_func_8830867C_040_05C* arg0, Controller* arg1) {
     ret_func_8002ED08* info;
     UNUSED s32 pad2;
 #else
-    unk_func_88205880_A030* ptr;
+    unk_func_88200FA0_030_038* ptr;
     u8* ptr2;
 #endif
 
@@ -3554,7 +3549,7 @@ s32 func_88310854(unk_func_8830867C_040_05C* arg0, Controller* arg1) {
                     }
                     arg0->unk_24->unk_64->unk_00.unk_34[arg0->unk_24->unk_64->unk_00.unk_38] |= 2;
 
-                    ptr2 = ((unk_func_88205880_A030*)arg0->unk_24->unk_64->unk_00.unk_2C)
+                    ptr2 = ((unk_func_88200FA0_030_038*)arg0->unk_24->unk_64->unk_00.unk_2C)
                                ->unk_00[arg0->unk_24->unk_64->unk_00.unk_38];
                     arg0->unk_24->unk_30[arg0->unk_24->unk_60->unk_24].unk_04 = ptr2;
 

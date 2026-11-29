@@ -155,7 +155,7 @@ s32 WordList_Remove(unk_func_8830867C_04C_030_02C_000_000_00C* arg0, s32 arg1) {
     return 0;
 }
 
-void PointerList_Initialize(unk_func_88205880_A030* arg0, void** arg1, s32 arg2, s32 arg3) {
+void PointerList_Initialize(unk_func_88200FA0_030_038* arg0, void** arg1, s32 arg2, s32 arg3) {
     arg0->unk_00 = arg1;
     arg0->unk_04 = arg2;
     arg0->unk_08 = arg3;

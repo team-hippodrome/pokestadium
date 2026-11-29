@@ -236,7 +236,7 @@ typedef struct unk_func_8830867C_040 {
     /* 0x5C */ unk_func_8830867C_040_05C* unk_5C;
     /* 0x60 */ WidgetGridMenu* unk_60;
     /* 0x64 */ unk_func_8821421C_038_034* unk_64;
-    /* 0x68 */ unk_func_88205880_A030 unk_68;
+    /* 0x68 */ unk_func_88200FA0_030_038 unk_68;
     /* 0x74 */ u16 unk_74;
 } unk_func_8830867C_040; // size = 0x78
 
@@ -312,26 +312,6 @@ typedef struct unk_func_8830867C_04C_030 {
     /* 0x5C */ char unk5C[0x14];
 } unk_func_8830867C_04C_030; // size = 0x70
 
-typedef void (*unk_func_8830867C_04C_078_030_040)();
-
-typedef struct unk_func_8830867C_04C_078_030 {
-    /* 0x00 */ WidgetNode unk_00;
-    /* 0x2C */ void* unk_2C;
-    /* 0x30 */ s32 unk_30;
-    /* 0x34 */ u16* unk_34;
-    /* 0x38 */ s32 unk_38;
-    /* 0x3C */ s16 unk_3C;
-    /* 0x3E */ s16 unk_3E;
-    /* 0x40 */ unk_func_8830867C_04C_078_030_040 unk_40;
-    /* 0x44 */ WidgetAnimatedFrame* unk_44;
-    /* 0x48 */ s16 unk_48;
-    /* 0x4A */ s16 unk_4A;
-    /* 0x4C */ s16 unk_4C;
-    /* 0x4E */ s16 unk_4E;
-    /* 0x50 */ s16 unk_50;
-    /* 0x52 */ s16 unk_52;
-} unk_func_8830867C_04C_078_030; // size = 0x54
-
 typedef struct unk_func_8830867C_04C_078_044 {
     /* 0x00 */ unk_func_88201DA0_034* unk_00;
     /* 0x04 */ s32 unk_04;
@@ -340,7 +320,7 @@ typedef struct unk_func_8830867C_04C_078_044 {
 typedef struct unk_func_8830867C_04C_078 {
     /* 0x00 */ WidgetNode unk_00;
     /* 0x2C */ WidgetAnimatedPanel* unk_2C;
-    /* 0x30 */ unk_func_8830867C_04C_078_030* unk_30;
+    /* 0x30 */ unk_func_88200FA0_030_030_1CEA00* unk_30;
     /* 0x34 */ unk_func_88201DA0_038 unk_34;
     /* 0x44 */ unk_func_8830867C_04C_078_044 unk_44[1];
     /* 0x4C */ char unk4C[0x18];

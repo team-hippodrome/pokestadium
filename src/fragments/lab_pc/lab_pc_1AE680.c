@@ -1289,7 +1289,7 @@ s32 LabPC_SwapMenuInput(unk_func_8820B12C_02C* arg0, Controller* arg1) {
 
 unk_func_88205880_00D0* LabPC_GetHighlightedMon(unk_func_8820B12C_02C* arg0) {
     s32 temp_v1;
-    unk_func_88205880_A030* temp_a1;
+    unk_func_88200FA0_030_038* temp_a1;
 
     if (arg0->unk_2C == 1) {
         return NULL;

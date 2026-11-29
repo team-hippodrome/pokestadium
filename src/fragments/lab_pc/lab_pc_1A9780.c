@@ -98,7 +98,7 @@ void LabPC_LoadAllBoxes(unk_func_88205880_00D0* arg0, s32 arg1, s32 arg2, s32 ar
     }
 }
 
-s32 LabPC_NoEmptyBoxAvailable(unk_func_88205880_A030* arg0) {
+s32 LabPC_NoEmptyBoxAvailable(unk_func_88200FA0_030_038* arg0) {
     s32 i;
     unk_func_88205880_00D0** var_a0 = arg0->unk_00;
 
@@ -111,7 +111,7 @@ s32 LabPC_NoEmptyBoxAvailable(unk_func_88205880_A030* arg0) {
     return 1;
 }
 
-s32 LabPC_AllBoxesEmpty(unk_func_88205880_A030* arg0) {
+s32 LabPC_AllBoxesEmpty(unk_func_88200FA0_030_038* arg0) {
     s32 i;
     unk_func_88205880_00D0** var_a0 = arg0->unk_00;
 
@@ -1068,10 +1068,10 @@ s32 LabPC_DrawBoxLabelTab(unk_func_8820399C* arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if defined(VERSION_JP)
-void func_88203ED8(unk_func_88203ED8* arg0, s32 arg1, s32 arg2, unk_func_88205880_A030* arg3, WidgetNode* arg4,
+void func_88203ED8(unk_func_88203ED8* arg0, s32 arg1, s32 arg2, unk_func_88200FA0_030_038* arg3, WidgetNode* arg4,
                    unk_func_88201DA0* arg5, FontContext* arg6, MemoryPool* arg8) {
 #else
-void func_88203ED8(unk_func_88203ED8* arg0, s32 arg1, s32 arg2, unk_func_88205880_A030* arg3, WidgetNode* arg4,
+void func_88203ED8(unk_func_88203ED8* arg0, s32 arg1, s32 arg2, unk_func_88200FA0_030_038* arg3, WidgetNode* arg4,
                    unk_func_88201DA0* arg5, FontContext* arg6, char** arg7, MemoryPool* arg8) {
 #endif
     static Color_RGBA8 D_88217C60 = { 0x6C, 0x6C, 0x7E, 0xFF };

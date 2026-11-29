@@ -87,7 +87,7 @@ typedef struct unk_func_88205880 {
     /* 0x5050 */ unk_func_88205880_00D0 unk_5050[SAVE_BOX_COUNT];
     /* 0x9FD0 */ unk_func_88205880_00D0* unk_9FD0[SAVE_BOX_COUNT];
     /* 0xA000 */ unk_func_88205880_00D0* unk_A000[SAVE_BOX_COUNT];
-    /* 0xA030 */ unk_func_88205880_A030 unk_A030[2];
+    /* 0xA030 */ unk_func_88200FA0_030_038 unk_A030[2];
 } unk_func_88205880; // size = 0xA048, 0x9808 on JP
 
 // One BattleMon-sized record (0x50 on JP, 0x54 elsewhere).
@@ -381,7 +381,7 @@ typedef struct unk_func_8821421C_02C_070 {
     /* 0x00 */ WidgetNode unk_00;
     /* 0x2C */ WidgetAnimatedPanel* unk_2C;
     /* 0x30 */ unk_func_88200FA0_030_030* unk_30;
-    /* 0x34 */ unk_func_88205880_A030 unk_34;
+    /* 0x34 */ unk_func_88200FA0_030_038 unk_34;
     /* 0x40 */ s32 unk_40;
     /* 0x44 */ s32 unk_44;
     /* 0x48 */ s32 unk_48;
@@ -543,8 +543,8 @@ void LabPC_MarkBoxSeen(unk_func_88205880_00D0* arg0);
 void LabPC_WriteBoxEntries(s32 arg0, s32 arg1, s32 arg2, unk_func_88205880_00D0* arg3);
 s32 LabPC_ReadBoxEntries(s32 arg0, s32 arg1, s32 arg2, unk_func_88205880_00D0* arg3, s32 arg4);
 void LabPC_LoadAllBoxes(unk_func_88205880_00D0* arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 LabPC_NoEmptyBoxAvailable(unk_func_88205880_A030* arg0);
-s32 LabPC_AllBoxesEmpty(unk_func_88205880_A030* arg0);
+s32 LabPC_NoEmptyBoxAvailable(unk_func_88200FA0_030_038* arg0);
+s32 LabPC_AllBoxesEmpty(unk_func_88200FA0_030_038* arg0);
 void LabPC_CheckBox_SetTitle(unk_func_88201DA0* arg0, u32 arg1, u32 arg2);
 void LabPC_CheckBox_ShowBox(unk_func_88201DA0* arg0, unk_func_88205880_00D0* arg1, u32 arg2);
 void LabPC_CheckBox_SetSelectedIndex(unk_func_88203ED8* arg0, s32 arg1);
