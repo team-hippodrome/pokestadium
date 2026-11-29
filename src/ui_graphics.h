@@ -11,6 +11,7 @@ extern Gfx gUiEnvTintTextureDL[];
 extern Gfx D_8006F558[];
 extern Gfx gUiMaskedTextureDL[];
 extern Gfx D_8006F608[];
+extern u8 D_8006F650[];
 extern Gfx gUiRestoreTextureDL[];
 extern Gfx D_8006F710[];
 extern Gfx D_8006F750[];
