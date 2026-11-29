@@ -434,7 +434,7 @@ void Geo_ProcessNodeChildren(GraphNode* arg0) {
 
 void Geo_NodeReference(GraphNode* arg0) {
     UNUSED s32 pad;
-    GraphNode* temp_a1 = ((unk_D_86002F34*)arg0)->unk_18;
+    GraphNode* temp_a1 = ((unk_D_86002F34_alt2*)arg0)->unk_18;
 
     if ((temp_a1 != NULL) && (temp_a1->flags & 1)) {
         D_800AA6C0 = 0;
@@ -570,7 +570,7 @@ void Geo_NodePerspective(GraphNode* arg0) {
 }
 
 void Geo_NodeBackground(GraphNode* arg0) {
-    unk_D_86002F34_alt2* arg = (unk_D_86002F34_alt2*)arg0;
+    unk_D_86002F34_alt16* arg = (unk_D_86002F34_alt16*)arg0;
     CameraViewport* ptr = &D_8006F088->viewport;
 
     GfxImage_FillRectangle(&gDisplayListHead, ptr->x, ptr->y, ptr->width, ptr->height, arg->unk_18);
