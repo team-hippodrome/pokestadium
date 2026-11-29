@@ -25,9 +25,6 @@
 extern u8 D_0303ED80[];
 extern u8 D_0303F580[];
 extern u8 D_0303F180[];
-extern u8 D_03040580[];
-extern u8 D_03040D80[];
-extern u8 D_03040980[];
 
 typedef struct MiniRockInfo {
     /* 0x00 */ Vec3f unk_00;

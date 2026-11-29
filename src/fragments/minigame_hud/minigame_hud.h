@@ -8,6 +8,11 @@ typedef struct unk_func_87801684 {
     /* 0x04 */ s16 unk_04;
 } unk_func_87801684; // size = 0x8
 
+// Segment-3 texture frames listed in the Ekans, Metapod and Sandshrew unk_func_87801684 tables.
+extern u32 D_03040580[];
+extern u32 D_03040980[];
+extern u32 D_03040D80[];
+
 extern char** gMinigameText;
 
 #if defined(VERSION_JP)

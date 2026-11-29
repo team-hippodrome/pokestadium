@@ -21,9 +21,6 @@
 #include "src/memory.h"
 #include "src/stage_loader.h"
 
-extern u32 D_03040580[];
-extern u32 D_03040D80[];
-extern u32 D_03040980[];
 extern u32 D_030451A0[];
 extern u32 D_03046AA0[];
 extern u32 D_03045E20[];
