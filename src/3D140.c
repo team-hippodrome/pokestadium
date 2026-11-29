@@ -10,80 +10,7 @@
 #include "src/gb_audio_render.h"
 #include "src/audio_loop_point.h"
 
-typedef union {
-    struct {
-        s16 type;
-    } gen;
-    struct {
-        s16 type;
-        struct AudioInfo* info;
-    } done;
-} AudioMsg; // size = 0x8
-
-typedef struct AudioInfo {
-    /* 0x00 */ s16* data;
-    /* 0x04 */ s16 frameSamples;
-    /* 0x08 */ AudioMsg msg;
-} AudioInfo; // size = 0x10
-
-#define NUM_ACMD_LISTS 2
-#define NUM_OUTPUT_BUFFERS 2
-#define MAX_MESGS 3
-#define NUM_DMA_BUFFERS 48
-#define SAMPLES 184
-
-typedef struct AMAudioMgr {
-    /* 0x000 */ Acmd* ACMDList[NUM_ACMD_LISTS];
-    /* 0x008 */ AudioInfo* audioInfo[NUM_OUTPUT_BUFFERS];
-    /* 0x010 */ char unk10[0x228];
-    ///* 0x010 */ OSThread thread;
-    ///* 0x1C0 */ OSMesgQueue audioFrameMsgQ;
-    ///* 0x1D8 */ OSMesg audioFrameMsgBuf[MAX_MESGS];
-    ///* 0x1E0 */ OSMesgQueue audioReplyMsgQ;
-    ///* 0x1F8 */ OSMesg audioReplyMsgBuf[MAX_MESGS];
-    /* 0x238 */ ALGlobals g;
-} AMAudioMgr; // size = 0x288
-
-typedef struct AMDMABuffer {
-    /* 0x00 */ ALLink node;
-    /* 0x08 */ u32 startAddr;
-    /* 0x0C */ u32 lastFrame;
-    /* 0x10 */ char* ptr;
-} AMDMABuffer; // size = 0x14
-
-typedef struct AMDMAState {
-    /* 0x00 */ u8 initialized;
-    /* 0x04 */ AMDMABuffer* firstUsed;
-    /* 0x08 */ AMDMABuffer* firstFree;
-} AMDMAState; // size = 0xC
-
-typedef struct unk_D_800FCB48 {
-    /* 0x00 */ u16 unk_00[16];
-    /* 0x20 */ s32 unk_20;
-    /* 0x24 */ s32 unk_24;
-    /* 0x28 */ u16 unk_28[16];
-    /* 0x48 */ s32 unk_48;
-    /* 0x4C */ s32 unk_4C;
-    /* 0x50 */ u16 unk_50[16];
-    /* 0x70 */ s32 unk_70;
-    /* 0x74 */ s32 unk_74;
-    /* 0x78 */ u32 unk_78;
-    /* 0x7C */ s32 unk_7C;
-    /* 0x80 */ s32 unk_80;
-} unk_D_800FCB48; // size = 0x84
-
-typedef struct unk_D_80078548 {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-} unk_D_80078548;
-
-// .data
-// global
-
-extern u8 D_800780B3[]; // needs addressing
-extern u16 D_80078410[1][9];
-extern u16 D_80078446[1][9];
-extern u16 D_800784EA[1][9];
+#include "src/3D140_state.h"
 
 // .rodata
 
@@ -102,12 +29,6 @@ extern f64 D_8007C7E0;
 extern f64 D_8007C7E8;
 extern f64 D_8007C7F0;
 extern f64 D_8007C7F8;
-
-extern f32 D_8007CB80;
-extern f32 D_8007CB84;
-extern f32 D_8007CB88;
-extern f32 D_8007CB8C;
-extern f32 D_8007CB90;
 
 // .bss
 s32 D_800FC820;
@@ -162,7 +83,7 @@ u8 D_800FCCBC[2];
 u8 D_800FCCBE[2];
 u8 D_800FCCC0[2];
 u8 D_800FCCC2[2];
-s8 D_800FCCC4[2];
+u8 D_800FCCC4[2];
 u8 D_800FCCC6[2];
 u8 D_800FCCC8[2];
 u8 D_800FCCCA[2];
