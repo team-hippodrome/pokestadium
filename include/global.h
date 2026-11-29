@@ -49,12 +49,12 @@ typedef struct ModelLoadContext {
     /* 0x00 */ u8 flags;
     /* 0x01 */ u8 pendingLoads;
     /* 0x02 */ u8 bufferIndex;
-    /* 0x04 */ s32 modelBuffers[5];
-    /* 0x18 */ s32 backgroundBuffer;
+    /* 0x04 */ void* modelBuffers[5]; // Pool memory handed to the loader thread as unk_func_80019600.pool.
+    /* 0x18 */ void* backgroundBuffer;
     /* 0x1C */ s32 modelSize;
     /* 0x20 */ s32 backgroundSize;
     /* 0x24 */ ModelLoadResult* loadedModel;
-    /* 0x28 */ s32 loadedBackground;
+    /* 0x28 */ struct arg1_func_80019420** loadedBackground; // Resource-table list from PokeIcon_LoadMultipleModels.
     /* 0x2C */ arg1_func_80010CA8 colorVariant;
     /* 0x30 */ OSMesgQueue modelQueue;
     /* 0x48 */ OSMesg modelMessage;

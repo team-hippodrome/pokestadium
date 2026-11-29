@@ -138,7 +138,7 @@ typedef struct BattleSessionTeams {
     /* 0x1D */ u8 assetIsBusy;
     /* 0x1E */ u8 winCount; // Free Battle win tally; BattlePrep_DrawWinRecord shows it beside "Record"
     /* 0x20 */ s16* unk_20; // Resource archive indices, terminated by -1; PokeIcon_LoadMultipleModels.
-    /* 0x24 */ arg1_func_80019420* unk_24;
+    /* 0x24 */ arg1_func_80019420** unk_24;
 } BattleSessionTeams; // size = 0x28
 
 // Offsets are for US 1.0. In VERSION_JP, TeamRoster and ExtendedRosterInfo are 0x18 bytes shorter,
