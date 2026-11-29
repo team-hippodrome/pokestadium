@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from update_coverage import active_pragmas, floor_percent  # noqa: E402
+from update_coverage import active_pragmas, counts_for_version, floor_percent, other_versions  # noqa: E402
 
 
 def pragma(name):
@@ -43,7 +44,6 @@ class FloorPercent(unittest.TestCase):
 
 class GalleryScope(unittest.TestCase):
     def test_gallery_and_snap_only_count_for_us_and_english_europe(self):
-        from update_coverage import counts_for_version
         for path in ("gallery", "src/gallery.c", "fragments/gallery_snap/gallery_snap",
                      "src/fragments/snap_print_club_print_seals/snap_print_club_print_seals.c"):
             for v in ("us", "us_rev1", "us_rev2", "eu", "eu_rev1"):
@@ -51,6 +51,34 @@ class GalleryScope(unittest.TestCase):
             for v in ("fr", "de", "es", "it", "jp"):
                 self.assertFalse(counts_for_version(path, v), (path, v))
         self.assertTrue(counts_for_version("src/dp_intro.c", "jp"))
+
+    def test_jp_excluded_western_sources(self):
+        for path in ("controller_ram", "src/text_system.c", "fragments/pikachu_reward/pikachu_reward",
+                     "src/fragments/gb_tower_emulator/gb_tower_emulator_7F9A0.c"):
+            self.assertFalse(counts_for_version(path, "jp"), path)
+            self.assertTrue(counts_for_version(path, "eu"), path)
+            self.assertTrue(counts_for_version(path, "us"), path)
+
+
+class OtherVersions(unittest.TestCase):
+    def test_data_only_c_files_are_excluded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "yamls/us").mkdir(parents=True)
+            (root / "yamls/eu").mkdir(parents=True)
+            (root / "src").mkdir()
+            (root / "yamls/us/rom.yaml").write_text(
+                "  - [0x1000, c, code_mod]\n  - [0x2000, c, data_only]\n",
+                encoding="utf-8",
+            )
+            (root / "yamls/eu/rom.yaml").write_text(
+                "  - [0x1000, c, code_mod]\n",
+                encoding="utf-8",
+            )
+            (root / "src/code_mod.c").write_text("void foo(void) {}\n", encoding="utf-8")
+            (root / "src/data_only.c").write_text("int table[] = {1, 2, 3};\n", encoding="utf-8")
+            res = other_versions(root)
+            self.assertEqual(res["eu"], (1, 1, {}, True))
 
 
 if __name__ == "__main__":

@@ -306,6 +306,10 @@ void Gallery_ClearActiveScene(void);
 void func_8340051C(void);
 
 void Gallery_Dispatch(void) {
+#if defined(VERSION_PAL)
+    main_pool_push_state('SNPM');
+    main_pool_pop_state('SNPM');
+#else
     s32 var_s6;
     u32* temp_s0;
     u32 var_s0;
@@ -469,6 +473,7 @@ void Gallery_Dispatch(void) {
     ((ret_func_80004454)Util_ConvertAddrToVirtAddr(func_8340051C))();
 
     main_pool_pop_state('SNPM');
+#endif
 }
 
 void Gallery_ResetActiveScene(void) {

@@ -19,6 +19,54 @@ static s32 D_83805660;
 static s32 D_83805664;
 static s32 D_83805668;
 
+#if defined(VERSION_PAL)
+static u32 sPalUnusedData[] = { 0x9A3754FF, 0xC35484FF, 4, 0 };
+
+void Gallery_RentalViewerInit(s32 arg0) {
+    if (arg0) {
+    }
+}
+
+void Gallery_RentalViewerSetFadeCounter(s32 arg0) {
+    D_83805668 = arg0;
+}
+
+void Gallery_RentalViewerDrawIcon(s32 arg0, s32 arg1) {
+    if (arg0 || arg1) {
+    }
+}
+
+void Gallery_RentalViewerDrawTitleBar(void) {
+}
+
+void Gallery_RentalViewerDrawFrame(void) {
+}
+
+void Gallery_RentalViewerLoadPort(s32 arg0) {
+    if (arg0) {
+    }
+}
+
+void Gallery_RentalViewerUpdateLoadConfirm(void) {
+}
+
+s32 Gallery_RentalViewerHandleInput(void) {
+}
+
+void Gallery_RentalViewerPollInput(void) {
+}
+
+void Gallery_RentalViewerLoop(void) {
+}
+
+s32 Gallery_RentalViewerGetResult(void) {
+}
+
+s32 Gallery_RentalViewerMain(s32 arg0, s32 arg1) {
+    return 0;
+}
+#else
+
 void Gallery_RentalViewerInit(s32 arg0) {
     D_83805654 = 0;
     D_83805650 = arg0;
@@ -277,3 +325,5 @@ s32 Gallery_RentalViewerMain(s32 arg0, s32 arg1) {
 
     return Gallery_RentalViewerGetResult();
 }
+
+#endif

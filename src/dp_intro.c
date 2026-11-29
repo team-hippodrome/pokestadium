@@ -69,6 +69,8 @@ void DisplayTask_Submit(UnkStruct80001380* arg0, struct UnkArray4* arg1, s32 arg
 void Video_SetMode(s8 arg0, s8 arg1) {
 #if defined(VERSION_JP)
     osViSetMode(&osViModeTable[(s32)D_80068B74[(arg0 * 2) + arg1 + 4]]);
+#elif defined(VERSION_PAL)
+    osViSetMode(&osViModeTable[(s32)D_80068B74[(arg0 * 2) + arg1 + 12]]);
 #else
     s32 var_v0;
 
@@ -202,8 +204,12 @@ void DisplayWorker_ThreadMain(UNUSED void* arg) {
 
 void DisplayWorker_Initialize(void) {
     switch (osTvType) {
+#if defined(VERSION_PAL)
+        case 0:
+#elif defined(VERSION_JP)
         case 1:
-#if !defined(VERSION_JP)
+#else
+        case 1:
         case 2:
 #endif
             break;

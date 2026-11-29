@@ -1,4 +1,10 @@
 #include "gallery_snap.h"
+
+#if defined(VERSION_PAL)
+s32 Gallery_SnapMain(s32 arg0, s32 arg1) {
+    return 0;
+}
+#else
 #include "src/display_object_textures.h"
 #include "src/model_renderer.h"
 #include "src/graphics_textures.h"
@@ -1273,3 +1279,5 @@ s32 Gallery_SnapMain(s32 arg0, s32 arg1) {
 
     return Gallery_SnapGetResult();
 }
+
+#endif
