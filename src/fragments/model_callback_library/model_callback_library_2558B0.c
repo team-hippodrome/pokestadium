@@ -855,7 +855,7 @@ void Particle31_PackSlotData(u8* arg0) {
  * Restores side 0's particles from Particle31_PackSlotData's bytes, rebuilding each scale from the
  * age and the snapshot object's species. Called through a virtual pointer from gallery.c.
  */
-void Particle31_UnpackSlotData(ParticleSnapshotObject* arg0, u8* arg1) {
+void Particle31_UnpackSlotData(DisplayObject* arg0, u8* arg1) {
     SpeciesParticle* var_v1;
     f32 var_fv0;
     s16 var_a2;
