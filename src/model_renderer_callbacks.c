@@ -11,12 +11,6 @@ typedef struct StadiumModelSlot {
     /* 0x204 */ char pad204[0x5CC];
 } StadiumModelSlot; // size = 0x7D0
 
-typedef struct unk_func_80032F94_a0 {
-    /* 0x00 */ u8 pad00[0x18];
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ s32 unk_1C;
-} unk_func_80032F94_a0; // size = 0x20
-
 typedef struct unk_D_800B2EA8 {
     u8 unk_00[0xA8];
 } unk_D_800B2EA8; // size = 0xA8
