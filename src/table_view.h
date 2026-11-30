@@ -82,42 +82,17 @@ typedef struct unk_func_8830867C_02C_0CC_000_000 {
     /* 0x10 */ unk_func_8830867C_02C_0CC_000_000_010 unk_10;
 } unk_func_8830867C_02C_0CC_000_000; // size = 0x1C
 
+// FAKE: two lab_pc_list functions read BattleMon.moves[i] of the entry at entry + i + 0x11, through
+// a pointer offset by i bytes; this view keeps that access as written.
 typedef struct unk_func_8830867C_02C_0CC_000_008 {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ char unk01[0x1];
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ char unk04[0x5];
-    /* 0x09 */ u8 unk_09[4];
-    /* 0x0D */ char unk0D[0x3];
-    /* 0x10 */ u8 unk_10;
+    /* 0x00 */ u8 unk00[0x11];
     /* 0x11 */ u8 unk_11;
-    /* 0x12 */ char unk12[0x2];
-    /* 0x14 */ u16 unk_14;
-    /* 0x16 */ u16 unk_16;
-    /* 0x18 */ u16 unk_18;
-    /* 0x1A */ u16 unk_1A;
-    /* 0x1C */ u16 unk_1C;
-    /* 0x1E */ u16 unk_1E;
-    /* 0x20 */ u8 unk_20[4];
-    /* 0x24 */ u8 unk_24;
-    /* 0x26 */ u16 unk_26;
-    /* 0x28 */ u16 unk_28;
-    /* 0x2A */ u16 unk_2A;
-    /* 0x2C */ u16 unk_2C;
-    /* 0x2E */ u16 unk_2E;
-} unk_func_8830867C_02C_0CC_000_008; // size = 0x30
+} unk_func_8830867C_02C_0CC_000_008;
 
 typedef struct unk_func_8830867C_02C_0CC_000 {
     /* 0x00 */ unk_func_8830867C_02C_0CC_000_000* unk_00;
     /* 0x04 */ s32 unk_04;
-    /* 0x08 */ unk_func_8830867C_02C_0CC_000_008 unk_08;
-#if defined(VERSION_JP)
-    /* 0x38 */ char unk_38[0x10];    // Nickname
-    /* 0x48 */ char unk_48_jp[0x10]; // OT name
-#else
-    /* 0x38 */ char unk_38[4];
-    /* 0x3C */ char unk3C[0x20];
-#endif
+    /* 0x08 */ BattleMon unk_08;
 } unk_func_8830867C_02C_0CC_000; // size = 0x5C (JP 0x58)
 
 typedef struct unk_func_8830867C_02C_0CC {

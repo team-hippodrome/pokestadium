@@ -341,7 +341,7 @@ typedef struct unk_func_8830867C_04C {
     /* 0x7C */ unk_func_8830867C_030* unk_7C;
     /* 0x80 */ unk_func_8830867C_04C_080* unk_80;
     /* 0x84 */ s32 unk_84;
-    /* 0x88 */ BattleMon* unk_88; // maybe unk_func_8830867C_02C_0CC_000_008
+    /* 0x88 */ BattleMon* unk_88;
     /* 0x8C */ s32 unk_8C;
     /* 0x90 */ unk_func_88503298* unk_90;
 } unk_func_8830867C_04C; // size = 0x94, 0x70 on JP (offsets from unk_78 are 0x24 lower)
@@ -736,7 +736,7 @@ s32 LabPCList_FindEntryIndex(unk_func_8830867C_02C_0CC* arg0, unk_func_8830867C_
 void LabPCList_PerformMoveMon(unk_func_8830867C_02C* arg0, unk_func_8830867C_02C_0CC_000* arg1, Controller* arg2);
 void LabPCList_ReindexBoxSlots(unk_func_8830867C_02C_0CC_000_000* arg0);
 void LabPCList_MoveEntryToBox(unk_func_8830867C_02C* arg0, unk_func_8830867C_02C_0CC_000* arg1, s32 arg2, s32 arg3);
-void LabPCList_ClearMovesFrom(unk_func_8830867C_02C_0CC_000_008* arg0, s32 arg1);
+void LabPCList_ClearMovesFrom(BattleMon* arg0, s32 arg1);
 void LabPCList_TeachTmMove(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_04C_030_02C_000* arg1, s32 arg2);
 void LabPCList_SetRowMenuState(unk_func_8830867C_02C* arg0, s32 arg1);
 s32 LabPCList_RowMenuHandleInput(unk_func_8830867C_02C* arg0, Controller* arg1);
@@ -855,9 +855,9 @@ s32 BattleInfoWidget_DrawGamePakSlotLabel(unk_func_88310B70* arg0);
 void BattleInfoWidget_BuildItemMenu(unk_func_8830867C_04C* arg0, s32 arg1, s32 arg2, WidgetNode* arg3,
                                     MemoryPool* arg4);
 s32 LabPCList_CanLearnMoveByLevelUp(s32 arg0, s32 arg1);
-s32 LabPCList_CheckTmHmIneligibility(s32 arg0, unk_func_8830867C_02C_0CC_000_008* arg1);
-s32 LabPCList_CheckPpUpIneligibility(unk_func_8830867C_02C_0CC_000_008* arg0);
-s32 LabPCList_CheckVitaminIneligibility(s32 arg0, unk_func_8830867C_02C_0CC_000_008* arg1);
+s32 LabPCList_CheckTmHmIneligibility(s32 arg0, BattleMon* arg1);
+s32 LabPCList_CheckPpUpIneligibility(BattleMon* arg0);
+s32 LabPCList_CheckVitaminIneligibility(s32 arg0, BattleMon* arg1);
 void BattleInfoWidget_RebindItemGrid(unk_func_8830867C_04C* arg0, unk_func_88200FA0_030_038* arg1);
 void BattleInfoWidget_SetItemMenuMon(unk_func_8830867C_04C* arg0, BattleMon* arg1);
 void BattleInfoWidget_MarkIneligibleItems(unk_func_8830867C_04C* arg0);

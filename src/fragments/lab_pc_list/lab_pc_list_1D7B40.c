@@ -4067,7 +4067,7 @@ s32 LabPCList_CanLearnMoveByLevelUp(s32 arg0, s32 arg1) {
     return ((var_v1->tmHmLearnset[arg1 / 8] >> (arg1 % 8)) & 1) != 0;
 }
 
-s32 LabPCList_CheckTmHmIneligibility(s32 arg0, unk_func_8830867C_02C_0CC_000_008* arg1) {
+s32 LabPCList_CheckTmHmIneligibility(s32 arg0, BattleMon* arg1) {
     s32 i;
     s32 temp_v0;
     s32 var_s3;
@@ -4082,7 +4082,7 @@ s32 LabPCList_CheckTmHmIneligibility(s32 arg0, unk_func_8830867C_02C_0CC_000_008
     temp_v0 = BattleMon_CountMoves(arg1);
     var_s4 = 0;
     for (i = 0; i < temp_v0; i++) {
-        if (Move_GetIdFromTableIndex(var_s3) == arg1->unk_09[i]) {
+        if (Move_GetIdFromTableIndex(var_s3) == arg1->moves[i]) {
             break;
         }
     }
@@ -4091,19 +4091,19 @@ s32 LabPCList_CheckTmHmIneligibility(s32 arg0, unk_func_8830867C_02C_0CC_000_008
         var_s4 = 8;
     }
 
-    if (LabPCList_CanLearnMoveByLevelUp(arg1->unk_00, var_s3) == 0) {
+    if (LabPCList_CanLearnMoveByLevelUp(arg1->species.id, var_s3) == 0) {
         var_s4 |= 0x10;
     }
     return var_s4;
 }
 
-s32 LabPCList_CheckPpUpIneligibility(unk_func_8830867C_02C_0CC_000_008* arg0) {
+s32 LabPCList_CheckPpUpIneligibility(BattleMon* arg0) {
     s32 sp2C = 0;
     s32 temp_v0 = BattleMon_CountMoves(arg0);
     s32 i;
 
     for (i = 0; i < temp_v0; i++) {
-        if ((Move_GetDisplayInfo(arg0->unk_09[i]) != NULL) && (arg0->unk_20[i] < 0xC0)) {
+        if ((Move_GetDisplayInfo(arg0->moves[i]) != NULL) && (arg0->pp[i] < 0xC0)) {
             break;
         }
     }
@@ -4115,7 +4115,7 @@ s32 LabPCList_CheckPpUpIneligibility(unk_func_8830867C_02C_0CC_000_008* arg0) {
     return sp2C;
 }
 
-s32 LabPCList_CheckVitaminIneligibility(s32 arg0, unk_func_8830867C_02C_0CC_000_008* arg1) {
+s32 LabPCList_CheckVitaminIneligibility(s32 arg0, BattleMon* arg1) {
     s32 var_v1 = 0;
 
     switch (arg0) {
@@ -4150,7 +4150,7 @@ s32 LabPCList_CheckVitaminIneligibility(s32 arg0, unk_func_8830867C_02C_0CC_000_
             break;
 
         case 40:
-            if (arg1->unk_24 >= 0x64) {
+            if (arg1->level >= 0x64) {
                 var_v1 = 2;
             }
             break;
