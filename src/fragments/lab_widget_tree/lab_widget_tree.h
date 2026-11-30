@@ -208,9 +208,18 @@ typedef struct unk_func_88503298 {
 
 typedef void (*unk_func_88200FA0_030_030_040)(s32, s32, char*, s32, s32, struct unk_func_88200FA0_030_030*);
 
+// Paged grid widget (WidgetTree_InitPagedGrid). WidgetTree_DrawPagedGrid shows unk_2C's entries:
+// when unk_30 is set they are rows unk_0C bytes apart (ByteMatrix or TableView records), otherwise
+// unk_00 is an array of entry pointers (a PC box list or another pointer list).
+// The widget's own code (draw, input, selection) reads unk_2C through byteMatrix.
 typedef struct unk_func_88200FA0_030_030 {
     /* 0x00 */ WidgetNode unk_00;
-    /* 0x2C */ unk_func_8820BE14_06C* unk_2C;
+    /* 0x2C */ union {
+        unk_func_8820BE14_06C* byteMatrix;  // ByteMatrix_Allocate / WidgetTree_BindPagedGridStridedPage
+        unk_func_88201DA0_038* table;       // TableView_Initialize / WidgetTree_BindPagedGridStridedData
+        unk_func_88200FA0_030_038* boxes;   // PC box pointers / WidgetTree_BindPagedGridPage
+        unk_func_8830867C_02C_0CC* list;    // WidgetTree_BindPagedGridData
+    } unk_2C;
     /* 0x30 */ s32 unk_30;
     /* 0x34 */ u16* unk_34;
     /* 0x38 */ s32 unk_38;
@@ -225,44 +234,6 @@ typedef struct unk_func_88200FA0_030_030 {
     /* 0x50 */ s16 unk_50;
     /* 0x52 */ s16 unk_52;
 } unk_func_88200FA0_030_030; // size = 0x54
-
-// Copy of above with unk_2C changed just for fragment23_1AE680
-typedef struct unk_func_88200FA0_030_030_1AE680 {
-    /* 0x00 */ WidgetNode unk_00;
-    /* 0x2C */ unk_func_88200FA0_030_038* unk_2C;
-    /* 0x30 */ s32 unk_30;
-    /* 0x34 */ u16* unk_34;
-    /* 0x38 */ s32 unk_38;
-    /* 0x3C */ s16 unk_3C;
-    /* 0x3E */ s16 unk_3E;
-    /* 0x40 */ unk_func_88200FA0_030_030_040 unk_40;
-    /* 0x44 */ WidgetAnimatedFrame* unk_44;
-    /* 0x48 */ s16 unk_48;
-    /* 0x4A */ s16 unk_4A;
-    /* 0x4C */ s16 unk_4C;
-    /* 0x4E */ s16 unk_4E;
-    /* 0x50 */ s16 unk_50;
-    /* 0x52 */ s16 unk_52;
-} unk_func_88200FA0_030_030_1AE680; // size = 0x54
-
-// Copy of above with unk_2C changed just for fragment24_1CEA00
-typedef struct unk_func_88200FA0_030_030_1CEA00 {
-    /* 0x00 */ WidgetNode unk_00;
-    /* 0x2C */ unk_func_8830867C_02C_0CC* unk_2C;
-    /* 0x30 */ s32 unk_30;
-    /* 0x34 */ u16* unk_34;
-    /* 0x38 */ s32 unk_38;
-    /* 0x3C */ s16 unk_3C;
-    /* 0x3E */ s16 unk_3E;
-    /* 0x40 */ unk_func_88200FA0_030_030_040 unk_40;
-    /* 0x44 */ WidgetAnimatedFrame* unk_44;
-    /* 0x48 */ s16 unk_48;
-    /* 0x4A */ s16 unk_4A;
-    /* 0x4C */ s16 unk_4C;
-    /* 0x4E */ s16 unk_4E;
-    /* 0x50 */ s16 unk_50;
-    /* 0x52 */ s16 unk_52;
-} unk_func_88200FA0_030_030_1CEA00; // size = 0x54
 
 typedef struct unk_func_8850182C {
     /* 0x00 */ WidgetNode unk_00;
@@ -394,7 +365,7 @@ typedef struct unk_func_882025E0 {
 
 typedef struct unk_func_882025E0_1A9780 {
     /* 0x00 */ unk_func_882025E0_000 unk_00;
-    /* 0x24 */ unk_func_88200FA0_030_030_1AE680* unk_24[2];
+    /* 0x24 */ unk_func_88200FA0_030_030* unk_24[2];
     /* 0x2C */ s32 unk_2C;
     /* 0x30 */ s32 unk_30;
     /* 0x34 */ s32 unk_34;
@@ -667,7 +638,7 @@ typedef struct unk_func_8820E99C_030_044 {
 struct unk_func_8830867C_02C;
 
 typedef struct unk_func_8830867C_02C_034 {
-    /* 0x00 */ unk_func_88200FA0_030_030_1CEA00 unk_00;
+    /* 0x00 */ unk_func_88200FA0_030_030 unk_00;
     /* 0x54 */ s16 unk_54;
     /* 0x58 */ s32 unk_58;
     /* 0x5C */ s32 unk_5C;
@@ -755,7 +726,7 @@ typedef void (*func885060BC)(unk_func_88200FA0_030_030*, s32, s32, unk_func_8820
                              MemoryPool*);
 typedef void (*func88506238)(unk_func_88200FA0_030_030*, s32, MemoryPool*);
 typedef void (*func8850628C)(unk_func_88200FA0_030_030*);
-typedef void (*func8850633C)(unk_func_88200FA0_030_030_1CEA00*, unk_func_8830867C_02C_0CC*);
+typedef void (*func8850633C)(unk_func_88200FA0_030_030*, unk_func_8830867C_02C_0CC*);
 typedef void (*func88506384)(unk_func_88200FA0_030_030*, unk_func_88200FA0_030_038*, MemoryPool*);
 typedef void (*func885063B8)(unk_func_88200FA0_030_030*, unk_func_88201DA0_038*);
 typedef void (*func88506404)(unk_func_88200FA0_030_030*, u8*, MemoryPool*);
@@ -874,7 +845,7 @@ void WidgetTree_InitPagedGrid(unk_func_88200FA0_030_030*, s32, s32, unk_func_882
 void WidgetTree_AllocateEntryFlags(unk_func_88200FA0_030_030*, s32, MemoryPool*);
 void WidgetTree_ClearEntryFlags(unk_func_88200FA0_030_030*);
 void WidgetTree_SetPagedGridState(unk_func_88200FA0_030_030*, s32);
-void WidgetTree_BindPagedGridData(unk_func_88200FA0_030_030_1CEA00*, unk_func_8830867C_02C_0CC*);
+void WidgetTree_BindPagedGridData(unk_func_88200FA0_030_030*, unk_func_8830867C_02C_0CC*);
 void WidgetTree_BindPagedGridPage(unk_func_88200FA0_030_030*, unk_func_88200FA0_030_038*, MemoryPool*);
 void WidgetTree_BindPagedGridStridedData(unk_func_88200FA0_030_030*, unk_func_88201DA0_038*);
 void WidgetTree_BindPagedGridStridedPage(unk_func_88200FA0_030_030*, unk_func_8820BE14_06C*, MemoryPool*);

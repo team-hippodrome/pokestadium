@@ -218,7 +218,7 @@ s32 LabPC_ScrollableGrid_UpdateScroll(unk_func_8820BE14_02C_038* arg0) {
             }
         }
     } else if ((arg0->unk_56 & 0x100) && !(arg0->unk_54 & 0x100)) {
-        s32 tmp1 = arg0->unk_00.unk_3E * (arg0->unk_00.unk_2C->unk_08 + 1);
+        s32 tmp1 = arg0->unk_00.unk_3E * (arg0->unk_00.unk_2C.byteMatrix->unk_08 + 1);
         s32 tmp2 = arg0->unk_00.unk_3E * arg0->unk_00.unk_4A;
 
         if ((arg0->unk_60 - arg0->unk_5C) < arg0->unk_68) {
@@ -277,12 +277,12 @@ s32 LabPC_ScrollableGrid_DrawCells(unk_func_8820BE14_02C_038* arg0, s32 arg1, s3
     var_s6 = 0;
     var_s4 = 0;
 
-    if (arg0->unk_00.unk_2C != NULL) {
-        var_s3 = arg0->unk_00.unk_2C->unk_00;
+    if (arg0->unk_00.unk_2C.byteMatrix != NULL) {
+        var_s3 = arg0->unk_00.unk_2C.byteMatrix->unk_00;
         if (arg0->unk_00.unk_30 != 0) {
-            var_s6 = arg0->unk_00.unk_2C->unk_0C;
+            var_s6 = arg0->unk_00.unk_2C.byteMatrix->unk_0C;
         }
-        var_s4 = arg0->unk_00.unk_2C->unk_08 + 1;
+        var_s4 = arg0->unk_00.unk_2C.byteMatrix->unk_08 + 1;
     }
 
     gDPPipeSync(gDisplayListHead++);
@@ -334,8 +334,8 @@ s32 func_88216000(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2) {
     s32 width = 8;
     s32 temp_s0;
 
-    sp12C = ((unk_func_8820BE14_02C_038_02C*)arg0->unk_00.unk_2C)->unk_3E *
-            ((unk_func_8820BE14_02C_038_02C*)arg0->unk_00.unk_2C)->unk_4A;
+    sp12C = ((unk_func_8820BE14_02C_038_02C*)arg0->unk_00.unk_2C.byteMatrix)->unk_3E *
+            ((unk_func_8820BE14_02C_038_02C*)arg0->unk_00.unk_2C.byteMatrix)->unk_4A;
 
     temp_s0 = ((arg0->unk_00.unk_00.unk_14.unk_00 / 2) + arg1) - 9;
 
@@ -364,7 +364,7 @@ s32 func_88216000(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2) {
 
     if (arg0->unk_00.unk_30 == 0) {
         gDPLoadTextureBlock(gDisplayListHead++,
-                            (((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C))->unk_58 > 0) ? D_4002368
+                            (((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C.byteMatrix))->unk_58 > 0) ? D_4002368
                                                                                                   : D_4002D88,
                             G_IM_FMT_RGBA, G_IM_SIZ_16b, 20, 16, 0, G_TX_NOMIRROR | G_TX_WRAP,
                             G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
@@ -372,7 +372,7 @@ s32 func_88216000(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2) {
                             (arg2 + 0xF) << 2, G_TX_RENDERTILE, 0, 0, 0x1000, 0x0400);
 
         gDPLoadTextureBlock(gDisplayListHead++,
-                            (((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C))->unk_58 > 0) ? D_4002878
+                            (((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C.byteMatrix))->unk_58 > 0) ? D_4002878
                                                                                                   : D_4003298,
                             G_IM_FMT_RGBA, G_IM_SIZ_16b, 20, 16, 0, G_TX_NOMIRROR | G_TX_WRAP,
                             G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
@@ -380,10 +380,10 @@ s32 func_88216000(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2) {
                             (arg2 + 0xF) << 2, G_TX_RENDERTILE, 0, 0, 0x1000, 0x0400);
     } else {
         s32 var_t5 = 0;
-        if ((((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C))->unk_2C != NULL) &&
-            ((((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C))->unk_58 + sp12C) <
-             (((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C))->unk_3E *
-              (((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C))->unk_2C->unk_08 + 1)))) {
+        if ((((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C.byteMatrix))->unk_2C != NULL) &&
+            ((((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C.byteMatrix))->unk_58 + sp12C) <
+             (((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C.byteMatrix))->unk_3E *
+              (((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C.byteMatrix))->unk_2C->unk_08 + 1)))) {
             var_t5 = 1;
         }
 
@@ -413,7 +413,7 @@ s32 func_882169D4(unk_func_8820BE14_02C_038* arg0, Controller* arg1) {
     s32 sp18 = 0;
     s32 var_a1;
 
-    if ((arg0->unk_00.unk_2C == NULL) || (arg0->unk_00.unk_2C->unk_08 == 0)) {
+    if ((arg0->unk_00.unk_2C.byteMatrix == NULL) || (arg0->unk_00.unk_2C.byteMatrix->unk_08 == 0)) {
         return 0;
     }
 
@@ -454,7 +454,7 @@ s32 func_882169D4(unk_func_8820BE14_02C_038* arg0, Controller* arg1) {
             var_t2 = 0x80000000;
         }
     } else if ((arg0->unk_54 & 0x400) && ((arg0->unk_56 & ~0x400) == 0)) {
-        s32 temp_lo_2 = arg0->unk_00.unk_3E * (arg0->unk_00.unk_2C->unk_08 + 1);
+        s32 temp_lo_2 = arg0->unk_00.unk_3E * (arg0->unk_00.unk_2C.byteMatrix->unk_08 + 1);
         s32 temp_lo_6;
 
         if (arg0->unk_56 == 0) {
@@ -525,7 +525,7 @@ s32 func_882169D4(unk_func_8820BE14_02C_038* arg0, Controller* arg1) {
         }
     } else if (arg0->unk_54 & 0x100) {
         if (!(arg0->unk_56 & ~0x100)) {
-            s32 temp_lo_2 = arg0->unk_00.unk_3E * (arg0->unk_00.unk_2C->unk_08 + 1);
+            s32 temp_lo_2 = arg0->unk_00.unk_3E * (arg0->unk_00.unk_2C.byteMatrix->unk_08 + 1);
             s32 temp_lo_6 = arg0->unk_00.unk_3E * arg0->unk_00.unk_4A;
             s32 temp_a3 = (temp_lo_2 - arg0->unk_5C) - arg0->unk_00.unk_3E;
 
@@ -595,7 +595,7 @@ void LabPC_ScrollableGrid_SetSwapMode(unk_func_8820BE14_02C_038* arg0, s32 arg1)
         arg0->unk_00.unk_00.unk_18 = LabPC_ScrollableGrid_DrawCells;
         arg0->unk_00.unk_00.unk_20 = func_882169D4;
         arg0->unk_84->unk_00.unk_18 = func_88216000;
-        if (arg0->unk_00.unk_2C->unk_08 > 0) {
+        if (arg0->unk_00.unk_2C.byteMatrix->unk_08 > 0) {
             ((func88507AE4)Memmap_GetFragmentVaddr(WidgetTree_SetScrollableGridIndex))(arg0, arg0->unk_00.unk_38 + 1);
         }
     } else {
@@ -604,7 +604,7 @@ void LabPC_ScrollableGrid_SetSwapMode(unk_func_8820BE14_02C_038* arg0, s32 arg1)
         arg0->unk_00.unk_00.unk_18 = arg0->unk_78;
         arg0->unk_00.unk_00.unk_20 = arg0->unk_7C;
         arg0->unk_84->unk_00.unk_18 = arg0->unk_80;
-        if ((arg1 == 1) && (arg0->unk_00.unk_38 > 0) && (arg0->unk_00.unk_2C->unk_08 > 0)) {
+        if ((arg1 == 1) && (arg0->unk_00.unk_38 > 0) && (arg0->unk_00.unk_2C.byteMatrix->unk_08 > 0)) {
             ((func88507B80)Memmap_GetFragmentVaddr(WidgetTree_SetScrollableGridIndexPreserveScroll))(
                 arg0, arg0->unk_00.unk_38 - 1);
         }
@@ -653,7 +653,7 @@ void LabPC_DrawPageCounterDigits(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
 }
 
 s32 LabPC_PageCounterWidget_Draw(unk_func_882170A8* arg0, s32 arg1, s32 arg2) {
-    unk_func_8820BE14_06C* temp_v0 = arg0->unk_2C->unk_00.unk_2C;
+    unk_func_8820BE14_06C* temp_v0 = arg0->unk_2C->unk_00.unk_2C.byteMatrix;
 
     if (temp_v0 == NULL) {
         return 0;

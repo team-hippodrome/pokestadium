@@ -909,18 +909,18 @@ void LabPC_SwapMenu_GetSelectedMons(unk_func_8820B12C_02C* arg0, unk_func_882058
     switch (arg0->unk_28) {
         case 0:
         case 3:
-            *arg1 = arg0->unk_20[0]->unk_00.unk_2C->unk_00[arg0->unk_20[0]->unk_00.unk_38];
+            *arg1 = arg0->unk_20[0]->unk_00.unk_2C.boxes->unk_00[arg0->unk_20[0]->unk_00.unk_38];
             *arg2 = NULL;
             break;
 
         case 1:
-            *arg1 = arg0->unk_20[0]->unk_00.unk_2C->unk_00[arg0->unk_30];
-            *arg2 = arg0->unk_20[0]->unk_00.unk_2C->unk_00[arg0->unk_20[0]->unk_00.unk_38];
+            *arg1 = arg0->unk_20[0]->unk_00.unk_2C.boxes->unk_00[arg0->unk_30];
+            *arg2 = arg0->unk_20[0]->unk_00.unk_2C.boxes->unk_00[arg0->unk_20[0]->unk_00.unk_38];
             break;
 
         case 2:
-            *arg1 = arg0->unk_20[0]->unk_00.unk_2C->unk_00[arg0->unk_20[0]->unk_00.unk_38];
-            *arg2 = arg0->unk_20[1]->unk_00.unk_2C->unk_00[arg0->unk_20[1]->unk_00.unk_38];
+            *arg1 = arg0->unk_20[0]->unk_00.unk_2C.boxes->unk_00[arg0->unk_20[0]->unk_00.unk_38];
+            *arg2 = arg0->unk_20[1]->unk_00.unk_2C.boxes->unk_00[arg0->unk_20[1]->unk_00.unk_38];
             break;
     }
 }
@@ -1018,7 +1018,7 @@ s32 LabPC_SwapMenu_IsIdle(unk_func_8820B12C_02C* arg0) {
 }
 
 void LabPC_MoveMonToSlot(unk_func_8820B12C_02C_020* arg0, unk_func_8820B12C_02C_020* arg1) {
-    unk_func_88205880_00D0* ptr2 = arg0->unk_00.unk_2C->unk_00[arg0->unk_00.unk_38];
+    unk_func_88205880_00D0* ptr2 = arg0->unk_00.unk_2C.boxes->unk_00[arg0->unk_00.unk_38];
 
     ((func88507CC4)Memmap_GetFragmentVaddr(WidgetTree_SetScrollableGridEntryText))(arg1, ptr2);
     ((func88507CEC)Memmap_GetFragmentVaddr(WidgetTree_RemoveScrollableGridEntry))(arg0);
@@ -1028,20 +1028,20 @@ void LabPC_MoveMonToSlot(unk_func_8820B12C_02C_020* arg0, unk_func_8820B12C_02C_
 }
 
 void LabPC_SwapMonsInBox(unk_func_8820B12C_02C_020* arg0, s32 arg1, s32 arg2) {
-    unk_func_88205880_00D0* temp_v0 = arg0->unk_00.unk_2C->unk_00[arg1];
+    unk_func_88205880_00D0* temp_v0 = arg0->unk_00.unk_2C.boxes->unk_00[arg1];
 
-    arg0->unk_00.unk_2C->unk_00[arg1] = arg0->unk_00.unk_2C->unk_00[arg2];
-    arg0->unk_00.unk_2C->unk_00[arg2] = temp_v0;
+    arg0->unk_00.unk_2C.boxes->unk_00[arg1] = arg0->unk_00.unk_2C.boxes->unk_00[arg2];
+    arg0->unk_00.unk_2C.boxes->unk_00[arg2] = temp_v0;
 
     *arg0->unk_88 = 1;
 }
 
 void LabPC_ExchangeMonsBetweenBoxes(unk_func_8820B12C_02C_020* arg0, unk_func_8820B12C_02C_020* arg1) {
-    unk_func_88205880_00D0* temp_v0 = arg1->unk_00.unk_2C->unk_00[arg1->unk_00.unk_38];
+    unk_func_88205880_00D0* temp_v0 = arg1->unk_00.unk_2C.boxes->unk_00[arg1->unk_00.unk_38];
     unk_func_88205880_00D0** temp_v1;
 
-    arg1->unk_00.unk_2C->unk_00[arg1->unk_00.unk_38] = arg0->unk_00.unk_2C->unk_00[arg0->unk_00.unk_38];
-    arg0->unk_00.unk_2C->unk_00[arg0->unk_00.unk_38] = temp_v0;
+    arg1->unk_00.unk_2C.boxes->unk_00[arg1->unk_00.unk_38] = arg0->unk_00.unk_2C.boxes->unk_00[arg0->unk_00.unk_38];
+    arg0->unk_00.unk_2C.boxes->unk_00[arg0->unk_00.unk_38] = temp_v0;
 
     *arg1->unk_88 = 1;
     *arg0->unk_88 = *arg1->unk_88;
@@ -1156,14 +1156,14 @@ s32 LabPC_SwapMenuInput(unk_func_8820B12C_02C* arg0, Controller* arg1) {
             switch (arg0->unk_28) {
                 case 0:
                     if (!(var_v1 & 2) && (var_v1 & 4)) {
-                        if (arg0->unk_20[0]->unk_00.unk_2C->unk_08 == 0) {
+                        if (arg0->unk_20[0]->unk_00.unk_2C.boxes->unk_08 == 0) {
                             Audio_PlaySoundEffectById(SFX_MENU_ERROR);
                             ((func8850A10C)Memmap_GetFragmentVaddr(WidgetTree_SetMessagePanelText))(
                                 arg0->unk_3C, arg0->unk_5C[0], 0, 0);
                             ((func8850A3CC)Memmap_GetFragmentVaddr(WidgetTree_RunMessagePanelWithSound))(arg0->unk_3C,
                                                                                                          arg1);
                             var_v1 = 1;
-                        } else if (arg0->unk_20[1]->unk_00.unk_2C->unk_08 >= arg0->unk_20[1]->unk_00.unk_2C->unk_04) {
+                        } else if (arg0->unk_20[1]->unk_00.unk_2C.boxes->unk_08 >= arg0->unk_20[1]->unk_00.unk_2C.boxes->unk_04) {
                             Audio_PlaySoundEffectById(SFX_MENU_ERROR);
                             ((func8850A10C)Memmap_GetFragmentVaddr(WidgetTree_SetMessagePanelText))(
                                 arg0->unk_3C, arg0->unk_5C[5], 0, 0);
@@ -1179,7 +1179,7 @@ s32 LabPC_SwapMenuInput(unk_func_8820B12C_02C* arg0, Controller* arg1) {
 
                 case 1:
                     if (!(var_v1 & 2) && (var_v1 & 4)) {
-                        if (arg0->unk_20[0]->unk_00.unk_2C->unk_08 == 0) {
+                        if (arg0->unk_20[0]->unk_00.unk_2C.boxes->unk_08 == 0) {
                             Audio_PlaySoundEffectById(SFX_MENU_ERROR);
                             ((func8850A10C)Memmap_GetFragmentVaddr(WidgetTree_SetMessagePanelText))(
                                 arg0->unk_3C, arg0->unk_5C[1], 0, 0);
@@ -1195,8 +1195,8 @@ s32 LabPC_SwapMenuInput(unk_func_8820B12C_02C* arg0, Controller* arg1) {
 
                 case 2:
                     if (!(var_v1 & 2) && (var_v1 & 4)) {
-                        if ((arg0->unk_20[0]->unk_00.unk_2C->unk_08 == 0) ||
-                            (arg0->unk_20[1]->unk_00.unk_2C->unk_08 == 0)) {
+                        if ((arg0->unk_20[0]->unk_00.unk_2C.boxes->unk_08 == 0) ||
+                            (arg0->unk_20[1]->unk_00.unk_2C.boxes->unk_08 == 0)) {
                             Audio_PlaySoundEffectById(SFX_MENU_ERROR);
                             ((func8850A10C)Memmap_GetFragmentVaddr(WidgetTree_SetMessagePanelText))(
                                 arg0->unk_3C, arg0->unk_5C[2], 0, 0);
@@ -1212,7 +1212,7 @@ s32 LabPC_SwapMenuInput(unk_func_8820B12C_02C* arg0, Controller* arg1) {
 
                 case 3:
                     if (!(var_v1 & 2) && (var_v1 & 4)) {
-                        if (arg0->unk_20[0]->unk_00.unk_2C->unk_08 == 0) {
+                        if (arg0->unk_20[0]->unk_00.unk_2C.boxes->unk_08 == 0) {
                             Audio_PlaySoundEffectById(SFX_MENU_ERROR);
                             temp_v1 = ((func8850A10C)Memmap_GetFragmentVaddr(WidgetTree_SetMessagePanelText));
                             if (arg0->unk_48->unk_18 != 0) {
@@ -1296,7 +1296,7 @@ unk_func_88205880_00D0* LabPC_GetHighlightedMon(unk_func_8820B12C_02C* arg0) {
     }
 
     temp_v1 = arg0->unk_20[arg0->unk_1C]->unk_00.unk_38;
-    temp_a1 = arg0->unk_20[arg0->unk_1C]->unk_00.unk_2C;
+    temp_a1 = arg0->unk_20[arg0->unk_1C]->unk_00.unk_2C.boxes;
 
     if (temp_v1 >= temp_a1->unk_08) {
         return NULL;

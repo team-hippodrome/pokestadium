@@ -139,7 +139,7 @@ typedef struct unk_func_8830867C_030 {
     /* 0x30 */ WidgetPoint unk_30;
     /* 0x34 */ WidgetPoint unk_34;
     /* 0x38 */ unk_func_885012A4* unk_38;
-    /* 0x3C */ unk_func_88200FA0_030_030_1CEA00* unk_3C;
+    /* 0x3C */ unk_func_88200FA0_030_030* unk_3C;
     /* 0x40 */ unk_func_8830867C_02C_0CC unk_40;
     /* 0x4C */ s32 unk_4C;
     /* 0x50 */ s32 unk_50;
@@ -174,7 +174,7 @@ typedef struct unk_func_8830867C_034_03C {
 typedef struct unk_func_8830867C_034 {
     /* 0x00 */ WidgetNode unk_00;
     /* 0x2C */ WidgetAnimatedPanel* unk_2C;
-    /* 0x30 */ unk_func_88200FA0_030_030_1CEA00* unk_30;
+    /* 0x30 */ unk_func_88200FA0_030_030* unk_30;
     /* 0x34 */ unk_func_8830867C_034_034* unk_34;
     /* 0x38 */ unk_func_8830867C_034_038* unk_38;
     /* 0x3C */ unk_func_8830867C_034_03C* unk_3C;
@@ -190,7 +190,7 @@ typedef struct unk_func_8830867C_038_034 {
 typedef struct unk_func_8830867C_038 {
     /* 0x00 */ WidgetNode unk_00;
     /* 0x2C */ WidgetAnimatedPanel* unk_2C;
-    /* 0x30 */ unk_func_88200FA0_030_030_1CEA00* unk_30;
+    /* 0x30 */ unk_func_88200FA0_030_030* unk_30;
     /* 0x34 */ unk_func_8830867C_038_034 unk_34;
     /* 0x40 */ WidgetAnimatedPanel* unk_40;
 } unk_func_8830867C_038; // size = 0x44
@@ -268,8 +268,8 @@ typedef struct unk_func_8830867C_048 {
     /* 0x00 */ WidgetNode unk_00;
     /* 0x2C */ WidgetAnimatedPanel* unk_2C;
     /* 0x30 */ WidgetAnimatedPanel* unk_30;
-    /* 0x34 */ unk_func_88200FA0_030_030_1CEA00* unk_34;
-    /* 0x38 */ unk_func_88200FA0_030_030_1CEA00* unk_38[2];
+    /* 0x34 */ unk_func_88200FA0_030_030* unk_34;
+    /* 0x38 */ unk_func_88200FA0_030_030* unk_38[2];
     /* 0x40 */ unk_func_88500994* unk_40;
     /* 0x44 */ unk_func_88500994* unk_44;
     /* 0x48 */ unk_func_8830867C_048_048* unk_48;
@@ -320,7 +320,7 @@ typedef struct unk_func_8830867C_04C_078_044 {
 typedef struct unk_func_8830867C_04C_078 {
     /* 0x00 */ WidgetNode unk_00;
     /* 0x2C */ WidgetAnimatedPanel* unk_2C;
-    /* 0x30 */ unk_func_88200FA0_030_030_1CEA00* unk_30;
+    /* 0x30 */ unk_func_88200FA0_030_030* unk_30;
     /* 0x34 */ unk_func_88201DA0_038 unk_34;
     /* 0x44 */ unk_func_8830867C_04C_078_044 unk_44[1];
     /* 0x4C */ char unk4C[0x18];
@@ -875,13 +875,13 @@ void BattleInfoWidget_OpenItemMenu(unk_func_8830867C_04C* arg0);
 void BattleInfoWidget_CloseItemMenu(unk_func_8830867C_04C* arg0);
 s32 BattleInfoWidget_RunItemMenuModal(unk_func_8830867C_04C* arg0, Controller* arg1);
 void BattleInfoWidget_DrawSlotEntry(s32 arg0, s32 arg1, unk_func_88309160_arg2* arg2, s32 arg3, s32 arg4,
-                                    unk_func_88200FA0_030_030_1CEA00* arg5);
+                                    unk_func_88200FA0_030_030* arg5);
 void BattleInfoWidget_DrawLocationEntry(s32 arg0, s32 arg1, unk_func_88309160_arg2* arg2, s32 arg3, s32 arg4,
-                                        unk_func_88200FA0_030_030_1CEA00* arg5);
+                                        unk_func_88200FA0_030_030* arg5);
 void BattleInfoWidget_BuildMoveDestinationMenu(unk_func_8830867C_048* arg0, s32 arg1, s32 arg2, WidgetNode* arg3,
                                                MemoryPool* arg4);
 void BattleInfoWidget_BindMoveDestinationData(unk_func_8830867C_048* arg0, unk_func_8830867C_02C_144* arg1);
-void BattleInfoWidget_MarkFullBoxSlots(unk_func_88200FA0_030_030_1CEA00* arg0, unk_func_8830867C_02C_0CC_000* arg1,
+void BattleInfoWidget_MarkFullBoxSlots(unk_func_88200FA0_030_030* arg0, unk_func_8830867C_02C_0CC_000* arg1,
                                        unk_func_88313894_020* arg2);
 void BattleInfoWidget_MarkIneligibleDestinations(unk_func_8830867C_048* arg0, unk_func_8830867C_02C_0CC_000* arg1);
 void BattleInfoWidget_FormatLocationName(char* arg0, s32 arg1, s32 arg2);

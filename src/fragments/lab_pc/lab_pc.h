@@ -120,7 +120,7 @@ typedef struct unk_func_8820BE14_030 {
 } unk_func_8820BE14_030; // size >= 0x1C
 
 typedef struct unk_func_8820B12C_02C_020 {
-    /* 0x00 */ unk_func_88200FA0_030_030_1AE680 unk_00; // unk_func_882025E0_024
+    /* 0x00 */ unk_func_88200FA0_030_030 unk_00; // unk_func_882025E0_024
     /* 0x54 */ u16 unk_54;
     /* 0x56 */ u16 unk_56;
     /* 0x58 */ s32 unk_58;

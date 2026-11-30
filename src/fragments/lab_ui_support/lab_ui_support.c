@@ -333,7 +333,7 @@ s32 LabUI_RunConfirmDialog(unk_func_889000C4* arg0, Controller* arg1, s32 arg2) 
         temp_v0 = arg0->unk_00.unk_20(&arg0->unk_00, arg1);
         if (!(temp_v0 & 1)) {
             if (arg1->buttonPressed & 0x4000) {
-                if (arg0->unk_30->unk_2C->unk_08 == 3) {
+                if (arg0->unk_30->unk_2C.boxes->unk_08 == 3) {
                     var_s0 = SFX_MENU_BACK;
                     Audio_PlaySoundEffectById(var_s0);
                 }
