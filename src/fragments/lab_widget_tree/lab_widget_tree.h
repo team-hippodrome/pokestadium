@@ -269,12 +269,6 @@ typedef struct unk_func_8850182C {
     /* 0x2C */ Color_RGBA8 unk_2C;
 } unk_func_8850182C; // size = 0x30
 
-typedef struct unk_func_889000C4_02C {
-    /* 0x00 */ WidgetNode unk_00;
-    /* 0x2C */ s32 unk_2C;
-    /* 0x30 */ s32 unk_30;
-} unk_func_889000C4_02C; // size = 0x34
-
 typedef struct unk_func_889000C4_044_02C {
     /* 0x00 */ WidgetNode unk_00;
     /* 0x2C */ s32 unk_2C;
@@ -297,7 +291,7 @@ typedef struct unk_func_889000C4_044 {
 
 typedef struct unk_func_889000C4 {
     /* 0x00 */ WidgetNode unk_00;
-    /* 0x2C */ unk_func_889000C4_02C* unk_2C;
+    /* 0x2C */ WidgetAnimatedPanel* unk_2C;
     /* 0x30 */ unk_func_88200FA0_030_030* unk_30;
     /* 0x34 */ unk_func_88200FA0_030_038 unk_34;
     /* 0x40 */ unk_func_88500994* unk_40;
