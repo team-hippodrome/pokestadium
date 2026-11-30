@@ -570,10 +570,6 @@ typedef struct unk_func_88203ED8 {
     /* 0x84 */ unk_func_889000C4* unk_84;
 } unk_func_88203ED8; // size = 0x88
 
-typedef struct unk_func_8820BE14_02C_038_084 {
-    /* 0x00 */ WidgetNode unk_00;
-} unk_func_8820BE14_02C_038_084; // size >= 0x18
-
 typedef struct unk_func_88507D4C {
     /* 0x00 */ WidgetNode unk_00;
     /* 0x2C */ struct unk_func_8821421C_038_034* unk_2C;
@@ -601,7 +597,7 @@ typedef struct unk_func_8820BE14_02C_038 {
     /* 0x78 */ WidgetDrawCallback unk_78;
     /* 0x7C */ WidgetInputCallback unk_7C;
     /* 0x80 */ WidgetDrawCallback unk_80;
-    /* 0x84 */ unk_func_8820BE14_02C_038_084* unk_84;
+    /* 0x84 */ unk_func_88507D4C* unk_84; // scrollbar; func_88216000 draws it in swap mode
     /* 0x88 */ s32* unk_88;
     /* 0x8C */ u32 unk_8C;
 } unk_func_8820BE14_02C_038; // size = 0x90
