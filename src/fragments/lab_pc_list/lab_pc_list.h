@@ -18,8 +18,7 @@ typedef struct unk_func_8830867C_02C_04C_018 {
 } unk_func_8830867C_02C_04C_018; // size >= 0x20
 
 typedef struct unk_func_8830867C_02C_04C {
-    /* 0x00 */ char unk00[0xC];
-    /* 0x0C */ WidgetDestructorCallback unk_0C;
+    /* 0x00 */ WidgetLinkHeader unk_00;
     /* 0x10 */ WidgetGridMenuInputCallback unk_10;
     /* 0x14 */ WidgetGridMenuSetStateCallback unk_14;
     /* 0x18 */ unk_func_8830867C_02C_04C_018* unk_18;

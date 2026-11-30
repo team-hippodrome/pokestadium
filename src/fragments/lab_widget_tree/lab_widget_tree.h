@@ -94,8 +94,7 @@ typedef s32 (*WidgetGridMenuInputCallback)(struct WidgetGridMenu*, Controller*);
 typedef void (*WidgetGridMenuSetStateCallback)(struct WidgetGridMenu*, s32);
 
 typedef struct WidgetGridMenu {
-    /* 0x00 */ char unk00[0xC];
-    /* 0x0C */ WidgetDestructorCallback unk_0C;
+    /* 0x00 */ WidgetLinkHeader unk_00;
     /* 0x10 */ WidgetGridMenuInputCallback unk_10;
     /* 0x14 */ WidgetGridMenuSetStateCallback unk_14;
     /* 0x18 */ WidgetNode** unk_18;
@@ -300,7 +299,7 @@ typedef struct unk_func_882173EC {
 } unk_func_882173EC; // size = 0x38
 
 typedef struct unk_func_8850CD44 {
-    /* 0x00 */ char unk00[0x10];
+    /* 0x00 */ WidgetLinkHeader unk_00;
     /* 0x10 */ unk_func_8850CD44_010 unk_10;
     /* 0x14 */ unk_func_8850CD44_014 unk_14;
     /* 0x18 */ s32 unk_18;

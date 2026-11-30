@@ -123,10 +123,7 @@ typedef s32 (*unk_func_8820B12C_02C_010)(struct unk_func_8820B12C_02C* arg0, Con
 typedef void (*unk_func_8820B12C_02C_014)(struct unk_func_8820B12C_02C* arg0, s32 arg1);
 
 typedef struct unk_func_8820B12C_02C {
-    /* 0x00 */ char unk00[0x4];
-    /* 0x04 */ struct unk_func_8820B12C_02C* unk_04;
-    /* 0x08 */ struct unk_func_8820B12C_02C* unk_08;
-    /* 0x0C */ char unk0C[0x4];
+    /* 0x00 */ WidgetLinkHeader unk_00;
     /* 0x10 */ unk_func_8820B12C_02C_010 unk_10;
     /* 0x14 */ unk_func_8820B12C_02C_014 unk_14;
     /* 0x18 */ s32 unk_18;
@@ -314,7 +311,7 @@ typedef struct unk_func_8821421C_02C_06C_02C_060 {
 } unk_func_8821421C_02C_06C_02C_060; // size = 0x30
 
 typedef struct unk_func_8821421C_02C_06C_02C {
-    /* 0x00 */ char unk00[0x10];
+    /* 0x00 */ WidgetLinkHeader unk_00;
     /* 0x10 */ unk_func_882025E0_010 unk_10;
     /* 0x14 */ unk_func_882025E0_014 unk_14;
     /* 0x18 */ s32 unk_18;
