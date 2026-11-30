@@ -627,13 +627,9 @@ typedef struct unk_func_8820E99C_030_044 {
 
 struct unk_func_8830867C_02C;
 
+// lab_pc_list's scrollable grid (WidgetTree_InitScrollableGrid) with a back pointer to its owner.
 typedef struct unk_func_8830867C_02C_034 {
-    /* 0x00 */ unk_func_88200FA0_030_030 unk_00;
-    /* 0x54 */ s16 unk_54;
-    /* 0x58 */ s32 unk_58;
-    /* 0x5C */ s32 unk_5C;
-    /* 0x60 */ char unk60[0xC];
-    /* 0x6C */ s32 unk_6C;
+    /* 0x00 */ unk_func_8821421C_038_034 unk_00;
     /* 0x70 */ struct unk_func_8830867C_02C* unk_70;
 } unk_func_8830867C_02C_034; // size = 0x74
 
