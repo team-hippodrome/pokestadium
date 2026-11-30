@@ -12,18 +12,15 @@ typedef struct unk_D_83407AC8 {
     /* 0x0E */ s8 unk_0E[11];
 } unk_D_83407AC8; // size >= 0x1A
 
-typedef struct unk_D_83402EE0_070 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03[11];
-    /* 0x0E */ u8 unk_0E[11];
-    /* 0x19 */ char unk19[0x1];
-} unk_D_83402EE0_070; // size = 0x1A
-
 typedef struct unk_D_83402EE0_00A {
     /* 0x00 */ u8 unk_00[7];
 } unk_D_83402EE0_00A; // size = 0x7
 
+// Gallery photo record: the film (D_83402EE0) and the albums (D_83403C60, D_834063C0) hold the
+// same 0x8C-byte record. The snapshot code in gallery_camera fills it (model Y position, species,
+// animation and event-track state, particle slots via Particle31_PackSlotData, camera eye and
+// target, particle frame counter, flags, and the photographed Pokemon), and
+// Gallery_InitializePhotoModel / Gallery_ConfigurePhotoCamera replay it.
 typedef struct unk_D_83402EE0 {
     /* 0x00 */ f32 unk_00;
     /* 0x04 */ u8 unk_04;
@@ -37,29 +34,15 @@ typedef struct unk_D_83402EE0 {
     /* 0x68 */ u32 unk_68;
     /* 0x6C */ u8 unk_6C;
     /* 0x6D */ char unk6D[3];
-    /* 0x70 */ unk_D_83402EE0_070 unk_70;
+    /* 0x70 */ unk_D_83407AC8 unk_70;
 } unk_D_83402EE0; // size = 0x8C
 
-typedef struct unk_D_83403C60 {
-    /* 0x00 */ BattleMon unk_00;
-    /* 0x54 */ char unk54[0x18];
-    /* 0x6C */ u8 unk_6C;
-    /* 0x6D */ char unk6D[0x3];
-    /* 0x70 */ unk_D_83407AC8 unk_70;
-    /* 0x8A */ char unk8A[0x2];
-} unk_D_83403C60; // size = 0x8C
-
+// A Vec3f copied as three words (Gallery_ConfigurePhotoCamera copies the camera vectors this way).
 typedef struct unk_D_83403C60_050_00C {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 unk_04;
     /* 0x08 */ s32 unk_08;
 } unk_D_83403C60_050_00C; // size = 0xC
-
-typedef struct unk_D_83406EB0 {
-    /* 0x00 */ char unk00[0x6C];
-    /* 0x6C */ u8 unk_6C;
-    /* 0x6D */ char unk6D[0x1F];
-} unk_D_83406EB0; // size = 0x8C
 
 typedef struct unk_D_83407B00 {
     /* 0x00 */ union {
@@ -103,7 +86,7 @@ typedef struct unk_func_80031270 {
     /* 0x0C */ DepthBuffer* unk_0C;
     /* 0x10 */ ModelLoadContext* unk_10;
     /* 0x14 */ BinArchive* unk_14;
-    /* 0x18 */ unk_D_83403C60* unk_18;
+    /* 0x18 */ unk_D_83402EE0* unk_18;
     /* 0x1C */ GraphNode* unk_1C;
     /* 0x20 */ DisplayObject* unk_20;
     /* 0x24 */ unk_func_80031270_024* unk_24;
@@ -136,16 +119,16 @@ extern unk_D_83407B00 D_83407B30;
 void Gallery_Dispatch(void);
 void Gallery_ResetActiveScene(void);
 void Gallery_ClearPhotoRenderTarget(void);
-void Gallery_CopyPhotoMonFromBattleMon(unk_D_83402EE0_070*, BattleMon*);
+void Gallery_CopyPhotoMonFromBattleMon(unk_D_83407AC8*, BattleMon*);
 void Gallery_CopyBattleMonFromPhotoMon(BattleMon*, unk_D_83407AC8*);
 unk_func_80031270* Geo_CreateSceneInstance(s16, s16, DepthBuffer*, DepthBuffer*, ModelLoadContext*, BinArchive*,
-                                           unk_D_83403C60*);
+                                           unk_D_83402EE0*);
 u8* Gallery_ProcessSceneInstance(unk_func_80031270*);
 s32 Gallery_IsSceneReady(unk_func_80031270*);
 s32 Gallery_FindReadyScene(unk_func_80031270**, s32);
 unk_func_80031270* Gallery_GetActiveScene(void);
 void Gallery_ClearActiveScene(void);
-s32 Gallery_IsPhotoSpeciesValid(unk_D_83403C60*);
+s32 Gallery_IsPhotoSpeciesValid(unk_D_83402EE0*);
 f32 Math_AbsF32(f32);
 void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32*, f32*, f32*);
 void Vec3f_NormalizeComponents(f32*, f32*, f32*);

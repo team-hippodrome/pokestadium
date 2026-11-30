@@ -32,10 +32,10 @@ typedef struct unk_D_83407B18 {
 
 extern unk_D_83402EE0 D_83402EE0[24];
 extern s32 D_83403C00[24];
-extern unk_D_83403C60 D_83403C60[36];
-extern unk_D_83403C60 D_834063C0[21];
-extern unk_D_83403C60* D_83407ABC;
-extern unk_D_83403C60* D_83407AC0;
+extern unk_D_83402EE0 D_83403C60[36];
+extern unk_D_83402EE0 D_834063C0[21];
+extern unk_D_83402EE0* D_83407ABC;
+extern unk_D_83402EE0* D_83407AC0;
 extern unk_D_83407AC8 D_83407AC8;
 extern s32 D_83407AE4;
 extern s32 D_83407AE8;
@@ -53,23 +53,23 @@ extern s32 D_83402E24;
 extern s32 D_83402E28;
 
 void Gallery_LoadUnlockedBackgrounds(void);
-s32 Gallery_ControlRecordIsPopulated(unk_D_83406EB0* arg0);
-s32 Gallery_ControlRecordIsDirty(unk_D_83406EB0* arg0);
-s32 Gallery_ArraysDiffer(unk_D_83403C60* arg0, unk_D_83403C60* arg1, s32 arg2);
+s32 Gallery_ControlRecordIsPopulated(unk_D_83402EE0* arg0);
+s32 Gallery_ControlRecordIsDirty(unk_D_83402EE0* arg0);
+s32 Gallery_ArraysDiffer(unk_D_83402EE0* arg0, unk_D_83402EE0* arg1, s32 arg2);
 s32 Gallery_BackgroundsChanged(void);
 s32 Gallery_SaveUnlockedBackgrounds(s32 arg0, s32 arg1);
 void func_8340051C(void);
 void Gallery_ResetPhotoPool(void);
-void Gallery_ClearPhotoRecord(unk_D_83403C60* arg0);
-void Gallery_SwapPhotoRecords(unk_D_83403C60* arg0, unk_D_83403C60* arg1);
-s32 Gallery_PhotoRecordsEqual(unk_D_83403C60* arg0, unk_D_83403C60* arg1);
-void Gallery_SetEnlargeTarget(unk_D_83403C60* arg0);
-unk_D_83403C60* Gallery_GetEnlargeTarget(s32 arg0);
+void Gallery_ClearPhotoRecord(unk_D_83402EE0* arg0);
+void Gallery_SwapPhotoRecords(unk_D_83402EE0* arg0, unk_D_83402EE0* arg1);
+s32 Gallery_PhotoRecordsEqual(unk_D_83402EE0* arg0, unk_D_83402EE0* arg1);
+void Gallery_SetEnlargeTarget(unk_D_83402EE0* arg0);
+unk_D_83402EE0* Gallery_GetEnlargeTarget(s32 arg0);
 void Gallery_InitPageCursor(unk_D_83407B00* arg0);
 s32 Gallery_CountTextLines(s8* arg0);
-s32 Gallery_CountValidPhotos(unk_D_83403C60* arg0, s32 arg1, s32 arg2);
-s32 Gallery_FindNthEmptySlot(unk_D_83403C60* arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 Gallery_FindFirstEmptySlot(unk_D_83403C60* arg0, s32 arg1);
+s32 Gallery_CountValidPhotos(unk_D_83402EE0* arg0, s32 arg1, s32 arg2);
+s32 Gallery_FindNthEmptySlot(unk_D_83402EE0* arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 Gallery_FindFirstEmptySlot(unk_D_83402EE0* arg0, s32 arg1);
 void Gallery_DrawBluePanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #if defined(VERSION_PAL)
 void Gallery_DrawRoundedFrame(s32 arg0, s32 arg1);
@@ -85,7 +85,7 @@ void Gallery_DrawPhotoThumbnail(u16* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
 void Gallery_DrawSelectionCorners(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void Gallery_DrawStatusIcon(s32 arg0, s32 arg1, s32 arg2);
 void Gallery_InitSceneGrid(unk_D_83407B38* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, ModelLoadContext* arg5,
-                           BinArchive* arg6, unk_D_83403C60* arg7, s32 arg8, s32 arg9);
+                           BinArchive* arg6, unk_D_83402EE0* arg7, s32 arg8, s32 arg9);
 void Gallery_ProcessSceneGrid(unk_D_83407B38* arg0);
 void Gallery_FinishActiveScene(void);
 s32 Gallery_CountReadyScenesOnPage(unk_D_83407B38* arg0, s32 arg1);

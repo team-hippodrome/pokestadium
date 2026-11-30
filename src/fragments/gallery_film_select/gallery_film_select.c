@@ -34,7 +34,7 @@ s32 D_836033C8;
 void Gallery_FilmSelectCommitPhotos(unk_D_83407B38* arg0) {
     s32 i;
     s32 sp40;
-    unk_D_83403C60* temp_s0;
+    unk_D_83402EE0* temp_s0;
     s32 temp_v0;
     s32 idx;
 
