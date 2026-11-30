@@ -626,28 +626,6 @@ typedef struct unk_func_88313894_020 {
     /* 0x1C */ s32 unk_1C;
 } unk_func_88313894_020; // size = 0x20
 
-typedef struct unk_func_88316128 {
-    /* 0x00 */ char unk00[0x8];
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ char unk09[0xD];
-    /* 0x16 */ u16 unk_16;
-    /* 0x18 */ char unk18[0x14];
-    /* 0x2C */ u8 unk_2C;
-    /* 0x2E */ u16 unk_2E;
-    /* 0x30 */ u16 unk_30;
-    /* 0x32 */ u16 unk_32;
-    /* 0x34 */ u16 unk_34;
-    /* 0x36 */ u16 unk_36;
-    /* 0x38 */ u8 unk_38;
-#if defined(VERSION_JP)
-    /* 0x39 */ char unk39[0xF];
-    /* 0x48 */ u8 unk_43; // OT name (BattleMon at 0x08)
-#else
-    /* 0x39 */ char unk39[0xA];
-    /* 0x43 */ u8 unk_43; // OT name (BattleMon at 0x08)
-#endif
-} unk_func_88316128; // size >= 0x44
-
 extern char** sIdLabelText;
 extern char** sPcListText;
 extern char** sItemDescriptionText;
@@ -932,31 +910,31 @@ void LabPCList_DrawLocationCaption(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 a
 s32 LabPCList_DrawLocationCrossfadeWidget(unk_func_882173EC* arg0, s32 arg1, s32 arg2);
 void LabPCList_LocationCrossfadeWidget_Start(unk_func_882173EC* arg0, s32 arg1, s32 arg2, WidgetPoint arg3);
 
-s32 LabPCList_CompareByPointer(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareByLevelAsc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareByLevelDesc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareByHpAsc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareByHpDesc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareByAttackAsc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareByAttackDesc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareByDefenseAsc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareByDefenseDesc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareBySpeedAsc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareBySpeedDesc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareBySpecialAsc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareBySpecialDesc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareById(unk_func_88316128*, unk_func_88316128*);
+s32 LabPCList_CompareByPointer(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareByLevelAsc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareByLevelDesc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareByHpAsc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareByHpDesc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareByAttackAsc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareByAttackDesc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareByDefenseAsc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareByDefenseDesc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareBySpeedAsc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareBySpeedDesc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareBySpecialAsc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareBySpecialDesc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareById(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
 s32 LabPCList_CompareByPokemonColumn(unk_func_8830867C_02C_0CC*, unk_func_8830867C_02C_0CC*);
-s32 LabPCList_CompareByOtName(unk_func_88316128* arg0, unk_func_88316128* arg1);
-s32 LabPCList_CompareByNickname(unk_func_88316128*, unk_func_88316128*);
+s32 LabPCList_CompareByOtName(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1);
+s32 LabPCList_CompareByNickname(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
 s32 LabPCList_CompareBySpeciesDexOrder(unk_func_8830867C_02C_0CC*, unk_func_8830867C_02C_0CC*);
 s32 LabPCList_CompareBySpeciesRawId(unk_func_8830867C_02C_0CC*, unk_func_8830867C_02C_0CC*);
-int LabPCList_FilterByLevelRange(unk_func_8830867C_02C_0CC* arg0, u8* arg1);
-s32 LabPCList_FilterByAnyType(unk_func_8830867C_02C_0CC* arg0, unk_func_8830867C_02C_C54_01C* arg1);
-s32 LabPCList_FilterByAnyMove(unk_func_8830867C_02C_0CC* arg0, unk_func_8830867C_02C_C54_024* arg1);
-s32 LabPCList_FilterBySpeciesId(unk_func_8830867C_02C_0CC* arg0, s32* arg1);
-s32 LabPCList_FilterByExactTypePair(unk_func_8830867C_02C_0CC* arg0, unk_func_8830867C_02C_C54_014* arg1);
-s32 LabPCList_FilterByCategoryBit(unk_func_88316128* arg0, u8* arg1);
+int LabPCList_FilterByLevelRange(unk_func_8830867C_02C_0CC_000* arg0, u8* arg1);
+s32 LabPCList_FilterByAnyType(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_C54_01C* arg1);
+s32 LabPCList_FilterByAnyMove(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_C54_024* arg1);
+s32 LabPCList_FilterBySpeciesId(unk_func_8830867C_02C_0CC_000* arg0, s32* arg1);
+s32 LabPCList_FilterByExactTypePair(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_C54_014* arg1);
+s32 LabPCList_FilterByCategoryBit(unk_func_8830867C_02C_0CC_000* arg0, u8* arg1);
 void LabPCList_AllocateBoxSlots(unk_func_8830867C_02C_0E4*, s32, s32, MemoryPool*);
 void LabPCList_LoadAllBoxes(unk_func_8830867C_02C_144*);
 void LabPCList_FlattenEntries(unk_func_88200FA0_030_038*, unk_func_8830867C_02C_144*);

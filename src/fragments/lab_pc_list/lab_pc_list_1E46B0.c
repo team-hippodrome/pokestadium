@@ -343,7 +343,7 @@ u32 D_883198A0[] = {
     0x435F435E, 0x435E435E,
 };
 
-s32 LabPCList_CompareByPointer(unk_func_88316128* arg0, unk_func_88316128* arg1) {
+s32 LabPCList_CompareByPointer(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
     return (arg0 == arg1) ? 0 : (arg0 < arg1) ? -1 : 1;
 }
 
@@ -363,8 +363,8 @@ s32 LabPCList_CompareBySpeciesGroup(unk_func_8830867C_02C_0CC* arg0, unk_func_88
     return var_v1;
 }
 
-s32 LabPCList_CompareByLevelAsc(unk_func_88316128* arg0, unk_func_88316128* arg1) {
-    s32 var_v0 = arg0->unk_2C - arg1->unk_2C;
+s32 LabPCList_CompareByLevelAsc(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
+    s32 var_v0 = arg0->unk_08.level - arg1->unk_08.level;
     s32 ret;
 
     if (var_v0 != 0) {
@@ -375,8 +375,8 @@ s32 LabPCList_CompareByLevelAsc(unk_func_88316128* arg0, unk_func_88316128* arg1
     return ret;
 }
 
-s32 LabPCList_CompareByLevelDesc(unk_func_88316128* arg0, unk_func_88316128* arg1) {
-    s32 var_v0 = arg1->unk_2C - arg0->unk_2C;
+s32 LabPCList_CompareByLevelDesc(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
+    s32 var_v0 = arg1->unk_08.level - arg0->unk_08.level;
     s32 ret;
 
     if (var_v0 != 0) {
@@ -387,8 +387,8 @@ s32 LabPCList_CompareByLevelDesc(unk_func_88316128* arg0, unk_func_88316128* arg
     return ret;
 }
 
-s32 LabPCList_CompareByHpAsc(unk_func_88316128* arg0, unk_func_88316128* arg1) {
-    s32 var_v0 = arg0->unk_2E - arg1->unk_2E;
+s32 LabPCList_CompareByHpAsc(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
+    s32 var_v0 = arg0->unk_08.maxHp - arg1->unk_08.maxHp;
     s32 ret;
 
     if (var_v0 != 0) {
@@ -399,8 +399,8 @@ s32 LabPCList_CompareByHpAsc(unk_func_88316128* arg0, unk_func_88316128* arg1) {
     return ret;
 }
 
-s32 LabPCList_CompareByHpDesc(unk_func_88316128* arg0, unk_func_88316128* arg1) {
-    s32 var_v0 = arg1->unk_2E - arg0->unk_2E;
+s32 LabPCList_CompareByHpDesc(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
+    s32 var_v0 = arg1->unk_08.maxHp - arg0->unk_08.maxHp;
     s32 ret;
 
     if (var_v0 != 0) {
@@ -411,8 +411,8 @@ s32 LabPCList_CompareByHpDesc(unk_func_88316128* arg0, unk_func_88316128* arg1) 
     return ret;
 }
 
-s32 LabPCList_CompareByAttackAsc(unk_func_88316128* arg0, unk_func_88316128* arg1) {
-    s32 var_v0 = arg0->unk_30 - arg1->unk_30;
+s32 LabPCList_CompareByAttackAsc(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
+    s32 var_v0 = arg0->unk_08.attack - arg1->unk_08.attack;
     s32 ret;
 
     if (var_v0 != 0) {
@@ -423,8 +423,8 @@ s32 LabPCList_CompareByAttackAsc(unk_func_88316128* arg0, unk_func_88316128* arg
     return ret;
 }
 
-s32 LabPCList_CompareByAttackDesc(unk_func_88316128* arg0, unk_func_88316128* arg1) {
-    s32 var_v0 = arg1->unk_30 - arg0->unk_30;
+s32 LabPCList_CompareByAttackDesc(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
+    s32 var_v0 = arg1->unk_08.attack - arg0->unk_08.attack;
     s32 ret;
 
     if (var_v0 != 0) {
@@ -435,8 +435,8 @@ s32 LabPCList_CompareByAttackDesc(unk_func_88316128* arg0, unk_func_88316128* ar
     return ret;
 }
 
-s32 LabPCList_CompareByDefenseAsc(unk_func_88316128* arg0, unk_func_88316128* arg1) {
-    s32 var_v0 = arg0->unk_32 - arg1->unk_32;
+s32 LabPCList_CompareByDefenseAsc(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
+    s32 var_v0 = arg0->unk_08.defense - arg1->unk_08.defense;
     s32 ret;
 
     if (var_v0 != 0) {
@@ -447,8 +447,8 @@ s32 LabPCList_CompareByDefenseAsc(unk_func_88316128* arg0, unk_func_88316128* ar
     return ret;
 }
 
-s32 LabPCList_CompareByDefenseDesc(unk_func_88316128* arg0, unk_func_88316128* arg1) {
-    s32 var_v0 = arg1->unk_32 - arg0->unk_32;
+s32 LabPCList_CompareByDefenseDesc(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
+    s32 var_v0 = arg1->unk_08.defense - arg0->unk_08.defense;
     s32 ret;
 
     if (var_v0 != 0) {
@@ -459,8 +459,8 @@ s32 LabPCList_CompareByDefenseDesc(unk_func_88316128* arg0, unk_func_88316128* a
     return ret;
 }
 
-s32 LabPCList_CompareBySpeedAsc(unk_func_88316128* arg0, unk_func_88316128* arg1) {
-    s32 var_v0 = arg0->unk_34 - arg1->unk_34;
+s32 LabPCList_CompareBySpeedAsc(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
+    s32 var_v0 = arg0->unk_08.speed - arg1->unk_08.speed;
     s32 ret;
 
     if (var_v0 != 0) {
@@ -471,8 +471,8 @@ s32 LabPCList_CompareBySpeedAsc(unk_func_88316128* arg0, unk_func_88316128* arg1
     return ret;
 }
 
-s32 LabPCList_CompareBySpeedDesc(unk_func_88316128* arg0, unk_func_88316128* arg1) {
-    s32 var_v0 = arg1->unk_34 - arg0->unk_34;
+s32 LabPCList_CompareBySpeedDesc(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
+    s32 var_v0 = arg1->unk_08.speed - arg0->unk_08.speed;
     s32 ret;
 
     if (var_v0 != 0) {
@@ -483,8 +483,8 @@ s32 LabPCList_CompareBySpeedDesc(unk_func_88316128* arg0, unk_func_88316128* arg
     return ret;
 }
 
-s32 LabPCList_CompareBySpecialAsc(unk_func_88316128* arg0, unk_func_88316128* arg1) {
-    s32 var_v0 = arg0->unk_36 - arg1->unk_36;
+s32 LabPCList_CompareBySpecialAsc(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
+    s32 var_v0 = arg0->unk_08.special - arg1->unk_08.special;
     s32 ret;
 
     if (var_v0 != 0) {
@@ -495,8 +495,8 @@ s32 LabPCList_CompareBySpecialAsc(unk_func_88316128* arg0, unk_func_88316128* ar
     return ret;
 }
 
-s32 LabPCList_CompareBySpecialDesc(unk_func_88316128* arg0, unk_func_88316128* arg1) {
-    s32 var_v0 = arg1->unk_36 - arg0->unk_36;
+s32 LabPCList_CompareBySpecialDesc(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
+    s32 var_v0 = arg1->unk_08.special - arg0->unk_08.special;
     s32 ret;
 
     if (var_v0 != 0) {
@@ -507,8 +507,8 @@ s32 LabPCList_CompareBySpecialDesc(unk_func_88316128* arg0, unk_func_88316128* a
     return ret;
 }
 
-s32 LabPCList_CompareById(unk_func_88316128* arg0, unk_func_88316128* arg1) {
-    s32 var_v0 = arg0->unk_16 - arg1->unk_16;
+s32 LabPCList_CompareById(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
+    s32 var_v0 = arg0->unk_08.unk_0E - arg1->unk_08.unk_0E;
     s32 ret;
 
     if (var_v0 != 0) {
@@ -523,11 +523,15 @@ s32 LabPCList_CompareByPokemonColumn(unk_func_8830867C_02C_0CC* arg0, unk_func_8
     return LabPCList_CompareBySpeciesGroup(arg0, arg1);
 }
 
-s32 LabPCList_CompareByOtName(unk_func_88316128* arg0, unk_func_88316128* arg1) {
+s32 LabPCList_CompareByOtName(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
     s32 var_v0;
     s32 ret;
 
-    var_v0 = Text_CompareGlyphCodes(&arg0->unk_43, &arg1->unk_43);
+#if defined(VERSION_JP)
+    var_v0 = Text_CompareGlyphCodes(arg0->unk_08.unk_40, arg1->unk_08.unk_40);
+#else
+    var_v0 = Text_CompareGlyphCodes(arg0->unk_08.unk_3B, arg1->unk_08.unk_3B);
+#endif
     if (var_v0 != 0) {
         ret = var_v0;
     } else {
@@ -536,11 +540,11 @@ s32 LabPCList_CompareByOtName(unk_func_88316128* arg0, unk_func_88316128* arg1) 
     return ret;
 }
 
-s32 LabPCList_CompareByNickname(unk_func_88316128* arg0, unk_func_88316128* arg1) {
+s32 LabPCList_CompareByNickname(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
     s32 var_v0;
     s32 ret;
 
-    var_v0 = Text_CompareGlyphCodes(&arg0->unk_38, &arg1->unk_38);
+    var_v0 = Text_CompareGlyphCodes(arg0->unk_08.nickname, arg1->unk_08.nickname);
     if (var_v0 != 0) {
         ret = var_v0;
     } else {
@@ -662,23 +666,18 @@ unk_D_8831A1F8 D_8831A1F8[] = {
     LabPCList_CompareBySpeciesRawId,
 };
 
-typedef struct unk_func_88316214 {
-    /* 0x00 */ char unk00[0x2C];
-    /* 0x2C */ u8 unk_2C;
-} unk_func_88316214; // size >= 0x30
-
-int LabPCList_FilterByLevelRange(unk_func_8830867C_02C_0CC* a0, u8* arg1) {
-    unk_func_88316214* arg0 = a0;
-    return (arg0->unk_2C >= arg1[0]) && (arg1[1] >= arg0->unk_2C);
+int LabPCList_FilterByLevelRange(unk_func_8830867C_02C_0CC_000* a0, u8* arg1) {
+    unk_func_8830867C_02C_0CC_000* arg0 = a0;
+    return (arg0->unk_08.level >= arg1[0]) && (arg1[1] >= arg0->unk_08.level);
 }
 
-s32 LabPCList_FilterByAnyType(unk_func_8830867C_02C_0CC* arg0, unk_func_8830867C_02C_C54_01C* a1) {
+s32 LabPCList_FilterByAnyType(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_C54_01C* a1) {
     UNUSED s32 pad;
     s32 i;
     s32 j;
     s32 var_v1;
     unk_func_8830867C_02C_C54_01C* arg1 = a1;
-    s32 idx = *(u8*)&arg0->unk_08 - 1;
+    s32 idx = arg0->unk_08.species.id - 1;
     u8 spC[2];
 
     spC[0] = gSpeciesData[idx].type1;
@@ -705,16 +704,8 @@ s32 LabPCList_FilterByAnyType(unk_func_8830867C_02C_0CC* arg0, unk_func_8830867C
     return 1;
 }
 
-typedef struct unk_func_88316304 {
-    /* 0x00 */ unk_func_8830867C_02C_0CC_000** unk_00;
-    /* 0x04 */ char unk04[0x4];
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ char unk09[0x8];
-    /* 0x11 */ u8 unk_11[1];
-} unk_func_88316304; // size >= 0x12
-
-s32 LabPCList_FilterByAnyMove(unk_func_8830867C_02C_0CC* a0, unk_func_8830867C_02C_C54_024* a1) {
-    unk_func_88316304* arg0 = a0;
+s32 LabPCList_FilterByAnyMove(unk_func_8830867C_02C_0CC_000* a0, unk_func_8830867C_02C_C54_024* a1) {
+    unk_func_8830867C_02C_0CC_000* arg0 = a0;
     unk_func_8830867C_02C_C54_024* arg1 = a1;
     s32 i;
     s32 j;
@@ -722,7 +713,7 @@ s32 LabPCList_FilterByAnyMove(unk_func_8830867C_02C_0CC* a0, unk_func_8830867C_0
 
     for (i = 0; i < arg1->unk_04; i++) {
         for (j = 0; j < temp_v0; j++) {
-            if (arg1->unk_00[i] == arg0->unk_11[j]) {
+            if (arg1->unk_00[i] == arg0->unk_08.moves[j]) {
                 break;
             }
         }
@@ -735,17 +726,17 @@ s32 LabPCList_FilterByAnyMove(unk_func_8830867C_02C_0CC* a0, unk_func_8830867C_0
     return 1;
 }
 
-s32 LabPCList_FilterBySpeciesId(unk_func_8830867C_02C_0CC* arg0, s32* arg1) {
-    return *(u8*)&arg0->unk_08 == *arg1;
+s32 LabPCList_FilterBySpeciesId(unk_func_8830867C_02C_0CC_000* arg0, s32* arg1) {
+    return arg0->unk_08.species.id == *arg1;
 }
 
-s32 LabPCList_FilterByExactTypePair(unk_func_8830867C_02C_0CC* arg0, unk_func_8830867C_02C_C54_014* a1) {
+s32 LabPCList_FilterByExactTypePair(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_C54_014* a1) {
     UNUSED s32 pad;
     s32 i;
     s32 j;
     s32 var_v1;
     unk_func_8830867C_02C_C54_014* arg1 = a1;
-    s32 idx = *(u8*)&arg0->unk_08 - 1;
+    s32 idx = arg0->unk_08.species.id - 1;
     s32 sp8[2];
 
     sp8[0] = gSpeciesData[idx].type1;
@@ -776,10 +767,10 @@ s32 LabPCList_FilterByExactTypePair(unk_func_8830867C_02C_0CC* arg0, unk_func_88
     return 1;
 }
 
-s32 LabPCList_FilterByCategoryBit(unk_func_88316128* arg0, u8* arg1) {
+s32 LabPCList_FilterByCategoryBit(unk_func_8830867C_02C_0CC_000* arg0, u8* arg1) {
     static u8 D_8831A244[] = {
         0x03, 0x04, 0x00, 0x01, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     };
 
-    return ((1 << D_8831A244[*arg1]) & ((D_8006FF00 + arg0->unk_08 - 1)->cupEligibilityFlags)) != 0;
+    return ((1 << D_8831A244[*arg1]) & ((D_8006FF00 + arg0->unk_08.species.id - 1)->cupEligibilityFlags)) != 0;
 }
