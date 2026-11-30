@@ -274,7 +274,7 @@ void BattlePrepBadgeAward_FlipInStep(BattlePrepBadgeAward* badge_award) {
         for (i = 0; i < 8; i++) {
             ModelRenderer_ClearDisplayObject(&badge_award->displayObjects[i]);
             BattlePrep_ResetDisplayObject(&badge_award->displayObjects[8 + i]);
-            Model_InitDisplayObject(&badge_award->displayObjects[i], 0, 0, badge_award->plateGeo);
+            Model_InitDisplayObject(&badge_award->displayObjects[i], 0, 0, &badge_award->plateGeo->node);
             badge_award->displayObjects[i].rotation.y = 0;
             badge_award->displayObjects[i].node.callbackArg = badge_award;
         }
@@ -334,11 +334,11 @@ void BattlePrepBadgeAward_RevealStep(BattlePrepBadgeAward* badge_award) {
     if (medal_index < gSessionContext.roundOrDemoId - 1) {
         if ((badge_award->timer % reveal_interval) == 0) {
             Audio_PlayCategory11SoundCommand(0x0110000E, medal_index + 1, 0);
-            Model_InitDisplayObject(&badge_award->displayObjects[8 + medal_index], 1, 0, badge_award->medalGeo);
+            Model_InitDisplayObject(&badge_award->displayObjects[8 + medal_index], 1, 0, &badge_award->medalGeo->node);
             Vec3f_SetComponentsDuplicate(&badge_award->displayObjects[8 + medal_index].position, D_84B16390[medal_index], D_84B163A0[medal_index],
                                          -289.0f);
             badge_award->displayObjects[8 + medal_index].node.callbackArg = badge_award;
-            Model_InitDisplayObject(&badge_award->displayObjects[16 + medal_index], 0, 0, badge_award->smokePuffGeo);
+            Model_InitDisplayObject(&badge_award->displayObjects[16 + medal_index], 0, 0, &badge_award->smokePuffGeo->node);
             Vec3f_SetComponentsDuplicate(&badge_award->displayObjects[16 + medal_index].position, D_84B16390[medal_index],
                                          D_84B163A0[medal_index] + 5, -289.0f);
             Vec3f_SetComponentsDuplicate(&badge_award->displayObjects[16 + medal_index].scale, 2.5f, 2.5f, 2.5f);
@@ -348,17 +348,17 @@ void BattlePrepBadgeAward_RevealStep(BattlePrepBadgeAward* badge_award) {
     } else if (medal_index == gSessionContext.roundOrDemoId - 1) {
         if (newest_medal_delay == (badge_award->timer - (medal_index * reveal_interval))) {
             Audio_PlayCategory11SoundCommand(0x0110000F, 0, 0);
-            Model_InitDisplayObject(&badge_award->displayObjects[8 + medal_index], 1, 0, badge_award->medalGeo);
+            Model_InitDisplayObject(&badge_award->displayObjects[8 + medal_index], 1, 0, &badge_award->medalGeo->node);
             Vec3f_SetComponentsDuplicate(&badge_award->displayObjects[8 + medal_index].position, D_84B16390[medal_index], D_84B163A0[medal_index],
                                          -289.0f);
             badge_award->displayObjects[8 + medal_index].node.callbackArg = badge_award;
-            Model_InitDisplayObject(&badge_award->displayObjects[16 + medal_index], 0, 0, badge_award->smokePuffGeo);
+            Model_InitDisplayObject(&badge_award->displayObjects[16 + medal_index], 0, 0, &badge_award->smokePuffGeo->node);
             Vec3f_SetComponentsDuplicate(&badge_award->displayObjects[16 + medal_index].position, D_84B16390[medal_index],
                                          D_84B163A0[medal_index] + 5, -289.0f);
             Vec3f_SetComponentsDuplicate(&badge_award->displayObjects[16 + medal_index].scale, 6.0f, 6.0f, 6.0f);
             badge_award->displayObjects[16 + medal_index].node.callbackArg = badge_award;
             badge_award->smokePuffFrames[medal_index] = 0;
-            Model_InitDisplayObject(&badge_award->displayObjects[24], 0, 0, badge_award->shockwaveGeo);
+            Model_InitDisplayObject(&badge_award->displayObjects[24], 0, 0, &badge_award->shockwaveGeo->node);
             Vec3f_SetComponentsDuplicate(&badge_award->displayObjects[24].position, D_84B16390[medal_index], D_84B163A0[medal_index] + 5,
                                          -289.0f);
             badge_award->displayObjects[24].node.callbackArg = badge_award;
@@ -392,7 +392,7 @@ void BattlePrepBadgeAward_SpawnTwinkle(BattlePrepBadgeAward* badge_award, Displa
 
     if (medal_index < gSessionContext.roundOrDemoId) {
         if (display_object->node.children == NULL) {
-            Model_InitDisplayObject(display_object, 2, 0, badge_award->twinkleGeo);
+            Model_InitDisplayObject(display_object, 2, 0, &badge_award->twinkleGeo->node);
         }
 
         angle = MathUtil_Random16();
@@ -505,7 +505,7 @@ void BattlePrepBadgeAward_StartFlipIn(BattlePrepBadgeAward* badge_award, Display
     badge_award->state = 1;
 
     for (i = 0; i < 8; i++) {
-        Model_InitDisplayObject(&badge_award->displayObjects[8 + i], 0, 0, badge_award->plateGeo);
+        Model_InitDisplayObject(&badge_award->displayObjects[8 + i], 0, 0, &badge_award->plateGeo->node);
         badge_award->displayObjects[8 + i].rotation.y = -0x8000;
         badge_award->displayObjects[8 + i].node.callbackArg = badge_award;
     }

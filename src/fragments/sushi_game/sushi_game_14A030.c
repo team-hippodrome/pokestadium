@@ -525,13 +525,13 @@ void SushiGame_InitConveyorBelt(void) {
         SushiGame_InitConveyorCup(ptr, i);
         temp_a1 = GeoNode_CreateDisplayList(temp_s2, NULL, 4, D_868072C0);
         ptr->unk_018.node.flags |= 1;
-        GraphNode_AppendChild(&ptr->unk_018, &temp_a1->node);
+        GraphNode_AppendChild(&(&ptr->unk_018)->node, &temp_a1->node);
     }
 
     for (i = 0, var_s0 = D_868084D8; i < 12; i++, var_s0++) {
         var_s0->unk_40 = GeoNode_CreateScale(temp_s2, NULL, 5, gfx, &D_8006F050, var_s0->unk_2C);
         SushiGame_InitPlate(0, var_s0, i, NULL);
-        GraphNode_AppendChild(&D_800AC840, var_s0->unk_40);
+        GraphNode_AppendChild(&D_800AC840, &var_s0->unk_40->node);
     }
 
     MainPool_FinalizeAllocation(temp_s2);

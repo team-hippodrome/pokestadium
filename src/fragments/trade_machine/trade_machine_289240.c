@@ -52,7 +52,7 @@ s16 Trade_ReadDeckEntries(unk_D_82F144D0* arg0, s16 arg1) {
     }
 
     if (var_v0 != NULL) {
-        while (Deck_ReadEntries(&sp3C, 1, var_v0) == 1) {
+        while (Deck_ReadEntries(&(&sp3C)->unk_00, 1, var_v0) == 1) {
             sp34->unk_00C[sp34->unk_000++] = sp3C;
         }
         Deck_CloseAndFlush(var_v0);
@@ -261,7 +261,7 @@ void Trade_UpdatePickScreenInput(unk_D_82F144D0* arg0) {
             arg0->unk_0000 = 4;
             arg0->unk_000C = 0;
             arg0->unk_0002 = 0xA;
-            Trade_OpenInfoBox(arg0, temp_a1, arg0->unk_0004 + (arg0->unk_0018 * 0x58) + 0x2C,
+            Trade_OpenInfoBox(arg0, &temp_a1->unk_00, arg0->unk_0004 + (arg0->unk_0018 * 0x58) + 0x2C,
                               arg0->unk_0006 + (arg0->unk_001A * 0x3C) + 0x3A);
             Audio_PlaySoundEffectById(SFX_MENU_CONFIRM);
         } else {

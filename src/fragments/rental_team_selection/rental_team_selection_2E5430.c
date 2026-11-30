@@ -453,7 +453,7 @@ s32 TeamSelection_RegisteredTeam_Load(unk_D_84229EB0_00024* arg0, s16 arg1) {
     temp_v0 = Deck_Open(0x10, 0, arg1, 0);
     if (temp_v0 != NULL) {
         for (i = 0; i < 6; i++) {
-            var_s4 += Deck_ReadEntries(&arg0->unk_0000[i].unk_004, 1, temp_v0);
+            var_s4 += Deck_ReadEntries(&(&arg0->unk_0000[i].unk_004)->species.id, 1, temp_v0);
         }
         Deck_CloseAndFlush(temp_v0);
         arg0->unk_4D10 = Deck_GetSaveEntryTrainerId(0x10, arg1);

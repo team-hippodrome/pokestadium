@@ -1260,7 +1260,7 @@ void Pokemon_ToGbRecord(BattleMon* arg0, GbPokemonRecord* arg1) {
 }
 
 void Pokemon_ToGbRecordExt(unk_func_88205880_00D0* arg0, GbPokemonRecordExt* arg1) {
-    Pokemon_ToGbRecord(arg0->unk_000, arg1);
+    Pokemon_ToGbRecord(arg0->unk_000, &arg1->unk_00);
     arg1->unk_21 = arg0->unk_000[0].level;
     GbData_WriteU16BE(arg1->unk_22, arg0->unk_000[0].maxHp);
     GbData_WriteU16BE(arg1->unk_24, arg0->unk_000[0].attack);

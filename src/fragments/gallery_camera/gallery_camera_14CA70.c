@@ -1035,7 +1035,7 @@ void Gallery_CameraDraw(void) {
     }
 
     GeoRender_AdvanceFrameCounter();
-    Geo_RenderRootNode(D_87906050);
+    Geo_RenderRootNode(&D_87906050->node);
     Gallery_DrawFrameMarkers();
     Gallery_CameraDrawHelpBalloon();
     Gallery_DrawPhotoCounterReel();

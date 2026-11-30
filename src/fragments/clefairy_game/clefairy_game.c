@@ -822,7 +822,7 @@ void ClefairyGame_DrawFrame(s32 arg0) {
     }
 
     Widget_CountdownUpdate();
-    Geo_RenderRootNode(D_86105484);
+    Geo_RenderRootNode(&D_86105484->node);
 
     gDisplayListHead = MiniCam_ApplyProjection(gDisplayListHead);
 
@@ -1897,7 +1897,7 @@ void ClefairyGame_PositionPatternIcons(void) {
 
     BgStage_DrawFrame();
     GeoRender_AdvanceFrameCounter();
-    Geo_RenderRootNode(D_86105484);
+    Geo_RenderRootNode(&D_86105484->node);
 
     for (i = 0; i < 12; i++) {
         if (GeoRender_FindAnchorPosition(&D_86105D38, (s16)(i + 1), &sp48) != 0) {

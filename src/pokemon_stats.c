@@ -1729,7 +1729,7 @@ s32 GbSave_InvalidateMainDataChecksum(s32 arg0) {
 #if defined(VERSION_JP)
             (GbSave_VerifyWriteback(&temp_s3->unk_1000, sizeof(GbSaveChecksumBlock)) != 0)) {
 #else
-            (GbSave_VerifyWriteback(&temp_s3->unk_FA0, sizeof(GbSaveChecksumBlock)) != 0)) {
+            (GbSave_VerifyWriteback(&(&temp_s3->unk_FA0)->unk_00, sizeof(GbSaveChecksumBlock)) != 0)) {
 #endif
             return 1;
         }

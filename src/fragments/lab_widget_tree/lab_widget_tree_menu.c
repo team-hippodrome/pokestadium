@@ -11,7 +11,7 @@
 #include "src/pokemon_stats.h"
 
 void WidgetTree_InitScrollableGridInputProxy(unk_func_8850BD40* arg0, unk_func_8821421C_038_034* arg1) {
-    WidgetTree_InitNode(arg0, sizeof(unk_func_8850BD40));
+    WidgetTree_InitNode(&arg0->unk_00, sizeof(unk_func_8850BD40));
     arg0->unk_10 = WidgetTree_HandleScrollableGridInputProxy;
     arg0->unk_14 = WidgetTree_SetScrollableGridInputProxyState;
     arg0->unk_1C = arg1;
@@ -21,7 +21,7 @@ s32 WidgetTree_HandleScrollableGridInputProxy(unk_func_8850BD40* arg0, Controlle
     s32 var_v1 = 0;
 
     if (arg0->unk_1C->unk_00.unk_00.unk_20 != NULL) {
-        var_v1 = arg0->unk_1C->unk_00.unk_00.unk_20(arg0->unk_1C, arg1);
+        var_v1 = arg0->unk_1C->unk_00.unk_00.unk_20(&arg0->unk_1C->unk_00.unk_00, arg1);
     }
     return var_v1;
 }
@@ -31,7 +31,7 @@ void WidgetTree_SetScrollableGridInputProxyState(unk_func_8850BD40* arg0, s32 ar
 }
 
 void WidgetTree_InitVerticalMenu(unk_func_8830867C_02C_048_000* arg0) {
-    WidgetTree_InitNode(arg0, sizeof(unk_func_8830867C_02C_048_000));
+    WidgetTree_InitNode(&arg0->unk_00, sizeof(unk_func_8830867C_02C_048_000));
     arg0->unk_10 = WidgetTree_HandleVerticalMenuInput;
     arg0->unk_14 = WidgetTree_SetVerticalMenuState;
     arg0->unk_18 = 0;
@@ -123,7 +123,7 @@ void WidgetTree_SetVerticalMenuSelection(unk_func_8830867C_02C_048_000* arg0, s3
 }
 
 void WidgetTree_InitHorizontalMenu(unk_func_8830867C_02C_048_000* arg0) {
-    WidgetTree_InitNode(arg0, sizeof(unk_func_8830867C_02C_048_000));
+    WidgetTree_InitNode(&arg0->unk_00, sizeof(unk_func_8830867C_02C_048_000));
     arg0->unk_10 = WidgetTree_HandleHorizontalMenuInput;
     arg0->unk_14 = WidgetTree_SetHorizontalMenuState;
     arg0->unk_18 = 0;
@@ -198,7 +198,7 @@ void WidgetTree_UpdateHorizontalMenuItems(unk_func_8830867C_02C_048_000* arg0) {
 void WidgetTree_InitGridMenu(WidgetGridMenu* arg0, s32 arg1, s32 arg2, MemoryPool* arg3) {
     s32 i;
 
-    WidgetTree_InitNode(arg0, sizeof(WidgetGridMenu));
+    WidgetTree_InitNode(&arg0->unk_00, sizeof(WidgetGridMenu));
     arg0->unk_10 = WidgetTree_HandleGridMenuInput;
     arg0->unk_14 = WidgetTree_SetGridMenuState;
     arg0->unk_18 = mem_pool_alloc(arg3, (arg2 * sizeof(WidgetNode*)) * arg1);
@@ -512,7 +512,7 @@ void WidgetTree_SetChildWidgetGroupState(unk_func_8850CD44* arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i < arg0->unk_20; i++) {
-        arg0->unk_1C[i]->unk_00.unk_24(arg0->unk_1C[i], arg1);
+        arg0->unk_1C[i]->unk_00.unk_24(&arg0->unk_1C[i]->unk_00, arg1);
     }
 }
 

@@ -667,7 +667,7 @@ void BattlePrepTeamIcons_InitIconCardsSingle(BattlePrepTeamIcons* team_icons) {
     s32 i;
 
     for (i = 1; i < 7; i++) {
-        Model_InitDisplayObject(&team_icons->displayObjects[i], 0, 0, team_icons->iconGeo);
+        Model_InitDisplayObject(&team_icons->displayObjects[i], 0, 0, &team_icons->iconGeo->node);
         team_icons->displayObjects[i].node.callbackArg = team_icons;
     }
 
@@ -690,7 +690,7 @@ void BattlePrepTeamIcons_InitFaintedFacesSingle(BattlePrepTeamIcons* team_icons)
     s32 i;
 
     for (i = 1; i < 7; i++) {
-        Model_InitDisplayObject(&team_icons->displayObjects[8 + i], 0, 0, team_icons->faintedGeo);
+        Model_InitDisplayObject(&team_icons->displayObjects[8 + i], 0, 0, &team_icons->faintedGeo->node);
         team_icons->displayObjects[8 + i].node.callbackArg = team_icons;
         team_icons->displayObjects[8 + i].rotation.y = -0x8000;
     }
@@ -712,8 +712,8 @@ void BattlePrepTeamIcons_InitIconCardsDouble(BattlePrepTeamIcons* team_icons) {
     s32 i;
 
     for (i = 1; i < 4; i++) {
-        Model_InitDisplayObject(&team_icons->displayObjects[15 + i], 0, 0, team_icons->iconGeo);
-        Model_InitDisplayObject(&team_icons->displayObjects[18 + i], 0, 0, team_icons->lowerIconGeo);
+        Model_InitDisplayObject(&team_icons->displayObjects[15 + i], 0, 0, &team_icons->iconGeo->node);
+        Model_InitDisplayObject(&team_icons->displayObjects[18 + i], 0, 0, &team_icons->lowerIconGeo->node);
         team_icons->displayObjects[15 + i].node.callbackArg = team_icons;
         team_icons->displayObjects[18 + i].node.callbackArg = team_icons;
 
@@ -725,8 +725,8 @@ void BattlePrepTeamIcons_InitIconCardsDouble(BattlePrepTeamIcons* team_icons) {
     }
 
     for (i = 0; i < 3; i++) {
-        Model_InitDisplayObject(&team_icons->displayObjects[22 + i], 0, 0, team_icons->iconGeo);
-        Model_InitDisplayObject(&team_icons->displayObjects[25 + i], 0, 0, team_icons->lowerIconGeo);
+        Model_InitDisplayObject(&team_icons->displayObjects[22 + i], 0, 0, &team_icons->iconGeo->node);
+        Model_InitDisplayObject(&team_icons->displayObjects[25 + i], 0, 0, &team_icons->lowerIconGeo->node);
         team_icons->displayObjects[22 + i].node.callbackArg = team_icons;
         team_icons->displayObjects[25 + i].node.callbackArg = team_icons;
 
@@ -746,8 +746,8 @@ void BattlePrepTeamIcons_InitFaintedFacesDouble(BattlePrepTeamIcons* team_icons)
     s32 i;
 
     for (i = 1; i < 4; i++) {
-        Model_InitDisplayObject(&team_icons->displayObjects[27 + i], 0, 0, team_icons->faintedGeo);
-        Model_InitDisplayObject(&team_icons->displayObjects[30 + i], 0, 0, team_icons->lowerFaintedGeo);
+        Model_InitDisplayObject(&team_icons->displayObjects[27 + i], 0, 0, &team_icons->faintedGeo->node);
+        Model_InitDisplayObject(&team_icons->displayObjects[30 + i], 0, 0, &team_icons->lowerFaintedGeo->node);
 
         team_icons->displayObjects[27 + i].node.callbackArg = team_icons;
         team_icons->displayObjects[30 + i].node.callbackArg = team_icons;
@@ -760,8 +760,8 @@ void BattlePrepTeamIcons_InitFaintedFacesDouble(BattlePrepTeamIcons* team_icons)
     }
 
     for (i = 0; i < 3; i++) {
-        Model_InitDisplayObject(&team_icons->displayObjects[34 + i], 0, 0, team_icons->faintedGeo);
-        Model_InitDisplayObject(&team_icons->displayObjects[37 + i], 0, 0, team_icons->lowerFaintedGeo);
+        Model_InitDisplayObject(&team_icons->displayObjects[34 + i], 0, 0, &team_icons->faintedGeo->node);
+        Model_InitDisplayObject(&team_icons->displayObjects[37 + i], 0, 0, &team_icons->lowerFaintedGeo->node);
         team_icons->displayObjects[34 + i].node.callbackArg = team_icons;
         team_icons->displayObjects[37 + i].node.callbackArg = team_icons;
 
@@ -941,18 +941,18 @@ void BattlePrepTeamIcons_FlipFaintedStepSingle(BattlePrepTeamIcons* team_icons, 
         for (i = 0; i < 3; i++) {
             if ((i >= gSessionContext.battleSides[0].tagTeamMember[0]->numberOfPokemonBrought) ||
                 (side0_pokemon[i].unk_25 == 0)) {
-                Model_InitDisplayObject(&team_icons->displayObjects[1 + i], 0, 0, team_icons->iconGeo);
+                Model_InitDisplayObject(&team_icons->displayObjects[1 + i], 0, 0, &team_icons->iconGeo->node);
             } else {
-                Model_InitDisplayObject(&team_icons->displayObjects[1 + i], 0, 0, team_icons->faintedGeo);
+                Model_InitDisplayObject(&team_icons->displayObjects[1 + i], 0, 0, &team_icons->faintedGeo->node);
             }
         }
 
         for (i = 0; i < 3; i++) {
             if ((i >= gSessionContext.battleSides[1].tagTeamMember[0]->numberOfPokemonBrought) ||
                 (side1_pokemon[i].unk_25 == 0)) {
-                Model_InitDisplayObject(&team_icons->displayObjects[4 + i], 0, 0, team_icons->iconGeo);
+                Model_InitDisplayObject(&team_icons->displayObjects[4 + i], 0, 0, &team_icons->iconGeo->node);
             } else {
-                Model_InitDisplayObject(&team_icons->displayObjects[4 + i], 0, 0, team_icons->faintedGeo);
+                Model_InitDisplayObject(&team_icons->displayObjects[4 + i], 0, 0, &team_icons->faintedGeo->node);
             }
         }
     }
@@ -1019,9 +1019,9 @@ void BattlePrepTeamIcons_FlipFaintedStepDouble(BattlePrepTeamIcons* team_icons, 
     if (frame == 0x10) {
         for (i = 0; i < 3; i++) {
             if (team_icons->displayObjects[16 + i].rotation.y == 0) {
-                Model_InitDisplayObject(&team_icons->displayObjects[1 + i], 0, 0, team_icons->iconGeo);
+                Model_InitDisplayObject(&team_icons->displayObjects[1 + i], 0, 0, &team_icons->iconGeo->node);
             } else {
-                Model_InitDisplayObject(&team_icons->displayObjects[1 + i], 0, 0, team_icons->faintedGeo);
+                Model_InitDisplayObject(&team_icons->displayObjects[1 + i], 0, 0, &team_icons->faintedGeo->node);
             }
             team_icons->displayObjects[1 + i].node.callbackArg = team_icons;
             Vec3f_SetComponentsDuplicate(&team_icons->displayObjects[1 + i].position, (i * 64.0f) - 32.0f, 48.0f, -289.0f);
@@ -1029,9 +1029,9 @@ void BattlePrepTeamIcons_FlipFaintedStepDouble(BattlePrepTeamIcons* team_icons, 
 
         for (i = 0; i < 3; i++) {
             if (team_icons->displayObjects[19 + i].rotation.y == 0) {
-                Model_InitDisplayObject(&team_icons->displayObjects[9 + i], 0, 0, team_icons->lowerIconGeo);
+                Model_InitDisplayObject(&team_icons->displayObjects[9 + i], 0, 0, &team_icons->lowerIconGeo->node);
             } else {
-                Model_InitDisplayObject(&team_icons->displayObjects[9 + i], 0, 0, team_icons->lowerFaintedGeo);
+                Model_InitDisplayObject(&team_icons->displayObjects[9 + i], 0, 0, &team_icons->lowerFaintedGeo->node);
             }
             team_icons->displayObjects[9 + i].node.callbackArg = team_icons;
             Vec3f_SetComponentsDuplicate(&team_icons->displayObjects[9 + i].position, (i * 64.0f) - 32.0f, 48.0f, -289.0f);
@@ -1039,9 +1039,9 @@ void BattlePrepTeamIcons_FlipFaintedStepDouble(BattlePrepTeamIcons* team_icons, 
 
         for (i = 0; i < 3; i++) {
             if (team_icons->displayObjects[22 + i].rotation.y == 0) {
-                Model_InitDisplayObject(&team_icons->displayObjects[4 + i], 0, 0, team_icons->iconGeo);
+                Model_InitDisplayObject(&team_icons->displayObjects[4 + i], 0, 0, &team_icons->iconGeo->node);
             } else {
-                Model_InitDisplayObject(&team_icons->displayObjects[4 + i], 0, 0, team_icons->faintedGeo);
+                Model_InitDisplayObject(&team_icons->displayObjects[4 + i], 0, 0, &team_icons->faintedGeo->node);
             }
             team_icons->displayObjects[4 + i].node.callbackArg = team_icons;
             Vec3f_SetComponentsDuplicate(&team_icons->displayObjects[4 + i].position, (i * 64.0f) - 96.0f, -48.0f, -289.0f);
@@ -1049,9 +1049,9 @@ void BattlePrepTeamIcons_FlipFaintedStepDouble(BattlePrepTeamIcons* team_icons, 
 
         for (i = 0; i < 3; i++) {
             if (team_icons->displayObjects[25 + i].rotation.y == 0) {
-                Model_InitDisplayObject(&team_icons->displayObjects[12 + i], 0, 0, team_icons->lowerIconGeo);
+                Model_InitDisplayObject(&team_icons->displayObjects[12 + i], 0, 0, &team_icons->lowerIconGeo->node);
             } else {
-                Model_InitDisplayObject(&team_icons->displayObjects[12 + i], 0, 0, team_icons->lowerFaintedGeo);
+                Model_InitDisplayObject(&team_icons->displayObjects[12 + i], 0, 0, &team_icons->lowerFaintedGeo->node);
             }
             team_icons->displayObjects[12 + i].node.callbackArg = team_icons;
             Vec3f_SetComponentsDuplicate(&team_icons->displayObjects[12 + i].position, (i * 64.0f) - 96.0f, -48.0f, -289.0f);
@@ -1268,8 +1268,8 @@ s32 BattlePrepTeamIcons_InitDisplayObjects(BattlePrepTeamIcons* team_icons, Disp
 
         Vec3f_SetComponentsDuplicate(&team_icons->displayObjects[0].position, -96.0f, 48.0f, -289.0f);
         Vec3f_SetComponentsDuplicate(&team_icons->displayObjects[7].position, 96.0f, -48.0f, -289.0f);
-        Model_InitDisplayObject(&team_icons->displayObjects[0], 0, 0, team_icons->trainerCardGeo);
-        Model_InitDisplayObject(&team_icons->displayObjects[7], 0, 0, team_icons->trainerCardGeo);
+        Model_InitDisplayObject(&team_icons->displayObjects[0], 0, 0, &team_icons->trainerCardGeo->node);
+        Model_InitDisplayObject(&team_icons->displayObjects[7], 0, 0, &team_icons->trainerCardGeo->node);
 
         if (team_icons->isDoubleLayout == 1) {
             BattlePrepTeamIcons_InitIconCardsDouble(team_icons);

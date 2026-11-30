@@ -1115,7 +1115,7 @@ void BattlePrepBanner_Update(BattlePrepBanner* banner) {
  * Sets up object 0 as the plaque background (plateLayout) at (x, y, -289).
  */
 void BattlePrepBanner_InitPlate(BattlePrepBanner* banner, s16 x, s16 y) {
-    Model_InitDisplayObject(banner->displayObjects, 0, 0, banner->plateLayout);
+    Model_InitDisplayObject(banner->displayObjects, 0, 0, &banner->plateLayout->node);
     Vec3f_SetComponentsDuplicate(&banner->displayObjects->position, x, y, -289.0f);
 }
 
@@ -1136,8 +1136,8 @@ void BattlePrepBanner_InitTitleCopy(BattlePrepBanner* banner, s16 copy, s16 x, s
     object_index = (copy * 2) + 1;
     if (is_lead) {}
 
-    Model_InitDisplayObject(&banner->displayObjects[object_index], is_lead, 0, banner->titleTopLayout);
-    Model_InitDisplayObject(&banner->displayObjects[object_index + 1], is_lead, 0, banner->titleBottomLayout);
+    Model_InitDisplayObject(&banner->displayObjects[object_index], is_lead, 0, &banner->titleTopLayout->node);
+    Model_InitDisplayObject(&banner->displayObjects[object_index + 1], is_lead, 0, &banner->titleBottomLayout->node);
     Vec3f_SetComponentsDuplicate(&banner->displayObjects[object_index].position, x, y, -289.0f);
     Vec3f_SetComponentsDuplicate(&banner->displayObjects[object_index + 1].position, x, y, -289.0f);
 
@@ -1164,7 +1164,7 @@ void BattlePrepBanner_InitRoundLabelCopy(BattlePrepBanner* banner, s16 copy) {
         is_lead = 0;
     }
 
-    Model_InitDisplayObject(&banner->displayObjects[object_index], is_lead, 0, banner->roundLabelLayout);
+    Model_InitDisplayObject(&banner->displayObjects[object_index], is_lead, 0, &banner->roundLabelLayout->node);
     Vec3f_SetComponentsDuplicate(&banner->displayObjects[object_index].position, -320.0f, 48.0f, -289.0f);
 
     if (copy == 3) {
@@ -1188,7 +1188,7 @@ void BattlePrepBanner_InitClearLabelCopy(BattlePrepBanner* banner, s16 copy) {
         is_lead = 0;
     }
 
-    Model_InitDisplayObject(&banner->displayObjects[object_index], is_lead, 0, banner->clearLabelLayout);
+    Model_InitDisplayObject(&banner->displayObjects[object_index], is_lead, 0, &banner->clearLabelLayout->node);
     Vec3f_SetComponentsDuplicate(&banner->displayObjects[object_index].position, 320.0f, 0.0f, -289.0f);
 
     if (copy == 3) {
@@ -1212,7 +1212,7 @@ void BattlePrepBanner_InitDivisionCopy(BattlePrepBanner* banner, s16 copy) {
         is_lead = 0;
     }
 
-    Model_InitDisplayObject(&banner->displayObjects[object_index], is_lead, 0, banner->divisionLayout);
+    Model_InitDisplayObject(&banner->displayObjects[object_index], is_lead, 0, &banner->divisionLayout->node);
     Vec3f_SetComponentsDuplicate(&banner->displayObjects[object_index].position, -320.0f, 48.0f, -289.0f);
 
     if (copy == 3) {

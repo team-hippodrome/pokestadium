@@ -1790,7 +1790,7 @@ void WidgetTree_BindScrollableGridData(unk_func_8821421C_038_034* arg0, unk_func
 
 void WidgetTree_BindScrollableGridPage(unk_func_8821421C_038_034* arg0, unk_func_88200FA0_030_038* arg1,
                                        MemoryPool* arg2) {
-    WidgetTree_AllocateEntryFlags(arg0, arg1->unk_04, arg2);
+    WidgetTree_AllocateEntryFlags(&arg0->unk_00, arg1->unk_04, arg2);
     WidgetTree_BindScrollableGridData(arg0, arg1);
 }
 
@@ -1948,7 +1948,7 @@ s32 func_8850734C(unk_func_8821421C_038_034* arg0, s32 arg1, s32 arg2) {
                 var_v0 |= 1;
             }
         }
-        arg0->unk_00.unk_40(arg1, var_s2, var_a2, var_s0, var_v0, arg0);
+        arg0->unk_00.unk_40(arg1, var_s2, var_a2, var_s0, var_v0, &arg0->unk_00);
         var_s2 += arg0->unk_00.unk_3E;
         var_s0++;
     }
@@ -2265,7 +2265,7 @@ s32 WidgetTree_DrawScrollableGridScrollbar(unk_func_88507D4C* arg0, s32 arg1, s3
 void WidgetTree_InitTextLabel(unk_func_8850878C* arg0, s32 arg1, s32 arg2, char* arg3, s32 arg4) {
     Color_RGBA8 D_8850CF88 = { 240, 240, 240, 255 };
 
-    ((func885007CC)Memmap_GetFragmentVaddr(WidgetTree_InitWidget))(arg0, sizeof(unk_func_8850878C));
+    ((func885007CC)Memmap_GetFragmentVaddr(WidgetTree_InitWidget))(&arg0->unk_00, sizeof(unk_func_8850878C));
     arg0->unk_00.unk_18 = WidgetTree_DrawTextLabel;
     arg0->unk_00.unk_10.unk_00 = arg1;
     arg0->unk_00.unk_10.unk_02 = arg2;
@@ -2505,7 +2505,7 @@ s32 WidgetTree_DrawSaveSlotLabel(unk_func_88509A2C* arg0, s32 arg1, s32 arg2) {
 }
 
 void WidgetTree_InitTextMessage(unk_func_88509E34* arg0, s32 arg1, s32 arg2, char* arg3) {
-    WidgetTree_InitWidget(&arg0->unk_00, sizeof(unk_func_88509E34));
+    WidgetTree_InitWidget(&(&arg0->unk_00)->unk_00, sizeof(unk_func_88509E34));
     arg0->unk_00.unk_00.unk_18 = WidgetTree_DrawTextMessage;
     arg0->unk_00.unk_00.unk_10.unk_00 = arg1;
     arg0->unk_00.unk_00.unk_10.unk_02 = arg2;
@@ -2528,7 +2528,7 @@ s32 WidgetTree_DrawTextMessage(unk_func_88509F0C* arg0, s32 arg1, s32 arg2) {
 }
 
 void WidgetTree_InitTextMessageBuffer(unk_func_88509F0C* arg0) {
-    ((func885007CC)Memmap_GetFragmentVaddr(WidgetTree_InitWidget))(arg0, sizeof(unk_func_88509F0C));
+    ((func885007CC)Memmap_GetFragmentVaddr(WidgetTree_InitWidget))(&arg0->unk_00, sizeof(unk_func_88509F0C));
     arg0->unk_2C = 0;
 }
 
@@ -2536,7 +2536,7 @@ void WidgetTree_InitMessagePanel(unk_func_88509F48* arg0, s32 arg1, s32 arg2, s3
                                  FontContext* arg6) {
     static Color_RGBA8 D_8850CFA8 = { 0x64, 0x1E, 0x1E, 0xFF };
 
-    ((func885007CC)Memmap_GetFragmentVaddr(WidgetTree_InitWidget))(arg0, sizeof(unk_func_88509F48));
+    ((func885007CC)Memmap_GetFragmentVaddr(WidgetTree_InitWidget))(&arg0->unk_00, sizeof(unk_func_88509F48));
     arg0->unk_00.unk_20 = WidgetTree_HandleMessagePanelInput;
     arg0->unk_00.unk_10.unk_00 = arg1;
     arg0->unk_00.unk_10.unk_02 = arg2;
@@ -2548,11 +2548,11 @@ void WidgetTree_InitMessagePanel(unk_func_88509F48* arg0, s32 arg1, s32 arg2, s3
     arg0->unk_2C->unk_00.unk_28 |= 0x200;
     arg0->unk_2C->unk_00.unk_28 |= 0x400;
     arg0->unk_2C->unk_00.unk_28 &= ~1;
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0, arg0->unk_2C);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_00.unk_00, &arg0->unk_2C->unk_00.unk_00);
 
     arg0->unk_30 = mem_pool_alloc(arg5, sizeof(unk_func_885012A4));
     ((func885012A4)Memmap_GetFragmentVaddr(WidgetTree_InitSolidColor))(arg0->unk_30, 0, 0, 0x10, 0x10, D_8850CFA8);
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0->unk_2C, arg0->unk_30);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_2C->unk_00.unk_00, &arg0->unk_30->unk_00.unk_00);
     arg0->unk_34 = mem_pool_alloc(arg5, sizeof(unk_func_8850878C));
 #if defined(VERSION_JP)
     // Placeholder text, replaced before the panel is shown.
@@ -2560,7 +2560,7 @@ void WidgetTree_InitMessagePanel(unk_func_88509F48* arg0, s32 arg1, s32 arg2, s3
 #else
     ((func8850878C)Memmap_GetFragmentVaddr(WidgetTree_InitTextLabel))(arg0->unk_34, 0, 0, "-----", 0x10);
 #endif
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0->unk_30, arg0->unk_34);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_30->unk_00.unk_00, &arg0->unk_34->unk_00.unk_00);
     arg0->unk_34->unk_00.unk_28 &= ~1;
     arg0->unk_38 = arg6;
 }
@@ -2663,7 +2663,7 @@ void WidgetTree_RunMessagePanel(unk_func_88509F48* arg0, Controller* arg1, s32 a
     while (var_s0 == 0) {
         Ui_SendMessageAndPollInput(var_s0);
 
-        temp_v0 = arg0->unk_00.unk_20(arg0, arg1);
+        temp_v0 = arg0->unk_00.unk_20(&arg0->unk_00, arg1);
         if (!(temp_v0 & 1) && (temp_v0 & 2)) {
             var_s0 = 1;
         }

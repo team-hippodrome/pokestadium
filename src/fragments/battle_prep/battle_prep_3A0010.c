@@ -330,7 +330,7 @@ void BattlePrepResultBanner_InitSmokePuff(ResultBannerSmokePuff* smoke_puff, unk
     smoke_puff->angle = angle;
     smoke_puff->color.r = 0x50;
     smoke_puff->color.g = 0x64;
-    Model_InitDisplayObject(smoke_puff->displayObject, 0, 0, geo);
+    Model_InitDisplayObject(smoke_puff->displayObject, 0, 0, &geo->node);
     Vec3f_SetComponentsDuplicate(&smoke_puff->displayObject->scale, 2.0f, 2.0f, 2.0f);
     smoke_puff->displayObject->node.callbackArg = smoke_puff;
 #if defined(VERSION_JP)
@@ -393,7 +393,7 @@ void BattlePrepResultBanner_InitStarParticle(ResultBannerStar* star, unk_D_86002
     star->timer = 0;
     star->mode = 0;
     star->angle = angle;
-    Model_InitDisplayObject(star->displayObject, 2, 0, geo);
+    Model_InitDisplayObject(star->displayObject, 2, 0, &geo->node);
     star->displayObject->node.callbackArg = star;
 #if defined(VERSION_JP)
     // JP throws the stars on a circle instead of a 2:1 ellipse.
@@ -443,7 +443,7 @@ void BattlePrepResultBanner_SpawnScatterParticle(ResultBannerStar* star, unk_D_8
     star->mode = 3;
     Color_SetRGBA(&star->color, 0xFF, 0xFF, 0xC8, 0xFF);
     star->color.b = (MathUtil_Random16() % 200) + 0x32;
-    Model_InitDisplayObject(star->displayObject, 2, 0, geo);
+    Model_InitDisplayObject(star->displayObject, 2, 0, &geo->node);
     Vec3f_SetComponentsDuplicate(&star->displayObject->scale, 0.6f, 0.6f, 0.6f);
     star->displayObject->node.callbackArg = star;
     star->displayObject->position.x = ((MathUtil_Random_ZeroOne() - 0.5f) * 50.0f) + origin->x;
@@ -1012,8 +1012,8 @@ void BattlePrepResultBanner_Launch(ResultBanner* result_banner, DisplayObject* b
 
     result_banner->banner = banner_object;
     result_banner->particleObjects = particle_objects;
-    Model_InitDisplayObject(banner_object, 1, 0, result_banner->bannerGeo);
-    Model_InitDisplayObject(&result_banner->banner[1], 1, 0, result_banner->bannerGeo);
+    Model_InitDisplayObject(banner_object, 1, 0, &result_banner->bannerGeo->node);
+    Model_InitDisplayObject(&result_banner->banner[1], 1, 0, &result_banner->bannerGeo->node);
     result_banner->banner[0].node.callbackArg = result_banner;
     result_banner->banner[1].node.callbackArg = result_banner;
 
@@ -1069,7 +1069,7 @@ void BattlePrepResultBanner_Launch(ResultBanner* result_banner, DisplayObject* b
 
     result_banner->banner = banner_object;
     result_banner->particleObjects = particle_objects;
-    Model_InitDisplayObject(banner_object, 1, 0, result_banner->bannerGeo);
+    Model_InitDisplayObject(banner_object, 1, 0, &result_banner->bannerGeo->node);
     result_banner->banner->node.callbackArg = result_banner;
 
     if (result_banner->outcome == -1) {
