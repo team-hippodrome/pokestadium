@@ -574,26 +574,6 @@ typedef struct unk_func_8820BE14_02C_038_084 {
     /* 0x00 */ WidgetNode unk_00;
 } unk_func_8820BE14_02C_038_084; // size >= 0x18
 
-typedef struct unk_func_8820BE14_02C_038 {
-    /* 0x00 */ unk_func_88200FA0_030_030 unk_00; // unk_func_882025E0_024
-    /* 0x54 */ u16 unk_54;
-    /* 0x56 */ u16 unk_56;
-    /* 0x58 */ s32 unk_58;
-    /* 0x5C */ s32 unk_5C;
-    /* 0x60 */ s32 unk_60;
-    /* 0x64 */ s32 unk_64;
-    /* 0x68 */ s32 unk_68;
-    /* 0x6C */ s32 unk_6C;
-    /* 0x70 */ s32 unk_70;
-    /* 0x74 */ WidgetUpdateCallback unk_74;
-    /* 0x78 */ WidgetDrawCallback unk_78;
-    /* 0x7C */ WidgetInputCallback unk_7C;
-    /* 0x80 */ WidgetDrawCallback unk_80;
-    /* 0x84 */ unk_func_8820BE14_02C_038_084* unk_84;
-    /* 0x88 */ s32* unk_88;
-    /* 0x8C */ u32 unk_8C;
-} unk_func_8820BE14_02C_038; // size = 0x90
-
 typedef struct unk_func_88507D4C {
     /* 0x00 */ WidgetNode unk_00;
     /* 0x2C */ struct unk_func_8821421C_038_034* unk_2C;
@@ -611,6 +591,20 @@ typedef struct unk_func_8821421C_038_034 {
     /* 0x68 */ s32 unk_68;
     /* 0x6C */ s32 unk_6C;
 } unk_func_8821421C_038_034; // size = 0x70
+
+// Scrollable grid with a lab PC swap mode: LabPC_ScrollableGrid_SetSwapMode installs the
+// swap-mode callbacks and, when leaving it, restores the ones kept in unk_74-unk_7C.
+typedef struct unk_func_8820BE14_02C_038 {
+    /* 0x00 */ unk_func_8821421C_038_034 unk_00;
+    /* 0x70 */ s32 unk_70;
+    /* 0x74 */ WidgetUpdateCallback unk_74;
+    /* 0x78 */ WidgetDrawCallback unk_78;
+    /* 0x7C */ WidgetInputCallback unk_7C;
+    /* 0x80 */ WidgetDrawCallback unk_80;
+    /* 0x84 */ unk_func_8820BE14_02C_038_084* unk_84;
+    /* 0x88 */ s32* unk_88;
+    /* 0x8C */ u32 unk_8C;
+} unk_func_8820BE14_02C_038; // size = 0x90
 
 typedef s32 (*unk_func_8850BD40_010)(struct unk_func_8850BD40*);
 typedef void (*unk_func_8850BD40_014)(struct unk_func_8850BD40*);

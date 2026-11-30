@@ -131,13 +131,13 @@ void LabPC_InitScrollableBoxGrid(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 
                                                                            arg7);
 
     arg0->unk_70 = 0;
-    arg0->unk_74 = arg0->unk_00.unk_00.unk_1C;
-    arg0->unk_78 = arg0->unk_00.unk_00.unk_18;
-    arg0->unk_7C = arg0->unk_00.unk_00.unk_20;
+    arg0->unk_74 = arg0->unk_00.unk_00.unk_00.unk_1C;
+    arg0->unk_78 = arg0->unk_00.unk_00.unk_00.unk_18;
+    arg0->unk_7C = arg0->unk_00.unk_00.unk_00.unk_20;
 
-    LabPC_SetGridBorderActive(&arg0->unk_00, 1);
+    LabPC_SetGridBorderActive(&arg0->unk_00.unk_00, 1);
 
-    arg0->unk_00.unk_44->unk_00.unk_28 |= 0x100;
+    arg0->unk_00.unk_00.unk_44->unk_00.unk_28 |= 0x100;
 }
 
 void LabPC_SetGridBorderActive(unk_func_88200FA0_030_030* arg0, s32 arg1) {
@@ -163,72 +163,72 @@ s32 LabPC_ScrollableGrid_UpdateScroll(unk_func_8820BE14_02C_038* arg0) {
     s32 var_a3;
     s32 var_v1;
 
-    if (arg0->unk_56 & 0x800) {
-        if (!(arg0->unk_54 & 0x800)) {
-            sp24 = arg0->unk_00.unk_38 * arg0->unk_00.unk_3E;
-            if ((arg0->unk_5C - sp24) < arg0->unk_64) {
-                var_a2 = (arg0->unk_5C - sp24);
+    if (arg0->unk_00.unk_56 & 0x800) {
+        if (!(arg0->unk_00.unk_54 & 0x800)) {
+            sp24 = arg0->unk_00.unk_00.unk_38 * arg0->unk_00.unk_00.unk_3E;
+            if ((arg0->unk_00.unk_5C - sp24) < arg0->unk_00.unk_64) {
+                var_a2 = (arg0->unk_00.unk_5C - sp24);
             } else {
-                var_a2 = arg0->unk_64;
+                var_a2 = arg0->unk_00.unk_64;
             }
-            arg0->unk_5C = arg0->unk_5C - var_a2;
+            arg0->unk_00.unk_5C = arg0->unk_00.unk_5C - var_a2;
 
             ((func88506FC0)Memmap_GetFragmentVaddr(WidgetTree_ClampScrollableGridTop))(arg0);
 
-            if (sp24 == arg0->unk_5C) {
-                arg0->unk_56 &= ~0x800;
+            if (sp24 == arg0->unk_00.unk_5C) {
+                arg0->unk_00.unk_56 &= ~0x800;
             }
         }
-    } else if (arg0->unk_56 & 0x400) {
-        if (!(arg0->unk_54 & 0x400)) {
-            sp1C = ((arg0->unk_00.unk_38 + 1) * arg0->unk_00.unk_3E) - 1;
-            if ((sp1C - arg0->unk_5C) < arg0->unk_64) {
-                var_a2 = (sp1C - arg0->unk_5C);
+    } else if (arg0->unk_00.unk_56 & 0x400) {
+        if (!(arg0->unk_00.unk_54 & 0x400)) {
+            sp1C = ((arg0->unk_00.unk_00.unk_38 + 1) * arg0->unk_00.unk_00.unk_3E) - 1;
+            if ((sp1C - arg0->unk_00.unk_5C) < arg0->unk_00.unk_64) {
+                var_a2 = (sp1C - arg0->unk_00.unk_5C);
             } else {
-                var_a2 = arg0->unk_64;
+                var_a2 = arg0->unk_00.unk_64;
             }
-            arg0->unk_5C = arg0->unk_5C + var_a2;
+            arg0->unk_00.unk_5C = arg0->unk_00.unk_5C + var_a2;
 
             ((func88506FE0)Memmap_GetFragmentVaddr(WidgetTree_ClampScrollableGridBottom))(arg0);
 
-            if (sp1C == arg0->unk_5C) {
-                arg0->unk_56 &= ~0x400;
-                arg0->unk_5C = (arg0->unk_5C - arg0->unk_00.unk_3E) + 1;
+            if (sp1C == arg0->unk_00.unk_5C) {
+                arg0->unk_00.unk_56 &= ~0x400;
+                arg0->unk_00.unk_5C = (arg0->unk_00.unk_5C - arg0->unk_00.unk_00.unk_3E) + 1;
             }
         }
-    } else if (arg0->unk_56 & 0x200) {
-        if (!(arg0->unk_54 & 0x200)) {
-            if ((arg0->unk_5C - arg0->unk_60) < arg0->unk_68) {
-                var_v1 = (arg0->unk_5C - arg0->unk_60);
+    } else if (arg0->unk_00.unk_56 & 0x200) {
+        if (!(arg0->unk_00.unk_54 & 0x200)) {
+            if ((arg0->unk_00.unk_5C - arg0->unk_00.unk_60) < arg0->unk_00.unk_68) {
+                var_v1 = (arg0->unk_00.unk_5C - arg0->unk_00.unk_60);
             } else {
-                var_v1 = arg0->unk_68;
+                var_v1 = arg0->unk_00.unk_68;
             }
-            arg0->unk_5C -= var_v1;
+            arg0->unk_00.unk_5C -= var_v1;
 
-            if (arg0->unk_58 < var_v1) {
-                var_a2 = arg0->unk_58;
+            if (arg0->unk_00.unk_58 < var_v1) {
+                var_a2 = arg0->unk_00.unk_58;
             } else {
                 var_a2 = var_v1;
             }
-            arg0->unk_58 -= var_a2;
+            arg0->unk_00.unk_58 -= var_a2;
 
-            arg0->unk_00.unk_38 = arg0->unk_5C / arg0->unk_00.unk_3E;
-            if (arg0->unk_60 == arg0->unk_5C) {
-                arg0->unk_56 &= ~0x200;
+            arg0->unk_00.unk_00.unk_38 = arg0->unk_00.unk_5C / arg0->unk_00.unk_00.unk_3E;
+            if (arg0->unk_00.unk_60 == arg0->unk_00.unk_5C) {
+                arg0->unk_00.unk_56 &= ~0x200;
             }
         }
-    } else if ((arg0->unk_56 & 0x100) && !(arg0->unk_54 & 0x100)) {
-        s32 tmp1 = arg0->unk_00.unk_3E * (arg0->unk_00.unk_2C.byteMatrix->unk_08 + 1);
-        s32 tmp2 = arg0->unk_00.unk_3E * arg0->unk_00.unk_4A;
+    } else if ((arg0->unk_00.unk_56 & 0x100) && !(arg0->unk_00.unk_54 & 0x100)) {
+        s32 tmp1 = arg0->unk_00.unk_00.unk_3E * (arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_08 + 1);
+        s32 tmp2 = arg0->unk_00.unk_00.unk_3E * arg0->unk_00.unk_00.unk_4A;
 
-        if ((arg0->unk_60 - arg0->unk_5C) < arg0->unk_68) {
-            var_a3 = (arg0->unk_60 - arg0->unk_5C);
+        if ((arg0->unk_00.unk_60 - arg0->unk_00.unk_5C) < arg0->unk_00.unk_68) {
+            var_a3 = (arg0->unk_00.unk_60 - arg0->unk_00.unk_5C);
         } else {
-            var_a3 = arg0->unk_68;
+            var_a3 = arg0->unk_00.unk_68;
         }
-        arg0->unk_5C += var_a3;
+        arg0->unk_00.unk_5C += var_a3;
 
-        var_v1 = (tmp1 - arg0->unk_58) - tmp2;
+        var_v1 = (tmp1 - arg0->unk_00.unk_58) - tmp2;
 
         if (var_v1 <= 0) {
             var_v1 = 0;
@@ -240,22 +240,22 @@ s32 LabPC_ScrollableGrid_UpdateScroll(unk_func_8820BE14_02C_038* arg0) {
             var_a2 = var_a3;
         }
 
-        arg0->unk_58 += var_a2;
-        arg0->unk_00.unk_38 = arg0->unk_5C / arg0->unk_00.unk_3E;
-        if (arg0->unk_60 == arg0->unk_5C) {
-            arg0->unk_56 &= ~0x100;
+        arg0->unk_00.unk_58 += var_a2;
+        arg0->unk_00.unk_00.unk_38 = arg0->unk_00.unk_5C / arg0->unk_00.unk_00.unk_3E;
+        if (arg0->unk_00.unk_60 == arg0->unk_00.unk_5C) {
+            arg0->unk_00.unk_56 &= ~0x100;
         }
     }
 
-    arg0->unk_54 = 0;
+    arg0->unk_00.unk_54 = 0;
 
-    var_v1 = arg0->unk_5C - arg0->unk_58;
-    if (arg0->unk_56 & 0x400) {
-        var_v1 = (var_v1 - arg0->unk_00.unk_3E) + 1;
+    var_v1 = arg0->unk_00.unk_5C - arg0->unk_00.unk_58;
+    if (arg0->unk_00.unk_56 & 0x400) {
+        var_v1 = (var_v1 - arg0->unk_00.unk_00.unk_3E) + 1;
     }
 
-    arg0->unk_00.unk_44->unk_00.unk_10.unk_00 = arg0->unk_00.unk_50;
-    arg0->unk_00.unk_44->unk_00.unk_10.unk_02 = arg0->unk_00.unk_52 + var_v1;
+    arg0->unk_00.unk_00.unk_44->unk_00.unk_10.unk_00 = arg0->unk_00.unk_00.unk_50;
+    arg0->unk_00.unk_00.unk_44->unk_00.unk_10.unk_02 = arg0->unk_00.unk_00.unk_52 + var_v1;
     return 0;
 }
 
@@ -272,54 +272,54 @@ s32 LabPC_ScrollableGrid_DrawCells(unk_func_8820BE14_02C_038* arg0, s32 arg1, s3
     unk_func_88205880_00D0** var_s3;
     unk_func_88205880_00D0* var_a2;
 
-    temp_lo = arg0->unk_00.unk_3E * arg0->unk_00.unk_4A;
+    temp_lo = arg0->unk_00.unk_00.unk_3E * arg0->unk_00.unk_00.unk_4A;
     var_s3 = NULL;
     var_s6 = 0;
     var_s4 = 0;
 
-    if (arg0->unk_00.unk_2C.byteMatrix != NULL) {
-        var_s3 = arg0->unk_00.unk_2C.byteMatrix->unk_00;
-        if (arg0->unk_00.unk_30 != 0) {
-            var_s6 = arg0->unk_00.unk_2C.byteMatrix->unk_0C;
+    if (arg0->unk_00.unk_00.unk_2C.byteMatrix != NULL) {
+        var_s3 = arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_00;
+        if (arg0->unk_00.unk_00.unk_30 != 0) {
+            var_s6 = arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_0C;
         }
-        var_s4 = arg0->unk_00.unk_2C.byteMatrix->unk_08 + 1;
+        var_s4 = arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_08 + 1;
     }
 
     gDPPipeSync(gDisplayListHead++);
 
     gDPSetScissorFrac(gDisplayListHead++, G_SC_NON_INTERLACE, arg1 * 4.0f, arg2 * 4.0f,
-                      (arg0->unk_00.unk_3C + arg1) * 4.0f, (arg2 + temp_lo) * 4.0f);
+                      (arg0->unk_00.unk_00.unk_3C + arg1) * 4.0f, (arg2 + temp_lo) * 4.0f);
 
-    var_s2 = arg2 - (arg0->unk_58 % arg0->unk_00.unk_3E);
-    i = arg0->unk_58 / arg0->unk_00.unk_3E;
-    temp_s5 = (((arg0->unk_58 + temp_lo) - 1) / arg0->unk_00.unk_3E) + 1;
+    var_s2 = arg2 - (arg0->unk_00.unk_58 % arg0->unk_00.unk_00.unk_3E);
+    i = arg0->unk_00.unk_58 / arg0->unk_00.unk_00.unk_3E;
+    temp_s5 = (((arg0->unk_00.unk_58 + temp_lo) - 1) / arg0->unk_00.unk_00.unk_3E) + 1;
 
     for (; i < temp_s5; i++) {
         var_a2 = NULL;
         var_v1 = 0;
 
-        if ((i < var_s4) && (i != arg0->unk_00.unk_38)) {
-            if (i < arg0->unk_00.unk_38) {
+        if ((i < var_s4) && (i != arg0->unk_00.unk_00.unk_38)) {
+            if (i < arg0->unk_00.unk_00.unk_38) {
                 var_v1_2 = 0;
             } else {
                 var_v1_2 = -1;
             }
 
             var_v0 = var_v1_2 + i;
-            if (arg0->unk_00.unk_30 != 0) {
+            if (arg0->unk_00.unk_00.unk_30 != 0) {
                 var_a2 = (u8*)var_s3 + var_s6 * var_v0;
             } else {
                 var_a2 = var_s3[var_v0];
             }
 
-            var_v1 = arg0->unk_00.unk_34[var_v0];
-        } else if (i == arg0->unk_00.unk_38) {
+            var_v1 = arg0->unk_00.unk_00.unk_34[var_v0];
+        } else if (i == arg0->unk_00.unk_00.unk_38) {
             var_v1 = 1;
         }
 
-        arg0->unk_00.unk_40(arg1, var_s2, var_a2, i, var_v1, arg0);
+        arg0->unk_00.unk_00.unk_40(arg1, var_s2, var_a2, i, var_v1, arg0);
 
-        var_s2 += arg0->unk_00.unk_3E;
+        var_s2 += arg0->unk_00.unk_00.unk_3E;
     }
 
     gDPPipeSync(gDisplayListHead++);
@@ -334,10 +334,10 @@ s32 func_88216000(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2) {
     s32 width = 8;
     s32 temp_s0;
 
-    sp12C = ((unk_func_8820BE14_02C_038_02C*)arg0->unk_00.unk_2C.byteMatrix)->unk_3E *
-            ((unk_func_8820BE14_02C_038_02C*)arg0->unk_00.unk_2C.byteMatrix)->unk_4A;
+    sp12C = ((unk_func_8820BE14_02C_038_02C*)arg0->unk_00.unk_00.unk_2C.byteMatrix)->unk_3E *
+            ((unk_func_8820BE14_02C_038_02C*)arg0->unk_00.unk_00.unk_2C.byteMatrix)->unk_4A;
 
-    temp_s0 = ((arg0->unk_00.unk_00.unk_14.unk_00 / 2) + arg1) - 9;
+    temp_s0 = ((arg0->unk_00.unk_00.unk_00.unk_14.unk_00 / 2) + arg1) - 9;
 
     gDPPipeSync(gDisplayListHead++);
 
@@ -352,7 +352,7 @@ s32 func_88216000(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2) {
                         G_TX_NOLOD);
 
     gSPTextureRectangle(gDisplayListHead++, arg1 << 2, (arg2 * 4) & 0xFFF,
-                        (arg0->unk_00.unk_00.unk_14.unk_00 + arg1) << 2, (arg2 + 0x10) << 2, G_TX_RENDERTILE, 0, 0,
+                        (arg0->unk_00.unk_00.unk_00.unk_14.unk_00 + arg1) << 2, (arg2 + 0x10) << 2, G_TX_RENDERTILE, 0, 0,
                         0x0400, 0x0400);
 
     gDPPipeSync(gDisplayListHead++);
@@ -362,9 +362,9 @@ s32 func_88216000(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2) {
     gDPSetAlphaCompare(gDisplayListHead++, G_AC_THRESHOLD);
     gDPSetTexturePersp(gDisplayListHead++, G_TP_NONE);
 
-    if (arg0->unk_00.unk_30 == 0) {
+    if (arg0->unk_00.unk_00.unk_30 == 0) {
         gDPLoadTextureBlock(gDisplayListHead++,
-                            (((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C.byteMatrix))->unk_58 > 0) ? D_4002368
+                            (((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_00.unk_2C.byteMatrix))->unk_58 > 0) ? D_4002368
                                                                                                   : D_4002D88,
                             G_IM_FMT_RGBA, G_IM_SIZ_16b, 20, 16, 0, G_TX_NOMIRROR | G_TX_WRAP,
                             G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
@@ -372,7 +372,7 @@ s32 func_88216000(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2) {
                             (arg2 + 0xF) << 2, G_TX_RENDERTILE, 0, 0, 0x1000, 0x0400);
 
         gDPLoadTextureBlock(gDisplayListHead++,
-                            (((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C.byteMatrix))->unk_58 > 0) ? D_4002878
+                            (((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_00.unk_2C.byteMatrix))->unk_58 > 0) ? D_4002878
                                                                                                   : D_4003298,
                             G_IM_FMT_RGBA, G_IM_SIZ_16b, 20, 16, 0, G_TX_NOMIRROR | G_TX_WRAP,
                             G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
@@ -380,10 +380,10 @@ s32 func_88216000(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2) {
                             (arg2 + 0xF) << 2, G_TX_RENDERTILE, 0, 0, 0x1000, 0x0400);
     } else {
         s32 var_t5 = 0;
-        if ((((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C.byteMatrix))->unk_2C != NULL) &&
-            ((((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C.byteMatrix))->unk_58 + sp12C) <
-             (((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C.byteMatrix))->unk_3E *
-              (((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_2C.byteMatrix))->unk_2C->unk_08 + 1)))) {
+        if ((((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_00.unk_2C.byteMatrix))->unk_2C != NULL) &&
+            ((((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_00.unk_2C.byteMatrix))->unk_58 + sp12C) <
+             (((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_00.unk_2C.byteMatrix))->unk_3E *
+              (((unk_func_8820BE14_02C_038_02C*)(arg0->unk_00.unk_00.unk_2C.byteMatrix))->unk_2C->unk_08 + 1)))) {
             var_t5 = 1;
         }
 
@@ -407,177 +407,177 @@ s32 func_88216000(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2) {
 }
 
 s32 func_882169D4(unk_func_8820BE14_02C_038* arg0, Controller* arg1) {
-    s32 sp24 = arg0->unk_00.unk_38;
-    s32 temp_t3 = arg0->unk_60;
+    s32 sp24 = arg0->unk_00.unk_00.unk_38;
+    s32 temp_t3 = arg0->unk_00.unk_60;
     s32 var_t2 = 0;
     s32 sp18 = 0;
     s32 var_a1;
 
-    if ((arg0->unk_00.unk_2C.byteMatrix == NULL) || (arg0->unk_00.unk_2C.byteMatrix->unk_08 == 0)) {
+    if ((arg0->unk_00.unk_00.unk_2C.byteMatrix == NULL) || (arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_08 == 0)) {
         return 0;
     }
 
     // clang-format off
     if (arg1->buttonPressed & 0x800) {
-        arg0->unk_6C = 8; arg0->unk_54 = 0x800;
+        arg0->unk_00.unk_6C = 8; arg0->unk_00.unk_54 = 0x800;
     } else if (arg1->buttonPressed & 0x400) {
-        arg0->unk_6C = 8; arg0->unk_54 = 0x400;
+        arg0->unk_00.unk_6C = 8; arg0->unk_00.unk_54 = 0x400;
     } else if (arg1->buttonPressed & 0x200) {
-        arg0->unk_6C = 8; arg0->unk_54 = 0x200;
+        arg0->unk_00.unk_6C = 8; arg0->unk_00.unk_54 = 0x200;
     } else if (arg1->buttonPressed & 0x100) {
-        arg0->unk_6C = 8; arg0->unk_54 = 0x100;
-    } else if (arg0->unk_6C > 0) {
-        arg0->unk_6C--;
+        arg0->unk_00.unk_6C = 8; arg0->unk_00.unk_54 = 0x100;
+    } else if (arg0->unk_00.unk_6C > 0) {
+        arg0->unk_00.unk_6C--;
     } else {
-        arg0->unk_54 = arg1->buttonDown;
+        arg0->unk_00.unk_54 = arg1->buttonDown;
     }
     // clang-format on
 
-    if ((arg0->unk_54 & 0x800) && ((arg0->unk_56 & ~0x800) == 0)) {
-        if ((arg0->unk_56 == 0) && (arg0->unk_5C == 0)) {
+    if ((arg0->unk_00.unk_54 & 0x800) && ((arg0->unk_00.unk_56 & ~0x800) == 0)) {
+        if ((arg0->unk_00.unk_56 == 0) && (arg0->unk_00.unk_5C == 0)) {
             sp18 = 1;
         }
 
-        arg0->unk_56 |= 0x800;
+        arg0->unk_00.unk_56 |= 0x800;
 
-        if (arg0->unk_5C < arg0->unk_64) {
-            var_a1 = arg0->unk_5C;
+        if (arg0->unk_00.unk_5C < arg0->unk_00.unk_64) {
+            var_a1 = arg0->unk_00.unk_5C;
         } else {
-            var_a1 = arg0->unk_64;
+            var_a1 = arg0->unk_00.unk_64;
         }
 
-        arg0->unk_5C = arg0->unk_5C - var_a1;
+        arg0->unk_00.unk_5C = arg0->unk_00.unk_5C - var_a1;
         ((func88506FC0)Memmap_GetFragmentVaddr(WidgetTree_ClampScrollableGridTop))(arg0);
         var_t2 = 0;
-        arg0->unk_00.unk_38 = arg0->unk_5C / arg0->unk_00.unk_3E;
-        if (sp24 != arg0->unk_00.unk_38) {
+        arg0->unk_00.unk_00.unk_38 = arg0->unk_00.unk_5C / arg0->unk_00.unk_00.unk_3E;
+        if (sp24 != arg0->unk_00.unk_00.unk_38) {
             var_t2 = 0x80000000;
         }
-    } else if ((arg0->unk_54 & 0x400) && ((arg0->unk_56 & ~0x400) == 0)) {
-        s32 temp_lo_2 = arg0->unk_00.unk_3E * (arg0->unk_00.unk_2C.byteMatrix->unk_08 + 1);
+    } else if ((arg0->unk_00.unk_54 & 0x400) && ((arg0->unk_00.unk_56 & ~0x400) == 0)) {
+        s32 temp_lo_2 = arg0->unk_00.unk_00.unk_3E * (arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_08 + 1);
         s32 temp_lo_6;
 
-        if (arg0->unk_56 == 0) {
-            arg0->unk_5C = (arg0->unk_5C + arg0->unk_00.unk_3E) - 1;
-            if (temp_lo_2 == (arg0->unk_5C + 1)) {
+        if (arg0->unk_00.unk_56 == 0) {
+            arg0->unk_00.unk_5C = (arg0->unk_00.unk_5C + arg0->unk_00.unk_00.unk_3E) - 1;
+            if (temp_lo_2 == (arg0->unk_00.unk_5C + 1)) {
                 sp18 = 1;
             }
         }
 
-        arg0->unk_56 |= 0x400;
+        arg0->unk_00.unk_56 |= 0x400;
 
-        temp_lo_6 = (temp_lo_2 - arg0->unk_5C) - 1;
-        if (temp_lo_6 < arg0->unk_64) {
+        temp_lo_6 = (temp_lo_2 - arg0->unk_00.unk_5C) - 1;
+        if (temp_lo_6 < arg0->unk_00.unk_64) {
             var_a1 = temp_lo_6;
         } else {
-            var_a1 = arg0->unk_64;
+            var_a1 = arg0->unk_00.unk_64;
         }
-        arg0->unk_5C += var_a1;
+        arg0->unk_00.unk_5C += var_a1;
 
         ((func88506FE0)Memmap_GetFragmentVaddr(WidgetTree_ClampScrollableGridBottom))(arg0);
 
         var_t2 = 0;
-        arg0->unk_00.unk_38 = arg0->unk_5C / arg0->unk_00.unk_3E;
-        if (sp24 != arg0->unk_00.unk_38) {
+        arg0->unk_00.unk_00.unk_38 = arg0->unk_00.unk_5C / arg0->unk_00.unk_00.unk_3E;
+        if (sp24 != arg0->unk_00.unk_00.unk_38) {
             var_t2 = 0x80000000;
         }
-    } else if ((arg0->unk_54 & 0x200) && ((arg0->unk_56 & ~0x200) == 0)) {
-        s32 temp_a3 = arg0->unk_00.unk_3E * arg0->unk_00.unk_4A;
+    } else if ((arg0->unk_00.unk_54 & 0x200) && ((arg0->unk_00.unk_56 & ~0x200) == 0)) {
+        s32 temp_a3 = arg0->unk_00.unk_00.unk_3E * arg0->unk_00.unk_00.unk_4A;
 
-        if (arg0->unk_56 == 0) {
-            arg0->unk_60 = arg0->unk_5C;
-            if (arg0->unk_60 > 0) {
+        if (arg0->unk_00.unk_56 == 0) {
+            arg0->unk_00.unk_60 = arg0->unk_00.unk_5C;
+            if (arg0->unk_00.unk_60 > 0) {
                 var_t2 = 0x80000000;
             }
         }
 
-        arg0->unk_56 |= 0x200;
+        arg0->unk_00.unk_56 |= 0x200;
 
-        if (arg0->unk_5C < arg0->unk_68) {
-            var_a1 = arg0->unk_5C;
+        if (arg0->unk_00.unk_5C < arg0->unk_00.unk_68) {
+            var_a1 = arg0->unk_00.unk_5C;
         } else {
-            var_a1 = arg0->unk_68;
+            var_a1 = arg0->unk_00.unk_68;
         }
 
-        arg0->unk_5C -= var_a1;
+        arg0->unk_00.unk_5C -= var_a1;
 
-        if (arg0->unk_5C < arg0->unk_60) {
-            if (temp_a3 < arg0->unk_60) {
+        if (arg0->unk_00.unk_5C < arg0->unk_00.unk_60) {
+            if (temp_a3 < arg0->unk_00.unk_60) {
                 var_a1 = temp_a3;
             } else {
-                var_a1 = arg0->unk_60;
+                var_a1 = arg0->unk_00.unk_60;
             }
-            arg0->unk_60 -= var_a1;
+            arg0->unk_00.unk_60 -= var_a1;
         }
 
-        arg0->unk_00.unk_38 = arg0->unk_5C / arg0->unk_00.unk_3E;
+        arg0->unk_00.unk_00.unk_38 = arg0->unk_00.unk_5C / arg0->unk_00.unk_00.unk_3E;
 
-        if (arg0->unk_58 < arg0->unk_68) {
-            var_a1 = arg0->unk_58;
+        if (arg0->unk_00.unk_58 < arg0->unk_00.unk_68) {
+            var_a1 = arg0->unk_00.unk_58;
         } else {
-            var_a1 = arg0->unk_68;
+            var_a1 = arg0->unk_00.unk_68;
         }
 
-        arg0->unk_58 -= var_a1;
+        arg0->unk_00.unk_58 -= var_a1;
 
-        if (temp_t3 != arg0->unk_60) {
+        if (temp_t3 != arg0->unk_00.unk_60) {
             var_t2 |= 0x80000000;
         }
-    } else if (arg0->unk_54 & 0x100) {
-        if (!(arg0->unk_56 & ~0x100)) {
-            s32 temp_lo_2 = arg0->unk_00.unk_3E * (arg0->unk_00.unk_2C.byteMatrix->unk_08 + 1);
-            s32 temp_lo_6 = arg0->unk_00.unk_3E * arg0->unk_00.unk_4A;
-            s32 temp_a3 = (temp_lo_2 - arg0->unk_5C) - arg0->unk_00.unk_3E;
+    } else if (arg0->unk_00.unk_54 & 0x100) {
+        if (!(arg0->unk_00.unk_56 & ~0x100)) {
+            s32 temp_lo_2 = arg0->unk_00.unk_00.unk_3E * (arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_08 + 1);
+            s32 temp_lo_6 = arg0->unk_00.unk_00.unk_3E * arg0->unk_00.unk_00.unk_4A;
+            s32 temp_a3 = (temp_lo_2 - arg0->unk_00.unk_5C) - arg0->unk_00.unk_00.unk_3E;
 
-            if (arg0->unk_56 == 0) {
-                arg0->unk_60 = arg0->unk_5C;
+            if (arg0->unk_00.unk_56 == 0) {
+                arg0->unk_00.unk_60 = arg0->unk_00.unk_5C;
                 if (temp_a3 > 0) {
                     var_t2 = 0x80000000;
                 }
             }
 
-            arg0->unk_56 |= 0x100;
+            arg0->unk_00.unk_56 |= 0x100;
 
-            if (temp_a3 < arg0->unk_68) {
+            if (temp_a3 < arg0->unk_00.unk_68) {
                 var_a1 = temp_a3;
             } else {
-                var_a1 = arg0->unk_68;
+                var_a1 = arg0->unk_00.unk_68;
             }
 
-            arg0->unk_5C += var_a1;
+            arg0->unk_00.unk_5C += var_a1;
 
-            if (arg0->unk_60 < arg0->unk_5C) {
-                temp_a3 = (temp_lo_2 - arg0->unk_60) - arg0->unk_00.unk_3E;
+            if (arg0->unk_00.unk_60 < arg0->unk_00.unk_5C) {
+                temp_a3 = (temp_lo_2 - arg0->unk_00.unk_60) - arg0->unk_00.unk_00.unk_3E;
                 if (temp_lo_6 < temp_a3) {
                     var_a1 = temp_lo_6;
                 } else {
                     var_a1 = temp_a3;
                 }
-                arg0->unk_60 += var_a1;
+                arg0->unk_00.unk_60 += var_a1;
             }
 
-            arg0->unk_00.unk_38 = arg0->unk_5C / arg0->unk_00.unk_3E;
+            arg0->unk_00.unk_00.unk_38 = arg0->unk_00.unk_5C / arg0->unk_00.unk_00.unk_3E;
 
-            temp_a3 = (temp_lo_2 - arg0->unk_58) - temp_lo_6;
+            temp_a3 = (temp_lo_2 - arg0->unk_00.unk_58) - temp_lo_6;
             if (temp_a3 <= 0) {
                 temp_a3 = 0;
             }
 
-            if (temp_a3 < arg0->unk_68) {
+            if (temp_a3 < arg0->unk_00.unk_68) {
                 var_a1 = temp_a3;
             } else {
-                var_a1 = arg0->unk_68;
+                var_a1 = arg0->unk_00.unk_68;
             }
 
-            arg0->unk_58 += var_a1;
+            arg0->unk_00.unk_58 += var_a1;
 
-            if (temp_t3 != arg0->unk_60) {
+            if (temp_t3 != arg0->unk_00.unk_60) {
                 var_t2 |= 0x80000000;
             }
         }
     }
 
-    if (arg0->unk_56 == 0) {
+    if (arg0->unk_00.unk_56 == 0) {
         var_t2 = 0;
     } else {
         var_t2 |= 8;
@@ -591,22 +591,22 @@ s32 func_882169D4(unk_func_8820BE14_02C_038* arg0, Controller* arg1) {
 void LabPC_ScrollableGrid_SetSwapMode(unk_func_8820BE14_02C_038* arg0, s32 arg1) {
     if (arg1 == 0) {
         arg0->unk_70 = 1;
-        arg0->unk_00.unk_00.unk_1C = LabPC_ScrollableGrid_UpdateScroll;
-        arg0->unk_00.unk_00.unk_18 = LabPC_ScrollableGrid_DrawCells;
-        arg0->unk_00.unk_00.unk_20 = func_882169D4;
+        arg0->unk_00.unk_00.unk_00.unk_1C = LabPC_ScrollableGrid_UpdateScroll;
+        arg0->unk_00.unk_00.unk_00.unk_18 = LabPC_ScrollableGrid_DrawCells;
+        arg0->unk_00.unk_00.unk_00.unk_20 = func_882169D4;
         arg0->unk_84->unk_00.unk_18 = func_88216000;
-        if (arg0->unk_00.unk_2C.byteMatrix->unk_08 > 0) {
-            ((func88507AE4)Memmap_GetFragmentVaddr(WidgetTree_SetScrollableGridIndex))(arg0, arg0->unk_00.unk_38 + 1);
+        if (arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_08 > 0) {
+            ((func88507AE4)Memmap_GetFragmentVaddr(WidgetTree_SetScrollableGridIndex))(arg0, arg0->unk_00.unk_00.unk_38 + 1);
         }
     } else {
         arg0->unk_70 = 0;
-        arg0->unk_00.unk_00.unk_1C = arg0->unk_74;
-        arg0->unk_00.unk_00.unk_18 = arg0->unk_78;
-        arg0->unk_00.unk_00.unk_20 = arg0->unk_7C;
+        arg0->unk_00.unk_00.unk_00.unk_1C = arg0->unk_74;
+        arg0->unk_00.unk_00.unk_00.unk_18 = arg0->unk_78;
+        arg0->unk_00.unk_00.unk_00.unk_20 = arg0->unk_7C;
         arg0->unk_84->unk_00.unk_18 = arg0->unk_80;
-        if ((arg1 == 1) && (arg0->unk_00.unk_38 > 0) && (arg0->unk_00.unk_2C.byteMatrix->unk_08 > 0)) {
+        if ((arg1 == 1) && (arg0->unk_00.unk_00.unk_38 > 0) && (arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_08 > 0)) {
             ((func88507B80)Memmap_GetFragmentVaddr(WidgetTree_SetScrollableGridIndexPreserveScroll))(
-                arg0, arg0->unk_00.unk_38 - 1);
+                arg0, arg0->unk_00.unk_00.unk_38 - 1);
         }
     }
 }
@@ -653,7 +653,7 @@ void LabPC_DrawPageCounterDigits(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
 }
 
 s32 LabPC_PageCounterWidget_Draw(unk_func_882170A8* arg0, s32 arg1, s32 arg2) {
-    unk_func_8820BE14_06C* temp_v0 = arg0->unk_2C->unk_00.unk_2C.byteMatrix;
+    unk_func_8820BE14_06C* temp_v0 = arg0->unk_2C->unk_00.unk_00.unk_2C.byteMatrix;
 
     if (temp_v0 == NULL) {
         return 0;

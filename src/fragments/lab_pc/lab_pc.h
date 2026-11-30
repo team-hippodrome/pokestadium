@@ -119,26 +119,6 @@ typedef struct unk_func_8820BE14_030 {
     /* 0x18 */ s32 unk_18;
 } unk_func_8820BE14_030; // size >= 0x1C
 
-typedef struct unk_func_8820B12C_02C_020 {
-    /* 0x00 */ unk_func_88200FA0_030_030 unk_00; // unk_func_882025E0_024
-    /* 0x54 */ u16 unk_54;
-    /* 0x56 */ u16 unk_56;
-    /* 0x58 */ s32 unk_58;
-    /* 0x5C */ s32 unk_5C;
-    /* 0x60 */ s32 unk_60;
-    /* 0x64 */ s32 unk_64;
-    /* 0x68 */ s32 unk_68;
-    /* 0x6C */ s32 unk_6C;
-    /* 0x70 */ s32 unk_70;
-    /* 0x74 */ WidgetUpdateCallback unk_74;
-    /* 0x78 */ WidgetDrawCallback unk_78;
-    /* 0x7C */ WidgetInputCallback unk_7C;
-    /* 0x80 */ WidgetDrawCallback unk_80;
-    /* 0x84 */ unk_func_8820BE14_02C_038_084* unk_84;
-    /* 0x88 */ s32* unk_88;
-    /* 0x8C */ u32 unk_8C;
-} unk_func_8820B12C_02C_020; // size = 0x90
-
 typedef s32 (*unk_func_8820B12C_02C_010)(struct unk_func_8820B12C_02C* arg0, Controller* arg1);
 typedef void (*unk_func_8820B12C_02C_014)(struct unk_func_8820B12C_02C* arg0, s32 arg1);
 
@@ -151,7 +131,7 @@ typedef struct unk_func_8820B12C_02C {
     /* 0x14 */ unk_func_8820B12C_02C_014 unk_14;
     /* 0x18 */ s32 unk_18;
     /* 0x1C */ s32 unk_1C;
-    /* 0x20 */ unk_func_8820B12C_02C_020* unk_20[2];
+    /* 0x20 */ unk_func_8820BE14_02C_038* unk_20[2];
     /* 0x28 */ s32 unk_28;
     /* 0x2C */ s32 unk_2C;
     /* 0x30 */ s32 unk_30;
@@ -636,10 +616,10 @@ void LabPC_SwapMenu_GetSelectedPositions(unk_func_8820B12C_02C* arg0, WidgetPoin
 void LabPC_SwapMenu_SetPhase(unk_func_8820B12C_02C* arg0, s32 arg1);
 void LabPC_SwapMenu_Reset(unk_func_8820B12C_02C* arg0);
 s32 LabPC_SwapMenu_IsIdle(unk_func_8820B12C_02C* arg0);
-void LabPC_MoveMonToSlot(unk_func_8820B12C_02C_020* arg0, unk_func_8820B12C_02C_020* arg1);
-void LabPC_SwapMonsInBox(unk_func_8820B12C_02C_020* arg0, s32 arg1, s32 arg2);
-void LabPC_ExchangeMonsBetweenBoxes(unk_func_8820B12C_02C_020* arg0, unk_func_8820B12C_02C_020* arg1);
-void LabPC_RemoveMonFromBox(unk_func_8820B12C_02C_020* arg0);
+void LabPC_MoveMonToSlot(unk_func_8820BE14_02C_038* arg0, unk_func_8820BE14_02C_038* arg1);
+void LabPC_SwapMonsInBox(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2);
+void LabPC_ExchangeMonsBetweenBoxes(unk_func_8820BE14_02C_038* arg0, unk_func_8820BE14_02C_038* arg1);
+void LabPC_RemoveMonFromBox(unk_func_8820BE14_02C_038* arg0);
 void LabPC_PerformMove(unk_func_8820B12C_02C* arg0, Controller* arg1);
 void LabPC_PerformExchange(unk_func_8820B12C_02C* arg0, Controller* arg1, s32 arg2);
 void LabPC_PerformReleaseOrReceive(unk_func_8820B12C_02C* arg0);
