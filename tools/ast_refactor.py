@@ -16,9 +16,10 @@ Subcommands:
       `unk_24=level` when a padded view is replaced by the real struct.
 
   upcasts FILE...
-      Call arguments implicitly converted from `S *` to `B *` where B is reached from S through
-      its first members (C-style inheritance). Rewrites `arg` as `&arg->unk_00[.unk_00...]`,
-      the same address with the base named explicitly.
+      Call arguments implicitly converted from `S *` to `B *` where B is a struct reached from S
+      through its first members (C-style inheritance). Rewrites `arg` as `&arg->unk_00[.unk_00...]`,
+      the same address with the base named explicitly. Conversions to scalar pointers (u8*, s32*,
+      ...) are left alone: those callees take the whole object as a buffer.
 
 Common options:
   --versions us,jp,...  versions to parse (default: us,jp). Code under #if is only seen by the
@@ -157,6 +158,9 @@ def find_upcasts(ast: dict, path: str):
 
     def base_path(src, dst):
         src, dst, chain = resolve(src), resolve(dst), []
+        if dst not in first:
+            # A scalar target (u8*, s32*, ...) is a raw buffer: the callee takes the whole object, not its first field.
+            return None
         for _ in range(8):
             if src == dst:
                 return chain
@@ -257,8 +261,13 @@ def main() -> None:
                 data = Path(path).read_bytes()
                 for (start, end), chain in sorted(hits.items(), reverse=True):
                     expr = data[start:end].decode()
-                    simple = re.fullmatch(r"[A-Za-z_]\w*(\s*(->|\.)\s*\w+|\[[^\[\]]*\])*", expr)
-                    new = ("&" + expr if simple else "&(" + expr + ")") + "->" + ".".join(chain)
+                    simple = r"[A-Za-z_]\w*(\s*(->|\.)\s*\w+|\[[^\[\]]*\])*"
+                    if re.fullmatch(simple, expr):
+                        new = "&" + expr + "->" + ".".join(chain)
+                    elif re.fullmatch("&" + simple, expr):  # &x: name the member as &x.m, not &(&x)->m
+                        new = expr + "." + ".".join(chain)
+                    else:
+                        new = "&(" + expr + ")->" + ".".join(chain)
                     data = data[:start] + new.encode() + data[end:]
                 Path(path).write_bytes(data)
         total += len(hits)
