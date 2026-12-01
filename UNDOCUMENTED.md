@@ -5,11 +5,11 @@
 <!-- AUTO_UNDOCUMENTED:START -->
 - Functions defined in `src/` with a `/* ... */` comment: **2,133 / 7,920 (26.9%)**
 - Functions with a real name: **7,757 / 7,932 (97.8%)** (175 still `func_XXXXXXXX`)
-- Variables with a real name: **1,608 / 6,216 (25.9%)** (4,608 still `D_XXXXXXXX` / `jtbl_XXXXXXXX`)
+- Variables with a real name: **1,608 / 6,215 (25.9%)** (4,607 still `D_XXXXXXXX` / `jtbl_XXXXXXXX`)
 - Functions still using m2c `temp_*` / `var_*` locals: **1,604**
 - Functions with generic `arg0`, `arg1`, ... parameters: **3,673 / 7,920 (46.4%)**
-- Structs with generic fields (`unk_XX`, `pad`, `field_XX`): **823 / 1,150**
-- Struct fields with a real name: **3,144 / 7,621 (41.3%)**
+- Structs with generic fields (`unk_XX`, `pad`, `field_XX`): **778 / 1,099**
+- Struct fields with a real name: **3,091 / 7,296 (42.4%)**
 - Raw `*(T *)(base + 0xNN)` offset accesses that bypass a struct field: **29**
 <!-- AUTO_UNDOCUMENTED:END -->
 
@@ -36,8 +36,8 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/transfer_pak_check/transfer_pak_check.c` | 57 | 57 | 0 | 130 | 28 | 38 | 0 |
 | `src/pokemon_stats.c` | 101 | 99 | 4 | 13 | 38 | 94 | 0 |
 | `src/fragments/lab_pc/lab_pc_1AE680.c` | 74 | 74 | 3 | 64 | 30 | 72 | 0 |
-| `src/3D140_2.c` | 32 | 30 | 1 | 177 | 11 | 23 | 0 |
 | `src/fragments/lab_pc_icons/lab_pc_icons.c` | 63 | 63 | 1 | 90 | 14 | 62 | 0 |
+| `src/3D140_2.c` | 32 | 30 | 1 | 164 | 11 | 23 | 0 |
 | `src/fragments/battle_engine/battle_engine_shared_move_effects.c` | 153 | 120 | 1 | 1 | 1 | 97 | 0 |
 | `src/fragments/lab_pc/lab_pc_1A9780.c` | 62 | 62 | 5 | 43 | 26 | 62 | 0 |
 | `src/fragments/trade_machine/trade_machine_2942C0.c` | 78 | 78 | 2 | 23 | 32 | 61 | 0 |
@@ -70,11 +70,11 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/rental_team_selection/rental_team_selection_2E5430.c` | 43 | 43 | 1 | 6 | 14 | 43 | 0 |
 | `src/fragments/trade_machine/trade_machine_28ED00.c` | 36 | 36 | 0 | 27 | 11 | 30 | 0 |
 | `src/fragments/gallery_snap/gallery_snap.c` | 28 | 28 | 2 | 46 | 14 | 13 | 0 |
-| `src/3D140.c` | 12 | 12 | 3 | 78 | 1 | 7 | 0 |
 | `src/fragments/61/fragment61_2DFB60.c` | 41 | 41 | 1 | 6 | 13 | 40 | 0 |
 | `src/fragments/battle_engine/battle_engine_animation_system.c` | 58 | 58 | 2 | 12 | 5 | 22 | 0 |
 | `src/fragments/minigame_hud/minigame_hud.c` | 23 | 23 | 0 | 51 | 6 | 19 | 0 |
 | `src/libnumus/player.c` | 104 | 68 | 0 | 0 | 13 | 18 | 0 |
+| `src/3D140.c` | 12 | 12 | 3 | 74 | 1 | 7 | 0 |
 | `src/fragments/magikarp_game/magikarp_game.c` | 30 | 30 | 2 | 49 | 7 | 9 | 0 |
 | `src/fragments/battle_engine/battle_engine_mechanics.c` | 54 | 0 | 4 | 50 | 23 | 17 | 0 |
 | `src/fragments/battle_engine/battle_engine_battle_phases.c` | 118 | 86 | 0 | 7 | 0 | 0 | 0 |
@@ -150,9 +150,9 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/rsp.c` | 20 | 20 | 0 | 5 | 2 | 14 | 0 |
 | `src/fragments/battle_engine/battle_engine_328F10.c` | 24 | 24 | 0 | 0 | 2 | 14 | 0 |
 | `src/fragments/rental_team_selection/rental_team_selection_2E2C20.c` | 15 | 15 | 1 | 6 | 3 | 15 | 0 |
-| `src/ui_graphics.c` | 17 | 17 | 0 | 15 | 5 | 3 | 0 |
 | `src/fragments/gb_tower_emulator/jp/gb_emu_loading_screen.c` | 5 | 1 | 0 | 35 | 1 | 2 | 0 |
 | `src/fragments/lab_pc_list/lab_pc_list_1E4EA0.c` | 15 | 15 | 0 | 2 | 7 | 15 | 0 |
+| `src/ui_graphics.c` | 17 | 17 | 0 | 14 | 5 | 3 | 0 |
 | `src/fragments/model_callback_library/model_callback_library_2558B0.c` | 13 | 7 | 0 | 10 | 9 | 12 | 0 |
 | `src/audio_stream.c` | 7 | 7 | 1 | 19 | 4 | 6 | 0 |
 | `src/fragments/battle_prep/battle_prep_39BFB0.c` | 31 | 0 | 1 | 36 | 0 | 0 | 0 |
@@ -404,16 +404,13 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `RattataRacer` | `src/fragments/rattata_game/rattata_game.h` | 30 | 30 |
 | `unk_D_8122B2C0` | `include/global.h` | 120 | 30 |
 | `unk_D_84229EB0` | `src/fragments/rental_team_selection/rental_team_selection.h` | 29 | 29 |
-| `unk_func_80026268_arg0_raw` | `src/gallery.c` | 29 | 29 |
 | `RentalCarouselState` | `src/fragments/rental_team_selection/rental_team_selection.h` | 26 | 26 |
 | `unk_func_88205880_0098_008` | `src/fragments/lab_widget_tree/lab_widget_tree.h` | 26 | 26 |
 | `BattleAiScoredMove` | `src/fragments/battle_engine/battle_engine.h` | 23 | 23 |
 | `RentalTeamTray` | `src/fragments/rental_team_selection/rental_team_selection.h` | 23 | 23 |
 | `RibbonMesh` | `src/fragments/battle_engine/battle_engine.h` | 23 | 23 |
 | `DoubleTextureTrail` | `src/fragments/battle_engine/battle_engine.h` | 22 | 22 |
-| `unk_func_8820B12C_02C` | `src/fragments/lab_pc/lab_pc.h` | 22 | 22 |
 | `unk_func_8821421C_02C_06C_02C` | `src/fragments/lab_pc/lab_pc.h` | 22 | 22 |
-| `unk_func_8830867C_02C_0CC_000_008` | `src/table_view.h` | 22 | 22 |
 | `unk_D_800FCED8` | `src/gsm_decoder.h` | 21 | 21 |
 | `unk_D_82F144D0` | `src/fragments/trade_machine/trade_machine.h` | 21 | 21 |
 | `unk_D_82F21238` | `src/fragments/trade_machine/trade_machine.h` | 21 | 21 |
@@ -426,13 +423,16 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `unk_func_8830867C` | `src/fragments/lab_pc_list/lab_pc_list.h` | 20 | 20 |
 | `BattleMonRuntime` | `src/3D140.h` | 51 | 19 |
 | `unk_D_86404778` | `src/fragments/drowzee_game/drowzee_game.h` | 19 | 19 |
+| `unk_func_8820B12C_02C` | `src/fragments/lab_pc/lab_pc.h` | 19 | 19 |
 | `unk_func_88203ED8` | `src/fragments/lab_widget_tree/lab_widget_tree.h` | 18 | 18 |
 | `unk_func_88304850_arg2` | `src/fragments/lab_pc_list/lab_pc_list.h` | 18 | 18 |
 | `unk_func_888044BC_038_02C_000` | `src/fragments/pokedex/pokedex.h` | 18 | 18 |
 | `GbPokemonRecord` | `src/gb_data.h` | 17 | 17 |
 | `Strip400State` | `src/fragments/battle_engine/battle_engine_lasso.c` | 17 | 17 |
-| `WidgetGridMenu` | `src/fragments/lab_widget_tree/lab_widget_tree.h` | 17 | 17 |
 | `unk_D_8122B1E8` | `src/fragments/gb_tower_emulator/jp/gb_tower_emulator_jp.h` | 19 | 17 |
-| `unk_func_8820B12C_02C_020` | `src/fragments/lab_pc/lab_pc.h` | 17 | 17 |
 | `unk_func_8820BE14_02C` | `src/fragments/lab_pc/lab_pc.h` | 18 | 17 |
-| `unk_func_8820BE14_02C_038` | `src/fragments/lab_widget_tree/lab_widget_tree.h` | 17 | 17 |
+| `WidgetGridMenu` | `src/fragments/lab_widget_tree/lab_widget_tree.h` | 16 | 16 |
+| `unk_D_800FCF60` | `src/gb_audio_render.c` | 16 | 16 |
+| `unk_D_82508B30` | `src/fragments/minigame_select/minigame_select.h` | 16 | 16 |
+| `unk_D_82F20A88` | `src/fragments/trade_machine/trade_machine.h` | 16 | 16 |
+| `unk_D_843C5568` | `src/fragments/battle_engine/battle_engine.h` | 16 | 16 |
