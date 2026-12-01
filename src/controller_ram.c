@@ -6,7 +6,6 @@ s32 D_800697E0[] = { 0, 0, 0, 0 };
 static u8 D_800A82B0[31];
 static u8 D_800A82CF;
 
-extern OSMesgQueue gSIEventMesgQueue;
 
 s32 __osContRamWrite(OSMesgQueue* mq, int channel, u16 address, u8* buffer, int force);
 s32 __osContRamRead(OSMesgQueue* mq, int channel, u16 address, u8* buffer);

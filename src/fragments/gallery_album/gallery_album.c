@@ -235,7 +235,7 @@ void Gallery_AlbumInit(s32 arg0, s32 arg1) {
     }
 
     for (i = 0; i < 36; i++) {
-        unk_D_83403C60* ptr = &D_83403C60[i];
+        unk_D_83402EE0* ptr = &D_83403C60[i];
 
         D_83504090[i] = 0;
         if (Gallery_IsPhotoSpeciesValid(ptr) != 0) {

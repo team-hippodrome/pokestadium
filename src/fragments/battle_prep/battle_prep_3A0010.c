@@ -19,7 +19,6 @@ extern u8 D_3022A00[];
 extern u8 D_3024300[];
 extern u8 D_3025C00[];
 extern u8 D_3027500[];
-extern u8 D_3028E00[];
 #endif
 
 #if defined(VERSION_JP)

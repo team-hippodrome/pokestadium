@@ -10,12 +10,6 @@
 #include "src/util.h"
 
 // The opponent ladder's geo layouts and display lists are defined with the banner's in battle_prep_397B10.c.
-extern Gfx D_84B113C0[];
-extern Gfx D_84B114F8[];
-extern u32 D_84B11640[];
-extern Vtx D_84B116E0[];
-extern Gfx D_84B119A0[];
-extern Gfx D_84B11A88[];
 
 s32 OpponentLadder_DrawCupSlot(s32, unk_func_80011B94*);
 s32 OpponentLadder_DrawCupHighlight(s32, unk_func_80011B94*);

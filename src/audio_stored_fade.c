@@ -4,9 +4,9 @@
 #include "src/cry.h"
 #include "src/audio_cache.h"
 #include "libnumus/player.h"
+#include "src/3D140.h"
 
 #if defined(VERSION_FR) || defined(VERSION_DE) || defined(VERSION_ES) || defined(VERSION_IT)
-extern s32 D_80078388;
 #endif
 
 // .data

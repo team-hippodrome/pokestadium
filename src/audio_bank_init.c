@@ -26,7 +26,7 @@ u8* D_800FC6AC;
 u8* D_800FC6B0[3];
 MoveSoundTable* D_800FC6C0[3];
 unk_D_800FC6CC* D_800FC6CC;
-u8* D_800FC6D0;
+s16* D_800FC6D0; // Noise samples DMA'd and played back by gb_audio_render.c
 unk_D_800FC6D4* D_800FC6D4;
 s16* D_800FC6D8;
 u8* D_800FC6DC;
@@ -270,7 +270,7 @@ s32 Audio_InitBanks(void) {
 #if defined(VERSION_PAL)
     // PAL shares this buffer with the move sound bank instead of allocating its own, so whoever
     // overwrites it marks the move sound bank stale (see Effect_TriggerMoveVisual).
-    D_800FC6D0 = D_800FC690;
+    D_800FC6D0 = (s16*)D_800FC690;
 #else
     D_800FC6D0 = alHeapAlloc(audio_heap, 0x2328, 1);
 #endif

@@ -116,4 +116,8 @@ void Audio_RemoveRecentSoundAt(u16 arg0);
 u32 Audio_SelectSoundAvoidingRecent(u16* arg0);
 void Audio_QueueSoundAvoidingRecent(u16* arg0);
 
+// Defined in src/3D140_2.c.
+extern s32 D_80078388;
+extern u8 D_80078400;
+
 #endif // _3D140_H_

@@ -2714,7 +2714,6 @@ s32 Lab_DrawAnimatedIconWidget(WidgetNode* arg0, s32 arg1, s32 arg2) {
 
 #if defined(VERSION_JP)
 // Defined in pokemon_lab_descriptions.c, a data-only file linked after this one.
-extern char* sLabMachineDescriptions[];
 
 void Lab_ShowMenuItemDescription(WidgetMainMenu* arg0) {
     ((func88506074)Memmap_GetFragmentVaddr(WidgetTree_SetTextList))(arg0->unk_34,

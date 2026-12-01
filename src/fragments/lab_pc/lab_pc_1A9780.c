@@ -36,12 +36,6 @@ typedef struct BoxModeHelp {
 #define LABPC_BOXES_JP(jp, other) (other)
 #endif
 
-typedef struct unk_func_88201488_arg2 {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ char pad01[0x23];
-    /* 0x24 */ u8 unk_24;
-} unk_func_88201488_arg2; // size = 0x28
-
 extern s32 D_4006A08;
 
 #if !defined(VERSION_JP)
@@ -133,23 +127,23 @@ s32 LabPC_AllBoxesEmpty(unk_func_88205880_A030* arg0) {
 #if defined(VERSION_FR) || defined(VERSION_DE) || defined(VERSION_ES) || defined(VERSION_IT)
 // The translated releases print the level with the font and a translated label instead of
 // the "Lv" texture and Gfx_DrawNumber.
-void LabPC_DrawLevelLabel(unk_func_88201488_arg2* arg0, s32 x, s32 y) {
+void LabPC_DrawLevelLabel(BattleMon* arg0, s32 x, s32 y) {
     static Color_RGBA8 sLevelLabelColor = { 0xF0, 0xF0, 0xF0, 0xFF };
     char* label = Text_GetString(NULL, 0, sLevelLabelText, 0x15);
 
     Font_BeginTranslucentTextRendering();
     Gfx_SetEnvColor(sLevelLabelColor.r, sLevelLabelColor.g, sLevelLabelColor.b, sLevelLabelColor.a);
     Font_SetActive(4, 0);
-    if ((arg0->unk_00 <= 0) || (arg0->unk_00 >= 0x98)) {
+    if ((arg0->species.id <= 0) || (arg0->species.id >= 0x98)) {
         Font_Printf(x, y, "%s?", label);
     } else {
-        Font_Printf(x, y, "%s%d", label, arg0->unk_24);
+        Font_Printf(x, y, "%s%d", label, arg0->level);
     }
     Font_EndTexturedTextRendering();
 }
 #endif
 
-void func_88201488(s32 arg0, s32 arg1, unk_func_88201488_arg2** arg2, s32 arg3, s32 arg4,
+void func_88201488(s32 arg0, s32 arg1, BattleMon** arg2, s32 arg3, s32 arg4,
                    unk_func_88200FA0_030_030* arg5) {
     static Color_RGBA8 D_88217C20 = { 0xF0, 0xF0, 0xF0, 0xFF };
     static Color_RGBA8 D_88217C24 = { 0x28, 0x28, 0x64, 0xFF };
@@ -217,7 +211,7 @@ void func_88201488(s32 arg0, s32 arg1, unk_func_88201488_arg2** arg2, s32 arg3, 
         gDPPipeSync(gDisplayListHead++);
         gDPSetAlphaCompare(gDisplayListHead++, G_AC_NONE);
 
-        if (((*arg2)->unk_00 > 0) && ((*arg2)->unk_00 < 0x98)) {
+        if (((*arg2)->species.id > 0) && ((*arg2)->species.id < 0x98)) {
             gDPPipeSync(gDisplayListHead++);
             gDPSetCycleType(gDisplayListHead++, G_CYC_1CYCLE);
             gDPSetRenderMode(gDisplayListHead++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
@@ -233,7 +227,7 @@ void func_88201488(s32 arg0, s32 arg1, unk_func_88201488_arg2** arg2, s32 arg3, 
             gSPTextureRectangle(gDisplayListHead++, (arg0 + LABPC_BOXES_JP(6, 0xA)) << 2, (arg1 + 0x1F) << 2,
                                 (arg0 + LABPC_BOXES_JP(0xE, 0x12)) << 2, (arg1 + 0x29) << 2, G_TX_RENDERTILE, 0, 0,
                                 0x0400, 0x0400);
-            Gfx_DrawNumber(arg0 + LABPC_BOXES_JP(0x10, 0x14), arg1 + 0x1D, (*arg2)->unk_24);
+            Gfx_DrawNumber(arg0 + LABPC_BOXES_JP(0x10, 0x14), arg1 + 0x1D, (*arg2)->level);
 #endif
         }
 
@@ -244,8 +238,8 @@ void func_88201488(s32 arg0, s32 arg1, unk_func_88201488_arg2** arg2, s32 arg3, 
         Font_Printf(arg0 + 6, arg1 + 0x2B, (char*)*arg2 + 0x30);
 #else
         Font_SetActive(8, 0);
-        Font_Printf(((arg5->unk_3C - Font_MeasureTextExtent(0, 0, (char*)*arg2 + 0x30)) / 2) + arg0, arg1 + 0x34,
-                    (char*)*arg2 + 0x30);
+        Font_Printf(((arg5->unk_3C - Font_MeasureTextExtent(0, 0, (char*)(*arg2)->nickname)) / 2) + arg0, arg1 + 0x34,
+                    (char*)(*arg2)->nickname);
 #endif
         Font_EndTexturedTextRendering();
     }

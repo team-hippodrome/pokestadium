@@ -1,4 +1,5 @@
 #include "global.h"
+#include "gb_tower_emulator.h"
 
 // GB APU debug output. Dead data: the osSyncPrintf calls these fed were compiled
 // out, so nothing references them any more.
@@ -176,25 +177,7 @@ s32 D_8122EEA4;
 GbApuStatusOverride sGbApuStatusOverride;
 OSMesgQueue sGbApuWriteQueue;
 OSMesg sGbApuWriteQueueMessages[GB_APU_WRITE_QUEUE_LEN + 1];
-typedef struct GbAudioOutputConfig {
-    /* 0x00 */ u8 pad0[2];
-    /* 0x02 */ u16 frequency;
-    /* 0x04 */ s16 actualFrequency;
-    /* 0x06 */ s16 samplesPerFrame;
-    /* 0x08 */ s16 maxSamplesPerFrame;
-    /* 0x0A */ s16 minSamplesPerFrame;
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ u8 pad0E[0x2A];
-} GbAudioOutputConfig; // size = 0x38
-
-extern GbAudioOutputConfig sGbAudioOutputConfig;
-extern volatile s32 sGbAudioFrameCount;
-extern s32 D_812346D0;
 extern s32 sGbAudioBufferIndex;
-extern s16* sGbAudioBuffers[3];
-extern s16 sGbAudioBufferLengths[3];
-extern u32 D_812346F4;
-extern volatile u32 D_812346FC;
 
 void GbAudio_RenderMenuSounds(s32 sample_count, s16* out);
 

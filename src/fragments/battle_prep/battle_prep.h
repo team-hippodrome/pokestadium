@@ -392,4 +392,12 @@ void BattlePrep_InitRuleWindow(BattlePrepRuleWindow* text_window, s16 layout_ind
 void BattlePrep_CloseRuleWindow(BattlePrepRuleWindow* text_window);
 s32 BattlePrep_PollRuleWindow(BattlePrepRuleWindow* text_window);
 
+// Defined in src/fragments/battle_prep/battle_prep_397B10.c.
+extern Gfx D_84B113C0[];
+extern Gfx D_84B114F8[];
+extern u32 D_84B11640[];
+extern Vtx D_84B116E0[];
+extern Gfx D_84B119A0[];
+extern Gfx D_84B11A88[];
+
 #endif // _FRAGMENT63_H_

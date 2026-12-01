@@ -52,4 +52,7 @@ void rsp_init(void);
 void Storage_ResetDisk(void);
 void Storage_QueueRequest(void* arg0, s32 arg1);
 
+// Defined in src/rsp.c.
+extern s16 D_80083C1C;
+
 #endif // _RSP_H_

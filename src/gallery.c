@@ -31,6 +31,9 @@ typedef struct {
     /* 0x0E */ s16 unk_0E;
 } unk_D_800761B0; /* size = 0x10 */
 
+// FAKE: Gallery_ProcessSceneInstance forms the address of the photo record's unk_50 first and
+// reads the particle frame counter (unk_68) 0x18 bytes past it; reading unk_68 directly does not
+// produce the same code.
 typedef struct unk_func_80031660_sp24 {
     /* 0x00 */ u8 pad00[0x18];
     /* 0x18 */ s32 unk_18;
@@ -478,11 +481,11 @@ void Gallery_ClearPhotoRenderTarget(void) {
     D_80075F90 = 0;
 }
 
-s32 Gallery_GetPhotoPoseIndex(unk_D_83403C60* arg0) {
+s32 Gallery_GetPhotoPoseIndex(unk_D_83402EE0* arg0) {
     return ((s32)arg0->unk_6C >> 2) & 3;
 }
 
-f32 Gallery_GetPhotoScaleIndex(unk_D_83403C60* arg0) {
+f32 Gallery_GetPhotoScaleIndex(unk_D_83402EE0* arg0) {
     s32 index;
     f32* table;
     index = ((s32)arg0->unk_6C >> 1) & 1;
@@ -490,7 +493,7 @@ f32 Gallery_GetPhotoScaleIndex(unk_D_83403C60* arg0) {
     return table[index];
 }
 
-u32 Gallery_GetPhotoVariantIndex(unk_D_83403C60* arg0) {
+u32 Gallery_GetPhotoVariantIndex(unk_D_83402EE0* arg0) {
     u8 v1 = arg0->unk_6C;
     v1 = v1 >> 4;
     return v1 & 0xF;
@@ -524,11 +527,11 @@ s32 Gallery_ConfigurePhotoCamera(s32 arg0, CameraNode* arg1) {
     unk_D_83403C60_050_00C* src;
 
     if (arg0 == 2) {
-        src = (unk_D_83403C60_050_00C*)((u8*)D_80075F84->unk_18 + 0x50);
+        src = (unk_D_83403C60_050_00C*)&D_80075F84->unk_18->unk_50;
         GeoCamera_SetViewport(arg1, 0, 0, D_80075F84->unk_04, D_80075F84->unk_06);
         GeoCamera_SetPerspective(arg1, Gallery_GetPhotoScaleIndex(D_80075F84->unk_18), 20.0f, 10000.0f);
-        ((unk_D_83403C60_050_00C*)((u8*)arg1 + 0xA8))[0] = src[0];
-        ((unk_D_83403C60_050_00C*)((u8*)arg1 + 0xA8))[1] = src[1];
+        ((unk_D_83403C60_050_00C*)&arg1->view.eyePosition)[0] = src[0];
+        ((unk_D_83403C60_050_00C*)&arg1->view.eyePosition)[1] = src[1];
         pad = 0;
     }
     return 0;
@@ -652,7 +655,7 @@ s32 func_800303C8(s32 arg0, UNUSED GraphNode* arg1) {
 
     temp_v0 = Gallery_GetScenePoseIndex(arg0);
     if ((temp_v0 != 0) && (arg0 == 2)) {
-        sp16C = (char*)((u8*)D_80075F84->unk_18 + 0x73);
+        sp16C = (char*)D_80075F84->unk_18->unk_70.unk_03;
         D_80075F9C = Font_MeasureTextExtent(0x10, 0, sp16C);
         Gallery_InitializePhotoGrid(0, -0x96);
         GfxImage_SetRenderTarget(&gDisplayListHead, D_80075F90);
@@ -730,10 +733,10 @@ s32 func_800303C8(s32 arg0, UNUSED GraphNode* arg1) {
     return 0;
 }
 
-void Gallery_CopyPhotoMonFromBattleMon(unk_D_83402EE0_070* arg0, BattleMon* arg1) {
+void Gallery_CopyPhotoMonFromBattleMon(unk_D_83407AC8* arg0, BattleMon* arg1) {
     s32 i;
 
-    bzero(arg0, sizeof(unk_D_83402EE0_070));
+    bzero(arg0, sizeof(unk_D_83407AC8));
     arg0->unk_00 = arg1->unk_0E;
     arg0->unk_02 = arg1->species.id;
 
@@ -775,7 +778,7 @@ void Geo_LoadSceneGraphNode(unk_func_80031270* arg0, UNUSED s16 arg1, UNUSED s16
 }
 
 unk_func_80031270* Geo_CreateSceneInstance(s16 arg0, s16 arg1, DepthBuffer* arg2, DepthBuffer* arg3,
-                                           ModelLoadContext* arg4, BinArchive* arg5, unk_D_83403C60* arg6) {
+                                           ModelLoadContext* arg4, BinArchive* arg5, unk_D_83402EE0* arg6) {
     UNUSED DepthBuffer* var_v0;
     unk_func_80031270* temp_v0 = main_pool_alloc(sizeof(unk_func_80031270), 0);
 
@@ -813,67 +816,17 @@ unk_func_80031270* Geo_CreateSceneInstance(s16 arg0, s16 arg1, DepthBuffer* arg2
     return temp_v0;
 }
 
-typedef union unk_func_80026268_arg0_000_raw {
-    struct {
-        u8 unk_00;
-        u8 unk_01;
-        u16 unk_02;
-    };
-    f32 raw;
-} unk_func_80026268_arg0_000_raw; // size = 0x4
-
-typedef struct unk_func_80026268_arg0_raw {
-    /* 0x00 */ unk_func_80026268_arg0_000_raw unk_00;
-    /* 0x04 */ u8 unk_04;
-    /* 0x05 */ u8 unk_05;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ u8 unk_09[4];
-    /* 0x0D */ u8 pad0D;
-    /* 0x0E */ u16 unk_0E;
-    /* 0x10 */ u32 unk_10;
-    /* 0x14 */ u16 unk_14;
-    /* 0x16 */ u16 unk_16;
-    /* 0x18 */ u16 unk_18;
-    /* 0x1A */ u16 unk_1A;
-    /* 0x1C */ u16 unk_1C;
-    /* 0x1E */ u16 unk_1E;
-    /* 0x20 */ u8 unk_20[4];
-    /* 0x24 */ u8 unk_24;
-    /* 0x25 */ u8 unk_25;
-    /* 0x26 */ u16 unk_26;
-    /* 0x28 */ u16 unk_28;
-    /* 0x2A */ u16 unk_2A;
-    /* 0x2C */ u16 unk_2C;
-    /* 0x2E */ u16 unk_2E;
-    /* 0x30 */ u8 unk_30[11];
-    /* 0x3B */ u8 unk_3B[11];
-    /* 0x46 */ u8 unk_46[11];
-    /* 0x51 */ char unk51[0x1];
-    /* 0x52 */ u8 unk_52;
-    /* 0x53 */ u8 unk_53;
-} unk_func_80026268_arg0_raw; // size = 0x54
-
-typedef struct unk_D_83403C60_raw {
-    /* 0x00 */ unk_func_80026268_arg0_raw unk_00;
-    /* 0x54 */ char unk54[0x18];
-    /* 0x6C */ u8 unk_6C;
-    /* 0x6D */ char unk6D[0x3];
-    /* 0x70 */ unk_D_83407AC8 unk_70;
-    /* 0x8A */ char unk8A[0x2];
-} unk_D_83403C60_raw; // size = 0x8C
-
 void Gallery_InitializePhotoModel(unk_func_80031270* arg0) {
     s32 sp94;
     arg1_func_80010CA8 sp90;
     UNUSED s32 pad[3]; // BattleMon potentially bigger?
     BattleMon sp30;
-    unk_D_83403C60_raw* temp_s1;
+    unk_D_83402EE0* temp_s1;
     void (*sp28)(void*, u32);
 
-    temp_s1 = (unk_D_83403C60_raw*)arg0->unk_18;
+    temp_s1 = arg0->unk_18;
     Gallery_CopyBattleMonFromPhotoMon(&sp30, &temp_s1->unk_70);
-    Vec3f_SetComponentsDuplicate(&arg0->unk_20->position, 0, temp_s1->unk_00.unk_00.raw, 0); //?
+    Vec3f_SetComponentsDuplicate(&arg0->unk_20->position, 0, temp_s1->unk_00, 0); //?
     arg0->unk_20->effectSlot = 0xFE;
     sp94 = sp30.species.id;
     if (sp30.species.id == 0x99) {
@@ -886,11 +839,11 @@ void Gallery_InitializePhotoModel(unk_func_80031270* arg0) {
     ModelRenderer_ClearDisplayObject(arg0->unk_20);
     Model_InitDisplayObject(arg0->unk_20, 0, sp30.species.id, arg0->unk_10->loadedModel->nodes[0]);
     sp28 = Util_ConvertAddrToVirtAddr(&Particle31_UnpackSlotData);
-    sp28(arg0->unk_20, Util_ConvertAddrToVirtAddr(&temp_s1->unk_00.unk_09[1]));
-    ModelAnim_SetAnimation(arg0->unk_20, temp_s1->unk_00.unk_05);
-    ModelAnim_SetFrame(arg0->unk_20, temp_s1->unk_00.unk_06);
-    ModelAnim_SetEventTrack(arg0->unk_20, temp_s1->unk_00.unk_08);
-    ModelAnim_SetEventFrame(arg0->unk_20, (s16)temp_s1->unk_00.unk_09[0]);
+    sp28(arg0->unk_20, Util_ConvertAddrToVirtAddr(temp_s1->unk_0A));
+    ModelAnim_SetAnimation(arg0->unk_20, temp_s1->unk_05);
+    ModelAnim_SetFrame(arg0->unk_20, temp_s1->unk_06);
+    ModelAnim_SetEventTrack(arg0->unk_20, temp_s1->unk_08);
+    ModelAnim_SetEventFrame(arg0->unk_20, (s16)temp_s1->unk_09);
 }
 
 void Gallery_LoadPhotoSceneGraph(unk_func_80031270* arg0) {
@@ -940,7 +893,7 @@ u8* Gallery_ProcessSceneInstance(unk_func_80031270* arg0) {
     unk_func_80031660_sp24* sp24;
     void (*sp20)();
 
-    sp24 = (unk_func_80031660_sp24*)((u8*)arg0->unk_18 + 0x50);
+    sp24 = (unk_func_80031660_sp24*)&arg0->unk_18->unk_50;
     sp20 = Util_ConvertAddrToVirtAddr(&Particle_UpdateFrameCountersAlias);
     D_80075F84 = arg0;
     if (arg0->unk_00 == 1) {
@@ -988,7 +941,7 @@ u8* Gallery_ProcessSceneInstance(unk_func_80031270* arg0) {
 s32 Gallery_IsSceneReady(unk_func_80031270* arg0) {
     s32 var_v1;
     s32 sp1C;
-    unk_D_83403C60* temp_a0;
+    unk_D_83402EE0* temp_a0;
 
     var_v1 = 0;
     if (arg0 != NULL) {
@@ -1029,10 +982,10 @@ void Gallery_ClearActiveScene(void) {
     D_80075F84 = 0;
 }
 
-s32 Gallery_IsPhotoSpeciesValid(unk_D_83403C60* arg0) {
+s32 Gallery_IsPhotoSpeciesValid(unk_D_83402EE0* arg0) {
     s32 v1 = 0;
 
-    if ((arg0->unk_00.unk_04 > 0 && arg0->unk_00.unk_04 < 0x98) || arg0->unk_00.unk_04 == 0x99) {
+    if ((arg0->unk_04 > 0 && arg0->unk_04 < 0x98) || arg0->unk_04 == 0x99) {
         v1 = 1;
     }
     return v1;

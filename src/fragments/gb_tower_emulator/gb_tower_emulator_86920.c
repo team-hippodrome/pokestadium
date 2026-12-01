@@ -1,4 +1,5 @@
 #include "global.h"
+#include "gb_tower_emulator.h"
 
 // Bump allocator for the GB Tower audio output buffers. Same shape and semantics as libultra's
 // ALHeap (base, cur, len, count) and alHeapInit/alHeapDBAlloc, but with plain integer addresses.
@@ -26,21 +27,7 @@ typedef struct unk_D_81234650 {
     /* 0x04 */ s32 unk_04;
 } unk_D_81234650; // size = 0x8
 
-// N64 audio interface (AI) output settings, filled in by GbAudio_InitOutput.
-typedef struct GbAudioOutputConfig {
-    /* 0x00 */ u8 pad0[2];
-    /* 0x02 */ u16 frequency;          // requested AI sample rate (48000 Hz)
-    /* 0x04 */ s16 actualFrequency;    // rate returned by osAiSetFrequency
-    /* 0x06 */ s16 samplesPerFrame;    // frequency / sGbAudioFrameRate, rounded up to 16 (800)
-    /* 0x08 */ s16 maxSamplesPerFrame; // samplesPerFrame + 16
-    /* 0x0A */ s16 minSamplesPerFrame; // samplesPerFrame - 16
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ u8 pad0E[0x2A];
-} GbAudioOutputConfig; // size = 0x38
-
 // .data
-extern s32 D_812286EC;
-extern s32 D_812286F0;
 
 // .bss
 u64 sGbAudioHeapMemory[0x640]; // arena for sGbAudioHeap
@@ -58,7 +45,7 @@ s16 sGbAudioBufferLengths[3]; // stereo sample pairs rendered into each buffer
 s16 D_812346F2; // only used as the end address of sGbAudioBufferLengths
 u32 D_812346F4; // folded from osGetCount and rendered samples each frame, never read
 s32 D_812346F8;
-volatile s32 D_812346FC; // once nonzero, counts up per frame and stops AI submission after 16
+volatile u32 D_812346FC; // once nonzero, counts up per frame and stops AI submission after 16
 s32 D_81234700;
 s32 D_81234704;
 s32 D_81234708;
@@ -155,7 +142,7 @@ void GbAudio_InitOutput(void) {
     } while (length_cursor < (s16*)&D_812346F2);
     sGbAudioFrameCount = 0;
     sGbAudioBufferIndex = 0;
-    GbApu_InitAllocator(&sGbAudioHeap, (s32)sGbAudioHeapMemory, D_812286F0);
+    GbApu_InitAllocator(&sGbAudioHeap, (s32)sGbAudioHeapMemory, D_812286F0[0]);
     for (i = 0; i < 3; i++) {
         sGbAudioBuffers[i] = (s16*)GbApu_Alloc(&sGbAudioHeap, 0xFC0);
         buffer_cursor = sGbAudioBuffers[i];

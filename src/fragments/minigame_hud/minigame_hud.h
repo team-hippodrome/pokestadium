@@ -8,6 +8,11 @@ typedef struct unk_func_87801684 {
     /* 0x04 */ s16 unk_04;
 } unk_func_87801684; // size = 0x8
 
+// Segment-3 texture frames listed in the Ekans, Metapod and Sandshrew unk_func_87801684 tables.
+extern u32 D_03040580[];
+extern u32 D_03040980[];
+extern u32 D_03040D80[];
+
 extern char** gMinigameText;
 
 #if defined(VERSION_JP)
@@ -115,5 +120,20 @@ void func_87803EAC(u32* arg0, u16 arg1, UNUSED u16 arg2, u16 arg3, u16 arg4, u8 
 void func_87804320(u8 arg0, s8 arg1, s8 arg2, s8 arg3, s8 arg4);
 void Widget_PauseMenuDrawPlayerIcons(s16 arg0);
 s32 Widget_PauseMenuUpdate(void);
+
+// Defined in src/fragments/minigame_hud/minigame_hud_pause_menu.c.
+extern u32 D_878064F0[];
+extern u32 D_878065B0[];
+extern u32 D_87806670[];
+extern u32 D_87806730[];
+extern u32 D_878067F0[];
+extern u32 D_87807690[];
+extern u32 D_87808530[];
+extern u32 D_878093D0[];
+extern u32 D_8780A270[];
+extern u32 D_8780B110[];
+extern u32 D_8780BFB0[];
+extern u32 D_8780CE50[];
+extern u32 D_8780DCF0[];
 
 #endif // _FRAGMENT2_H_

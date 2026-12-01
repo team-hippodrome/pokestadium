@@ -9,13 +9,13 @@
 
 unk_D_83402EE0 D_83402EE0[24];
 s32 D_83403C00[24];
-unk_D_83403C60 D_83403C60[36];
-static unk_D_83403C60 D_83405010[36];
-unk_D_83403C60 D_834063C0[21];
-static unk_D_83403C60 D_83406F40[21];
-unk_D_83403C60* D_83407ABC;
-unk_D_83403C60* D_83407AC0;
-static unk_D_83406EB0* D_83407AC4;
+unk_D_83402EE0 D_83403C60[36];
+static unk_D_83402EE0 D_83405010[36];
+unk_D_83402EE0 D_834063C0[21];
+static unk_D_83402EE0 D_83406F40[21];
+unk_D_83402EE0* D_83407ABC;
+unk_D_83402EE0* D_83407AC0;
+static unk_D_83402EE0* D_83407AC4;
 unk_D_83407AC8 D_83407AC8;
 s32 D_83407AE4;
 s32 D_83407AE8;
@@ -32,7 +32,7 @@ unk_D_83407B38 D_83407B38;
 s32 D_83402E20 = 0;
 s32 D_83402E24 = 1;
 s32 D_83402E28 = 0;
-unk_D_83403C60* D_83402E2C = NULL;
+unk_D_83402EE0* D_83402E2C = NULL;
 
 void Gallery_LoadUnlockedBackgrounds(void) {
     s32 i;
@@ -40,16 +40,16 @@ void Gallery_LoadUnlockedBackgrounds(void) {
     main_pool_push_state('bkgl');
 
     Save_EnsureBankLoaded(2);
-    bzero(D_83403C60, sizeof(unk_D_83403C60) * 36);
-    bzero(D_83405010, sizeof(unk_D_83403C60) * 36);
-    bzero(&D_834063C0, sizeof(unk_D_83403C60) * 21);
-    bzero(&D_83406F40, sizeof(unk_D_83403C60) * 21);
+    bzero(D_83403C60, sizeof(unk_D_83402EE0) * 36);
+    bzero(D_83405010, sizeof(unk_D_83402EE0) * 36);
+    bzero(&D_834063C0, sizeof(unk_D_83402EE0) * 21);
+    bzero(&D_83406F40, sizeof(unk_D_83402EE0) * 21);
 
     for (i = 0; i < 36; i++) {
         Deck_ReadSaveEntry(0x16, 0, i, &D_83403C60[i]);
     }
 
-    _bcopy(&D_83403C60, &D_83405010, sizeof(unk_D_83403C60) * 36);
+    _bcopy(&D_83403C60, &D_83405010, sizeof(unk_D_83402EE0) * 36);
 
     for (i = 0; i < 21; i++) {
         Deck_ReadSaveEntry(0x17, 0, i, &D_834063C0[i]);
@@ -86,7 +86,7 @@ void Gallery_LoadUnlockedBackgrounds(void) {
         D_83407AE8 = 0;
     }
 
-    _bcopy(&D_834063C0, &D_83406F40, sizeof(unk_D_83403C60) * 21);
+    _bcopy(&D_834063C0, &D_83406F40, sizeof(unk_D_83402EE0) * 21);
 
     main_pool_pop_state('bkgl');
 
@@ -99,7 +99,7 @@ void Gallery_LoadUnlockedBackgrounds(void) {
     Gallery_InitSceneGrid(&D_83407B38, 0x3C, 0x2D, 0x10, 4, 0, 0, D_83407AC0, 0x10, 0);
 }
 
-s32 Gallery_ControlRecordIsPopulated(unk_D_83406EB0* arg0) {
+s32 Gallery_ControlRecordIsPopulated(unk_D_83402EE0* arg0) {
     s32 var_v1 = 0;
 
     if (arg0->unk_6C & 1) {
@@ -108,7 +108,7 @@ s32 Gallery_ControlRecordIsPopulated(unk_D_83406EB0* arg0) {
     return var_v1;
 }
 
-s32 Gallery_ControlRecordIsDirty(unk_D_83406EB0* arg0) {
+s32 Gallery_ControlRecordIsDirty(unk_D_83402EE0* arg0) {
     s32 var_v1 = 0;
 
     if (arg0->unk_6C & 2) {
@@ -117,7 +117,7 @@ s32 Gallery_ControlRecordIsDirty(unk_D_83406EB0* arg0) {
     return var_v1;
 }
 
-s32 Gallery_ArraysDiffer(unk_D_83403C60* arg0, unk_D_83403C60* arg1, s32 arg2) {
+s32 Gallery_ArraysDiffer(unk_D_83402EE0* arg0, unk_D_83402EE0* arg1, s32 arg2) {
     s32 sp1C = 0;
 
     if (bcmp(arg0, arg1, arg2) != 0) {
@@ -197,33 +197,33 @@ void Gallery_ResetPhotoPool(void) {
     Gallery_ClearSavedPosition(&D_83407AF8);
 }
 
-void Gallery_ClearPhotoRecord(unk_D_83403C60* arg0) {
-    bzero(arg0, sizeof(unk_D_83403C60));
+void Gallery_ClearPhotoRecord(unk_D_83402EE0* arg0) {
+    bzero(arg0, sizeof(unk_D_83402EE0));
 }
 
-void Gallery_SwapPhotoRecords(unk_D_83403C60* arg0, unk_D_83403C60* arg1) {
-    unk_D_83403C60 sp4;
+void Gallery_SwapPhotoRecords(unk_D_83402EE0* arg0, unk_D_83402EE0* arg1) {
+    unk_D_83402EE0 sp4;
 
     sp4 = *arg0;
     *arg0 = *arg1;
     *arg1 = sp4;
 }
 
-s32 Gallery_PhotoRecordsEqual(unk_D_83403C60* arg0, unk_D_83403C60* arg1) {
+s32 Gallery_PhotoRecordsEqual(unk_D_83402EE0* arg0, unk_D_83402EE0* arg1) {
     s32 sp1C = 0;
 
-    if (bcmp(arg0, arg1, sizeof(unk_D_83403C60)) == 0) {
+    if (bcmp(arg0, arg1, sizeof(unk_D_83402EE0)) == 0) {
         sp1C = 1;
     }
     return sp1C;
 }
 
-void Gallery_SetEnlargeTarget(unk_D_83403C60* arg0) {
+void Gallery_SetEnlargeTarget(unk_D_83402EE0* arg0) {
     D_83402E2C = arg0;
 }
 
-unk_D_83403C60* Gallery_GetEnlargeTarget(s32 arg0) {
-    unk_D_83403C60* ret = D_83402E2C;
+unk_D_83402EE0* Gallery_GetEnlargeTarget(s32 arg0) {
+    unk_D_83402EE0* ret = D_83402E2C;
 
     if (arg0 != 0) {
         D_83402E2C = NULL;
@@ -250,7 +250,7 @@ s32 Gallery_CountTextLines(s8* arg0) {
     return var_v1;
 }
 
-s32 Gallery_CountValidPhotos(unk_D_83403C60* arg0, s32 arg1, s32 arg2) {
+s32 Gallery_CountValidPhotos(unk_D_83402EE0* arg0, s32 arg1, s32 arg2) {
     s32 var_s0 = 0;
     s32 i;
 
@@ -267,7 +267,7 @@ s32 Gallery_CountValidPhotos(unk_D_83403C60* arg0, s32 arg1, s32 arg2) {
     return var_s0;
 }
 
-s32 Gallery_FindNthEmptySlot(unk_D_83403C60* arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 Gallery_FindNthEmptySlot(unk_D_83402EE0* arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_s0 = arg2;
     s32 var_s1 = -1;
 
@@ -285,7 +285,7 @@ s32 Gallery_FindNthEmptySlot(unk_D_83403C60* arg0, s32 arg1, s32 arg2, s32 arg3)
     return var_s0;
 }
 
-s32 Gallery_FindFirstEmptySlot(unk_D_83403C60* arg0, s32 arg1) {
+s32 Gallery_FindFirstEmptySlot(unk_D_83402EE0* arg0, s32 arg1) {
     s32 i;
     s32 sp28 = -1;
 
@@ -494,7 +494,7 @@ void Gallery_DrawStatusIcon(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 void Gallery_InitSceneGrid(unk_D_83407B38* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, ModelLoadContext* arg5,
-                           BinArchive* arg6, unk_D_83403C60* arg7, s32 arg8, s32 arg9) {
+                           BinArchive* arg6, unk_D_83402EE0* arg7, s32 arg8, s32 arg9) {
     UNUSED s32 pad;
     DepthBuffer* sp168;
     DepthBuffer* sp68[64];

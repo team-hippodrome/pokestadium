@@ -11,6 +11,7 @@ extern Gfx gUiEnvTintTextureDL[];
 extern Gfx D_8006F558[];
 extern Gfx gUiMaskedTextureDL[];
 extern Gfx D_8006F608[];
+extern u8 D_8006F650[];
 extern Gfx gUiRestoreTextureDL[];
 extern Gfx D_8006F710[];
 extern Gfx D_8006F750[];
@@ -34,5 +35,8 @@ void Ui_Draw20x20Icon(s32 arg0, s32 arg1, s32 arg2);
 void BattleHud_DrawHpBarTexture(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void BattleHud_DrawHpBar16x5(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void Text_LoadNameTable(void);
+
+// Defined in src/ui_graphics.c.
+extern s32 D_8006F7C0[];
 
 #endif // _20470_H_

@@ -353,9 +353,9 @@ u8 Font_MapGlyphCode(u16 index) {
     u8 glyph_code = 0;
 
     if ((index >= 0x20) && (index < 0x80)) {
-        glyph_code = ((u8*)gUiRestoreTextureDL)[index];
+        glyph_code = D_8006F650[index - 0x20];
     } else if ((index >= 0xA0) && (index < 0x100)) {
-        glyph_code = ((u8*)D_8006F608)[sizeof(Gfx) + index];
+        glyph_code = D_8006F650[index - 0x40];
     }
 
     return glyph_code;

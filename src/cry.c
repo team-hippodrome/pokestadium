@@ -4,7 +4,6 @@
 #include "src/rom_device.h"
 #include "src/3D140.h"
 
-extern u8 D_80078400;
 
 typedef struct unk_D_80079070 {
     /* 0x00 */ u8 unk_00;
@@ -1077,7 +1076,6 @@ static unk_D_80079070 D_80079070[151] = {
 u8 D_80079364 = 0;
 
 #if defined(VERSION_FR) || defined(VERSION_DE) || defined(VERSION_ES) || defined(VERSION_IT)
-extern s32 D_80078388;
 #endif
 
 void Cry_Play(u32 species, u32 cry_mode) {
