@@ -1938,7 +1938,7 @@ void LabPCList_ApplyFiltersAndSort(unk_func_8830867C_02C* arg0) {
 
         if (arg0->unk_C54.unk_04 & 2) {
             PointerList_Filter(arg0->unk_034->unk_00.unk_00.unk_2C.list, &arg0->unk_0CC, LabPCList_FilterByAnyType,
-                               &(&arg0->unk_C54.unk_1C)->unk_00);
+                               (s32*)&arg0->unk_C54.unk_1C);
             ((func88506EE4)Memmap_GetFragmentVaddr(WidgetTree_BindScrollableGridData))(arg0->unk_034, &arg0->unk_0CC);
         }
 
@@ -1956,7 +1956,7 @@ void LabPCList_ApplyFiltersAndSort(unk_func_8830867C_02C* arg0) {
 
         if (arg0->unk_C54.unk_04 & 0x10) {
             PointerList_Filter(arg0->unk_034->unk_00.unk_00.unk_2C.list, &arg0->unk_0CC, LabPCList_FilterByExactTypePair,
-                               &(&arg0->unk_C54.unk_14)->unk_00);
+                               (s32*)&arg0->unk_C54.unk_14);
             ((func88506EE4)Memmap_GetFragmentVaddr(WidgetTree_BindScrollableGridData))(arg0->unk_034, &arg0->unk_0CC);
         }
 
@@ -3673,7 +3673,7 @@ void LabPCList_BuildWidget(unk_func_8830867C* arg0, s32 arg1, s32 arg2, MemoryPo
     ((func88509E34)Memmap_GetFragmentVaddr(WidgetTree_InitTextMessage))(&sp74->unk_00, 0, 0,
                                                                         Text_GetString(NULL, 0, sPcListText, 0));
 #endif
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&sp7C->unk_00.unk_00, &(&sp74->unk_00.unk_00)->unk_00);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&sp7C->unk_00.unk_00, &sp74->unk_00.unk_00.unk_00);
 
     sp88 = mem_pool_alloc(arg3, sizeof(WidgetNode));
     ((func885031E8)Memmap_GetFragmentVaddr(WidgetTree_InitVisibilityGate))(sp88, 0, 0, 0x280, 0x1E0);

@@ -76,10 +76,10 @@ void Gallery_RentalViewerMarkMatchingPikachu(unk_D_838067F0* arg0, BattleMon* ar
     unk_func_83802660_sp28 sp28;
 
     if ((arg0->unk_0018 < 4) && (GbSave_GetPortGame(arg0->unk_0018) == 7) && (arg1->species.id == 0x19)) {
-        GbSave_CopyPlayerIdentity(arg0->unk_0018, &(&sp28)->unk_00);
+        GbSave_CopyPlayerIdentity(arg0->unk_0018, &sp28.unk_00);
         _bcopy(arg1->unk_46, sp28.unk_14, sizeof(arg1->unk_46));
         sp28.unk_12 = arg1->unk_0E;
-        if (GbSave_PlayerIdentityMatches(&sp28.unk_12, &(&sp28)->unk_00) != 0) {
+        if (GbSave_PlayerIdentityMatches(&sp28.unk_12, &sp28.unk_00) != 0) {
             arg1->rentalInfo |= 0x80;
         }
     }
@@ -118,7 +118,7 @@ s32 Gallery_RentalViewerFillPage(unk_D_838067F0* arg0, unk_D_838067F0_0168* arg1
                 for (j = 0; j < 3; j++) {
                     if (i < temp_s3->unk_00) {
                         if (Deck_SetCursor(var_v0, temp_s3->unk_02[i++]) != 0) {
-                            var_s4 += Deck_ReadEntries(&(&arg1->unk_0000[j].unk_004)->species.id, 1, var_v0);
+                            var_s4 += Deck_ReadEntries((u8*)&arg1->unk_0000[j].unk_004, 1, var_v0);
                         }
                     }
                 }

@@ -732,7 +732,7 @@ void LabItem_ItemRowWidget_SetItem(unk_func_8821421C_02C_06C_02C_060* arg0,
 }
 
 s32 LabItem_ItemRowWidget_Draw(unk_func_8821421C_02C_06C_02C_060* arg0, s32 arg1, s32 arg2) {
-    return LabItem_DrawItemRow(&(&arg0->unk_2C)->unk_00.unk_00, arg1, arg2 ITEM_ROW_WIDTH(arg0->unk_00.unk_14.unk_00));
+    return LabItem_DrawItemRow((u8*)&arg0->unk_2C, arg1, arg2 ITEM_ROW_WIDTH(arg0->unk_00.unk_14.unk_00));
 }
 
 void LabItem_QuantitySpinner_Init(unk_func_8820E99C_030* arg0, s32 arg1) {
@@ -2689,7 +2689,7 @@ void LabItem_BuildOperationNode(unk_func_8821421C_02C* arg0, s32 arg1, s32 arg2,
     arg0->unk_38[0] = mem_pool_alloc(argB, sizeof(unk_func_8820BE14_02C_038));
     LabPC_InitScrollableBoxGrid(arg0->unk_38[0], 6, 0x34, 8, LabItem_DrawItemGridCell, 0xEC, 0x1C, argB);
     ((func88506238)Memmap_GetFragmentVaddr(WidgetTree_AllocateEntryFlags))(&arg0->unk_38[0]->unk_00.unk_00, 0x64, argB);
-    LabPC_BindGridStridedData(arg0->unk_38[0], &(&arg0->unk_78[0])->unk_00, 0);
+    LabPC_BindGridStridedData(arg0->unk_38[0], (s32*)&arg0->unk_78[0], 0);
 
     sp8C = mem_pool_alloc(argB, sizeof(unk_func_88507D4C));
     ((func88507D4C)Memmap_GetFragmentVaddr(WidgetTree_InitScrollableGridScrollbar))(sp8C, 6, 0x24, 0xEC, 0,
@@ -2710,7 +2710,7 @@ void LabItem_BuildOperationNode(unk_func_8821421C_02C* arg0, s32 arg1, s32 arg2,
     arg0->unk_38[1] = mem_pool_alloc(argB, sizeof(unk_func_8820BE14_02C_038));
     LabPC_InitScrollableBoxGrid(arg0->unk_38[1], 0x136, 0x34, 8, LabItem_DrawItemGridCell, 0xEC, 0x1C, argB);
     ((func88506238)Memmap_GetFragmentVaddr(WidgetTree_AllocateEntryFlags))(&arg0->unk_38[1]->unk_00.unk_00, 0x64, argB);
-    LabPC_BindGridStridedData(arg0->unk_38[1], &(&arg0->unk_78[1])->unk_00, 0x10000);
+    LabPC_BindGridStridedData(arg0->unk_38[1], (s32*)&arg0->unk_78[1], 0x10000);
 
     sp80 = mem_pool_alloc(argB, sizeof(unk_func_88507D4C));
     ((func88507D4C)Memmap_GetFragmentVaddr(WidgetTree_InitScrollableGridScrollbar))(sp80, 0x136, 0x24, 0xEC, 0,
@@ -2956,7 +2956,7 @@ s32 LabItem_DeckHasChanged(unk_func_8821421C_03C* arg0, s32 arg1, s32 arg2, s32 
     } else {
         var_s0 = arg0->unk_04.unk_00;
         for (i = 0; i < arg0->unk_04.unk_08; i++, var_s0++) {
-            Deck_ReadEntries(&(&sp34)->unk_00, 1, temp_v0);
+            Deck_ReadEntries((u8*)&sp34, 1, temp_v0);
             if (bcmp(&sp34, var_s0, sizeof(unk_func_8821421C_02C_06C_02C_060_02C_000)) != 0) {
                 arg0->unk_00 = 1;
                 sp40 = 1;
@@ -3161,7 +3161,7 @@ s32 LabItem_BoxPairMenu_HandleInput(unk_func_8821421C_02C_06C* arg0, Controller*
                                 arg0->unk_00.unk_24->unk_90[arg0->unk_00.unk_24->unk_7C->unk_00].unk_00 = 0;
 
                                 LabPC_BindGridStridedData(arg0->unk_00.unk_24->unk_38[sp4C],
-                                                          &(&arg0->unk_00.unk_24->unk_78[2])->unk_00,
+                                                          (s32*)&arg0->unk_00.unk_24->unk_78[2],
                                                           arg0->unk_00.unk_24->unk_7C->unk_00 | 0x20000);
                             } else {
                                 arg0->unk_00.unk_24->unk_70[sp4C]->unk_00.unk_24(

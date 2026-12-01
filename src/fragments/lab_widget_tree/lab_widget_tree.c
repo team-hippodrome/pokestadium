@@ -2505,7 +2505,7 @@ s32 WidgetTree_DrawSaveSlotLabel(unk_func_88509A2C* arg0, s32 arg1, s32 arg2) {
 }
 
 void WidgetTree_InitTextMessage(unk_func_88509E34* arg0, s32 arg1, s32 arg2, char* arg3) {
-    WidgetTree_InitWidget(&(&arg0->unk_00)->unk_00, sizeof(unk_func_88509E34));
+    WidgetTree_InitWidget(&arg0->unk_00.unk_00, sizeof(unk_func_88509E34));
     arg0->unk_00.unk_00.unk_18 = WidgetTree_DrawTextMessage;
     arg0->unk_00.unk_00.unk_10.unk_00 = arg1;
     arg0->unk_00.unk_00.unk_10.unk_02 = arg2;
