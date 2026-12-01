@@ -31,12 +31,6 @@ typedef struct {
     /* 0x0E */ s16 unk_0E;
 } unk_D_800761B0; /* size = 0x10 */
 
-typedef struct unk_func_8003013C_arg1 {
-    /* 0x00 */ u8 pad00[0x1C];
-    /* 0x1C */ s16 unk_1C;
-    /* 0x1E */ s16 unk_1E;
-} unk_func_8003013C_arg1; // size >= 0x20
-
 typedef struct unk_func_80031660_sp24 {
     /* 0x00 */ u8 pad00[0x18];
     /* 0x18 */ s32 unk_18;
@@ -550,7 +544,7 @@ s32 Gallery_SetScenePoseCamera(s32 arg0, CameraNode* arg1) {
     return 0;
 }
 
-s32 Gallery_SetCameraAngleOffsets(s32 arg0, unk_func_8003013C_arg1* arg1) {
+s32 Gallery_SetCameraAngleOffsets(s32 arg0, unk_D_86002F34_alt18* arg1) {
     UNUSED s32 pad;
     f32 sp28;
     s16 sp26;
@@ -565,7 +559,7 @@ s32 Gallery_SetCameraAngleOffsets(s32 arg0, unk_func_8003013C_arg1* arg1) {
     return 0;
 }
 
-s32 Gallery_SetCameraAngleOffsetsAlternate(s32 arg0, unk_func_8003013C_arg1* arg1) {
+s32 Gallery_SetCameraAngleOffsetsAlternate(s32 arg0, unk_D_86002F34_alt18* arg1) {
     UNUSED s32 pad;
     f32 sp28;
     s16 sp26;

@@ -40,8 +40,8 @@ void PokeIcon_InitPreviewScene(unk_func_8001B1FC* arg0, s16 arg1, s16 arg2, s16 
     arg0->unk_20 = process_geo_layout(sp24, D_8006F3E0);
     arg0->unk_24 = D_800AC830;
     MainPool_FinalizeAllocation(sp24);
-    GeoCamera_SetViewport(arg0->unk_20->children, arg1, arg2, arg3, arg4);
-    GeoCamera_SetPerspective(arg0->unk_20->children, 30.0f, 100.0f, 12800.0f);
+    GeoCamera_SetViewport((CameraNode*)arg0->unk_20->children, arg1, arg2, arg3, arg4);
+    GeoCamera_SetPerspective((CameraNode*)arg0->unk_20->children, 30.0f, 100.0f, 12800.0f);
 }
 
 unk_func_8001B1FC* PokeIcon_CreateModelPreview(ModelLoadContext* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5,

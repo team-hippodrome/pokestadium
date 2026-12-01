@@ -28,8 +28,8 @@ typedef struct unk_D_8423E518 {
 
 GraphNode* D_8423D400;
 DisplayObject D_8423D408[2][6];
-ModelNodeView* D_8423E4E8[6];
-ModelNodeView* D_8423E500;
+GraphNode* D_8423E4E8[6];
+GraphNode* D_8423E500;
 u8* D_8423E508[4];
 unk_D_8423E518 D_8423E518[4];
 s16 D_8423E568;
@@ -256,7 +256,7 @@ s32 TeamSelection_TrainerSlots_GraphCallback(s32 arg0, unk_func_80011B94* arg1) 
         gDPSetEnvColor(gDisplayListHead++, 0, 0, 0, D_8006F09C->lodFraction);
         gSPSegment(gDisplayListHead++, 0x0F, Memmap_GetSegmentVaddr(var_a0));
         gSPSegment(gDisplayListHead++, 0x0E, Memmap_GetSegmentVaddr(var_a3));
-        gSPDisplayList(gDisplayListHead++, arg1->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, arg1->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }

@@ -2528,7 +2528,7 @@ void Pokedex_BuildMapMarkersDisplayList(void) {
     Gfx* temp_v0;
     s32 j;
 
-    temp_s2 = D_88826A44->children;
+    temp_s2 = (CameraNode*)D_88826A44->children;
     ptr = &temp_s2->view;
 
     temp_v0 = Gfx_AllocDisplayList(sizeof(Gfx) * 36 * 25);
@@ -2946,7 +2946,7 @@ void Pokedex_EaseVec3Toward(Vec3f* arg0, Vec3f* arg1) {
 
 void Pokedex_UpdateAreaMapFrame(void) {
     UNUSED s32 pad;
-    CameraNode* node = D_88826A44->children;
+    CameraNode* node = (CameraNode*)D_88826A44->children;
     Vec3f* vec;
     Vec3f sp28;
 
@@ -3465,7 +3465,7 @@ void func_88807D04(s32 arg0, MainPoolState* arg1, UNUSED s32 arg2, s32 arg3, s32
     GeoNode_CreateDisplayList(NULL, &D_88826A00, 5, NULL);
     GeoNode_CreateDisplayList(NULL, &D_888269E0, 4, NULL);
     D_88826A44 = process_geo_layout(sp4C, D_888265DC);
-    ptr = D_88826A44->children;
+    ptr = (CameraNode*)D_88826A44->children;
     ptr->view.targetPosition = D_8882627C;
     ptr->view.eyePosition = D_88826288;
 }

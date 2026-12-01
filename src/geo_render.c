@@ -434,7 +434,7 @@ void Geo_ProcessNodeChildren(GraphNode* arg0) {
 
 void Geo_NodeReference(GraphNode* arg0) {
     UNUSED s32 pad;
-    GraphNode* temp_a1 = ((unk_D_86002F34*)arg0)->unk_18;
+    GraphNode* temp_a1 = ((unk_D_86002F34_alt2*)arg0)->unk_18;
 
     if ((temp_a1 != NULL) && (temp_a1->flags & 1)) {
         D_800AA6C0 = 0;
@@ -570,7 +570,7 @@ void Geo_NodePerspective(GraphNode* arg0) {
 }
 
 void Geo_NodeBackground(GraphNode* arg0) {
-    unk_D_86002F34_alt2* arg = (unk_D_86002F34_alt2*)arg0;
+    unk_D_86002F34_alt16* arg = (unk_D_86002F34_alt16*)arg0;
     CameraViewport* ptr = &D_8006F088->viewport;
 
     GfxImage_FillRectangle(&gDisplayListHead, ptr->x, ptr->y, ptr->width, ptr->height, arg->unk_18);
@@ -592,18 +592,18 @@ void Geo_NodeType9Empty(UNUSED GraphNode* arg0) {
 }
 
 void Geo_NodeFog(GraphNode* arg0) {
-    unk_D_86002F34_alt3* arg = (unk_D_86002F34_alt3*)arg0;
+    unk_D_8690A610* arg = (unk_D_8690A610*)arg0;
 
     D_8006F090->unk_1D = 1;
-    D_8006F090->unk_20 = arg->unk_1C;
+    D_8006F090->unk_20 = arg->unk_18.unk_04.rgba;
 
-    gSPFogPosition(gDisplayListHead++, arg->unk_18, arg->unk_1A);
+    gSPFogPosition(gDisplayListHead++, arg->unk_18.unk_00, arg->unk_18.unk_02);
     gSPSetGeometryMode(gDisplayListHead++, G_FOG);
-    gDPSetColor(gDisplayListHead++, G_SETFOGCOLOR, arg->unk_1C);
+    gDPSetColor(gDisplayListHead++, G_SETFOGCOLOR, arg->unk_18.unk_04.rgba);
 }
 
 void func_80013D34(GraphNode* arg0) {
-    unk_D_86002F34_alt4* arg = (unk_D_86002F34_alt4*)arg0;
+    unk_D_86002F34_alt18* arg = (unk_D_86002F34_alt18*)arg0;
     Light* light;
     Ambient* ambient;
 
@@ -643,7 +643,7 @@ void Geo_NodeType12Empty(UNUSED GraphNode* arg0) {
 }
 
 void Geo_NodeAmbientLight(GraphNode* arg0) {
-    unk_D_86002F34_alt4* arg = (unk_D_86002F34_alt4*)arg0;
+    unk_D_86002F34_alt19* arg = (unk_D_86002F34_alt19*)arg0;
     s32 i;
     Lights7* lights;
 
@@ -694,7 +694,7 @@ void Geo_NodeShadowContext(GraphNode* arg0) {
 }
 
 void Geo_NodeCullDistance(GraphNode* arg0) {
-    unk_D_86002F34_alt3* arg = (unk_D_86002F34_alt3*)arg0;
+    unk_D_86002F34_alt20* arg = (unk_D_86002F34_alt20*)arg0;
     MtxF* mtx2 = &D_8006F088->view.floatMatrix;
     f32 a = D_800AA8C8.unk_0000[D_800AA8C8.unk_10A0].mf[3][0];
     f32 b = D_800AA8C8.unk_0000[D_800AA8C8.unk_10A0].mf[3][1];
@@ -707,7 +707,7 @@ void Geo_NodeCullDistance(GraphNode* arg0) {
 }
 
 void Geo_NodeSwitchCase(GraphNode* arg0) {
-    unk_D_86002F34_alt3* arg = (unk_D_86002F34_alt3*)arg0;
+    unk_D_86002F34_alt21* arg = (unk_D_86002F34_alt21*)arg0;
     s32 i;
     GraphNode* var_a1 = arg->node.children;
 
@@ -896,14 +896,14 @@ void Geo_NodeScale(GraphNode* arg0) {
 }
 
 void Geo_NodeDisplayList(GraphNode* arg0) {
-    unk_D_86002F34_alt9* arg = (unk_D_86002F34_alt9*)arg0;
+    unk_func_80011B94* arg = (unk_func_80011B94*)arg0;
 
-    if ((arg->unk_18 != NULL) || (arg->node.callback != NULL)) {
+    if ((arg->gfx != NULL) || (arg->node.callback != NULL)) {
         GeoRender_SubmitMaterial(arg->node.renderLayer, D_800AA8C8.unk_1000[D_800AA8C8.unk_10A0]);
         if (arg->node.callback != NULL) {
             arg->node.callback(5, arg0);
         }
-        GeoRender_SubmitDisplayList(arg->unk_18, (arg->node.renderFlags & 4) != 0);
+        GeoRender_SubmitDisplayList(arg->gfx, (arg->node.renderFlags & 4) != 0);
     }
     Geo_ProcessNodeChildren(arg0);
 }
@@ -962,7 +962,7 @@ void GeoRender_RecordAnchorPosition(s32 arg0) {
 }
 
 void Geo_NodeAnchor(GraphNode* arg0) {
-    unk_D_86002F34_alt3* arg = (unk_D_86002F34_alt3*)arg0;
+    unk_D_86002F34_alt23* arg = (unk_D_86002F34_alt23*)arg0;
 
     GeoRender_RecordAnchorPosition(arg->unk_18);
     Geo_ProcessNodeChildren(arg0);

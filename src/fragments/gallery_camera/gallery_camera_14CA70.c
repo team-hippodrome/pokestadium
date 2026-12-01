@@ -65,9 +65,9 @@ static u8 D_86908A80[] = {
 static s32 gCameraTutorialTextIds[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xB, 0xFF };
 
 static unk_D_8690A610 D_8690A610;
-static DisplayNodeHeader D_8690A630;
-static DisplayNodeHeader D_8690A648;
-static DisplayNodeHeader D_8690A660;
+static GraphNode D_8690A630;
+static GraphNode D_8690A648;
+static GraphNode D_8690A660;
 
 static u32 D_86908ABC[] = {
     0x0C00FFFF,  0x05000000,

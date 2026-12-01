@@ -41,7 +41,7 @@ void MewtwoIntro_DrawOverlay(void) {
  * Positions the scene camera 200 units in front of the origin with a 45-degree field of view.
  */
 void MewtwoIntro_InitCamera(void) {
-    sMewtwoCamera = sMewtwoSceneRoot->children;
+    sMewtwoCamera = (CameraNode*)sMewtwoSceneRoot->children;
     Vec3f_SetComponentsDuplicate(&sMewtwoCamera->view.targetPosition, 0.0f, 0.0f, 0.0f);
     Vec3f_SetComponentsDuplicate(&sMewtwoCamera->view.eyePosition, 0.0f, 0.0f, 200.0f);
     sMewtwoCamera->perspective.nearPlane = 16.0f;

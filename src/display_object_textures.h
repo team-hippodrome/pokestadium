@@ -7,27 +7,18 @@
 #include "src/model_renderer.h"
 #include "src/game_state.h"
 
+// Load request sent to PokeIcon_ThreadMain by PokeIcon_RequestFrameLoad (unk_00 = 1) and
+// PokeIcon_RequestBackgroundLoad (unk_00 = 2); the thread sends it back on queue.
 typedef struct unk_func_80019600 {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
     /* 0x04 */ OSMesgQueue* queue;
-    /* 0x08 */ void* unk_08;
-    /* 0x0C */ void* unk_0C;
+    /* 0x08 */ void* unk_08; // 1: ModelAnimationBank* result; 2: arg1_func_80019420** list to fill.
+    /* 0x0C */ s16* unk_0C;  // 2: archive indices, terminated by -1.
     /* 0x10 */ MainPoolState* pool;
     /* 0x14 */ s32 size;
     /* 0x18 */ arg1_func_80010CA8 unk_18;
 } unk_func_80019600; // size >= 0x1C
-
-typedef struct sp18_func_800198E4 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ arg1_func_80010CA8 unk_18;
-} sp18_func_800198E4; // size = 0x1C
 
 typedef struct unk_D_800ABE10_A04 {
     /* 0x00 */ BinArchive* unk_00;
@@ -72,8 +63,8 @@ ModelLoadContext* PokeIcon_AllocFramebuffers(u32 arg0);
 void PokeIcon_OpenModelArchives(void);
 s32 PokeIcon_RequestFrameLoad(ModelLoadContext* arg0, u16 arg1, arg1_func_80010CA8 arg2);
 s32 PokeIcon_RequestFrameLoadWithVariant(ModelLoadContext* arg0, u16 arg1, arg1_func_80010CA8 arg2, s16 arg3);
-s32 PokeIcon_RequestBackgroundLoad(ModelLoadContext* arg0, s16* arg1, s32 arg2);
-s32 PokeIcon_ApplyLoadResult(ModelLoadContext* arg0, sp18_func_800198E4* arg1);
+s32 PokeIcon_RequestBackgroundLoad(ModelLoadContext* arg0, s16* arg1, arg1_func_80019420** arg2);
+s32 PokeIcon_ApplyLoadResult(ModelLoadContext* arg0, unk_func_80019600* arg1);
 s32 PokeIcon_PollFrameLoad(ModelLoadContext* arg0);
 s32 PokeIcon_PollBackgroundLoad(ModelLoadContext* arg0);
 s32 PokeIcon_WaitFrameLoad(ModelLoadContext* arg0);

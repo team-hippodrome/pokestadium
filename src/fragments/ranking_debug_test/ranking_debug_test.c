@@ -19,7 +19,7 @@ static u32 D_86D00530[] = {
 };
 
 void miniUnkInitCamera(void) {
-    D_87906054 = D_87906050->node.children;
+    D_87906054 = (CameraNode*)D_87906050->node.children;
 
     miniCameraXRot = 0xA00;
     miniCameraYRot = 0;

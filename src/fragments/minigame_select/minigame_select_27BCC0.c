@@ -955,7 +955,7 @@ s32 MiniGameSelect_DrawLabelStrips(s32 arg0, GraphNode* arg1) {
 }
 
 void MiniGameSelect_CreateCursor(void) {
-    DisplayNodeHeader* ptr = &D_8250A308.unk_000.node;
+    GraphNode* ptr = &D_8250A308.unk_000.node;
 
     D_8250A308.unk_16C = 0;
     D_8250A308.unk_168 = 0;

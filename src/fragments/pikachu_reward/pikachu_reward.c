@@ -510,7 +510,7 @@ void PikachuReward_ShowSuccessEnding(void) {
 
 void PikachuReward_PlayIntroCamera(void) {
     s32 i;
-    CameraNode* temp_s1 = D_83202010->children;
+    CameraNode* temp_s1 = (CameraNode*)D_83202010->children;
 
     D_83202028->rotation.y = 0x1000;
 

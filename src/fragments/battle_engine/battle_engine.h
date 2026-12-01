@@ -1549,7 +1549,7 @@ void BattleScene_GetParticipantRestingPosition(ActivePokemon* arg0, Vec3f* arg1)
 void BattleScene_GetParticipantPokeBallPosition(ActivePokemon* arg0, Vec3f* arg1);
 f32 BattleAnim_GetOwnerModelHeight(ActivePokemon* active_pokemon);
 f32 BattleScene_GetParticipantModelRadiusScaled(ActivePokemon* active_pokemon);
-ModelNodeView* Battle_GetLoadedModelNode(ActivePokemon* active_pokemon, s32 node_index);
+GraphNode* Battle_GetLoadedModelNode(ActivePokemon* active_pokemon, s32 node_index);
 s32 Battle_GetDisplayModelId(ActivePokemon* active_pokemon, UNUSED s32 unused);
 char* Battle_GetActiveMoveName(ActivePokemon* active_pokemon);
 u8* Battle_GetActiveMonNickname(ActivePokemon* active_pokemon);

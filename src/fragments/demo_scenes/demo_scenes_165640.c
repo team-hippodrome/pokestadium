@@ -136,9 +136,9 @@ static u8 sArenaArchiveIndexByRule[] = {
 };
 
 static unk_D_8690A610 sArenaFogNode;
-static DisplayNodeHeader sArenaGeoNodeFile0;
-static DisplayNodeHeader sArenaGeoNodeFile1;
-static DisplayNodeHeader sArenaGeoNodeFile3;
+static GraphNode sArenaGeoNodeFile0;
+static GraphNode sArenaGeoNodeFile1;
+static GraphNode sArenaGeoNodeFile3;
 static u32 sArenaFillColor;
 static Color_RGBA8_u32 sArenaTint;
 static u8 sParticleSoundPlayed; // Set once sound 0x0110000F has played for the particle bursts
@@ -648,7 +648,7 @@ void ClearCeremony_StartPartyShowcase(void) {
  * with ClearCeremony_SetupOrbitCamera.
  */
 void ClearCeremony_BeginOrbitCamera(void) {
-    sCeremonyCamera->camera = D_87906050->node.children;
+    sCeremonyCamera->camera = (CameraNode*)D_87906050->node.children;
     D_87906054 = sCeremonyCamera->camera;
     ClearCeremony_SetupOrbitCamera();
 }
@@ -671,7 +671,7 @@ void ClearCeremony_StartTrophyShowcase(void) {
  * ClearCeremony_SetupTrophyCamera.
  */
 void ClearCeremony_BeginTrophyCamera(void) {
-    sCeremonyCamera->camera = D_87906050->node.children;
+    sCeremonyCamera->camera = (CameraNode*)D_87906050->node.children;
     D_87906054 = sCeremonyCamera->camera;
     ClearCeremony_SetupTrophyCamera();
 }

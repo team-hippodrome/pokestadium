@@ -52,7 +52,7 @@ typedef struct unk_D_86106450 {
     /* 0x000 */ s16 unk_000;
     /* 0x002 */ s16 unk_002;
     /* 0x004 */ DisplayObject unk_004;
-    /* 0x16C */ ModelNodeView* unk_16C;
+    /* 0x16C */ GraphNode* unk_16C;
 } unk_D_86106450; // size = 0x170
 
 void ClefairyGame_DespawnPatternIcons(void);
@@ -546,7 +546,7 @@ void ClefairyGame_PollInputs(void) {
 }
 
 void ClefairyGame_InitCamera(void) {
-    D_86105488 = D_86105484->node.children;
+    D_86105488 = (CameraNode*)D_86105484->node.children;
     MiniCam_SetActive(D_86105488);
 
     D_86105490 = 0x600;

@@ -96,10 +96,10 @@ s32 BattlePrepRoster_DrawIconColumnSingle(s32 phase, unk_func_80011B94* display_
 
         node_index = D_8006F09C->effectSlot - roster->displayObjects->effectSlot;
         if (node_index < 5) {
-            icon_index = ((display_node->display_node_header.callbackArg * 3) + node_index) - 2;
+            icon_index = ((display_node->node.callbackArg * 3) + node_index) - 2;
             panel_texture = D_300C000;
         } else {
-            icon_index = (display_node->display_node_header.callbackArg * 3) + node_index + 1;
+            icon_index = (display_node->node.callbackArg * 3) + node_index + 1;
             panel_texture = D_300D800;
         }
 
@@ -128,11 +128,11 @@ s32 BattlePrepRoster_DrawIconColumnDouble(s32 phase, unk_func_80011B94* display_
 
         node_index = D_8006F09C->effectSlot - roster->displayObjects->effectSlot;
         if (node_index < 5) {
-            icon_index = (display_node->display_node_header.callbackArg * 2) + (((node_index - 1) / 2) * 6) + ((node_index - 1) % 2);
+            icon_index = (display_node->node.callbackArg * 2) + (((node_index - 1) / 2) * 6) + ((node_index - 1) % 2);
             panel_texture = D_300F000;
         } else {
             icon_index =
-                (display_node->display_node_header.callbackArg * 2) + (((node_index - 5) / 2) * 6) + ((node_index - 5) % 2) + 0xC;
+                (display_node->node.callbackArg * 2) + (((node_index - 5) / 2) * 6) + ((node_index - 5) % 2) + 0xC;
             panel_texture = D_300FC00;
         }
 
@@ -164,7 +164,7 @@ s32 BattlePrepRoster_DrawTrainerCard(s32 phase, unk_func_80011B94* display_node)
 
         gDPPipeSync(gDisplayListHead++);
         gSPSegment(gDisplayListHead++, 0x0F, (u32)card_image & 0x1FFFFFFF);
-        gSPDisplayList(gDisplayListHead++, display_node->display_node_header.callbackArg);
+        gSPDisplayList(gDisplayListHead++, display_node->node.callbackArg);
 
         GeoRender_ApplyMaterialState();
     }
