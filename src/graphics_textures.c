@@ -230,7 +230,7 @@ void Gfx_DrawTiledImageMesh(s16 arg0, s16 arg1, s16 arg2, f32 arg3, Vtx* arg4, u
     DepthBuffer* temp_s1;
     Vp* temp_s2;
     MtxF* temp_s0;
-    MtxF* temp_s3;
+    Mtx* temp_s3;
 
     temp_s3 = Gfx_AllocDisplayList(0x40);
     temp_s4 = Gfx_AllocDisplayList(0x40);

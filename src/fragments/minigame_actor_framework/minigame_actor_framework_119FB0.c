@@ -591,10 +591,10 @@ void MiniFx_BuildParticleRenderListVariantA(Gfx* arg0, unk_D_86002F34_000_014* a
     gSPEndDisplayList(arg0++);
 }
 
-void MiniFx_GraphNodeBuildParticleRenderListVariantA(s32 arg0, arg1_func_87902F80* arg1) {
+void MiniFx_GraphNodeBuildParticleRenderListVariantA(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        MiniFx_BuildParticleRenderListVariantA(arg1->unk_18, arg1->node.callbackArg, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        MiniFx_BuildParticleRenderListVariantA(arg1->gfx, (unk_D_86002F34_000_014*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -619,9 +619,9 @@ void MiniFx_BuildParticleRenderListVariantB(Gfx* arg0, unk_D_86002F34_000_014* a
     gSPEndDisplayList(arg0++);
 }
 
-void MiniFx_GraphNodeBuildParticleRenderListVariantB(s32 arg0, arg1_func_87902F80* arg1) {
+void MiniFx_GraphNodeBuildParticleRenderListVariantB(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        MiniFx_BuildParticleRenderListVariantB(arg1->unk_18, arg1->node.callbackArg, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        MiniFx_BuildParticleRenderListVariantB(arg1->gfx, (unk_D_86002F34_000_014*)arg1->node.callbackArg, D_8006F084);
     }
 }

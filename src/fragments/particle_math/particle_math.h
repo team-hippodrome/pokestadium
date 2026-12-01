@@ -156,14 +156,6 @@ typedef struct arg1_func_87903D64_014 {
     /* 0x18 */ unk_D_86002F34_000_014_010* unk_18;
 } arg1_func_87903D64_014; // size = 0x1C
 
-// Possibly unk_D_86002F34_alt7, unk_D_86002F34_alt8,
-// unk_D_86002F34_alt9 or unk_D_86002F34_alt2
-typedef struct arg1_func_87903D64 {
-    /* 0x00 */ char unk00[0x14];
-    /* 0x14 */ arg1_func_87903D64_014* unk_14;
-    /* 0x18 */ Gfx* unk_18;
-} arg1_func_87903D64; // size >= 0x1C
-
 typedef struct ParticlePrimColorFrame {
     /* 0x00 */ Color_RGBA8 color;
     /* 0x04 */ u8 l;
@@ -232,11 +224,6 @@ typedef struct ParticleMaterial {
     /* 0x04 */ ParticleTexture* unk_04;       // optional secondary texture
 } ParticleMaterial;                           // size >= 0x8
 
-typedef struct arg1_func_81407874 {
-    /* 0x00 */ char unk00[0x14];
-    /* 0x14 */ ParticleMaterial* unk_14;
-} arg1_func_81407874; // size >= 0x18
-
 typedef struct ParticleCameraState {
     /* 0x00 */ MtxF viewMatrix;
     /* 0x40 */ Vec3f eyePosition;
@@ -257,7 +244,7 @@ typedef struct ParticleRenderContext {
 } ParticleRenderContext; // size = 0x8C
 
 typedef struct ParticleMatrixPool {
-    /* 0x0000 */ MtxF unk_0000[364]; // fixed-point storage despite the legacy MtxF declaration
+    /* 0x0000 */ Mtx unk_0000[364]; // filled by MtxF_ToFixed in ParticleGfx_PushMatrix
     /* 0x5B00 */ char unk5B00[0x80];
     /* 0x5B80 */ Mtx unk_5B80;
     /* 0x5BC0 */ char unk5BC0[0x20];
@@ -542,7 +529,7 @@ Gfx* ParticleGfx_LoadPrimaryDescriptorTexture(Gfx* gfx, ParticleMaterial* materi
 Gfx* ParticleGfx_LoadSecondaryDescriptorTexture(Gfx* gfx, ParticleMaterial* material);
 void ParticleGfx_SetCombineModeFromDescriptor(Gfx* gfx, ParticleCombineMux* combine_mux);
 Gfx* ParticleGfx_AppendDescriptorMaterial(Gfx* gfx, ParticleMaterial* material);
-void ParticleGfx_GraphNodeBuildDescriptorMaterialList(s32 callback_phase, arg1_func_87903D64* node);
+void ParticleGfx_GraphNodeBuildDescriptorMaterialList(s32 callback_phase, GraphNode* node);
 
 void Particle_ResetDefaults(Particle* particle);
 Particle* Particle_Alloc(void);

@@ -27,18 +27,6 @@ typedef struct DisplayListAddresses {
     /* 0x08 */ u32 textures[1];
 } DisplayListAddresses; // size = 0xC
 
-typedef struct DisplayListState {
-    /* 0x00 */ char unk00[0x14];
-    /* 0x14 */ DisplayListAddresses* addresses;
-    /* 0x18 */ Gfx* gfx;
-} DisplayListState; // size = 0x1C
-
-// The object passed to Particle31_UnpackSlotData; only its objectType (species) is read.
-typedef struct ParticleSnapshotObject {
-    /* 0x00 */ char unk00[0x1A];
-    /* 0x1A */ s16 objectType;
-} ParticleSnapshotObject; // size >= 0x1C
-
 extern const Gfx D_810041D0[];
 
 #if defined(VERSION_JP)
@@ -48,6 +36,6 @@ void Particle31_ResetAllSlots(DisplayObject*);
 #endif
 void Particle31_ResetCounters(void);
 void Particle31_PackSlotData(u8*);
-void Particle31_UnpackSlotData(ParticleSnapshotObject*, u8*);
+void Particle31_UnpackSlotData(DisplayObject*, u8*);
 
 #endif // _FRAGMENT31_H_

@@ -189,9 +189,9 @@ Gfx* MiniFx_BuildNodeColorRampDisplayList(Gfx* gfx, arg1_func_87903D64_014* arg1
     return gfx;
 }
 
-void MiniFx_GraphNodeBuildColorRampList(s32 arg0, arg1_func_87903D64* arg1) {
+void MiniFx_GraphNodeBuildColorRampList(s32 arg0, GraphNode* arg1) {
     if (arg0 == 5) {
-        arg1_func_87903D64_014* tmp = arg1->unk_14;
+        arg1_func_87903D64_014* tmp = (arg1_func_87903D64_014*)arg1->callbackArg;
 
         gDisplayListHead = MiniFx_BuildNodeColorRampDisplayList(gDisplayListHead, tmp);
     }

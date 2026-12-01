@@ -658,7 +658,7 @@ Gfx* Particle31_BuildDisplayList(Gfx* gfx, SpeciesParticle* arg1, SpeciesParticl
  * Vaporeon, Articuno and Moltres models. Lapras' model does not reference it.
  */
 #if defined(VERSION_JP)
-void Particle31_SpeciesEffectCallback(s32 arg0, DisplayListState* state) {
+void Particle31_SpeciesEffectCallback(s32 arg0, unk_func_80011B94* display_node) {
     s32 pad[2];
     s32 sp5C;
     s32 pad3[4];
@@ -669,15 +669,15 @@ void Particle31_SpeciesEffectCallback(s32 arg0, DisplayListState* state) {
     Gfx* gfx;
     s32 pad2[1];
 
-    sp5C = state->addresses;
+    sp5C = (DisplayListAddresses*)display_node->node.callbackArg;
     if (arg0 == 0) {
     } else if (arg0 == 2) {
         if (sEffectCallbackCount == 0) {
-            state->gfx = Gfx_AllocDisplayList(0x418);
+            display_node->gfx = Gfx_AllocDisplayList(0x418);
         } else {
-            state->gfx = Gfx_AllocDisplayList(8);
+            display_node->gfx = Gfx_AllocDisplayList(8);
         }
-        gfx = state->gfx;
+        gfx = display_node->gfx;
         temp_v1 = D_8006F09C->effectSlot;
         if (temp_v1 == 0xFF) {
             switch (D_8006F09C->objectType) {
@@ -703,7 +703,7 @@ void Particle31_SpeciesEffectCallback(s32 arg0, DisplayListState* state) {
     sEffectCallbackCount += 1;
 }
 #else
-void Particle31_SpeciesEffectCallback(s32 arg0, DisplayListState* state) {
+void Particle31_SpeciesEffectCallback(s32 arg0, unk_func_80011B94* display_node) {
     s32 pad[2];
     s32 sp5C;
     SpeciesParticle* sp1C;
@@ -721,14 +721,14 @@ void Particle31_SpeciesEffectCallback(s32 arg0, DisplayListState* state) {
     u8 temp_v1;
     s32 pad2[1];
 
-    sp5C = state->addresses;
+    sp5C = (DisplayListAddresses*)display_node->node.callbackArg;
     if (arg0 == 2) {
         if (sEffectCallbackCount == 0) {
-            state->gfx = Gfx_AllocDisplayList(0x500);
+            display_node->gfx = Gfx_AllocDisplayList(0x500);
         } else {
-            state->gfx = Gfx_AllocDisplayList(0x80);
+            display_node->gfx = Gfx_AllocDisplayList(0x80);
         }
-        gfx = state->gfx;
+        gfx = display_node->gfx;
         temp_v1 = D_8006F09C->effectSlot;
         if (temp_v1 == 0xFF) {
             temp_v0 = D_8006F09C->objectType;
@@ -855,7 +855,7 @@ void Particle31_PackSlotData(u8* arg0) {
  * Restores side 0's particles from Particle31_PackSlotData's bytes, rebuilding each scale from the
  * age and the snapshot object's species. Called through a virtual pointer from gallery.c.
  */
-void Particle31_UnpackSlotData(ParticleSnapshotObject* arg0, u8* arg1) {
+void Particle31_UnpackSlotData(DisplayObject* arg0, u8* arg1) {
     SpeciesParticle* var_v1;
     f32 var_fv0;
     s16 var_a2;

@@ -53,14 +53,14 @@ Gfx* DisplayList_BuildIndexedTextureSegment(Gfx* gfx, DisplayListAddresses* addr
  * fills it with DisplayList_BuildIndexedTextureSegment, picking texture D_8006F084 & 7, so the texture
  * cycles through 8 frames as the global frame counter advances.
  */
-void DisplayList_InitIndexedTextureSegment(s32 arg0, DisplayListState* state) {
+void DisplayList_InitIndexedTextureSegment(s32 arg0, unk_func_80011B94* display_node) {
     Gfx* gfx;
     DisplayListAddresses* addresses;
 
     if (arg0 == 2) {
-        addresses = state->addresses;
+        addresses = (DisplayListAddresses*)display_node->node.callbackArg;
         gfx = Gfx_AllocDisplayList(0x50);
-        state->gfx = gfx;
+        display_node->gfx = gfx;
         DisplayList_BuildIndexedTextureSegment(gfx, addresses, D_8006F084 & 7);
     }
 }
@@ -91,7 +91,7 @@ Gfx* DisplayList_BuildAnimatedModelTexture(Gfx* gfx, DisplayListAddresses* addre
  * (pokemon_models files 3-5, 125, 145); the debugger hit it for Charmander, Charizard, Magmar and
  * Moltres in battle. This, rather than the species particle system, animates their flames.
  */
-void DisplayList_InitAnimatedModelTexture(s32 arg0, DisplayListState* state) {
+void DisplayList_InitAnimatedModelTexture(s32 arg0, unk_func_80011B94* display_node) {
     static s32 sAnimatedTextureFrame = 0;
     Gfx* gfx;
     DisplayListAddresses* addresses;
@@ -99,9 +99,9 @@ void DisplayList_InitAnimatedModelTexture(s32 arg0, DisplayListState* state) {
 
     temp_v1 = ModelRenderer_GetActiveMode(); //!bug: Installation can read a NULL D_8006F09C before the event check.
     if (arg0 == 2) {
-        addresses = state->addresses;
+        addresses = (DisplayListAddresses*)display_node->node.callbackArg;
         gfx = Gfx_AllocDisplayList(0x140);
-        state->gfx = gfx;
+        display_node->gfx = gfx;
         DisplayList_BuildAnimatedModelTexture(gfx, addresses, ((D_800AF7B0[temp_v1 & 1] * 3) + sAnimatedTextureFrame) % 8);
         sAnimatedTextureFrame += 1;
     }

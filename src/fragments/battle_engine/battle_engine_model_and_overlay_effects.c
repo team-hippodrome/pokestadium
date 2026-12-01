@@ -570,10 +570,10 @@ void Gfx_SetParticlePrimEnvColors(Gfx* arg0) {
     gSPEndDisplayList(arg0++);
 }
 
-void ParticleEffect_AllocateGfxIfNeeded(s32 arg0, arg1_func_84344CE8* arg1) {
+void ParticleEffect_AllocateGfxIfNeeded(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_SetParticlePrimEnvColors(arg1->unk_18);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_SetParticlePrimEnvColors(arg1->gfx);
     }
 }
 
@@ -652,10 +652,10 @@ void Gfx_DrawParticleTextureWithParams(Gfx* arg0, arg1_func_8434E21C* arg1, UNUS
     gSPEndDisplayList(arg0++);
 }
 
-void ParticleEffect_AllocateGfxAndDraw(s32 arg0, arg1_func_84344CE8* arg1) {
+void ParticleEffect_AllocateGfxAndDraw(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_DrawParticleTextureWithParams(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_DrawParticleTextureWithParams(arg1->gfx, (arg1_func_8434E21C*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -1572,10 +1572,10 @@ void BattleAnim_BuildReflectiveTextureDisplayList(Gfx* arg0, s32 arg1, u16 arg2)
     gSPEndDisplayList(arg0++);
 }
 
-void BattleAnim_AllocateReflectiveTextureDisplayList(s32 arg0, arg1_func_84344CE8* arg1) {
+void BattleAnim_AllocateReflectiveTextureDisplayList(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        BattleAnim_BuildReflectiveTextureDisplayList(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        BattleAnim_BuildReflectiveTextureDisplayList(arg1->gfx, arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -1659,10 +1659,10 @@ void BattleAnim_BuildEffect125DisplayList(Gfx* arg0, u16 arg1) {
     gSPEndDisplayList(arg0++);
 }
 
-void BattleAnim_AllocateEffect125DisplayList(s32 arg0, arg1_func_84344CE8* arg1) {
+void BattleAnim_AllocateEffect125DisplayList(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 10);
-        BattleAnim_BuildEffect125DisplayList(arg1->unk_18, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 10);
+        BattleAnim_BuildEffect125DisplayList(arg1->gfx, D_8006F084);
     }
 }
 
@@ -1953,10 +1953,10 @@ void ParticleEffect_DrawSimple(Gfx* arg0, u8* arg1) {
     gSPEndDisplayList(arg0++);
 }
 
-void ParticleEffect_CreateSimpleDL(s32 arg0, arg1_func_84344CE8* arg1) {
+void ParticleEffect_CreateSimpleDL(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        ParticleEffect_DrawSimple(arg1->unk_18, arg1->unk_14);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        ParticleEffect_DrawSimple(arg1->gfx, (u8*)arg1->node.callbackArg);
     }
 }
 
@@ -2073,10 +2073,10 @@ void ParticleEffect_DrawNode(Gfx* arg0, s32 arg1, u16 arg2) {
     gSPEndDisplayList(arg0++);
 }
 
-void ParticleEffect_CreateNodeDL(s32 arg0, arg1_func_84344CE8* arg1) {
+void ParticleEffect_CreateNodeDL(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        ParticleEffect_DrawNode(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        ParticleEffect_DrawNode(arg1->gfx, arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -2086,10 +2086,10 @@ void ParticleEffect_DrawNodeVariant(Gfx* arg0, arg1_func_8434E21C* arg1, UNUSED 
     gSPEndDisplayList(arg0++);
 }
 
-void ParticleEffect_CreateNodeVariantDL(s32 arg0, arg1_func_84344CE8* arg1) {
+void ParticleEffect_CreateNodeVariantDL(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        ParticleEffect_DrawNodeVariant(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        ParticleEffect_DrawNodeVariant(arg1->gfx, (arg1_func_8434E21C*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -2099,10 +2099,10 @@ void ParticleEffect_DrawSimpleOffsetTileNoCamera(Gfx* arg0, u8* arg1, UNUSED u16
     gSPEndDisplayList(arg0++);
 }
 
-void ParticleEffect_CreateSimpleOffsetTileNoCameraDL(s32 arg0, arg1_func_84344CE8* arg1) {
+void ParticleEffect_CreateSimpleOffsetTileNoCameraDL(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        ParticleEffect_DrawSimpleOffsetTileNoCamera(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        ParticleEffect_DrawSimpleOffsetTileNoCamera(arg1->gfx, (u8*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -2312,10 +2312,10 @@ void BattleAnim_BuildEffect49DisplayList(Gfx* arg0, UNUSED s32 arg1, UNUSED u16 
     gSPEndDisplayList(arg0++);
 }
 
-void BattleAnim_AllocateEffect49DisplayList(s32 arg0, arg1_func_84344CE8* arg1) {
+void BattleAnim_AllocateEffect49DisplayList(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        BattleAnim_BuildEffect49DisplayList(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        BattleAnim_BuildEffect49DisplayList(arg1->gfx, arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -2440,10 +2440,10 @@ void BattleAnim_BuildEffect63DisplayList(Gfx* arg0, s32 arg1, u16 arg2) {
     gSPEndDisplayList(arg0++);
 }
 
-void BattleAnim_AllocateEffect63DisplayList(s32 arg0, arg1_func_84344CE8* arg1) {
+void BattleAnim_AllocateEffect63DisplayList(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        BattleAnim_BuildEffect63DisplayList(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        BattleAnim_BuildEffect63DisplayList(arg1->gfx, arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -2458,10 +2458,10 @@ void BattleAnim_BuildEffect75DisplayList(Gfx* arg0, UNUSED s32 arg1, UNUSED u16 
     gSPEndDisplayList(arg0++);
 }
 
-void BattleAnim_AllocateEffect75DisplayList(s32 arg0, arg1_func_84344CE8* arg1) {
+void BattleAnim_AllocateEffect75DisplayList(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        BattleAnim_BuildEffect75DisplayList(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        BattleAnim_BuildEffect75DisplayList(arg1->gfx, arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -2683,10 +2683,10 @@ void Gfx_DrawParticleAlpha(Gfx* arg0, s32 arg1, u16 arg2) {
     gSPEndDisplayList(arg0++);
 }
 
-void Particle_CreateDisplayList_Alpha(s32 arg0, arg1_func_84344CE8* arg1) {
+void Particle_CreateDisplayList_Alpha(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_DrawParticleAlpha(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_DrawParticleAlpha(arg1->gfx, arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -2707,10 +2707,10 @@ void Gfx_DrawParticleTexture4b(Gfx* arg0, u8* arg1, UNUSED u16 arg2) {
     gSPEndDisplayList(arg0++);
 }
 
-void Particle_CreateDisplayList_Texture4b(s32 arg0, arg1_func_84344CE8* arg1) {
+void Particle_CreateDisplayList_Texture4b(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_DrawParticleTexture4b(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_DrawParticleTexture4b(arg1->gfx, (u8*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -2731,10 +2731,10 @@ void Gfx_DrawParticleGreenPrim(Gfx* arg0, u8* arg1, UNUSED u16 arg2) {
     gSPEndDisplayList(arg0++);
 }
 
-void Particle_CreateDisplayList_GreenPrim(s32 arg0, arg1_func_84344CE8* arg1) {
+void Particle_CreateDisplayList_GreenPrim(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_DrawParticleGreenPrim(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_DrawParticleGreenPrim(arg1->gfx, (u8*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -2846,10 +2846,10 @@ void Gfx_DrawParticleCyanEnv(Gfx* arg0, arg1_func_8434E21C* arg1, UNUSED u16 arg
     gSPEndDisplayList(arg0++);
 }
 
-void Particle_CreateDisplayList_CyanEnv(s32 arg0, arg1_func_84344CE8* arg1) {
+void Particle_CreateDisplayList_CyanEnv(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_DrawParticleCyanEnv(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_DrawParticleCyanEnv(arg1->gfx, (arg1_func_8434E21C*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -2865,10 +2865,10 @@ void Gfx_DrawParticleBluePrim(Gfx* arg0, arg1_func_8434E21C* arg1, UNUSED u16 ar
     gSPEndDisplayList(arg0++);
 }
 
-void Particle_CreateDisplayList_BluePrim(s32 arg0, arg1_func_84344CE8* arg1) {
+void Particle_CreateDisplayList_BluePrim(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_DrawParticleBluePrim(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_DrawParticleBluePrim(arg1->gfx, (arg1_func_8434E21C*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -3112,10 +3112,10 @@ void Gfx_DrawParticleCustomColors(Gfx* arg0, arg1_func_8434E21C* arg1, UNUSED u1
     gSPEndDisplayList(arg0++);
 }
 
-void Particle_CreateDisplayList_CustomColors(s32 arg0, arg1_func_84344CE8* arg1) {
+void Particle_CreateDisplayList_CustomColors(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_DrawParticleCustomColors(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_DrawParticleCustomColors(arg1->gfx, (arg1_func_8434E21C*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -3507,10 +3507,10 @@ void Gfx_DrawParticleFromTempColors(Gfx* arg0, s32 arg1, u16 arg2) {
     gSPEndDisplayList(arg0++);
 }
 
-void Particle_CreateDisplayList_TempColors(s32 arg0, arg1_func_84344CE8* arg1) {
+void Particle_CreateDisplayList_TempColors(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_DrawParticleFromTempColors(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_DrawParticleFromTempColors(arg1->gfx, arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -3557,10 +3557,10 @@ void Gfx_DrawParticleDualTileDiagonal4(Gfx* arg0, u8* arg1, UNUSED u16 arg2) {
     gSPEndDisplayList(arg0++);
 }
 
-void Particle_CreateDisplayList_DualTileDiagonal4(s32 arg0, arg1_func_84344CE8* arg1) {
+void Particle_CreateDisplayList_DualTileDiagonal4(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_DrawParticleDualTileDiagonal4(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_DrawParticleDualTileDiagonal4(arg1->gfx, (u8*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -3571,10 +3571,10 @@ void Gfx_DrawParticleDualTileAntiDiagonal1(Gfx* arg0, u8* arg1, UNUSED u16 arg2)
     gSPEndDisplayList(arg0++);
 }
 
-void Particle_CreateDisplayList_DualTileAntiDiagonal1(s32 arg0, arg1_func_84344CE8* arg1) {
+void Particle_CreateDisplayList_DualTileAntiDiagonal1(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_DrawParticleDualTileAntiDiagonal1(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_DrawParticleDualTileAntiDiagonal1(arg1->gfx, (u8*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -3858,10 +3858,10 @@ void Gfx_DrawParticlePaletteBased(Gfx* arg0, u8* arg1, UNUSED u16 arg2) {
     gSPEndDisplayList(arg0++);
 }
 
-void Gfx_ParticlePaletteCallback(s32 arg0, arg1_func_84344CE8* arg1) {
+void Gfx_ParticlePaletteCallback(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_DrawParticlePaletteBased(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_DrawParticlePaletteBased(arg1->gfx, (u8*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -3923,10 +3923,10 @@ void Gfx_ParticlePaletteDL(Gfx* arg0, UNUSED arg1_func_8434E21C* arg1, UNUSED u1
     gSPEndDisplayList(arg0++);
 }
 
-void Gfx_ParticlePaletteColorOnlyCallback(s32 arg0, arg1_func_84344CE8* arg1) {
+void Gfx_ParticlePaletteColorOnlyCallback(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_ParticlePaletteDL(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_ParticlePaletteDL(arg1->gfx, (arg1_func_8434E21C*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -4075,10 +4075,10 @@ void Gfx_ParticleTextureTileCallback(Gfx* arg0, arg1_func_8434E21C* arg1, UNUSED
     gSPEndDisplayList(arg0++);
 }
 
-void Gfx_ParticleTextureTileAllocCallback(s32 arg0, arg1_func_84344CE8* arg1) {
+void Gfx_ParticleTextureTileAllocCallback(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_ParticleTextureTileCallback(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_ParticleTextureTileCallback(arg1->gfx, (arg1_func_8434E21C*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -4091,10 +4091,10 @@ void Gfx_ParticleRedPrimCallback(Gfx* arg0, UNUSED arg1_func_8434E21C* arg1, UNU
     gSPEndDisplayList(arg0++);
 }
 
-void Gfx_ParticleRedPrimAllocCallback(s32 arg0, arg1_func_84344CE8* arg1) {
+void Gfx_ParticleRedPrimAllocCallback(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_ParticleRedPrimCallback(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_ParticleRedPrimCallback(arg1->gfx, (arg1_func_8434E21C*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -4173,10 +4173,10 @@ void Gfx_PokemonPortraitCallback(Gfx* arg0, u8 arg1, UNUSED u16 arg2) {
     gSPEndDisplayList(arg0++);
 }
 
-void Gfx_PokemonPortraitAllocCallback(s32 arg0, arg1_func_84344CE8* arg1) {
+void Gfx_PokemonPortraitAllocCallback(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_PokemonPortraitCallback(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_PokemonPortraitCallback(arg1->gfx, arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -4590,10 +4590,10 @@ void Gfx_PaletteParticleDL(Gfx* arg0, u8* arg1, UNUSED u16 arg2) {
     gSPEndDisplayList(arg0++);
 }
 
-void Gfx_PaletteParticleDLCallback(s32 arg0, arg1_func_84344CE8* arg1) {
+void Gfx_PaletteParticleDLCallback(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_PaletteParticleDL(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_PaletteParticleDL(arg1->gfx, (u8*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -4783,10 +4783,10 @@ void Gfx_WaterAnimPrimEnvDL(Gfx* arg0, u8 arg1, UNUSED u16 arg2) {
     gSPEndDisplayList(arg0++);
 }
 
-void Gfx_WaterAnimPrimEnvDLCallback(s32 arg0, arg1_func_84344CE8* arg1) {
+void Gfx_WaterAnimPrimEnvDLCallback(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_WaterAnimPrimEnvDL(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_WaterAnimPrimEnvDL(arg1->gfx, arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -4848,10 +4848,10 @@ void Gfx_WaterAnimDL(Gfx* arg0, u8* arg1, UNUSED u16 arg2) {
     gSPEndDisplayList(arg0++);
 }
 
-void Gfx_WaterAnimDLCallback(s32 arg0, arg1_func_84344CE8* arg1) {
+void Gfx_WaterAnimDLCallback(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_WaterAnimDL(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_WaterAnimDL(arg1->gfx, (u8*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -5107,10 +5107,10 @@ void Gfx_SimpleNodeDL(Gfx* arg0, arg1_func_8434E21C* arg1, UNUSED u16 arg2) {
     gSPEndDisplayList(arg0++);
 }
 
-void Gfx_SimpleNodeDLCallback(s32 arg0, arg1_func_84344CE8* arg1) {
+void Gfx_SimpleNodeDLCallback(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        Gfx_SimpleNodeDL(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        Gfx_SimpleNodeDL(arg1->gfx, (arg1_func_8434E21C*)arg1->node.callbackArg, D_8006F084);
     }
 }
 
@@ -5370,10 +5370,10 @@ void ParticleEffect_DrawQuad(Gfx* arg0, arg1_func_8434E21C* arg1, UNUSED u16 arg
     gSPEndDisplayList(arg0++);
 }
 
-void ParticleEffect_AllocateDisplayList(s32 arg0, arg1_func_84344CE8* arg1) {
+void ParticleEffect_AllocateDisplayList(s32 arg0, unk_func_80011B94* arg1) {
     if (arg0 == 2) {
-        arg1->unk_18 = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
-        ParticleEffect_DrawQuad(arg1->unk_18, arg1->unk_14, D_8006F084);
+        arg1->gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 30);
+        ParticleEffect_DrawQuad(arg1->gfx, (arg1_func_8434E21C*)arg1->node.callbackArg, D_8006F084);
     }
 }
 

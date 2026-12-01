@@ -1333,9 +1333,9 @@ Gfx* ParticleGfx_AppendDescriptorMaterial(Gfx* gfx, ParticleMaterial* material) 
 }
 
 /* Append the graph node's descriptor material only during render callback phase 5. */
-void ParticleGfx_GraphNodeBuildDescriptorMaterialList(s32 callback_phase, arg1_func_87903D64* node) {
+void ParticleGfx_GraphNodeBuildDescriptorMaterialList(s32 callback_phase, GraphNode* node) {
     if (callback_phase == 5) {
-        ParticleMaterial* tmp = node->unk_14;
+        ParticleMaterial* tmp = (ParticleMaterial*)node->callbackArg;
 
         gDisplayListHead = ParticleGfx_AppendDescriptorMaterial(gDisplayListHead, tmp);
     }

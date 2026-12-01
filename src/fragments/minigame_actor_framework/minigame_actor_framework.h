@@ -119,13 +119,6 @@ typedef struct MiniActor {
     /* 0x2B2 */ s16 unk_2B2;
 } MiniActor; // size = 0x2B4
 
-// Possibly unk_D_86002F34_alt7, unk_D_86002F34_alt8,
-// unk_D_86002F34_alt9 or unk_D_86002F34_alt2
-typedef struct arg1_func_87902F80 {
-    /* 0x00 */ struct GraphNode node;
-    /* 0x18 */ Gfx* unk_18;
-} arg1_func_87902F80; // size >= 0x1C
-
 typedef struct unk_D_87903E00 {
     /* 0x00 */ u32 unk_00;
     /* 0x04 */ void* unk_04;
@@ -264,9 +257,9 @@ void MiniFx_UpdatePalette17SmallDelayedRevealFallParticle(Particle* arg0);
 void MiniFx_InitCoolGravityParticle(Particle* arg0);
 void MiniFx_UpdateCoolGravityParticle(Particle* arg0);
 void MiniFx_BuildParticleRenderListVariantA(Gfx* arg0, unk_D_86002F34_000_014* arg1, UNUSED u16 arg2);
-void MiniFx_GraphNodeBuildParticleRenderListVariantA(s32 arg0, arg1_func_87902F80* arg1);
+void MiniFx_GraphNodeBuildParticleRenderListVariantA(s32 arg0, unk_func_80011B94* arg1);
 void MiniFx_BuildParticleRenderListVariantB(Gfx* arg0, unk_D_86002F34_000_014* arg1, UNUSED u16 arg2);
-void MiniFx_GraphNodeBuildParticleRenderListVariantB(s32 arg0, arg1_func_87902F80* arg1);
+void MiniFx_GraphNodeBuildParticleRenderListVariantB(s32 arg0, unk_func_80011B94* arg1);
 
 void miniTutoScreenBegin(void);
 void miniTutoScreenEnd(void);
@@ -282,6 +275,6 @@ void miniRankingActorSetup1st(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4, 
 void miniRankingActorSetup2nd(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4, s16 arg5, s16 arg6);
 void miniRankingActorSetup3rd(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4, s16 arg5, s16 arg6);
 Gfx* MiniFx_BuildNodeColorRampDisplayList(Gfx* arg0, arg1_func_87903D64_014* arg1);
-void MiniFx_GraphNodeBuildColorRampList(s32 arg0, arg1_func_87903D64* arg1);
+void MiniFx_GraphNodeBuildColorRampList(s32 arg0, GraphNode* arg1);
 
 #endif // _FRAGMENT3_H_

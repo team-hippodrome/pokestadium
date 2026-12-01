@@ -42,18 +42,18 @@ void DisplayList_BuildScrollingIconSegment0(Gfx* gfx, u16* arg1, u8* arg2) {
  * Geo callback (jump-table slot 0x180). arg0 == 0 resets the frame counter; the build pass
  * builds DisplayList_BuildScrollingIconSegment0 and advances it. Only non-species models reference it.
  */
-void DisplayList_InitScrollingIconSegment0(s32 arg0, DisplayListState* state) {
+void DisplayList_InitScrollingIconSegment0(s32 arg0, unk_func_80011B94* display_node) {
     Gfx* gfx;
     DisplayListAddresses* addresses;
 
-    addresses = state->addresses;
+    addresses = (DisplayListAddresses*)display_node->node.callbackArg;
     switch (arg0) {
         case 0:
             sScrollingIconFrame0 = 0;
             return;
         case 2:
             gfx = Gfx_AllocDisplayList(0xA0);
-            state->gfx = gfx;
+            display_node->gfx = gfx;
             DisplayList_BuildScrollingIconSegment0(gfx, addresses->segments[0], addresses->segments[1]);
             sScrollingIconFrame0 += 1;
             return;
@@ -79,18 +79,18 @@ void DisplayList_BuildScrollingIconSegment1(Gfx* gfx, u16* arg1, u8* arg2) {
  * Geo callback (jump-table slot 0x188). arg0 == 0 resets the frame counter; the build pass
  * builds DisplayList_BuildScrollingIconSegment1 and advances it. Only non-species models reference it.
  */
-void DisplayList_InitScrollingIconSegment1(s32 arg0, DisplayListState* state) {
+void DisplayList_InitScrollingIconSegment1(s32 arg0, unk_func_80011B94* display_node) {
     Gfx* gfx;
     DisplayListAddresses* addresses;
 
-    addresses = state->addresses;
+    addresses = (DisplayListAddresses*)display_node->node.callbackArg;
     switch (arg0) { /* irregular */
         case 0:
             sScrollingIconFrame1 = 0;
             return;
         case 2:
             gfx = Gfx_AllocDisplayList(0xA0);
-            state->gfx = gfx;
+            display_node->gfx = gfx;
             DisplayList_BuildScrollingIconSegment1(gfx, addresses->segments[0], addresses->segments[1]);
             sScrollingIconFrame1 += 1;
             return;
@@ -116,18 +116,18 @@ void DisplayList_BuildScrollingIconSegment2(Gfx* gfx, u16* arg1, u8* arg2) {
  * Geo callback (jump-table slot 0x190). arg0 == 0 resets the frame counter; the build pass
  * builds DisplayList_BuildScrollingIconSegment2 and advances it. Only non-species models reference it.
  */
-void DisplayList_InitScrollingIconSegment2(s32 arg0, DisplayListState* state) {
+void DisplayList_InitScrollingIconSegment2(s32 arg0, unk_func_80011B94* display_node) {
     Gfx* gfx;
     DisplayListAddresses* addresses;
 
-    addresses = state->addresses;
+    addresses = (DisplayListAddresses*)display_node->node.callbackArg;
     switch (arg0) { /* irregular */
         case 0:
             sScrollingIconFrame2 = 0;
             return;
         case 2:
             gfx = Gfx_AllocDisplayList(0xA0);
-            state->gfx = gfx;
+            display_node->gfx = gfx;
             DisplayList_BuildScrollingIconSegment2(gfx, addresses->segments[0], addresses->segments[1]);
             sScrollingIconFrame2 += 1;
             return;
@@ -153,18 +153,18 @@ void DisplayList_BuildScrollingIconSegment3(Gfx* gfx, u16* arg1, u8* arg2) {
  * Geo callback (jump-table slot 0x198). arg0 == 0 resets the frame counter; the build pass
  * builds DisplayList_BuildScrollingIconSegment3 and advances it. Only non-species models reference it.
  */
-void DisplayList_InitScrollingIconSegment3(s32 arg0, DisplayListState* state) {
+void DisplayList_InitScrollingIconSegment3(s32 arg0, unk_func_80011B94* display_node) {
     Gfx* gfx;
     DisplayListAddresses* addresses;
 
-    addresses = state->addresses;
+    addresses = (DisplayListAddresses*)display_node->node.callbackArg;
     switch (arg0) { /* irregular */
         case 0:
             sScrollingIconFrame3 = 0;
             return;
         case 2:
             gfx = Gfx_AllocDisplayList(0xA0);
-            state->gfx = gfx;
+            display_node->gfx = gfx;
             DisplayList_BuildScrollingIconSegment3(gfx, addresses->segments[0], addresses->segments[1]);
             sScrollingIconFrame3 += 1;
             return;
@@ -175,7 +175,7 @@ void DisplayList_InitScrollingIconSegment3(s32 arg0, DisplayListState* state) {
  * Geo callback (jump-table slot 0x1B0). Writes a raw G_SETTILESIZE command whose offsets grow with
  * a 7-bit counter, so the texture slides each frame.
  */
-void DisplayList_InitPulsingRectSegment(s32 arg0, DisplayListState* state) {
+void DisplayList_InitPulsingRectSegment(s32 arg0, unk_func_80011B94* display_node) {
     static u8 D_81004190 = 0;
     s32 temp_a1;
     s32 temp_a2;
@@ -185,7 +185,7 @@ void DisplayList_InitPulsingRectSegment(s32 arg0, DisplayListState* state) {
         gfx = Gfx_AllocDisplayList(0x10);
         temp_a1 = D_81004190 * 3;
         temp_a2 = D_81004190 * -6;
-        state->gfx = gfx;
+        display_node->gfx = gfx;
         // Keep expanded GBI commands on one line for IDO matching.
         // clang-format off
         {    Gfx *_gfx = (Gfx *)(gfx++); _gfx->words.w0 = (((temp_a1 & 0xFFF) << 0xC) | 0xF2000000 | (temp_a2 & 0xFFF));    _gfx->words.w1 = ((((0x27F << (temp_a1 + 2)) & 0xFFF) << 0xC) | ((0x7F << (temp_a2 + 2)) & 0xFFF));    }
@@ -200,7 +200,7 @@ void DisplayList_InitPulsingRectSegment(s32 arg0, DisplayListState* state) {
  * Geo callback (jump-table slot 0x1B8). Interpolates the primitive color through a 50-frame
  * red-yellow-green-blue-purple keyframe loop and scrolls two 320x64 tiles in opposite directions.
  */
-void DisplayList_InitColorCycleBoxSegment(s32 arg0, DisplayListState* state) {
+void DisplayList_InitColorCycleBoxSegment(s32 arg0, unk_func_80011B94* display_node) {
     static u8 D_81004194 = 0;
     static u8 D_81004198 = 0;
     static Keyframe D_8100419C[6] = {
@@ -215,7 +215,7 @@ void DisplayList_InitColorCycleBoxSegment(s32 arg0, DisplayListState* state) {
 
     if (arg0 == 2) {
         gfx = Gfx_AllocDisplayList(sizeof(Gfx) * 4);
-        state->gfx = gfx;
+        display_node->gfx = gfx;
         for (i = 0; i < 5; i++) {
             if (D_81004198 == D_8100419C[i].frameStart) {
                 for (c = 0; c < 3; c++) {
@@ -377,12 +377,12 @@ void DisplayList_BuildDigitOrGlyphSegment(Gfx* gfx) {
 /**
  * Geo callback (jump-table slot 0x1C8). Builds DisplayList_BuildDigitDisplayBackground.
  */
-void DisplayList_InitDigitDisplayBackground(s32 arg0, DisplayListState* state) {
+void DisplayList_InitDigitDisplayBackground(s32 arg0, unk_func_80011B94* display_node) {
     Gfx* gfx;
 
     if (arg0 == 2) {
         gfx = Gfx_AllocDisplayList(0xF0);
-        state->gfx = gfx;
+        display_node->gfx = gfx;
         DisplayList_BuildDigitDisplayBackground(gfx);
     }
 }
@@ -391,12 +391,12 @@ void DisplayList_InitDigitDisplayBackground(s32 arg0, DisplayListState* state) {
  * Geo callback (jump-table slot 0x1C0). Builds DisplayList_BuildDigitOrGlyphSegment; each call
  * draws the next glyph.
  */
-void DisplayList_InitDigitOrGlyphSegment(s32 arg0, DisplayListState* state) {
+void DisplayList_InitDigitOrGlyphSegment(s32 arg0, unk_func_80011B94* display_node) {
     Gfx* gfx;
 
     if (arg0 == 2) {
         gfx = Gfx_AllocDisplayList(0xA0);
-        state->gfx = gfx;
+        display_node->gfx = gfx;
         DisplayList_BuildDigitOrGlyphSegment(gfx);
     }
 }

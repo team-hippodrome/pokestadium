@@ -3,9 +3,9 @@
 
 #include "global.h"
 
+// Scale stack: GeoRender_PushScale writes entry unk_180 + 1 and Geo_NodeAnimatedPart pops it.
 typedef struct unk_D_800AB970 {
-    /* 0x000 */ Vec3f unk_000[1];
-    /* 0x00C */ char unk00C[0x174];
+    /* 0x000 */ Vec3f unk_000[32];
     /* 0x180 */ s32 unk_180;
     /* 0x184 */ char unk184[0xC];
 } unk_D_800AB970; // size = 0x190?
@@ -20,11 +20,11 @@ typedef struct unk_D_800ABB28 {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ Gfx* unk_04;
     /* 0x08 */ Gfx* unk_08;
-    /* 0x0C */ MtxF* unk_0C;
+    /* 0x0C */ Mtx* unk_0C;
     /* 0x10 */ Color_RGBA8_u32 unk_10;
     /* 0x14 */ Color_RGBA8_u32 unk_14;
-    /* 0x18 */ unk_D_86002F34_alt11_018* unk_18;
-    /* 0x1C */ struct unk_D_800ABB28* unk_1C;
+    /* 0x18 */ unk_D_86002F34_018* unk_18;
+    /* 0x1C */ unk_D_86002F34_01C* unk_1C;
     /* 0x20 */ Gfx* unk_20;
     /* 0x24 */ u8 unk_24;
     /* 0x25 */ u8 unk_25;
@@ -39,8 +39,8 @@ typedef struct unk_D_800ABB10 {
     /* 0x03 */ u8 unk_03;
     /* 0x04 */ Color_RGBA8_u32 unk_04;
     /* 0x08 */ Color_RGBA8_u32 unk_08;
-    /* 0x0C */ unk_D_86002F34_alt11_018* unk_0C;
-    /* 0x10 */ unk_D_800ABB28* unk_10;
+    /* 0x0C */ unk_D_86002F34_018* unk_0C;
+    /* 0x10 */ unk_D_86002F34_01C* unk_10;
     /* 0x14 */ Gfx* unk_14;
 } unk_D_800ABB10; // size = 0x18?
 
@@ -52,7 +52,7 @@ extern unk_D_86002F34_alt1* D_8006F090;
 extern CameraNode* D_8006F094;
 extern unk_D_86002F34_alt1* D_8006F098;
 extern DisplayObject* D_8006F09C;
-extern unk_D_86002F34_alt11* D_8006F0A0;
+extern unk_D_86002F34* D_8006F0A0;
 
 void GeoRender_InitMatrixStack(void);
 void GeoRender_CommitMatrix(void);
@@ -120,11 +120,11 @@ void GeoRender_EnableTextureGeneration(UNUSED unk_D_800ABB10* arg0);
 void GeoRender_SelectMaterialSlot(s16 arg0);
 void GeoRender_SetTextureMode(s16 arg0);
 s16 GeoRender_NormalizeTextureFormat(s16 arg0);
-void GeoRender_SubmitMaterial(s16 arg0, MtxF* arg1);
+void GeoRender_SubmitMaterial(s16 arg0, Mtx* arg1);
 void GeoRender_SubmitDisplayList(Gfx* arg0, s32 arg1);
 void GeoRender_SetMaterialParams(Color_RGBA8_u32 arg0, u8 arg1, u32 arg2);
-void GeoRender_SetMaterialTexture(s32 arg0, Color_RGBA8_u32 arg1, unk_D_86002F34_alt11_018* arg2,
-                                  unk_D_86002F34_alt11_018* arg3, s32 arg4);
+void GeoRender_SetMaterialTexture(s32 arg0, Color_RGBA8_u32 arg1, unk_D_86002F34_018* arg2, unk_D_86002F34_01C* arg3,
+                                  Gfx* arg4);
 void GeoRender_InitMaterialState(s32 arg0, s32 arg1);
 void GeoRender_FlushMaterialSlots(void);
 

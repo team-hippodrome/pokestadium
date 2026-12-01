@@ -42,7 +42,7 @@ void MtxF_Multiply(MtxF* dest, MtxF* A, MtxF* B);
 void MtxF_ScaleRows(MtxF* dest, MtxF* matrix, Vec3f* scale);
 void MtxF_GetScale(MtxF* matrix, Vec3f* dest);
 void MtxF_TransformVec3s(MtxF* matrix, Vec3s* dest);
-void MtxF_ToFixed(MtxF* dest, MtxF* src);
+void MtxF_ToFixed(Mtx* dest, MtxF* src);
 void MtxF_BuildTransform(MtxF* dest, Vec3f* local_position, Vec3s* rotate, Vec3f* scale, MtxF* basis, MtxF* transform);
 void Vec3f_CalculateDistanceAngles(Vec3f* to, Vec3f* from, f32* euclidean, s16* angle_x, s16* angle_y);
 void Camera_ComputeEyeFromAngles(Vec3f* from, Vec3f* to, f32 dist, s16 rotation_x, s16 rotation_y);
