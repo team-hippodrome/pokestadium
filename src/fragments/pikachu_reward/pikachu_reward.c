@@ -680,7 +680,7 @@ void PikachuReward_SaveToCartridge(void) {
     }
 
     Deck_SetCursor(var_v0, D_832027C8.unk_02);
-    Deck_WriteEntries(&D_832027C8.unk_04, 1, var_v0);
+    Deck_WriteEntries(&(&D_832027C8.unk_04)->species.id, 1, var_v0);
     Deck_CloseAndFlush(var_v0);
     PikachuReward_ShowSaveStatusScreen(0);
     PikachuReward_ShowSaveStatusScreen(0);

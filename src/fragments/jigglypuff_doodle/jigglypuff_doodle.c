@@ -208,7 +208,7 @@ void JigglypuffGame_DrawFrame(s32 arg0) {
     GfxImage_FillCurrent(&gDisplayListHead, 0x53D);
     GfxImage_ClearDepthRectangle(&gDisplayListHead, 0, 0, 0x140, 0xF0);
     GeoRender_AdvanceFrameCounter();
-    Geo_RenderRootNode(D_86301714);
+    Geo_RenderRootNode(&D_86301714->node);
     JigglypuffGame_DrawHud(arg0);
     Widget_PauseMenuUpdate();
     BgStage_AdvanceFrame();

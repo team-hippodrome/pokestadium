@@ -35,7 +35,7 @@ void LabPC_BuildMenuTitleLabel(unk_func_88503298* arg0, s32 arg1, s32 arg2, Memo
     UNUSED s32 pad[4];
     unk_func_885012A4* temp_s0;
 
-    ((func885007CC)Memmap_GetFragmentVaddr(WidgetTree_InitWidget))(arg0, sizeof(unk_func_88503298));
+    ((func885007CC)Memmap_GetFragmentVaddr(WidgetTree_InitWidget))(&arg0->unk_00, sizeof(unk_func_88503298));
     arg0->unk_00.unk_10.unk_00 = arg1;
     arg0->unk_00.unk_10.unk_02 = arg2;
 
@@ -44,17 +44,17 @@ void LabPC_BuildMenuTitleLabel(unk_func_88503298* arg0, s32 arg1, s32 arg2, Memo
     arg0->unk_2C->unk_00.unk_28 |= 0x200;
     arg0->unk_2C->unk_00.unk_28 |= 0x400;
     arg0->unk_2C->unk_00.unk_28 &= ~1;
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0, arg0->unk_2C);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_00.unk_00, &arg0->unk_2C->unk_00.unk_00);
 
     temp_s0 = mem_pool_alloc(arg3, sizeof(unk_func_885012A4));
     ((func885012A4)Memmap_GetFragmentVaddr(WidgetTree_InitSolidColor))(temp_s0, 0, 0, 0x19C, 0x68, D_88217BF8);
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0->unk_2C, temp_s0);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_2C->unk_00.unk_00, &temp_s0->unk_00.unk_00);
 
     arg0->unk_30 = mem_pool_alloc(arg3, sizeof(unk_func_8850878C));
     ((func8850878C)Memmap_GetFragmentVaddr(WidgetTree_InitTextLabel))(arg0->unk_30, 8, 8, 0, 0x10);
     arg0->unk_30->unk_38 = -2;
     arg0->unk_30->unk_3C = 0x20;
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(temp_s0, arg0->unk_30);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&temp_s0->unk_00.unk_00, &arg0->unk_30->unk_00.unk_00);
 }
 #else
 void LabPC_BuildMenuTitleLabel(unk_func_88503298* arg0, s32 arg1, s32 arg2, MemoryPool* arg3) {
@@ -72,7 +72,7 @@ void LabPC_BuildMenuTitleLabel(unk_func_88503298* arg0, s32 arg1, s32 arg2, Memo
     }
     var_s1 += 0x10;
 
-    ((func885007CC)Memmap_GetFragmentVaddr(WidgetTree_InitWidget))(arg0, sizeof(unk_func_88503298));
+    ((func885007CC)Memmap_GetFragmentVaddr(WidgetTree_InitWidget))(&arg0->unk_00, sizeof(unk_func_88503298));
     arg0->unk_00.unk_10.unk_00 = ((0x280 - var_s1) / 2) - arg1;
     arg0->unk_00.unk_10.unk_02 = arg2;
 
@@ -81,16 +81,16 @@ void LabPC_BuildMenuTitleLabel(unk_func_88503298* arg0, s32 arg1, s32 arg2, Memo
     arg0->unk_2C->unk_00.unk_28 |= 0x200;
     arg0->unk_2C->unk_00.unk_28 |= 0x400;
     arg0->unk_2C->unk_00.unk_28 &= ~1;
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0, arg0->unk_2C);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_00.unk_00, &arg0->unk_2C->unk_00.unk_00);
 
     temp_s0 = mem_pool_alloc(arg3, sizeof(unk_func_885012A4));
     ((func885012A4)Memmap_GetFragmentVaddr(WidgetTree_InitSolidColor))(temp_s0, 0, 0, var_s1, 0x68, D_88217BF8);
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0->unk_2C, temp_s0);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_2C->unk_00.unk_00, &temp_s0->unk_00.unk_00);
 
     arg0->unk_30 = mem_pool_alloc(arg3, sizeof(unk_func_8850878C));
     ((func8850878C)Memmap_GetFragmentVaddr(WidgetTree_InitTextLabel))(arg0->unk_30, 8, 8, 0, 0x10);
     arg0->unk_30->unk_3C = 0x20;
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(temp_s0, arg0->unk_30);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&temp_s0->unk_00.unk_00, &arg0->unk_30->unk_00.unk_00);
 }
 #endif
 
@@ -113,7 +113,7 @@ void LabPC_BuildMenuGridWidget(unk_func_88200FA0_030* arg0, s32 arg1, s32 arg2, 
         arg3--;
     }
 
-    ((func885007CC)Memmap_GetFragmentVaddr(WidgetTree_InitWidget))(arg0, sizeof(unk_func_88200FA0_030));
+    ((func885007CC)Memmap_GetFragmentVaddr(WidgetTree_InitWidget))(&arg0->unk_00, sizeof(unk_func_88200FA0_030));
     arg0->unk_00.unk_20 = LabPC_MenuGridWidget_HandleInput;
     arg0->unk_00.unk_10.unk_00 = arg1;
     arg0->unk_00.unk_10.unk_02 = arg2;
@@ -123,22 +123,22 @@ void LabPC_BuildMenuGridWidget(unk_func_88200FA0_030* arg0, s32 arg1, s32 arg2, 
     arg0->unk_2C->unk_00.unk_28 |= 0x200;
     arg0->unk_2C->unk_00.unk_28 |= 0x400;
     arg0->unk_2C->unk_00.unk_28 &= ~1;
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0, arg0->unk_2C);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_00.unk_00, &arg0->unk_2C->unk_00.unk_00);
 
     sp6C = mem_pool_alloc(arg5, sizeof(unk_func_8850B254));
     ((func8850B254)Memmap_GetFragmentVaddr(WidgetTree_InitDashedBorderFrame))(sp6C, 0, 0, 0xC0, 0x18, D_88217C04,
                                                                               D_88217C08);
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0->unk_2C, sp6C);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_2C->unk_00.unk_00, &sp6C->unk_00.unk_00);
 
     temp_s1 = mem_pool_alloc(arg5, sizeof(unk_func_8850878C));
     ((func8850878C)Memmap_GetFragmentVaddr(WidgetTree_InitTextLabel))(temp_s1, 8, 0, "えらんでください", 0x10);
     temp_s1->unk_38 = -2;
     temp_s1->unk_3C = 0x1C;
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(sp6C, temp_s1);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&sp6C->unk_00.unk_00, &temp_s1->unk_00.unk_00);
 
     temp_s0_2 = mem_pool_alloc(arg5, sizeof(unk_func_885012A4));
     ((func885012A4)Memmap_GetFragmentVaddr(WidgetTree_InitSolidColor))(temp_s0_2, 0, 0x1C, 0xC0, 0x88, D_88217C0C);
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0->unk_2C, temp_s0_2);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_2C->unk_00.unk_00, &temp_s0_2->unk_00.unk_00);
 
     PointerList_Initialize(&arg0->unk_38, (void**)sPcMenuItems, 4, 4);
 
@@ -147,16 +147,16 @@ void LabPC_BuildMenuGridWidget(unk_func_88200FA0_030* arg0, s32 arg1, s32 arg2, 
                                                                       0x20, 4, 1, arg5);
     ((func88506384)Memmap_GetFragmentVaddr(WidgetTree_BindPagedGridPage))(arg0->unk_30, &arg0->unk_38, arg5);
     ((func88506BFC)Memmap_GetFragmentVaddr(WidgetTree_SetPagedGridSelection))(arg0->unk_30, arg3);
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(temp_s0_2, arg0->unk_30);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&temp_s0_2->unk_00.unk_00, &arg0->unk_30->unk_00.unk_00);
 
     arg0->unk_34 = mem_pool_alloc(arg5, sizeof(unk_func_88503298));
     LabPC_BuildMenuTitleLabel(arg0->unk_34, -0x6E, 0xB4, arg5);
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0, arg0->unk_34);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_00.unk_00, &arg0->unk_34->unk_00.unk_00);
     LabPC_MenuGridWidget_RefreshTitle(arg0, arg3);
 
     temp_s0_3 = mem_pool_alloc(arg5, sizeof(unk_func_88503298));
     ((func88503298)Memmap_GetFragmentVaddr(WidgetTree_InitVisibilityGateBridge))(temp_s0_3, arg0->unk_2C, arg4);
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0, temp_s0_3);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_00.unk_00, &temp_s0_3->unk_00.unk_00);
 }
 #else
 void LabPC_BuildMenuGridWidget(unk_func_88200FA0_030* arg0, s32 arg1, s32 arg2, WidgetNode* arg3, MemoryPool* arg4) {
@@ -187,7 +187,7 @@ void LabPC_BuildMenuGridWidget(unk_func_88200FA0_030* arg0, s32 arg1, s32 arg2, 
     }
     var_s2 += 0x10;
 
-    ((func885007CC)Memmap_GetFragmentVaddr(WidgetTree_InitWidget))(arg0, sizeof(unk_func_88200FA0_030));
+    ((func885007CC)Memmap_GetFragmentVaddr(WidgetTree_InitWidget))(&arg0->unk_00, sizeof(unk_func_88200FA0_030));
     arg0->unk_00.unk_20 = LabPC_MenuGridWidget_HandleInput;
     arg0->unk_00.unk_10.unk_00 = (0x280 - var_s2) / 2;
     arg0->unk_00.unk_10.unk_02 = arg1;
@@ -197,19 +197,19 @@ void LabPC_BuildMenuGridWidget(unk_func_88200FA0_030* arg0, s32 arg1, s32 arg2, 
     arg0->unk_2C->unk_00.unk_28 |= 0x200;
     arg0->unk_2C->unk_00.unk_28 |= 0x400;
     arg0->unk_2C->unk_00.unk_28 &= ~1;
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0, arg0->unk_2C);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_00.unk_00, &arg0->unk_2C->unk_00.unk_00);
 
     sp6C = mem_pool_alloc(arg4, sizeof(unk_func_8850B254));
     ((func8850B254)Memmap_GetFragmentVaddr(WidgetTree_InitDashedBorderFrame))(sp6C, 0, 0, var_s2, 0x18, D_88217C04,
                                                                               D_88217C08);
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0->unk_2C, sp6C);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_2C->unk_00.unk_00, &sp6C->unk_00.unk_00);
 
     temp_s1 = mem_pool_alloc(arg4, sizeof(unk_func_8850878C));
     temp_s0 = Text_GetString(NULL, 0, sPcMenuText, 1);
     ((func8850878C)Memmap_GetFragmentVaddr(WidgetTree_InitTextLabel))(
         temp_s1, (var_s2 - Font_MeasureTextExtent(0x10, 0, temp_s0)) / 2, 0, temp_s0, 0x10);
     temp_s1->unk_3C = 0x1C;
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(sp6C, temp_s1);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&sp6C->unk_00.unk_00, &temp_s1->unk_00.unk_00);
 
     PointerList_Allocate(&arg0->unk_38, 4, arg4);
 
@@ -219,23 +219,23 @@ void LabPC_BuildMenuGridWidget(unk_func_88200FA0_030* arg0, s32 arg1, s32 arg2, 
 
     temp_s0_2 = mem_pool_alloc(arg4, sizeof(unk_func_885012A4));
     ((func885012A4)Memmap_GetFragmentVaddr(WidgetTree_InitSolidColor))(temp_s0_2, 0, 0x1C, var_s2, 0x88, D_88217C0C);
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0->unk_2C, temp_s0_2);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_2C->unk_00.unk_00, &temp_s0_2->unk_00.unk_00);
 
     arg0->unk_30 = mem_pool_alloc(arg4, sizeof(unk_func_88200FA0_030_030));
     ((func885060BC)Memmap_GetFragmentVaddr(WidgetTree_InitPagedGrid))(arg0->unk_30, 0, 4, LabPC_DrawMenuGridCell,
                                                                       var_s2, 0x20, 4, 1, arg4);
     ((func88506384)Memmap_GetFragmentVaddr(WidgetTree_BindPagedGridPage))(arg0->unk_30, &arg0->unk_38, arg4);
     ((func88506BFC)Memmap_GetFragmentVaddr(WidgetTree_SetPagedGridSelection))(arg0->unk_30, arg2);
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(temp_s0_2, arg0->unk_30);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&temp_s0_2->unk_00.unk_00, &arg0->unk_30->unk_00.unk_00);
 
     arg0->unk_34 = mem_pool_alloc(arg4, sizeof(unk_func_88503298));
     LabPC_BuildMenuTitleLabel(arg0->unk_34, arg0->unk_00.unk_10.unk_00, 0xB4, arg4);
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0, arg0->unk_34);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_00.unk_00, &arg0->unk_34->unk_00.unk_00);
     LabPC_MenuGridWidget_RefreshTitle(arg0, arg2);
 
     temp_s0_3 = mem_pool_alloc(arg4, sizeof(unk_func_88503298));
     ((func88503298)Memmap_GetFragmentVaddr(WidgetTree_InitVisibilityGateBridge))(temp_s0_3, arg0->unk_2C, arg3);
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0, temp_s0_3);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_00.unk_00, &temp_s0_3->unk_00.unk_00);
 }
 #endif
 
@@ -275,7 +275,7 @@ s32 LabPC_MenuGridWidget_HandleInput(unk_func_88200FA0_030* arg0, Controller* ar
     s32 sp1C;
 
     if (arg0->unk_2C->unk_30 & 2) {
-        sp1C = arg0->unk_30->unk_00.unk_20(arg0->unk_30, arg1);
+        sp1C = arg0->unk_30->unk_00.unk_20(&arg0->unk_30->unk_00, arg1);
         if ((sp1C & 1) && (sp1C & 8)) {
             LabPC_MenuGridWidget_RefreshTitle(arg0, arg0->unk_30->unk_38);
         }
@@ -334,25 +334,25 @@ void LabPC_BuildMenuWidget(unk_func_88200FA0* arg0, s32 arg1, s32 arg2, s32 arg3
     unk_func_88509A2C* sp44;
     unk_func_88509E34* sp40;
 
-    ((func885007CC)Memmap_GetFragmentVaddr(WidgetTree_InitWidget))(arg0, 0x34);
+    ((func885007CC)Memmap_GetFragmentVaddr(WidgetTree_InitWidget))(&arg0->unk_00, 0x34);
     arg0->unk_00.unk_10.unk_00 = arg1;
     arg0->unk_00.unk_10.unk_02 = arg2;
 
     sp4C = mem_pool_alloc(arg4, sizeof(WidgetNode));
     ((func885031E8)Memmap_GetFragmentVaddr(WidgetTree_InitVisibilityGate))(sp4C, 0, 0, 0x280, 0x1E0);
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0, sp4C);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_00.unk_00, &sp4C->unk_00);
 
     sp48 = mem_pool_alloc(arg4, sizeof(unk_func_88500EE4));
     ((func88500EE4)Memmap_GetFragmentVaddr(WidgetTree_InitTintedTexture))(sp48, 0, 0, 0x280, 0x1E0, D_88223E48,
                                                                           D_88217C14, D_88217C18);
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(sp4C, sp48);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&sp4C->unk_00, &sp48->unk_00.unk_00);
 
     arg0->unk_2C = mem_pool_alloc(arg4, sizeof(unk_func_885088F4));
     ((func885088F4)Memmap_GetFragmentVaddr(WidgetTree_InitSlideTransition))(arg0->unk_2C, 0x41, 0x15C, 0xDC);
     if (StageContext_GetFadeMode() == 0) {
         arg0->unk_2C->unk_2C = 5;
     }
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(sp4C, arg0->unk_2C);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&sp4C->unk_00, &arg0->unk_2C->unk_00.unk_00);
 
     sp44 = mem_pool_alloc(arg4, sizeof(unk_func_88509A2C));
 #if defined(VERSION_JP)
@@ -361,12 +361,12 @@ void LabPC_BuildMenuWidget(unk_func_88200FA0* arg0, s32 arg1, s32 arg2, s32 arg3
     ((func88509A2C)Memmap_GetFragmentVaddr(WidgetTree_InitSaveSlotLabel))(sp44, 0x38, 0x22, GbSave_GetActivePort(),
                                                                           Text_GetString(NULL, 0, sIdLabelText, 0));
 #endif
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0->unk_2C, sp44);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_2C->unk_00.unk_00, &sp44->unk_00.unk_00);
 
     sp40 = mem_pool_alloc(arg4, sizeof(unk_func_88509E34));
-    ((func88509E34)Memmap_GetFragmentVaddr(WidgetTree_InitTextMessage))(sp40, 0, 0,
+    ((func88509E34)Memmap_GetFragmentVaddr(WidgetTree_InitTextMessage))(&sp40->unk_00, 0, 0,
                                                                         LABPC_TEXT(sPcMenuText, 0, "　パソコン"));
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0->unk_2C, sp40);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_2C->unk_00.unk_00, &sp40->unk_00.unk_00.unk_00);
 
     arg0->unk_30 = mem_pool_alloc(arg4, sizeof(unk_func_88200FA0_030));
 #if defined(VERSION_JP)
@@ -374,7 +374,7 @@ void LabPC_BuildMenuWidget(unk_func_88200FA0* arg0, s32 arg1, s32 arg2, s32 arg3
 #else
     LabPC_BuildMenuGridWidget(arg0->unk_30, 0x78, arg3, sp4C, arg4);
 #endif
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0, arg0->unk_30);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_00.unk_00, &arg0->unk_30->unk_00.unk_00);
 
     arg0->unk_00.unk_24(&arg0->unk_00, 1);
 }
@@ -384,8 +384,8 @@ s32 LabPC_RunWidgetLoop(unk_func_88200FA0* arg0) {
 
     while (sp34 == 0) {
         BgStage_DrawFrame();
-        ((func885008C4)Memmap_GetFragmentVaddr(WidgetTree_Update))(arg0);
-        ((func88500828)Memmap_GetFragmentVaddr(WidgetTree_Draw))(arg0, 0, 0);
+        ((func885008C4)Memmap_GetFragmentVaddr(WidgetTree_Update))(&arg0->unk_00);
+        ((func88500828)Memmap_GetFragmentVaddr(WidgetTree_Draw))(&arg0->unk_00, 0, 0);
         BgStage_AdvanceFrame();
         Ui_ReceiveMessage(&sp34);
     }

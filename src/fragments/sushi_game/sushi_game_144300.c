@@ -675,7 +675,7 @@ void SushiGame_DrawFrame(void) {
         GeoRender_AdvanceFrameCounter();
     }
 
-    Geo_RenderRootNode(D_86807500);
+    Geo_RenderRootNode(&D_86807500->node);
     MiniFx_DrawParticles();
 
     if (D_8780FC98 == 0) {

@@ -443,7 +443,7 @@ void Rental_MarkMatchingPlayerPikachu(RentalCarouselState* arg0, BattleMon* arg1
 #else
         _bcopy(arg1->unk_46, sp38.unk_02, 11);
         sp38.unk_00 = arg1->unk_0E;
-        if (GbSave_PlayerIdentityMatches(&sp38, &sp28) != 0) {
+        if (GbSave_PlayerIdentityMatches(&(&sp38)->unk_00, &sp28) != 0) {
             arg1->rentalInfo |= 0x80;
         }
 #endif
@@ -857,7 +857,7 @@ s32 Rental_BuildBoxFilterIndex(RentalCarouselState* arg0, s16 arg1, s16 arg2) {
         }
 
         if (var_v0 != NULL) {
-            while (Deck_ReadEntries(&sp50, 1, var_v0) == 1) {
+            while (Deck_ReadEntries(&(&sp50)->species.id, 1, var_v0) == 1) {
                 switch (arg2) {
                     case 0:
                         var_s0 = Rental_MonMeetsCategoryFilter(&sp50, 1, 0x64, 0x20);

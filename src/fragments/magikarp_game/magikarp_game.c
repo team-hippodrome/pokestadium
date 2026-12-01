@@ -563,7 +563,7 @@ void MagikarpGame_DrawFrame(s32 arg0) {
     }
 
     Widget_CountdownUpdate();
-    Geo_RenderRootNode(D_86002F34);
+    Geo_RenderRootNode(&D_86002F34->node);
     gDisplayListHead = MiniCam_ApplyProjection(gDisplayListHead);
     MagikarpGame_DrawScoreMarkers();
 

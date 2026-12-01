@@ -181,7 +181,7 @@ void BattlePrepResultLabel_StartGrow(ResultLabel* result_label, DisplayObject* d
     result_label->displayObject = display_object;
     result_label->scaleStep = 0;
     result_label->state = 2;
-    Model_InitDisplayObject(display_object, 1, 0, result_label->geo);
+    Model_InitDisplayObject(display_object, 1, 0, &result_label->geo->node);
     result_label->displayObject->node.callbackArg = result_label;
     if (result_label->kind == 0) {
         Vec3f_SetComponentsDuplicate(&result_label->displayObject->position, 32.0f, 26.0f, -288.0f);

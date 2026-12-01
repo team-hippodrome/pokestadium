@@ -184,7 +184,7 @@ void Save_LoadWithRepair(s32 arg0, s32 arg1) {
 }
 
 void GbSave_LoadBattleMonRecord(BattleMon* arg0, GbPokemonNamedRecord* arg1) {
-    Pokemon_FromGbRecord(arg0, arg1);
+    Pokemon_FromGbRecord(arg0, &arg1->unk_00);
     Pokemon_RecalcStats(arg0);
 
 #if defined(VERSION_JP)
@@ -454,49 +454,49 @@ void Save_ClearTypedRecord(s32 arg0, s32 arg1) {
     switch (arg0) {
         case 16:
             sp38 = &D_800AE4E8[idx1].unk_04.unk1->unk_0000[idx2][arg1];
-            Save_ClearRecord(sp38, sizeof(RegisteredTeamSlot), idx1);
+            Save_ClearRecord(&sp38->unk_000.unk_00, sizeof(RegisteredTeamSlot), idx1);
             sp38->unk_000.unk_01 = 0x50;
             break;
 
         case 17:
             sp34 = &D_800AE4E8[3].unk_04.unk3->unk_0000[arg1];
-            Save_ClearRecord(sp34, sizeof(unk_D_800AE4E8_004_3_0000), 3);
+            Save_ClearRecord(&sp34->unk_000.unk_00, sizeof(unk_D_800AE4E8_004_3_0000), 3);
             sp34->unk_000.unk_01 = 0x50;
             break;
 
         case 18:
             sp30 = &D_800AE4E8[3].unk_04.unk3->unk_34E0[arg1];
-            Save_ClearRecord(sp30, sizeof(unk_D_800AE4E8_004_3_34E0), 3);
+            Save_ClearRecord(&sp30->unk_00.unk_00, sizeof(unk_D_800AE4E8_004_3_34E0), 3);
             sp30->unk_00.unk_01 = 0x50;
             break;
 
         case 19:
             sp2C = &D_800AE4E8[2].unk_04.unk2->unk_0DC0;
-            Save_ClearRecord(sp2C, sizeof(unk_D_800AE4E8_004_2_0DC0), 2);
+            Save_ClearRecord(&sp2C->unk_000, sizeof(unk_D_800AE4E8_004_2_0DC0), 2);
             sp2C->unk_000 |= 1;
             break;
 
         case 20:
             sp28 = &D_800AE4E8[2].unk_04.unk2->unk_1EA0;
-            Save_ClearRecord(sp28, sizeof(SaveOptionsRecord), 2);
+            Save_ClearRecord(&sp28->unk_00, sizeof(SaveOptionsRecord), 2);
             sp28->unk_00 |= 1;
             break;
 
         case 21:
             sp24 = &D_800AE4E8[2].unk_04.unk2->unk_1D20;
-            Save_ClearRecord(sp24, sizeof(ContinueRecordBlock), 2);
+            Save_ClearRecord(&sp24->unk_000, sizeof(ContinueRecordBlock), 2);
             break;
 
 #if !defined(VERSION_JP)
         case 22:
             sp20 = &D_800AE4E8[2].unk_04.unk2->unk_1EC8;
-            Save_ClearRecord(sp20, sizeof(unk_D_800AE4E8_004_2_1EC8), 2);
+            Save_ClearRecord(&sp20->unk_0000, sizeof(unk_D_800AE4E8_004_2_1EC8), 2);
             sp20->unk_0000 |= 1;
             break;
 
         case 23:
             sp1C = &D_800AE4E8[2].unk_04.unk2->unk_3280;
-            Save_ClearRecord(sp1C, sizeof(unk_D_800AE4E8_004_2_3280), 2);
+            Save_ClearRecord(&sp1C->unk_0000, sizeof(unk_D_800AE4E8_004_2_3280), 2);
             sp1C->unk_0000 |= 1;
             break;
 #endif

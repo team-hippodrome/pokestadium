@@ -162,7 +162,7 @@ void geo_layout_cmd_create_container(void) {
 void geo_layout_cmd_create_reference(void) {
     unk_D_800ABE00_cmdA* cmd = (unk_D_800ABE00_cmdA*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreateWithReference(gGraphNodePool, NULL, cmd->unk_04));
+    register_graph_node(&(GeoNode_CreateWithReference(gGraphNodePool, NULL, cmd->unk_04))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmdA);
 }
@@ -187,7 +187,7 @@ void geo_layout_cmd_create_camera(void) {
 void geo_layout_cmd_create_type3(void) {
     unk_D_800ABE00_cmdC* cmd = (unk_D_800ABE00_cmdC*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreateType3(gGraphNodePool, NULL, cmd->unk_02));
+    register_graph_node(&(GeoNode_CreateType3(gGraphNodePool, NULL, cmd->unk_02))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmdC);
 }
@@ -195,7 +195,7 @@ void geo_layout_cmd_create_type3(void) {
 void geo_layout_cmd_create_type4(void) {
     unk_D_800ABE00_cmdD* cmd = (unk_D_800ABE00_cmdD*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreateType4(gGraphNodePool, NULL, cmd->unk_02));
+    register_graph_node(&(GeoNode_CreateType4(gGraphNodePool, NULL, cmd->unk_02))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmdD);
 }
@@ -203,7 +203,7 @@ void geo_layout_cmd_create_type4(void) {
 void geo_layout_cmd_create_ortho(void) {
     unk_D_800ABE00_cmdE* cmd = (unk_D_800ABE00_cmdE*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreateOrtho(gGraphNodePool, NULL, cmd->unk_02));
+    register_graph_node(&(GeoNode_CreateOrtho(gGraphNodePool, NULL, cmd->unk_02))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmdE);
 }
@@ -211,7 +211,7 @@ void geo_layout_cmd_create_ortho(void) {
 void geo_layout_cmd_create_perspective(void) {
     unk_D_800ABE00_cmdF* cmd = (unk_D_800ABE00_cmdF*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreatePerspective(gGraphNodePool, NULL, cmd->unk_02));
+    register_graph_node(&(GeoNode_CreatePerspective(gGraphNodePool, NULL, cmd->unk_02))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmdF);
 }
@@ -219,13 +219,13 @@ void geo_layout_cmd_create_perspective(void) {
 void geo_layout_cmd_create_background(void) {
     unk_D_800ABE00_cmd10* cmd = (unk_D_800ABE00_cmd10*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreateBackground(gGraphNodePool, NULL, cmd->unk_01, cmd->unk_02, cmd->unk_03));
+    register_graph_node(&(GeoNode_CreateBackground(gGraphNodePool, NULL, cmd->unk_01, cmd->unk_02, cmd->unk_03))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd10);
 }
 
 void geo_layout_cmd_create_clear_depth(void) {
-    register_graph_node(GeoNode_CreateClearDepth(gGraphNodePool, NULL));
+    register_graph_node(&(GeoNode_CreateClearDepth(gGraphNodePool, NULL))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd11);
 }
@@ -237,7 +237,7 @@ void geo_layout_cmd_create_fog(void) {
     unk_D_800ABE00_cmd13* cmd = (unk_D_800ABE00_cmd13*)gGeoLayoutCommand;
 
     register_graph_node(
-        GeoNode_CreateFog(gGraphNodePool, NULL, cmd->unk_04, cmd->unk_06, cmd->r, cmd->g, cmd->b, 0xFF));
+        &(GeoNode_CreateFog(gGraphNodePool, NULL, cmd->unk_04, cmd->unk_06, cmd->r, cmd->g, cmd->b, 0xFF))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd13);
 }
@@ -245,8 +245,8 @@ void geo_layout_cmd_create_fog(void) {
 void geo_layout_cmd_create_light(void) {
     unk_D_800ABE00_cmd14* cmd = (unk_D_800ABE00_cmd14*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreateLight(gGraphNodePool, NULL, (cmd->unk_04 << 0xF) / 180,
-                                            (cmd->unk_06 << 0xF) / 180, cmd->r, cmd->g, cmd->b, cmd->a));
+    register_graph_node(&(GeoNode_CreateLight(gGraphNodePool, NULL, (cmd->unk_04 << 0xF) / 180,
+                                            (cmd->unk_06 << 0xF) / 180, cmd->r, cmd->g, cmd->b, cmd->a))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd14);
 }
@@ -258,7 +258,7 @@ void geo_layout_cmd_skip(void) {
 void geo_layout_cmd_create_ambient_light(void) {
     unk_D_800ABE00_cmd16* cmd = (unk_D_800ABE00_cmd16*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreateAmbientLight(gGraphNodePool, NULL, cmd->r, cmd->g, cmd->b));
+    register_graph_node(&(GeoNode_CreateAmbientLight(gGraphNodePool, NULL, cmd->r, cmd->g, cmd->b))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd16);
 }
@@ -266,8 +266,8 @@ void geo_layout_cmd_create_ambient_light(void) {
 void geo_layout_cmd_create_shadow_context(void) {
     unk_D_800ABE00_cmd17* cmd = (unk_D_800ABE00_cmd17*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreateShadowContext(gGraphNodePool, NULL, cmd->unk_02, cmd->unk_08, cmd->unk_04,
-                                                    cmd->unk_0C, cmd->unk_06, cmd->unk_10));
+    register_graph_node(&(GeoNode_CreateShadowContext(gGraphNodePool, NULL, cmd->unk_02, cmd->unk_08, cmd->unk_04,
+                                                    cmd->unk_0C, cmd->unk_06, cmd->unk_10))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd17);
 }
@@ -275,7 +275,7 @@ void geo_layout_cmd_create_shadow_context(void) {
 void geo_layout_cmd_create_shadow(void) {
     unk_D_800ABE00_cmd18* cmd = (unk_D_800ABE00_cmd18*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreateShadow(gGraphNodePool, NULL, cmd->unk_01, cmd->unk_04, cmd->unk_06, cmd->unk_02));
+    register_graph_node(&(GeoNode_CreateShadow(gGraphNodePool, NULL, cmd->unk_01, cmd->unk_04, cmd->unk_06, cmd->unk_02))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd18);
 }
@@ -283,7 +283,7 @@ void geo_layout_cmd_create_shadow(void) {
 void geo_layout_cmd_create_cull_distance(void) {
     unk_D_800ABE00_cmd19* cmd = (unk_D_800ABE00_cmd19*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreateCullDistance(gGraphNodePool, NULL, cmd->unk_04, cmd->unk_06));
+    register_graph_node(&(GeoNode_CreateCullDistance(gGraphNodePool, NULL, cmd->unk_04, cmd->unk_06))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd19);
 }
@@ -291,7 +291,7 @@ void geo_layout_cmd_create_cull_distance(void) {
 void geo_layout_cmd_create_switch_case(void) {
     unk_D_800ABE00_cmd1A* cmd = (unk_D_800ABE00_cmd1A*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreateSwitchCase(gGraphNodePool, NULL, cmd->unk_01, cmd->unk_02));
+    register_graph_node(&(GeoNode_CreateSwitchCase(gGraphNodePool, NULL, cmd->unk_01, cmd->unk_02))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd1A);
 }
@@ -304,7 +304,7 @@ void geo_layout_cmd_create_translate_rotate(void) {
 
     Vec3f_FromVec3s(&sp24, &cmd->unk_0A);
     Vec3s_SetComponents(&sp30, (cmd->unk_04 << 0xF) / 180, (cmd->unk_06 << 0xF) / 180, (cmd->unk_08 << 0xF) / 180);
-    register_graph_node(GeoNode_CreateTranslateRotate(gGraphNodePool, NULL, &sp24, &sp30));
+    register_graph_node(&(GeoNode_CreateTranslateRotate(gGraphNodePool, NULL, &sp24, &sp30))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd1B);
 }
@@ -316,7 +316,7 @@ void geo_layout_cmd_create_translate(void) {
     sp24.x = cmd->unk_04 / 65536.0f;
     sp24.y = cmd->unk_08 / 65536.0f;
     sp24.z = cmd->unk_0C / 65536.0f;
-    register_graph_node(GeoNode_CreateTranslate(gGraphNodePool, NULL, &sp24));
+    register_graph_node(&(GeoNode_CreateTranslate(gGraphNodePool, NULL, &sp24))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd1C);
 }
@@ -338,8 +338,8 @@ void geo_layout_cmd_create_animated_part(void) {
         var_a3 |= 2;
     }
 
-    register_graph_node(GeoNode_CreateAnimatedPart(gGraphNodePool, NULL, cmd->unk_01, var_a3, cmd->unk_03, &cmd->unk_04,
-                                                   &cmd->unk_0A, &sp3C));
+    register_graph_node(&(GeoNode_CreateAnimatedPart(gGraphNodePool, NULL, cmd->unk_01, var_a3, cmd->unk_03, &cmd->unk_04,
+                                                   &cmd->unk_0A, &sp3C))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd1D);
 }
@@ -347,7 +347,7 @@ void geo_layout_cmd_create_animated_part(void) {
 void geo_layout_cmd_create_display_list_part(void) {
     unk_D_800ABE00_cmd1E* cmd = (unk_D_800ABE00_cmd1E*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreateDisplayListPart(gGraphNodePool, NULL, cmd->unk_01, cmd->unk_04, cmd->unk_02));
+    register_graph_node(&(GeoNode_CreateDisplayListPart(gGraphNodePool, NULL, cmd->unk_01, cmd->unk_04, cmd->unk_02))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd1E);
 }
@@ -367,7 +367,7 @@ void geo_layout_cmd_create_model_part(void) {
 
     Vec3s_SetComponents(&sp40, (cmd->unk_04 << 0xF) / 180, (cmd->unk_06 << 0xF) / 180, (cmd->unk_08 << 0xF) / 180);
     tmp = GeoNode_CreateModelPart(gGraphNodePool, NULL, cmd->unk_02, &sp34, &sp40, &sp28);
-    register_graph_node(tmp);
+    register_graph_node(&tmp->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd1F);
 }
@@ -381,7 +381,7 @@ void geo_layout_cmd_create_display_list_matrix(void) {
     Vec3f_FromVec3s(&sp34, &cmd->unk_0A);
     Vec3s_SetComponents(&sp2C, (cmd->unk_04 << 0xF) / 180, (cmd->unk_06 << 0xF) / 180, (cmd->unk_08 << 0xF) / 180);
     tmp = GeoNode_CreateDisplayListMatrixFromTransform(gGraphNodePool, NULL, cmd->unk_01, cmd->unk_10, &sp34, &sp2C);
-    register_graph_node(tmp);
+    register_graph_node(&tmp->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd20);
 }
@@ -393,7 +393,7 @@ void geo_layout_cmd_create_scale(void) {
 
     Vec3f_FromVec3s(&sp2C, &cmd->unk_02);
     tmp = GeoNode_CreateScale(gGraphNodePool, NULL, cmd->unk_01, cmd->unk_0C, &sp2C, cmd->unk_08 / 65536.0f);
-    register_graph_node(tmp);
+    register_graph_node(&tmp->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd21);
 }
@@ -401,7 +401,7 @@ void geo_layout_cmd_create_scale(void) {
 void geo_layout_cmd_create_display_list(void) {
     unk_D_800ABE00_cmd22* cmd = (unk_D_800ABE00_cmd22*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreateDisplayList(gGraphNodePool, NULL, cmd->unk_01, cmd->unk_04));
+    register_graph_node(&(GeoNode_CreateDisplayList(gGraphNodePool, NULL, cmd->unk_01, cmd->unk_04))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd22);
 }
@@ -409,8 +409,8 @@ void geo_layout_cmd_create_display_list(void) {
 void geo_layout_cmd_create_shadow_texture(void) {
     unk_D_800ABE00_cmd23* cmd = (unk_D_800ABE00_cmd23*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreateShadowTexture(gGraphNodePool, NULL, cmd->unk_01, cmd->unk_02, cmd->unk_04,
-                                                    cmd->unk_08, cmd->unk_0A, cmd->r, cmd->g, cmd->b, cmd->a));
+    register_graph_node(&(GeoNode_CreateShadowTexture(gGraphNodePool, NULL, cmd->unk_01, cmd->unk_02, cmd->unk_04,
+                                                    cmd->unk_08, cmd->unk_0A, cmd->r, cmd->g, cmd->b, cmd->a))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd23);
 }
@@ -418,7 +418,7 @@ void geo_layout_cmd_create_shadow_texture(void) {
 void geo_layout_cmd_create_anchor(void) {
     unk_D_800ABE00_cmd24* cmd = (unk_D_800ABE00_cmd24*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreateAnchor(gGraphNodePool, NULL, cmd->unk_02));
+    register_graph_node(&(GeoNode_CreateAnchor(gGraphNodePool, NULL, cmd->unk_02))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd24);
 }
@@ -436,9 +436,9 @@ void geo_layout_cmd_set_node_flag4(void) {
 void geo_layout_cmd_create_group(void) {
     unk_D_800ABE00_cmd26* cmd = (unk_D_800ABE00_cmd26*)gGeoLayoutCommand;
 
-    register_graph_node(GeoNode_CreateGroup(gGraphNodePool, NULL, cmd->unk_01, cmd->unk_04, cmd->unk_06, cmd->unk_08,
+    register_graph_node(&(GeoNode_CreateGroup(gGraphNodePool, NULL, cmd->unk_01, cmd->unk_04, cmd->unk_06, cmd->unk_08,
                                             cmd->unk_0A, cmd->unk_02, cmd->unk_03, cmd->unk_0C, cmd->r, cmd->g, cmd->b,
-                                            cmd->a));
+                                            cmd->a))->node);
 
     gGeoLayoutCommand += sizeof(unk_D_800ABE00_cmd26);
 }

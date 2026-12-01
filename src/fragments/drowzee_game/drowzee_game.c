@@ -694,7 +694,7 @@ void DrowzeeGame_DrawFrame(s32 arg0) {
         GeoRender_AdvanceFrameCounter();
     }
 
-    Geo_RenderRootNode(D_87B000E8);
+    Geo_RenderRootNode(&D_87B000E8->node);
 
     if (D_8780FC98 == 0) {
         DrowzeeGame_DrawTutorialScreen(arg0);

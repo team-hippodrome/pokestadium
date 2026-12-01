@@ -1687,7 +1687,7 @@ void EventBattle_MarkPartnerPikachu(BattleMon* pokemon, s16 controller_port) {
 #else
         _bcopy(pokemon->unk_46, pokemon_trainer_identity.unk_02, 11);
         pokemon_trainer_identity.unk_00 = pokemon->unk_0E;
-        if (GbSave_PlayerIdentityMatches(&pokemon_trainer_identity, &cartridge_player_identity)) {
+        if (GbSave_PlayerIdentityMatches(&(&pokemon_trainer_identity)->unk_00, &cartridge_player_identity)) {
             pokemon->rentalInfo |= 0x80;
         }
 #endif

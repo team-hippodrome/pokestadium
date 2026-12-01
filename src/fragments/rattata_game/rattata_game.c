@@ -524,7 +524,7 @@ void RattataGame_DrawFrame(s32 arg0) {
     }
 
     Widget_CountdownUpdate();
-    Geo_RenderRootNode(D_86203E38);
+    Geo_RenderRootNode(&D_86203E38->node);
     gDisplayListHead = MiniCam_ApplyProjection(gDisplayListHead);
     RattataGame_DrawRankBanners();
 

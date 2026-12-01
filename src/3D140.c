@@ -492,10 +492,10 @@ void __clearAudioDMA(void) {
                 dmaState.firstUsed = var_s0_2->node.next;
             }
 
-            alUnlink(var_s0_2);
+            alUnlink(&var_s0_2->node);
 
             if (dmaState.firstFree != NULL) {
-                alLink(var_s0_2, dmaState.firstFree);
+                alLink(&var_s0_2->node, &dmaState.firstFree->node);
             } else {
                 dmaState.firstFree = var_s0_2;
                 var_s0_2->node.next = NULL;

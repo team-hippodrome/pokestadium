@@ -267,7 +267,7 @@ void Team_AddDeckTrainer(s32 arg0, s32 arg1, s32 arg2) {
 
     if (temp_v0 != NULL) {
         for (i = 0; i < 6; i++) {
-            if (Deck_ReadEntries(&sp48, 1, temp_v0) == 0) {
+            if (Deck_ReadEntries(&(&sp48)->species.id, 1, temp_v0) == 0) {
                 break;
             }
 
