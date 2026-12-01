@@ -121,7 +121,7 @@ void LabUI_BuildConfirmDialog(unk_func_889000C4* arg0, s32 x, s32 y, s32 hide_ca
     arg0->unk_00.unk_10.unk_00 = x;
     arg0->unk_00.unk_10.unk_02 = y;
 
-    arg0->unk_2C = mem_pool_alloc(arg5, sizeof(unk_func_889000C4_02C));
+    arg0->unk_2C = mem_pool_alloc(arg5, sizeof(WidgetAnimatedPanel));
     height = (option_count * 0x1C) + 0x38;
     ((func88502274)Memmap_GetFragmentVaddr(WidgetTree_InitAnimatedPanel))(&arg0->unk_2C->unk_00, 0, 0, 236, height);
     arg0->unk_2C->unk_00.unk_28 |= 0x200;
@@ -229,7 +229,7 @@ void LabUI_BuildConfirmDialog(unk_func_889000C4* arg0, s32 arg1, WidgetAnimatedP
     arg0->unk_00.unk_14.unk_00 = var_s1;
     arg0->unk_00.unk_14.unk_02 = sp7C;
 
-    arg0->unk_2C = mem_pool_alloc(arg5, sizeof(unk_func_889000C4_02C));
+    arg0->unk_2C = mem_pool_alloc(arg5, sizeof(WidgetAnimatedPanel));
     ((func88502274)Memmap_GetFragmentVaddr(WidgetTree_InitAnimatedPanel))(&arg0->unk_2C->unk_00, 0, 0, var_s1, sp7C);
     arg0->unk_2C->unk_00.unk_28 |= 0x200;
     arg0->unk_2C->unk_00.unk_28 |= 0x400;
@@ -333,7 +333,7 @@ s32 LabUI_RunConfirmDialog(unk_func_889000C4* arg0, Controller* arg1, s32 arg2) 
         temp_v0 = arg0->unk_00.unk_20(&arg0->unk_00, arg1);
         if (!(temp_v0 & 1)) {
             if (arg1->buttonPressed & 0x4000) {
-                if (arg0->unk_30->unk_2C->unk_08 == 3) {
+                if (arg0->unk_30->unk_2C.boxes->unk_08 == 3) {
                     var_s0 = SFX_MENU_BACK;
                     Audio_PlaySoundEffectById(var_s0);
                 }

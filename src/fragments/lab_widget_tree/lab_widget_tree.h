@@ -94,8 +94,7 @@ typedef s32 (*WidgetGridMenuInputCallback)(struct WidgetGridMenu*, Controller*);
 typedef void (*WidgetGridMenuSetStateCallback)(struct WidgetGridMenu*, s32);
 
 typedef struct WidgetGridMenu {
-    /* 0x00 */ char unk00[0xC];
-    /* 0x0C */ WidgetDestructorCallback unk_0C;
+    /* 0x00 */ WidgetLinkHeader unk_00;
     /* 0x10 */ WidgetGridMenuInputCallback unk_10;
     /* 0x14 */ WidgetGridMenuSetStateCallback unk_14;
     /* 0x18 */ WidgetNode** unk_18;
@@ -208,9 +207,18 @@ typedef struct unk_func_88503298 {
 
 typedef void (*unk_func_88200FA0_030_030_040)(s32, s32, char*, s32, s32, struct unk_func_88200FA0_030_030*);
 
+// Paged grid widget (WidgetTree_InitPagedGrid). WidgetTree_DrawPagedGrid shows unk_2C's entries:
+// when unk_30 is set they are rows unk_0C bytes apart (ByteMatrix or TableView records), otherwise
+// unk_00 is an array of entry pointers (a PC box list or another pointer list).
+// The widget's own code (draw, input, selection) reads unk_2C through byteMatrix.
 typedef struct unk_func_88200FA0_030_030 {
     /* 0x00 */ WidgetNode unk_00;
-    /* 0x2C */ unk_func_8820BE14_06C* unk_2C;
+    /* 0x2C */ union {
+        unk_func_8820BE14_06C* byteMatrix;  // ByteMatrix_Allocate / WidgetTree_BindPagedGridStridedPage
+        unk_func_88201DA0_038* table;       // TableView_Initialize / WidgetTree_BindPagedGridStridedData
+        unk_func_88200FA0_030_038* boxes;   // PC box pointers / WidgetTree_BindPagedGridPage
+        unk_func_8830867C_02C_0CC* list;    // WidgetTree_BindPagedGridData
+    } unk_2C;
     /* 0x30 */ s32 unk_30;
     /* 0x34 */ u16* unk_34;
     /* 0x38 */ s32 unk_38;
@@ -226,54 +234,10 @@ typedef struct unk_func_88200FA0_030_030 {
     /* 0x52 */ s16 unk_52;
 } unk_func_88200FA0_030_030; // size = 0x54
 
-// Copy of above with unk_2C changed just for fragment23_1AE680
-typedef struct unk_func_88200FA0_030_030_1AE680 {
-    /* 0x00 */ WidgetNode unk_00;
-    /* 0x2C */ unk_func_88205880_A030* unk_2C;
-    /* 0x30 */ s32 unk_30;
-    /* 0x34 */ u16* unk_34;
-    /* 0x38 */ s32 unk_38;
-    /* 0x3C */ s16 unk_3C;
-    /* 0x3E */ s16 unk_3E;
-    /* 0x40 */ unk_func_88200FA0_030_030_040 unk_40;
-    /* 0x44 */ WidgetAnimatedFrame* unk_44;
-    /* 0x48 */ s16 unk_48;
-    /* 0x4A */ s16 unk_4A;
-    /* 0x4C */ s16 unk_4C;
-    /* 0x4E */ s16 unk_4E;
-    /* 0x50 */ s16 unk_50;
-    /* 0x52 */ s16 unk_52;
-} unk_func_88200FA0_030_030_1AE680; // size = 0x54
-
-// Copy of above with unk_2C changed just for fragment24_1CEA00
-typedef struct unk_func_88200FA0_030_030_1CEA00 {
-    /* 0x00 */ WidgetNode unk_00;
-    /* 0x2C */ unk_func_8830867C_02C_0CC* unk_2C;
-    /* 0x30 */ s32 unk_30;
-    /* 0x34 */ u16* unk_34;
-    /* 0x38 */ s32 unk_38;
-    /* 0x3C */ s16 unk_3C;
-    /* 0x3E */ s16 unk_3E;
-    /* 0x40 */ unk_func_88200FA0_030_030_040 unk_40;
-    /* 0x44 */ WidgetAnimatedFrame* unk_44;
-    /* 0x48 */ s16 unk_48;
-    /* 0x4A */ s16 unk_4A;
-    /* 0x4C */ s16 unk_4C;
-    /* 0x4E */ s16 unk_4E;
-    /* 0x50 */ s16 unk_50;
-    /* 0x52 */ s16 unk_52;
-} unk_func_88200FA0_030_030_1CEA00; // size = 0x54
-
 typedef struct unk_func_8850182C {
     /* 0x00 */ WidgetNode unk_00;
     /* 0x2C */ Color_RGBA8 unk_2C;
 } unk_func_8850182C; // size = 0x30
-
-typedef struct unk_func_889000C4_02C {
-    /* 0x00 */ WidgetNode unk_00;
-    /* 0x2C */ s32 unk_2C;
-    /* 0x30 */ s32 unk_30;
-} unk_func_889000C4_02C; // size = 0x34
 
 typedef struct unk_func_889000C4_044_02C {
     /* 0x00 */ WidgetNode unk_00;
@@ -297,7 +261,7 @@ typedef struct unk_func_889000C4_044 {
 
 typedef struct unk_func_889000C4 {
     /* 0x00 */ WidgetNode unk_00;
-    /* 0x2C */ unk_func_889000C4_02C* unk_2C;
+    /* 0x2C */ WidgetAnimatedPanel* unk_2C;
     /* 0x30 */ unk_func_88200FA0_030_030* unk_30;
     /* 0x34 */ unk_func_88200FA0_030_038 unk_34;
     /* 0x40 */ unk_func_88500994* unk_40;
@@ -335,7 +299,7 @@ typedef struct unk_func_882173EC {
 } unk_func_882173EC; // size = 0x38
 
 typedef struct unk_func_8850CD44 {
-    /* 0x00 */ char unk00[0x10];
+    /* 0x00 */ WidgetLinkHeader unk_00;
     /* 0x10 */ unk_func_8850CD44_010 unk_10;
     /* 0x14 */ unk_func_8850CD44_014 unk_14;
     /* 0x18 */ s32 unk_18;
@@ -400,7 +364,7 @@ typedef struct unk_func_882025E0 {
 
 typedef struct unk_func_882025E0_1A9780 {
     /* 0x00 */ unk_func_882025E0_000 unk_00;
-    /* 0x24 */ unk_func_88200FA0_030_030_1AE680* unk_24[2];
+    /* 0x24 */ unk_func_88200FA0_030_030* unk_24[2];
     /* 0x2C */ s32 unk_2C;
     /* 0x30 */ s32 unk_30;
     /* 0x34 */ s32 unk_34;
@@ -605,30 +569,6 @@ typedef struct unk_func_88203ED8 {
     /* 0x84 */ unk_func_889000C4* unk_84;
 } unk_func_88203ED8; // size = 0x88
 
-typedef struct unk_func_8820BE14_02C_038_084 {
-    /* 0x00 */ WidgetNode unk_00;
-} unk_func_8820BE14_02C_038_084; // size >= 0x18
-
-typedef struct unk_func_8820BE14_02C_038 {
-    /* 0x00 */ unk_func_88200FA0_030_030 unk_00; // unk_func_882025E0_024
-    /* 0x54 */ u16 unk_54;
-    /* 0x56 */ u16 unk_56;
-    /* 0x58 */ s32 unk_58;
-    /* 0x5C */ s32 unk_5C;
-    /* 0x60 */ s32 unk_60;
-    /* 0x64 */ s32 unk_64;
-    /* 0x68 */ s32 unk_68;
-    /* 0x6C */ s32 unk_6C;
-    /* 0x70 */ s32 unk_70;
-    /* 0x74 */ WidgetUpdateCallback unk_74;
-    /* 0x78 */ WidgetDrawCallback unk_78;
-    /* 0x7C */ WidgetInputCallback unk_7C;
-    /* 0x80 */ WidgetDrawCallback unk_80;
-    /* 0x84 */ unk_func_8820BE14_02C_038_084* unk_84;
-    /* 0x88 */ s32* unk_88;
-    /* 0x8C */ u32 unk_8C;
-} unk_func_8820BE14_02C_038; // size = 0x90
-
 typedef struct unk_func_88507D4C {
     /* 0x00 */ WidgetNode unk_00;
     /* 0x2C */ struct unk_func_8821421C_038_034* unk_2C;
@@ -646,6 +586,20 @@ typedef struct unk_func_8821421C_038_034 {
     /* 0x68 */ s32 unk_68;
     /* 0x6C */ s32 unk_6C;
 } unk_func_8821421C_038_034; // size = 0x70
+
+// Scrollable grid with a lab PC swap mode: LabPC_ScrollableGrid_SetSwapMode installs the
+// swap-mode callbacks and, when leaving it, restores the ones kept in unk_74-unk_7C.
+typedef struct unk_func_8820BE14_02C_038 {
+    /* 0x00 */ unk_func_8821421C_038_034 unk_00;
+    /* 0x70 */ s32 unk_70;
+    /* 0x74 */ WidgetUpdateCallback unk_74;
+    /* 0x78 */ WidgetDrawCallback unk_78;
+    /* 0x7C */ WidgetInputCallback unk_7C;
+    /* 0x80 */ WidgetDrawCallback unk_80;
+    /* 0x84 */ unk_func_88507D4C* unk_84; // scrollbar; func_88216000 draws it in swap mode
+    /* 0x88 */ s32* unk_88;
+    /* 0x8C */ u32 unk_8C;
+} unk_func_8820BE14_02C_038; // size = 0x90
 
 typedef s32 (*unk_func_8850BD40_010)(struct unk_func_8850BD40*);
 typedef void (*unk_func_8850BD40_014)(struct unk_func_8850BD40*);
@@ -672,13 +626,9 @@ typedef struct unk_func_8820E99C_030_044 {
 
 struct unk_func_8830867C_02C;
 
+// lab_pc_list's scrollable grid (WidgetTree_InitScrollableGrid) with a back pointer to its owner.
 typedef struct unk_func_8830867C_02C_034 {
-    /* 0x00 */ unk_func_88200FA0_030_030_1CEA00 unk_00;
-    /* 0x54 */ s16 unk_54;
-    /* 0x58 */ s32 unk_58;
-    /* 0x5C */ s32 unk_5C;
-    /* 0x60 */ char unk60[0xC];
-    /* 0x6C */ s32 unk_6C;
+    /* 0x00 */ unk_func_8821421C_038_034 unk_00;
     /* 0x70 */ struct unk_func_8830867C_02C* unk_70;
 } unk_func_8830867C_02C_034; // size = 0x74
 
@@ -761,7 +711,7 @@ typedef void (*func885060BC)(unk_func_88200FA0_030_030*, s32, s32, unk_func_8820
                              MemoryPool*);
 typedef void (*func88506238)(unk_func_88200FA0_030_030*, s32, MemoryPool*);
 typedef void (*func8850628C)(unk_func_88200FA0_030_030*);
-typedef void (*func8850633C)(unk_func_88200FA0_030_030_1CEA00*, unk_func_8830867C_02C_0CC*);
+typedef void (*func8850633C)(unk_func_88200FA0_030_030*, unk_func_8830867C_02C_0CC*);
 typedef void (*func88506384)(unk_func_88200FA0_030_030*, unk_func_88200FA0_030_038*, MemoryPool*);
 typedef void (*func885063B8)(unk_func_88200FA0_030_030*, unk_func_88201DA0_038*);
 typedef void (*func88506404)(unk_func_88200FA0_030_030*, u8*, MemoryPool*);
@@ -880,7 +830,7 @@ void WidgetTree_InitPagedGrid(unk_func_88200FA0_030_030*, s32, s32, unk_func_882
 void WidgetTree_AllocateEntryFlags(unk_func_88200FA0_030_030*, s32, MemoryPool*);
 void WidgetTree_ClearEntryFlags(unk_func_88200FA0_030_030*);
 void WidgetTree_SetPagedGridState(unk_func_88200FA0_030_030*, s32);
-void WidgetTree_BindPagedGridData(unk_func_88200FA0_030_030_1CEA00*, unk_func_8830867C_02C_0CC*);
+void WidgetTree_BindPagedGridData(unk_func_88200FA0_030_030*, unk_func_8830867C_02C_0CC*);
 void WidgetTree_BindPagedGridPage(unk_func_88200FA0_030_030*, unk_func_88200FA0_030_038*, MemoryPool*);
 void WidgetTree_BindPagedGridStridedData(unk_func_88200FA0_030_030*, unk_func_88201DA0_038*);
 void WidgetTree_BindPagedGridStridedPage(unk_func_88200FA0_030_030*, unk_func_8820BE14_06C*, MemoryPool*);

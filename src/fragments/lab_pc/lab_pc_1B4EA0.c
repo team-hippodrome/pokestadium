@@ -656,7 +656,7 @@ void LabItem_DrawItemGridCell(s32 arg0, s32 arg1, u8* arg2, s32 arg3, s32 arg4, 
         gDPFillRectangle(gDisplayListHead++, arg0, arg1 + 0x1B, arg0 + 0xEB, arg1 + 0x1B);
 
         if (!(arg4 & 0x100)) {
-            LabItem_DrawItemRow(arg2, arg0, arg1 ITEM_ROW_WIDTH(arg5->unk_00.unk_3C));
+            LabItem_DrawItemRow(arg2, arg0, arg1 ITEM_ROW_WIDTH(arg5->unk_00.unk_00.unk_3C));
         }
     } else {
         s32 temp_t1;
@@ -1348,7 +1348,7 @@ void LabItem_InitBoxScreen(unk_func_8821421C_038* arg0, s32 arg1, s32 arg2, Widg
 
     sp68 = mem_pool_alloc(arg5, sizeof(unk_func_88507D4C));
     ((func88507D4C)Memmap_GetFragmentVaddr(WidgetTree_InitScrollableGridScrollbar))(
-        sp68, 0x136, arg0->unk_30->unk_00.unk_00.unk_14.unk_02 + 0x34, 0xEC, 1, arg0->unk_30);
+        sp68, 0x136, arg0->unk_30->unk_00.unk_00.unk_00.unk_14.unk_02 + 0x34, 0xEC, 1, arg0->unk_30);
     ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0->unk_44, sp68);
     LabPC_BoxGrid_BindMessagePanel(arg0->unk_30, sp68);
 
@@ -1396,8 +1396,8 @@ s32 LabItem_BoxScreen_UpdatePageSelection(unk_func_8821421C_038* arg0) {
         case 2:
             sp2C = NULL;
             ((func88500A6C)Memmap_GetFragmentVaddr(WidgetTree_SelectPage))(arg0->unk_38, 2);
-            temp_t0 = &((u8*)arg0->unk_30->unk_00.unk_2C
-                            ->unk_00)[arg0->unk_30->unk_00.unk_2C->unk_0C * arg0->unk_30->unk_00.unk_38];
+            temp_t0 = &((u8*)arg0->unk_30->unk_00.unk_00.unk_2C.byteMatrix
+                            ->unk_00)[arg0->unk_30->unk_00.unk_00.unk_2C.byteMatrix->unk_0C * arg0->unk_30->unk_00.unk_00.unk_38];
             if (temp_t0 != NULL) {
 #if defined(VERSION_JP)
                 sp2C = func_8002E160_jp(temp_t0[0], arg0->unk_74_jp);
@@ -1613,7 +1613,7 @@ void LabItem_OperationController_RefreshHighlight(unk_func_8821421C_02C_06C_02C*
         if (i == arg0->unk_1C) {
             var_v0 = 1;
         }
-        arg0->unk_20[i]->unk_00.unk_00.unk_24(&arg0->unk_20[i]->unk_00.unk_00, (var_v0 & temp_s3) | temp_s4);
+        arg0->unk_20[i]->unk_00.unk_00.unk_00.unk_24(&arg0->unk_20[i]->unk_00.unk_00.unk_00, (var_v0 & temp_s3) | temp_s4);
     }
 }
 
@@ -1643,25 +1643,25 @@ void LabItem_GetSelectedEntryPair(unk_func_8821421C_02C_06C_02C* arg0, unk_func_
         case 0:
             *arg1 =
                 &((u8*)arg0->unk_2C[0]
-                      ->unk_00.unk_2C->unk_00)[arg0->unk_2C[0]->unk_00.unk_2C->unk_0C * arg0->unk_2C[0]->unk_00.unk_38];
+                      ->unk_00.unk_00.unk_2C.byteMatrix->unk_00)[arg0->unk_2C[0]->unk_00.unk_00.unk_2C.byteMatrix->unk_0C * arg0->unk_2C[0]->unk_00.unk_00.unk_38];
             *arg2 = NULL;
             break;
 
         case 1:
             *arg1 =
-                &((u8*)arg0->unk_2C[0]->unk_00.unk_2C->unk_00)[arg0->unk_2C[0]->unk_00.unk_2C->unk_0C * arg0->unk_40];
+                &((u8*)arg0->unk_2C[0]->unk_00.unk_00.unk_2C.byteMatrix->unk_00)[arg0->unk_2C[0]->unk_00.unk_00.unk_2C.byteMatrix->unk_0C * arg0->unk_40];
             *arg2 =
                 &((u8*)arg0->unk_2C[0]
-                      ->unk_00.unk_2C->unk_00)[arg0->unk_2C[0]->unk_00.unk_2C->unk_0C * arg0->unk_2C[0]->unk_00.unk_38];
+                      ->unk_00.unk_00.unk_2C.byteMatrix->unk_00)[arg0->unk_2C[0]->unk_00.unk_00.unk_2C.byteMatrix->unk_0C * arg0->unk_2C[0]->unk_00.unk_00.unk_38];
             break;
 
         case 2:
             *arg1 =
                 &((u8*)arg0->unk_2C[0]
-                      ->unk_00.unk_2C->unk_00)[arg0->unk_2C[0]->unk_00.unk_2C->unk_0C * arg0->unk_2C[0]->unk_00.unk_38];
+                      ->unk_00.unk_00.unk_2C.byteMatrix->unk_00)[arg0->unk_2C[0]->unk_00.unk_00.unk_2C.byteMatrix->unk_0C * arg0->unk_2C[0]->unk_00.unk_00.unk_38];
             *arg2 =
                 &((u8*)arg0->unk_2C[1]
-                      ->unk_00.unk_2C->unk_00)[arg0->unk_2C[1]->unk_00.unk_2C->unk_0C * arg0->unk_2C[1]->unk_00.unk_38];
+                      ->unk_00.unk_00.unk_2C.byteMatrix->unk_00)[arg0->unk_2C[1]->unk_00.unk_00.unk_2C.byteMatrix->unk_0C * arg0->unk_2C[1]->unk_00.unk_00.unk_38];
             break;
     }
 }
@@ -1671,39 +1671,39 @@ void LabItem_GetSelectedSlotPositions(unk_func_8821421C_02C_06C_02C* arg0, Widge
 
     switch (arg0->unk_38) {
         case 0:
-            arg1->unk_00 = arg0->unk_2C[0]->unk_00.unk_00.unk_10.unk_00;
+            arg1->unk_00 = arg0->unk_2C[0]->unk_00.unk_00.unk_00.unk_10.unk_00;
             arg1->unk_02 =
-                arg0->unk_2C[0]->unk_00.unk_00.unk_10.unk_02 + (arg0->unk_2C[0]->unk_5C - arg0->unk_2C[0]->unk_58);
+                arg0->unk_2C[0]->unk_00.unk_00.unk_00.unk_10.unk_02 + (arg0->unk_2C[0]->unk_00.unk_5C - arg0->unk_2C[0]->unk_00.unk_58);
 
-            arg2->unk_00 = arg0->unk_2C[1]->unk_00.unk_00.unk_10.unk_00;
+            arg2->unk_00 = arg0->unk_2C[1]->unk_00.unk_00.unk_00.unk_10.unk_00;
             arg2->unk_02 =
-                arg0->unk_2C[1]->unk_00.unk_00.unk_10.unk_02 + (arg0->unk_2C[1]->unk_5C - arg0->unk_2C[1]->unk_58);
+                arg0->unk_2C[1]->unk_00.unk_00.unk_00.unk_10.unk_02 + (arg0->unk_2C[1]->unk_00.unk_5C - arg0->unk_2C[1]->unk_00.unk_58);
             break;
 
         case 1:
-            var_v1 = (arg0->unk_2C[0]->unk_00.unk_3E * arg0->unk_40) - arg0->unk_2C[0]->unk_58;
-            if (var_v1 < -arg0->unk_2C[0]->unk_00.unk_3E) {
-                var_v1 = -arg0->unk_2C[0]->unk_00.unk_3E;
-            } else if (arg0->unk_2C[0]->unk_00.unk_00.unk_14.unk_02 < var_v1) {
-                var_v1 = arg0->unk_2C[0]->unk_00.unk_00.unk_14.unk_02;
+            var_v1 = (arg0->unk_2C[0]->unk_00.unk_00.unk_3E * arg0->unk_40) - arg0->unk_2C[0]->unk_00.unk_58;
+            if (var_v1 < -arg0->unk_2C[0]->unk_00.unk_00.unk_3E) {
+                var_v1 = -arg0->unk_2C[0]->unk_00.unk_00.unk_3E;
+            } else if (arg0->unk_2C[0]->unk_00.unk_00.unk_00.unk_14.unk_02 < var_v1) {
+                var_v1 = arg0->unk_2C[0]->unk_00.unk_00.unk_00.unk_14.unk_02;
             }
 
-            arg1->unk_00 = arg0->unk_2C[0]->unk_00.unk_00.unk_10.unk_00;
-            arg1->unk_02 = arg0->unk_2C[0]->unk_00.unk_00.unk_10.unk_02 + var_v1;
+            arg1->unk_00 = arg0->unk_2C[0]->unk_00.unk_00.unk_00.unk_10.unk_00;
+            arg1->unk_02 = arg0->unk_2C[0]->unk_00.unk_00.unk_00.unk_10.unk_02 + var_v1;
 
-            arg2->unk_00 = arg0->unk_2C[0]->unk_00.unk_00.unk_10.unk_00;
+            arg2->unk_00 = arg0->unk_2C[0]->unk_00.unk_00.unk_00.unk_10.unk_00;
             arg2->unk_02 =
-                arg0->unk_2C[0]->unk_00.unk_00.unk_10.unk_02 + (arg0->unk_2C[0]->unk_5C - arg0->unk_2C[0]->unk_58);
+                arg0->unk_2C[0]->unk_00.unk_00.unk_00.unk_10.unk_02 + (arg0->unk_2C[0]->unk_00.unk_5C - arg0->unk_2C[0]->unk_00.unk_58);
             break;
 
         case 2:
-            arg1->unk_00 = arg0->unk_2C[0]->unk_00.unk_00.unk_10.unk_00;
+            arg1->unk_00 = arg0->unk_2C[0]->unk_00.unk_00.unk_00.unk_10.unk_00;
             arg1->unk_02 =
-                arg0->unk_2C[0]->unk_00.unk_00.unk_10.unk_02 + (arg0->unk_2C[0]->unk_5C - arg0->unk_2C[0]->unk_58);
+                arg0->unk_2C[0]->unk_00.unk_00.unk_00.unk_10.unk_02 + (arg0->unk_2C[0]->unk_00.unk_5C - arg0->unk_2C[0]->unk_00.unk_58);
 
-            arg2->unk_00 = arg0->unk_2C[1]->unk_00.unk_00.unk_10.unk_00;
+            arg2->unk_00 = arg0->unk_2C[1]->unk_00.unk_00.unk_00.unk_10.unk_00;
             arg2->unk_02 =
-                arg0->unk_2C[1]->unk_00.unk_00.unk_10.unk_02 + (arg0->unk_2C[1]->unk_5C - arg0->unk_2C[1]->unk_58);
+                arg0->unk_2C[1]->unk_00.unk_00.unk_00.unk_10.unk_02 + (arg0->unk_2C[1]->unk_00.unk_5C - arg0->unk_2C[1]->unk_00.unk_58);
             break;
     }
 }
@@ -1711,21 +1711,21 @@ void LabItem_GetSelectedSlotPositions(unk_func_8821421C_02C_06C_02C* arg0, Widge
 void LabItem_OpenQuantitySpinnerForSelection(unk_func_8821421C_02C_06C_02C* arg0, s32 arg1) {
     s32 temp_v1_2;
     s32 var_v1;
-    unk_func_8820BE14_06C* temp_v1 = arg0->unk_2C[0]->unk_00.unk_2C;
+    unk_func_8820BE14_06C* temp_v1 = arg0->unk_2C[0]->unk_00.unk_00.unk_2C.byteMatrix;
 #if defined(VERSION_JP)
     u8* entry;
 
-    entry = (u8*)temp_v1->unk_00 + (arg0->unk_2C[0]->unk_00.unk_38 * temp_v1->unk_0C);
+    entry = (u8*)temp_v1->unk_00 + (arg0->unk_2C[0]->unk_00.unk_00.unk_38 * temp_v1->unk_0C);
     LabItem_QuantitySpinner_SetMax(arg0->unk_34, entry[1], arg1);
 #else
     LabItem_QuantitySpinner_SetMax(
-        arg0->unk_34, ((u8*)temp_v1->unk_00 + (arg0->unk_2C[0]->unk_00.unk_38 * temp_v1->unk_0C))[1], arg1);
+        arg0->unk_34, ((u8*)temp_v1->unk_00 + (arg0->unk_2C[0]->unk_00.unk_00.unk_38 * temp_v1->unk_0C))[1], arg1);
 #endif
 
-    var_v1 = arg0->unk_2C[0]->unk_5C - arg0->unk_2C[0]->unk_58;
+    var_v1 = arg0->unk_2C[0]->unk_00.unk_5C - arg0->unk_2C[0]->unk_00.unk_58;
 
-    if (((!(&arg0->unk_2C[0]->unk_00.unk_00)) && (!(&arg0->unk_2C[0]->unk_00.unk_00))) &&
-        (!(&arg0->unk_2C[0]->unk_00.unk_00))) {}
+    if (((!(&arg0->unk_2C[0]->unk_00.unk_00.unk_00)) && (!(&arg0->unk_2C[0]->unk_00.unk_00.unk_00))) &&
+        (!(&arg0->unk_2C[0]->unk_00.unk_00.unk_00))) {}
 
     if (var_v1 == 0xC4) {
         var_v1 -= arg0->unk_34->unk_2C->unk_00.unk_14.unk_02;
@@ -1735,13 +1735,13 @@ void LabItem_OpenQuantitySpinnerForSelection(unk_func_8821421C_02C_06C_02C* arg0
     }
 
 #if defined(VERSION_JP)
-    arg0->unk_34->unk_00.unk_10.unk_00 = arg0->unk_2C[0]->unk_00.unk_00.unk_10.unk_00 + 0x98;
-    temp_v1_2 = arg0->unk_2C[0]->unk_00.unk_00.unk_10.unk_02 + var_v1;
+    arg0->unk_34->unk_00.unk_10.unk_00 = arg0->unk_2C[0]->unk_00.unk_00.unk_00.unk_10.unk_00 + 0x98;
+    temp_v1_2 = arg0->unk_2C[0]->unk_00.unk_00.unk_00.unk_10.unk_02 + var_v1;
     arg0->unk_34->unk_00.unk_10.unk_02 = temp_v1_2 & 0xFFFF;
 #else
     arg0->unk_34->unk_00.unk_10.unk_00 =
-        0xD3 + (arg0->unk_2C[0]->unk_00.unk_00.unk_10.unk_00 - arg0->unk_34->unk_2C->unk_00.unk_14.unk_00);
-    arg0->unk_34->unk_00.unk_10.unk_02 = arg0->unk_2C[0]->unk_00.unk_00.unk_10.unk_02 + var_v1 & 0xFFFF;
+        0xD3 + (arg0->unk_2C[0]->unk_00.unk_00.unk_00.unk_10.unk_00 - arg0->unk_34->unk_2C->unk_00.unk_14.unk_00);
+    arg0->unk_34->unk_00.unk_10.unk_02 = arg0->unk_2C[0]->unk_00.unk_00.unk_00.unk_10.unk_02 + var_v1 & 0xFFFF;
 #endif
 
     LabItem_QuantitySpinner_Open(arg0->unk_34);
@@ -1752,8 +1752,8 @@ void LabItem_SetOperationState(unk_func_8821421C_02C_06C_02C* arg0, s32 arg1) {
         case 0:
             ((func8850628C)Memmap_GetFragmentVaddr(WidgetTree_ClearEntryFlags))(arg0->unk_2C[0]);
 
-            LabPC_SetGridBorderActive(&arg0->unk_2C[0]->unk_00, 1);
-            LabPC_SetGridBorderActive(&arg0->unk_2C[1]->unk_00, 1);
+            LabPC_SetGridBorderActive(&arg0->unk_2C[0]->unk_00.unk_00, 1);
+            LabPC_SetGridBorderActive(&arg0->unk_2C[1]->unk_00.unk_00, 1);
             LabItem_OperationController_SetActiveSide(arg0, 0);
             LabPC_ModeToggleIcon_ClearPressed(arg0->unk_48);
             break;
@@ -1765,19 +1765,19 @@ void LabItem_SetOperationState(unk_func_8821421C_02C_06C_02C* arg0, s32 arg1) {
 
         case 1:
             LabPC_ScrollableGrid_SetSwapMode(arg0->unk_2C[1], 0);
-            LabPC_SetGridBorderActive(&arg0->unk_2C[1]->unk_00, 0);
+            LabPC_SetGridBorderActive(&arg0->unk_2C[1]->unk_00.unk_00, 0);
             LabItem_OperationController_SetActiveSide(arg0, 1);
             LabPC_ModeToggleIcon_SetPressed(arg0->unk_48);
             break;
 
         case 2:
-            LabPC_SetGridBorderActive(&arg0->unk_2C[0]->unk_00, 0);
+            LabPC_SetGridBorderActive(&arg0->unk_2C[0]->unk_00.unk_00, 0);
             LabItem_OperationController_SetActiveSide(arg0, 0);
             LabPC_ModeToggleIcon_SetPressed(arg0->unk_48);
             break;
 
         case 3:
-            LabPC_SetGridBorderActive(&arg0->unk_2C[1]->unk_00, 0);
+            LabPC_SetGridBorderActive(&arg0->unk_2C[1]->unk_00.unk_00, 0);
             LabItem_OperationController_SetActiveSide(arg0, 1);
             LabPC_ModeToggleIcon_SetPressed(arg0->unk_48);
             break;
@@ -1839,13 +1839,13 @@ s32 LabItem_ComputeMaxTransferQuantity(s32 arg0, unk_func_8820BE14_06C* arg1) {
 }
 
 void LabItem_InsertGridEntry(unk_func_8820BE14_02C_038* arg0, u8* arg1) {
-    ByteMatrix_InsertRow(arg0->unk_00.unk_2C, arg1, arg0->unk_00.unk_38);
+    ByteMatrix_InsertRow(arg0->unk_00.unk_00.unk_2C.byteMatrix, arg1, arg0->unk_00.unk_00.unk_38);
 }
 
 void LabItem_RemoveGridEntryAt(unk_func_8820BE14_02C_038* arg0, s32 arg1) {
-    s32 sp1C = arg0->unk_00.unk_38;
+    s32 sp1C = arg0->unk_00.unk_00.unk_38;
 
-    ByteMatrix_RemoveRow(arg0->unk_00.unk_2C, arg1);
+    ByteMatrix_RemoveRow(arg0->unk_00.unk_00.unk_2C.byteMatrix, arg1);
 
     if (arg1 < sp1C) {
         sp1C--;
@@ -1859,9 +1859,9 @@ void LabItem_RemoveSelectedGridEntry(unk_func_8820BE14_02C_038* arg0) {
     s32 temp_a1;
     s32 var_a1;
 
-    sp1C = arg0->unk_00.unk_38;
-    ByteMatrix_RemoveRow(arg0->unk_00.unk_2C, sp1C);
-    if ((sp1C > 0) && (sp1C >= arg0->unk_00.unk_2C->unk_08)) {
+    sp1C = arg0->unk_00.unk_00.unk_38;
+    ByteMatrix_RemoveRow(arg0->unk_00.unk_00.unk_2C.byteMatrix, sp1C);
+    if ((sp1C > 0) && (sp1C >= arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_08)) {
         sp1C -= 1;
     }
     ((func88507AE4)Memmap_GetFragmentVaddr(WidgetTree_SetScrollableGridIndex))(arg0, sp1C);
@@ -1877,8 +1877,8 @@ void func_88210F74(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2) {
     void* temp_v1;
     u8* var_s2;
 
-    temp_s4 = arg0->unk_00.unk_2C;
-    var_s3 = arg0->unk_00.unk_38;
+    temp_s4 = arg0->unk_00.unk_00.unk_2C.byteMatrix;
+    var_s3 = arg0->unk_00.unk_00.unk_38;
     temp_v1 = temp_s4->unk_00;
     i = 0;
 
@@ -1915,7 +1915,7 @@ void func_88210F74(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2) {
 }
 
 void LabItem_SubtractSelectedItemQuantity(unk_func_8820BE14_02C_038* arg0, s32 arg1) {
-    u8* temp_v1 = &((u8*)arg0->unk_00.unk_2C->unk_00)[arg0->unk_00.unk_2C->unk_0C * arg0->unk_00.unk_38];
+    u8* temp_v1 = &((u8*)arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_00)[arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_0C * arg0->unk_00.unk_00.unk_38];
 
     if (arg1 >= temp_v1[1]) {
         LabItem_RemoveSelectedGridEntry(arg0);
@@ -1926,11 +1926,11 @@ void LabItem_SubtractSelectedItemQuantity(unk_func_8820BE14_02C_038* arg0, s32 a
 
 void LabItem_MoveSelectedItem(unk_func_8820BE14_02C_038* arg0, unk_func_8820BE14_02C_038* arg1,
                               unk_func_8820E99C* arg2) {
-    u8* sp24 = &((u8*)arg0->unk_00.unk_2C->unk_00)[arg0->unk_00.unk_2C->unk_0C * arg0->unk_00.unk_38];
+    u8* sp24 = &((u8*)arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_00)[arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_0C * arg0->unk_00.unk_00.unk_38];
 
     if (LabItem_IsQuantitylessItemForOperation(sp24[0]) != 0) {
         LabItem_InsertGridEntry(arg1,
-                                &((u8*)arg0->unk_00.unk_2C->unk_00)[arg0->unk_00.unk_2C->unk_0C * arg0->unk_00.unk_38]);
+                                &((u8*)arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_00)[arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_0C * arg0->unk_00.unk_00.unk_38]);
         LabItem_RemoveSelectedGridEntry(arg0);
     } else {
         func_88210F74(arg1, sp24[0], arg2->unk_30->unk_30.unk_00);
@@ -1958,7 +1958,7 @@ s32 LabItem_CombineStackQuantities(unk_func_8821421C_02C_06C_02C_060_02C_000* ar
 }
 
 void func_882111F8(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2) {
-    unk_func_8821421C_02C_06C_02C_060_02C_000* ptr = arg0->unk_00.unk_2C->unk_00;
+    unk_func_8821421C_02C_06C_02C_060_02C_000* ptr = arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_00;
     unk_func_8821421C_02C_06C_02C_060_02C_000 sp30;
     unk_func_8821421C_02C_06C_02C_060_02C_000 sp2C;
     s32 var_v1;
@@ -1986,13 +1986,13 @@ void func_882111F8(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2) {
 }
 
 void LabItem_SwapEntries(unk_func_8820BE14_02C_038* arg0, unk_func_8820BE14_02C_038* arg1) {
-    unk_func_8821421C_02C_06C_02C_060_02C_000* temp_v0 = arg0->unk_00.unk_2C->unk_00;
-    unk_func_8821421C_02C_06C_02C_060_02C_000* temp_v1 = arg1->unk_00.unk_2C->unk_00;
+    unk_func_8821421C_02C_06C_02C_060_02C_000* temp_v0 = arg0->unk_00.unk_00.unk_2C.byteMatrix->unk_00;
+    unk_func_8821421C_02C_06C_02C_060_02C_000* temp_v1 = arg1->unk_00.unk_00.unk_2C.byteMatrix->unk_00;
     unk_func_8821421C_02C_06C_02C_060_02C_000 sp4;
 
-    sp4 = temp_v1[arg1->unk_00.unk_38];
-    temp_v1[arg1->unk_00.unk_38] = temp_v0[arg0->unk_00.unk_38];
-    temp_v0[arg0->unk_00.unk_38] = sp4;
+    sp4 = temp_v1[arg1->unk_00.unk_00.unk_38];
+    temp_v1[arg1->unk_00.unk_00.unk_38] = temp_v0[arg0->unk_00.unk_00.unk_38];
+    temp_v0[arg0->unk_00.unk_00.unk_38] = sp4;
 
     *arg1->unk_88 = 1;
     *arg0->unk_88 = *arg1->unk_88;
@@ -2075,7 +2075,7 @@ void LabItem_CommitReorder(unk_func_8821421C_02C_06C_02C* arg0, Controller* arg1
 
     arg0->unk_14(arg0, 1);
 
-    func_882111F8(arg0->unk_2C[0], arg0->unk_40, arg0->unk_2C[0]->unk_00.unk_38);
+    func_882111F8(arg0->unk_2C[0], arg0->unk_40, arg0->unk_2C[0]->unk_00.unk_00.unk_38);
     LabItem_ResetOperation(arg0);
 }
 
@@ -2111,7 +2111,7 @@ s32 LabItem_OperationInputHandler(unk_func_8821421C_02C_06C_02C* arg0, Controlle
     u8* sp24;
     u8* new_var2;
 
-    sp2C = arg0->unk_20[arg0->unk_1C]->unk_00.unk_00.unk_20(arg0->unk_20[arg0->unk_1C], arg1);
+    sp2C = arg0->unk_20[arg0->unk_1C]->unk_00.unk_00.unk_00.unk_20(arg0->unk_20[arg0->unk_1C], arg1);
     if (sp2C & 1) {
         return sp2C;
     }
@@ -2130,11 +2130,11 @@ s32 LabItem_OperationInputHandler(unk_func_8821421C_02C_06C_02C* arg0, Controlle
                 case 0:
                     if (!(sp2C & 2) && (sp2C & 4)) {
                         new_var =
-                            &((u8*)arg0->unk_2C[0]->unk_00.unk_2C->unk_00)[arg0->unk_2C[0]->unk_00.unk_2C->unk_0C *
-                                                                           arg0->unk_2C[0]->unk_00.unk_38];
+                            &((u8*)arg0->unk_2C[0]->unk_00.unk_00.unk_2C.byteMatrix->unk_00)[arg0->unk_2C[0]->unk_00.unk_00.unk_2C.byteMatrix->unk_0C *
+                                                                           arg0->unk_2C[0]->unk_00.unk_00.unk_38];
                         sp24 = new_var;
 
-                        if (arg0->unk_2C[0]->unk_00.unk_2C->unk_08 == 0) {
+                        if (arg0->unk_2C[0]->unk_00.unk_00.unk_2C.byteMatrix->unk_08 == 0) {
                             Audio_PlaySoundEffectById(SFX_MENU_ERROR);
                             ((func8850A10C)Memmap_GetFragmentVaddr(WidgetTree_SetMessagePanelText))(
                                 arg0->unk_4C, arg0->unk_78[0].unk_00, arg0->unk_78[0].unk_04, arg0->unk_78[0].unk_08);
@@ -2150,7 +2150,7 @@ s32 LabItem_OperationInputHandler(unk_func_8821421C_02C_06C_02C* arg0, Controlle
                                                                                                          arg1);
                             sp2C = 1;
                         } else {
-                            sp28 = LabItem_ComputeMaxTransferQuantity(sp24[0], arg0->unk_2C[1]->unk_00.unk_2C);
+                            sp28 = LabItem_ComputeMaxTransferQuantity(sp24[0], arg0->unk_2C[1]->unk_00.unk_00.unk_2C.byteMatrix);
                             if (sp28 == 0) {
                                 Audio_PlaySoundEffectById(SFX_MENU_ERROR);
                                 ((func8850A10C)Memmap_GetFragmentVaddr(WidgetTree_SetMessagePanelText))(
@@ -2160,7 +2160,7 @@ s32 LabItem_OperationInputHandler(unk_func_8821421C_02C_06C_02C* arg0, Controlle
                                     arg0->unk_4C, arg1);
                                 sp2C = 1;
                             } else {
-                                arg0->unk_2C[0]->unk_00.unk_34[arg0->unk_2C[0]->unk_00.unk_38] |= 2;
+                                arg0->unk_2C[0]->unk_00.unk_00.unk_34[arg0->unk_2C[0]->unk_00.unk_00.unk_38] |= 2;
                                 if (LabItem_IsQuantitylessItemForOperation(sp24[0]) == 0) {
                                     LabItem_OpenQuantitySpinnerForSelection(arg0, sp28);
                                     LabItem_SetOperationState(arg0, 4);
@@ -2176,7 +2176,7 @@ s32 LabItem_OperationInputHandler(unk_func_8821421C_02C_06C_02C* arg0, Controlle
 
                 case 1:
                     if (!(sp2C & 2) && (sp2C & 4)) {
-                        if (arg0->unk_2C[0]->unk_00.unk_2C->unk_08 == 0) {
+                        if (arg0->unk_2C[0]->unk_00.unk_00.unk_2C.byteMatrix->unk_08 == 0) {
                             Audio_PlaySoundEffectById(SFX_MENU_ERROR);
                             ((func8850A10C)Memmap_GetFragmentVaddr(WidgetTree_SetMessagePanelText))(
                                 arg0->unk_4C, arg0->unk_78[1].unk_00, arg0->unk_78[1].unk_04, arg0->unk_78[1].unk_08);
@@ -2184,8 +2184,8 @@ s32 LabItem_OperationInputHandler(unk_func_8821421C_02C_06C_02C* arg0, Controlle
                                                                                                          arg1);
                             sp2C = 1;
                         } else {
-                            arg0->unk_2C[0]->unk_00.unk_34[arg0->unk_2C[0]->unk_00.unk_38] |= 2;
-                            arg0->unk_40 = arg0->unk_2C[0]->unk_00.unk_38;
+                            arg0->unk_2C[0]->unk_00.unk_00.unk_34[arg0->unk_2C[0]->unk_00.unk_00.unk_38] |= 2;
+                            arg0->unk_40 = arg0->unk_2C[0]->unk_00.unk_00.unk_38;
                             LabItem_SetOperationState(arg0, 2);
                             sp2C |= 1;
                         }
@@ -2194,10 +2194,10 @@ s32 LabItem_OperationInputHandler(unk_func_8821421C_02C_06C_02C* arg0, Controlle
 
                 case 2:
                     if (!(sp2C & 2) && (sp2C & 4)) {
-                        sp24 = &((u8*)arg0->unk_2C[0]->unk_00.unk_2C->unk_00)[arg0->unk_2C[0]->unk_00.unk_2C->unk_0C *
-                                                                              arg0->unk_2C[0]->unk_00.unk_38];
-                        if ((arg0->unk_2C[0]->unk_00.unk_2C->unk_08 == 0) ||
-                            (arg0->unk_2C[1]->unk_00.unk_2C->unk_08 == 0)) {
+                        sp24 = &((u8*)arg0->unk_2C[0]->unk_00.unk_00.unk_2C.byteMatrix->unk_00)[arg0->unk_2C[0]->unk_00.unk_00.unk_2C.byteMatrix->unk_0C *
+                                                                              arg0->unk_2C[0]->unk_00.unk_00.unk_38];
+                        if ((arg0->unk_2C[0]->unk_00.unk_00.unk_2C.byteMatrix->unk_08 == 0) ||
+                            (arg0->unk_2C[1]->unk_00.unk_00.unk_2C.byteMatrix->unk_08 == 0)) {
                             Audio_PlaySoundEffectById(SFX_MENU_ERROR);
                             ((func8850A10C)Memmap_GetFragmentVaddr(WidgetTree_SetMessagePanelText))(
                                 arg0->unk_4C, arg0->unk_78[2].unk_00, arg0->unk_78[2].unk_04, arg0->unk_78[2].unk_08);
@@ -2213,7 +2213,7 @@ s32 LabItem_OperationInputHandler(unk_func_8821421C_02C_06C_02C* arg0, Controlle
                                                                                                          arg1);
                             sp2C = 1;
                         } else {
-                            arg0->unk_2C[0]->unk_00.unk_34[arg0->unk_2C[0]->unk_00.unk_38] |= 2;
+                            arg0->unk_2C[0]->unk_00.unk_00.unk_34[arg0->unk_2C[0]->unk_00.unk_00.unk_38] |= 2;
                             LabItem_SetOperationState(arg0, 3);
                             sp2C |= 1;
                         }
@@ -2253,7 +2253,7 @@ s32 LabItem_OperationInputHandler(unk_func_8821421C_02C_06C_02C* arg0, Controlle
                 sp2C |= 1;
             } else if (sp2C & 4) {
                 Audio_PlaySoundEffectById(SFX_MOVE_SWAP);
-                arg0->unk_2C[0]->unk_00.unk_34[arg0->unk_2C[0]->unk_00.unk_38] |= 0x100;
+                arg0->unk_2C[0]->unk_00.unk_00.unk_34[arg0->unk_2C[0]->unk_00.unk_00.unk_38] |= 0x100;
                 if (arg0->unk_34->unk_2C->unk_00.unk_28 & 1) {
                     LabItem_QuantitySpinner_Close(arg0->unk_34);
                 }
@@ -2268,14 +2268,14 @@ s32 LabItem_OperationInputHandler(unk_func_8821421C_02C_06C_02C* arg0, Controlle
                 LabItem_SetOperationState(arg0, 0);
                 sp2C |= 1;
             } else if (sp2C & 4) {
-                if (arg0->unk_40 == arg0->unk_2C[arg0->unk_1C]->unk_00.unk_38) {
+                if (arg0->unk_40 == arg0->unk_2C[arg0->unk_1C]->unk_00.unk_00.unk_38) {
                     sp2C = 0x80000101;
                 } else {
                     Audio_PlaySoundEffectById(SFX_MOVE_SWAP);
 
-                    arg0->unk_2C[0]->unk_00.unk_34[arg0->unk_2C[0]->unk_00.unk_38] |= 2;
-                    arg0->unk_2C[0]->unk_00.unk_34[arg0->unk_40] |= 0x100;
-                    arg0->unk_2C[0]->unk_00.unk_34[arg0->unk_2C[0]->unk_00.unk_38] |= 0x100;
+                    arg0->unk_2C[0]->unk_00.unk_00.unk_34[arg0->unk_2C[0]->unk_00.unk_00.unk_38] |= 2;
+                    arg0->unk_2C[0]->unk_00.unk_00.unk_34[arg0->unk_40] |= 0x100;
+                    arg0->unk_2C[0]->unk_00.unk_00.unk_34[arg0->unk_2C[0]->unk_00.unk_00.unk_38] |= 0x100;
 
                     LabItem_CommitReorder(arg0, arg1);
                     sp2C = 0x80000081;
@@ -2288,8 +2288,8 @@ s32 LabItem_OperationInputHandler(unk_func_8821421C_02C_06C_02C* arg0, Controlle
                 LabItem_SetOperationState(arg0, 0);
                 sp2C |= 1;
             } else if (sp2C & 4) {
-                new_var2 = &((u8*)arg0->unk_2C[1]->unk_00.unk_2C->unk_00)[arg0->unk_2C[1]->unk_00.unk_2C->unk_0C *
-                                                                          arg0->unk_2C[1]->unk_00.unk_38];
+                new_var2 = &((u8*)arg0->unk_2C[1]->unk_00.unk_00.unk_2C.byteMatrix->unk_00)[arg0->unk_2C[1]->unk_00.unk_00.unk_2C.byteMatrix->unk_0C *
+                                                                          arg0->unk_2C[1]->unk_00.unk_00.unk_38];
                 if ((LabItem_IsQuantitylessItem(new_var2[0]) != 0) && ((arg0->unk_2C[0]->unk_8C >> 0x10) == 2)) {
                     Audio_PlaySoundEffectById(SFX_MENU_ERROR);
                     ((func8850A10C)Memmap_GetFragmentVaddr(WidgetTree_SetMessagePanelText))(
@@ -2299,9 +2299,9 @@ s32 LabItem_OperationInputHandler(unk_func_8821421C_02C_06C_02C* arg0, Controlle
                 } else {
                     Audio_PlaySoundEffectById(SFX_MOVE_SWAP);
 
-                    arg0->unk_2C[1]->unk_00.unk_34[arg0->unk_2C[1]->unk_00.unk_38] |= 2;
-                    arg0->unk_2C[0]->unk_00.unk_34[arg0->unk_2C[0]->unk_00.unk_38] |= 0x100;
-                    arg0->unk_2C[1]->unk_00.unk_34[arg0->unk_2C[1]->unk_00.unk_38] |= 0x100;
+                    arg0->unk_2C[1]->unk_00.unk_00.unk_34[arg0->unk_2C[1]->unk_00.unk_00.unk_38] |= 2;
+                    arg0->unk_2C[0]->unk_00.unk_00.unk_34[arg0->unk_2C[0]->unk_00.unk_00.unk_38] |= 0x100;
+                    arg0->unk_2C[1]->unk_00.unk_00.unk_34[arg0->unk_2C[1]->unk_00.unk_00.unk_38] |= 0x100;
 
                     LabItem_CommitExchange(arg0, arg1);
                     sp2C = 0x80000081;
@@ -2332,8 +2332,8 @@ u8* LabItem_GetHighlightedEntry(unk_func_8821421C_02C_06C_02C* arg0) {
             break;
     }
 
-    temp_v1 = arg0->unk_2C[sp0]->unk_00.unk_38;
-    temp_a1 = arg0->unk_2C[sp0]->unk_00.unk_2C;
+    temp_v1 = arg0->unk_2C[sp0]->unk_00.unk_00.unk_38;
+    temp_a1 = arg0->unk_2C[sp0]->unk_00.unk_00.unk_2C.byteMatrix;
     if (temp_v1 >= temp_a1->unk_08) {
         return NULL;
     }
@@ -2698,7 +2698,7 @@ void LabItem_BuildOperationNode(unk_func_8821421C_02C* arg0, s32 arg1, s32 arg2,
 
     sp90 = mem_pool_alloc(argB, sizeof(unk_func_88507D4C));
     ((func88507D4C)Memmap_GetFragmentVaddr(WidgetTree_InitScrollableGridScrollbar))(
-        sp90, 6, arg0->unk_38[0]->unk_00.unk_00.unk_14.unk_02 + 0x34, 0xEC, 1, arg0->unk_38[0]);
+        sp90, 6, arg0->unk_38[0]->unk_00.unk_00.unk_00.unk_14.unk_02 + 0x34, 0xEC, 1, arg0->unk_38[0]);
     ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0->unk_2C, sp90);
     LabPC_BoxGrid_BindMessagePanel(arg0->unk_38[0], sp90);
 
@@ -2719,7 +2719,7 @@ void LabItem_BuildOperationNode(unk_func_8821421C_02C* arg0, s32 arg1, s32 arg2,
 
     sp84 = mem_pool_alloc(argB, sizeof(unk_func_88507D4C));
     ((func88507D4C)Memmap_GetFragmentVaddr(WidgetTree_InitScrollableGridScrollbar))(
-        sp84, 0x136, arg0->unk_38[1]->unk_00.unk_00.unk_14.unk_02 + 0x34, 0xEC, 1, arg0->unk_38[1]);
+        sp84, 0x136, arg0->unk_38[1]->unk_00.unk_00.unk_00.unk_14.unk_02 + 0x34, 0xEC, 1, arg0->unk_38[1]);
     ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(arg0->unk_2C, sp84);
     LabPC_BoxGrid_BindMessagePanel(arg0->unk_38[1], sp84);
 

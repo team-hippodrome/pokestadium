@@ -87,7 +87,7 @@ typedef struct unk_func_88205880 {
     /* 0x5050 */ unk_func_88205880_00D0 unk_5050[SAVE_BOX_COUNT];
     /* 0x9FD0 */ unk_func_88205880_00D0* unk_9FD0[SAVE_BOX_COUNT];
     /* 0xA000 */ unk_func_88205880_00D0* unk_A000[SAVE_BOX_COUNT];
-    /* 0xA030 */ unk_func_88205880_A030 unk_A030[2];
+    /* 0xA030 */ unk_func_88200FA0_030_038 unk_A030[2];
 } unk_func_88205880; // size = 0xA048, 0x9808 on JP
 
 // One BattleMon-sized record (0x50 on JP, 0x54 elsewhere).
@@ -119,39 +119,16 @@ typedef struct unk_func_8820BE14_030 {
     /* 0x18 */ s32 unk_18;
 } unk_func_8820BE14_030; // size >= 0x1C
 
-typedef struct unk_func_8820B12C_02C_020 {
-    /* 0x00 */ unk_func_88200FA0_030_030_1AE680 unk_00; // unk_func_882025E0_024
-    /* 0x54 */ u16 unk_54;
-    /* 0x56 */ u16 unk_56;
-    /* 0x58 */ s32 unk_58;
-    /* 0x5C */ s32 unk_5C;
-    /* 0x60 */ s32 unk_60;
-    /* 0x64 */ s32 unk_64;
-    /* 0x68 */ s32 unk_68;
-    /* 0x6C */ s32 unk_6C;
-    /* 0x70 */ s32 unk_70;
-    /* 0x74 */ WidgetUpdateCallback unk_74;
-    /* 0x78 */ WidgetDrawCallback unk_78;
-    /* 0x7C */ WidgetInputCallback unk_7C;
-    /* 0x80 */ WidgetDrawCallback unk_80;
-    /* 0x84 */ unk_func_8820BE14_02C_038_084* unk_84;
-    /* 0x88 */ s32* unk_88;
-    /* 0x8C */ u32 unk_8C;
-} unk_func_8820B12C_02C_020; // size = 0x90
-
 typedef s32 (*unk_func_8820B12C_02C_010)(struct unk_func_8820B12C_02C* arg0, Controller* arg1);
 typedef void (*unk_func_8820B12C_02C_014)(struct unk_func_8820B12C_02C* arg0, s32 arg1);
 
 typedef struct unk_func_8820B12C_02C {
-    /* 0x00 */ char unk00[0x4];
-    /* 0x04 */ struct unk_func_8820B12C_02C* unk_04;
-    /* 0x08 */ struct unk_func_8820B12C_02C* unk_08;
-    /* 0x0C */ char unk0C[0x4];
+    /* 0x00 */ WidgetLinkHeader unk_00;
     /* 0x10 */ unk_func_8820B12C_02C_010 unk_10;
     /* 0x14 */ unk_func_8820B12C_02C_014 unk_14;
     /* 0x18 */ s32 unk_18;
     /* 0x1C */ s32 unk_1C;
-    /* 0x20 */ unk_func_8820B12C_02C_020* unk_20[2];
+    /* 0x20 */ unk_func_8820BE14_02C_038* unk_20[2];
     /* 0x28 */ s32 unk_28;
     /* 0x2C */ s32 unk_2C;
     /* 0x30 */ s32 unk_30;
@@ -334,7 +311,7 @@ typedef struct unk_func_8821421C_02C_06C_02C_060 {
 } unk_func_8821421C_02C_06C_02C_060; // size = 0x30
 
 typedef struct unk_func_8821421C_02C_06C_02C {
-    /* 0x00 */ char unk00[0x10];
+    /* 0x00 */ WidgetLinkHeader unk_00;
     /* 0x10 */ unk_func_882025E0_010 unk_10;
     /* 0x14 */ unk_func_882025E0_014 unk_14;
     /* 0x18 */ s32 unk_18;
@@ -381,7 +358,7 @@ typedef struct unk_func_8821421C_02C_070 {
     /* 0x00 */ WidgetNode unk_00;
     /* 0x2C */ WidgetAnimatedPanel* unk_2C;
     /* 0x30 */ unk_func_88200FA0_030_030* unk_30;
-    /* 0x34 */ unk_func_88205880_A030 unk_34;
+    /* 0x34 */ unk_func_88200FA0_030_038 unk_34;
     /* 0x40 */ s32 unk_40;
     /* 0x44 */ s32 unk_44;
     /* 0x48 */ s32 unk_48;
@@ -543,8 +520,8 @@ void LabPC_MarkBoxSeen(unk_func_88205880_00D0* arg0);
 void LabPC_WriteBoxEntries(s32 arg0, s32 arg1, s32 arg2, unk_func_88205880_00D0* arg3);
 s32 LabPC_ReadBoxEntries(s32 arg0, s32 arg1, s32 arg2, unk_func_88205880_00D0* arg3, s32 arg4);
 void LabPC_LoadAllBoxes(unk_func_88205880_00D0* arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 LabPC_NoEmptyBoxAvailable(unk_func_88205880_A030* arg0);
-s32 LabPC_AllBoxesEmpty(unk_func_88205880_A030* arg0);
+s32 LabPC_NoEmptyBoxAvailable(unk_func_88200FA0_030_038* arg0);
+s32 LabPC_AllBoxesEmpty(unk_func_88200FA0_030_038* arg0);
 void LabPC_CheckBox_SetTitle(unk_func_88201DA0* arg0, u32 arg1, u32 arg2);
 void LabPC_CheckBox_ShowBox(unk_func_88201DA0* arg0, unk_func_88205880_00D0* arg1, u32 arg2);
 void LabPC_CheckBox_SetSelectedIndex(unk_func_88203ED8* arg0, s32 arg1);
@@ -636,10 +613,10 @@ void LabPC_SwapMenu_GetSelectedPositions(unk_func_8820B12C_02C* arg0, WidgetPoin
 void LabPC_SwapMenu_SetPhase(unk_func_8820B12C_02C* arg0, s32 arg1);
 void LabPC_SwapMenu_Reset(unk_func_8820B12C_02C* arg0);
 s32 LabPC_SwapMenu_IsIdle(unk_func_8820B12C_02C* arg0);
-void LabPC_MoveMonToSlot(unk_func_8820B12C_02C_020* arg0, unk_func_8820B12C_02C_020* arg1);
-void LabPC_SwapMonsInBox(unk_func_8820B12C_02C_020* arg0, s32 arg1, s32 arg2);
-void LabPC_ExchangeMonsBetweenBoxes(unk_func_8820B12C_02C_020* arg0, unk_func_8820B12C_02C_020* arg1);
-void LabPC_RemoveMonFromBox(unk_func_8820B12C_02C_020* arg0);
+void LabPC_MoveMonToSlot(unk_func_8820BE14_02C_038* arg0, unk_func_8820BE14_02C_038* arg1);
+void LabPC_SwapMonsInBox(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2);
+void LabPC_ExchangeMonsBetweenBoxes(unk_func_8820BE14_02C_038* arg0, unk_func_8820BE14_02C_038* arg1);
+void LabPC_RemoveMonFromBox(unk_func_8820BE14_02C_038* arg0);
 void LabPC_PerformMove(unk_func_8820B12C_02C* arg0, Controller* arg1);
 void LabPC_PerformExchange(unk_func_8820B12C_02C* arg0, Controller* arg1, s32 arg2);
 void LabPC_PerformReleaseOrReceive(unk_func_8820B12C_02C* arg0);
@@ -789,7 +766,7 @@ void LabPC_SetGridBorderActive(unk_func_88200FA0_030_030* arg0, s32 arg1);
 void LabPC_BoxGrid_BindMessagePanel(unk_func_8820BE14_02C_038* arg0, unk_func_88507D4C* arg1);
 s32 LabPC_ScrollableGrid_UpdateScroll(unk_func_8820BE14_02C_038* arg0);
 s32 LabPC_ScrollableGrid_DrawCells(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_88216000(unk_func_8820BE14_02C_038* arg0, s32 arg1, s32 arg2);
+s32 func_88216000(unk_func_88507D4C* arg0, s32 arg1, s32 arg2);
 s32 func_882169D4(unk_func_8820BE14_02C_038* arg0, Controller* arg1);
 void LabPC_ScrollableGrid_SetSwapMode(unk_func_8820BE14_02C_038* arg0, s32 arg1);
 void LabPC_BindGridDeckData(unk_func_8820BE14_02C_038* arg0, unk_func_8820BE14_06C_000* arg1, u32 arg2);

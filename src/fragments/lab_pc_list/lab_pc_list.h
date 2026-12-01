@@ -18,8 +18,7 @@ typedef struct unk_func_8830867C_02C_04C_018 {
 } unk_func_8830867C_02C_04C_018; // size >= 0x20
 
 typedef struct unk_func_8830867C_02C_04C {
-    /* 0x00 */ char unk00[0xC];
-    /* 0x0C */ WidgetDestructorCallback unk_0C;
+    /* 0x00 */ WidgetLinkHeader unk_00;
     /* 0x10 */ WidgetGridMenuInputCallback unk_10;
     /* 0x14 */ WidgetGridMenuSetStateCallback unk_14;
     /* 0x18 */ unk_func_8830867C_02C_04C_018* unk_18;
@@ -139,7 +138,7 @@ typedef struct unk_func_8830867C_030 {
     /* 0x30 */ WidgetPoint unk_30;
     /* 0x34 */ WidgetPoint unk_34;
     /* 0x38 */ unk_func_885012A4* unk_38;
-    /* 0x3C */ unk_func_88200FA0_030_030_1CEA00* unk_3C;
+    /* 0x3C */ unk_func_88200FA0_030_030* unk_3C;
     /* 0x40 */ unk_func_8830867C_02C_0CC unk_40;
     /* 0x4C */ s32 unk_4C;
     /* 0x50 */ s32 unk_50;
@@ -174,7 +173,7 @@ typedef struct unk_func_8830867C_034_03C {
 typedef struct unk_func_8830867C_034 {
     /* 0x00 */ WidgetNode unk_00;
     /* 0x2C */ WidgetAnimatedPanel* unk_2C;
-    /* 0x30 */ unk_func_88200FA0_030_030_1CEA00* unk_30;
+    /* 0x30 */ unk_func_88200FA0_030_030* unk_30;
     /* 0x34 */ unk_func_8830867C_034_034* unk_34;
     /* 0x38 */ unk_func_8830867C_034_038* unk_38;
     /* 0x3C */ unk_func_8830867C_034_03C* unk_3C;
@@ -190,7 +189,7 @@ typedef struct unk_func_8830867C_038_034 {
 typedef struct unk_func_8830867C_038 {
     /* 0x00 */ WidgetNode unk_00;
     /* 0x2C */ WidgetAnimatedPanel* unk_2C;
-    /* 0x30 */ unk_func_88200FA0_030_030_1CEA00* unk_30;
+    /* 0x30 */ unk_func_88200FA0_030_030* unk_30;
     /* 0x34 */ unk_func_8830867C_038_034 unk_34;
     /* 0x40 */ WidgetAnimatedPanel* unk_40;
 } unk_func_8830867C_038; // size = 0x44
@@ -236,7 +235,7 @@ typedef struct unk_func_8830867C_040 {
     /* 0x5C */ unk_func_8830867C_040_05C* unk_5C;
     /* 0x60 */ WidgetGridMenu* unk_60;
     /* 0x64 */ unk_func_8821421C_038_034* unk_64;
-    /* 0x68 */ unk_func_88205880_A030 unk_68;
+    /* 0x68 */ unk_func_88200FA0_030_038 unk_68;
     /* 0x74 */ u16 unk_74;
 } unk_func_8830867C_040; // size = 0x78
 
@@ -268,8 +267,8 @@ typedef struct unk_func_8830867C_048 {
     /* 0x00 */ WidgetNode unk_00;
     /* 0x2C */ WidgetAnimatedPanel* unk_2C;
     /* 0x30 */ WidgetAnimatedPanel* unk_30;
-    /* 0x34 */ unk_func_88200FA0_030_030_1CEA00* unk_34;
-    /* 0x38 */ unk_func_88200FA0_030_030_1CEA00* unk_38[2];
+    /* 0x34 */ unk_func_88200FA0_030_030* unk_34;
+    /* 0x38 */ unk_func_88200FA0_030_030* unk_38[2];
     /* 0x40 */ unk_func_88500994* unk_40;
     /* 0x44 */ unk_func_88500994* unk_44;
     /* 0x48 */ unk_func_8830867C_048_048* unk_48;
@@ -312,26 +311,6 @@ typedef struct unk_func_8830867C_04C_030 {
     /* 0x5C */ char unk5C[0x14];
 } unk_func_8830867C_04C_030; // size = 0x70
 
-typedef void (*unk_func_8830867C_04C_078_030_040)();
-
-typedef struct unk_func_8830867C_04C_078_030 {
-    /* 0x00 */ WidgetNode unk_00;
-    /* 0x2C */ void* unk_2C;
-    /* 0x30 */ s32 unk_30;
-    /* 0x34 */ u16* unk_34;
-    /* 0x38 */ s32 unk_38;
-    /* 0x3C */ s16 unk_3C;
-    /* 0x3E */ s16 unk_3E;
-    /* 0x40 */ unk_func_8830867C_04C_078_030_040 unk_40;
-    /* 0x44 */ WidgetAnimatedFrame* unk_44;
-    /* 0x48 */ s16 unk_48;
-    /* 0x4A */ s16 unk_4A;
-    /* 0x4C */ s16 unk_4C;
-    /* 0x4E */ s16 unk_4E;
-    /* 0x50 */ s16 unk_50;
-    /* 0x52 */ s16 unk_52;
-} unk_func_8830867C_04C_078_030; // size = 0x54
-
 typedef struct unk_func_8830867C_04C_078_044 {
     /* 0x00 */ unk_func_88201DA0_034* unk_00;
     /* 0x04 */ s32 unk_04;
@@ -340,21 +319,15 @@ typedef struct unk_func_8830867C_04C_078_044 {
 typedef struct unk_func_8830867C_04C_078 {
     /* 0x00 */ WidgetNode unk_00;
     /* 0x2C */ WidgetAnimatedPanel* unk_2C;
-    /* 0x30 */ unk_func_8830867C_04C_078_030* unk_30;
+    /* 0x30 */ unk_func_88200FA0_030_030* unk_30;
     /* 0x34 */ unk_func_88201DA0_038 unk_34;
     /* 0x44 */ unk_func_8830867C_04C_078_044 unk_44[1];
     /* 0x4C */ char unk4C[0x18];
 } unk_func_8830867C_04C_078; // size = 0x64
 
-typedef struct unk_func_8830867C_04C_02C {
-    /* 0x00 */ WidgetNode unk_00;
-    /* 0x2C */ s32 unk_2C;
-    /* 0x30 */ s32 unk_30;
-} unk_func_8830867C_04C_02C; // size = 0x34
-
 typedef struct unk_func_8830867C_04C {
     /* 0x00 */ WidgetNode unk_00;
-    /* 0x2C */ unk_func_8830867C_04C_02C* unk_2C;
+    /* 0x2C */ WidgetAnimatedPanel* unk_2C;
     /* 0x30 */ unk_func_8830867C_04C_030* unk_30;
     /* 0x34 */ unk_func_88500994* unk_34;
     /* 0x38 */ char unk_38[4];
@@ -367,7 +340,7 @@ typedef struct unk_func_8830867C_04C {
     /* 0x7C */ unk_func_8830867C_030* unk_7C;
     /* 0x80 */ unk_func_8830867C_04C_080* unk_80;
     /* 0x84 */ s32 unk_84;
-    /* 0x88 */ BattleMon* unk_88; // maybe unk_func_8830867C_02C_0CC_000_008
+    /* 0x88 */ BattleMon* unk_88;
     /* 0x8C */ s32 unk_8C;
     /* 0x90 */ unk_func_88503298* unk_90;
 } unk_func_8830867C_04C; // size = 0x94, 0x70 on JP (offsets from unk_78 are 0x24 lower)
@@ -429,16 +402,6 @@ typedef struct unk_func_8830867C_02C_0E4 {
     /* 0x1C */ s32 unk_1C;
 } unk_func_8830867C_02C_0E4; // size = 0x20
 
-typedef struct unk_func_8830867C_02C_0DC {
-    /* 0x00 */ s32* unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ char unk0C[0xC];
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ char unk1C[0xC];
-    /* 0x28 */ s32 unk_28;
-} unk_func_8830867C_02C_0DC; // size >= 0x2C
-
 typedef struct unk_func_8830867C_02C {
     /* 0x000 */ WidgetNode unk_000;
     /* 0x02C */ WidgetAnimatedPanel* unk_02C;
@@ -481,7 +444,7 @@ typedef struct unk_func_8830867C_02C {
     /* 0x0C8 */ unk_func_882173EC* unk_0C8;
     /* 0x0CC */ unk_func_88200FA0_030_038 unk_0CC;
     /* 0x0D8 */ s32 unk_0D8;
-    /* 0x0DC */ unk_func_8830867C_02C_0DC* unk_0DC;
+    /* 0x0DC */ s32* unk_0DC; // Column widths (D_8831721C).
     /* 0x0E0 */ s32 unk_0E0;
     /* 0x0E4 */ unk_func_8830867C_02C_0E4 unk_0E4[3];
     /* 0x144 */ unk_func_8830867C_02C_144 unk_144;
@@ -662,28 +625,6 @@ typedef struct unk_func_88313894_020 {
     /* 0x1C */ s32 unk_1C;
 } unk_func_88313894_020; // size = 0x20
 
-typedef struct unk_func_88316128 {
-    /* 0x00 */ char unk00[0x8];
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ char unk09[0xD];
-    /* 0x16 */ u16 unk_16;
-    /* 0x18 */ char unk18[0x14];
-    /* 0x2C */ u8 unk_2C;
-    /* 0x2E */ u16 unk_2E;
-    /* 0x30 */ u16 unk_30;
-    /* 0x32 */ u16 unk_32;
-    /* 0x34 */ u16 unk_34;
-    /* 0x36 */ u16 unk_36;
-    /* 0x38 */ u8 unk_38;
-#if defined(VERSION_JP)
-    /* 0x39 */ char unk39[0xF];
-    /* 0x48 */ u8 unk_43; // OT name (BattleMon at 0x08)
-#else
-    /* 0x39 */ char unk39[0xA];
-    /* 0x43 */ u8 unk_43; // OT name (BattleMon at 0x08)
-#endif
-} unk_func_88316128; // size >= 0x44
-
 extern char** sIdLabelText;
 extern char** sPcListText;
 extern char** sItemDescriptionText;
@@ -772,7 +713,7 @@ s32 LabPCList_FindEntryIndex(unk_func_8830867C_02C_0CC* arg0, unk_func_8830867C_
 void LabPCList_PerformMoveMon(unk_func_8830867C_02C* arg0, unk_func_8830867C_02C_0CC_000* arg1, Controller* arg2);
 void LabPCList_ReindexBoxSlots(unk_func_8830867C_02C_0CC_000_000* arg0);
 void LabPCList_MoveEntryToBox(unk_func_8830867C_02C* arg0, unk_func_8830867C_02C_0CC_000* arg1, s32 arg2, s32 arg3);
-void LabPCList_ClearMovesFrom(unk_func_8830867C_02C_0CC_000_008* arg0, s32 arg1);
+void LabPCList_ClearMovesFrom(BattleMon* arg0, s32 arg1);
 void LabPCList_TeachTmMove(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_04C_030_02C_000* arg1, s32 arg2);
 void LabPCList_SetRowMenuState(unk_func_8830867C_02C* arg0, s32 arg1);
 s32 LabPCList_RowMenuHandleInput(unk_func_8830867C_02C* arg0, Controller* arg1);
@@ -891,9 +832,9 @@ s32 BattleInfoWidget_DrawGamePakSlotLabel(unk_func_88310B70* arg0);
 void BattleInfoWidget_BuildItemMenu(unk_func_8830867C_04C* arg0, s32 arg1, s32 arg2, WidgetNode* arg3,
                                     MemoryPool* arg4);
 s32 LabPCList_CanLearnMoveByLevelUp(s32 arg0, s32 arg1);
-s32 LabPCList_CheckTmHmIneligibility(s32 arg0, unk_func_8830867C_02C_0CC_000_008* arg1);
-s32 LabPCList_CheckPpUpIneligibility(unk_func_8830867C_02C_0CC_000_008* arg0);
-s32 LabPCList_CheckVitaminIneligibility(s32 arg0, unk_func_8830867C_02C_0CC_000_008* arg1);
+s32 LabPCList_CheckTmHmIneligibility(s32 arg0, BattleMon* arg1);
+s32 LabPCList_CheckPpUpIneligibility(BattleMon* arg0);
+s32 LabPCList_CheckVitaminIneligibility(s32 arg0, BattleMon* arg1);
 void BattleInfoWidget_RebindItemGrid(unk_func_8830867C_04C* arg0, unk_func_88200FA0_030_038* arg1);
 void BattleInfoWidget_SetItemMenuMon(unk_func_8830867C_04C* arg0, BattleMon* arg1);
 void BattleInfoWidget_MarkIneligibleItems(unk_func_8830867C_04C* arg0);
@@ -911,13 +852,13 @@ void BattleInfoWidget_OpenItemMenu(unk_func_8830867C_04C* arg0);
 void BattleInfoWidget_CloseItemMenu(unk_func_8830867C_04C* arg0);
 s32 BattleInfoWidget_RunItemMenuModal(unk_func_8830867C_04C* arg0, Controller* arg1);
 void BattleInfoWidget_DrawSlotEntry(s32 arg0, s32 arg1, unk_func_88309160_arg2* arg2, s32 arg3, s32 arg4,
-                                    unk_func_88200FA0_030_030_1CEA00* arg5);
+                                    unk_func_88200FA0_030_030* arg5);
 void BattleInfoWidget_DrawLocationEntry(s32 arg0, s32 arg1, unk_func_88309160_arg2* arg2, s32 arg3, s32 arg4,
-                                        unk_func_88200FA0_030_030_1CEA00* arg5);
+                                        unk_func_88200FA0_030_030* arg5);
 void BattleInfoWidget_BuildMoveDestinationMenu(unk_func_8830867C_048* arg0, s32 arg1, s32 arg2, WidgetNode* arg3,
                                                MemoryPool* arg4);
 void BattleInfoWidget_BindMoveDestinationData(unk_func_8830867C_048* arg0, unk_func_8830867C_02C_144* arg1);
-void BattleInfoWidget_MarkFullBoxSlots(unk_func_88200FA0_030_030_1CEA00* arg0, unk_func_8830867C_02C_0CC_000* arg1,
+void BattleInfoWidget_MarkFullBoxSlots(unk_func_88200FA0_030_030* arg0, unk_func_8830867C_02C_0CC_000* arg1,
                                        unk_func_88313894_020* arg2);
 void BattleInfoWidget_MarkIneligibleDestinations(unk_func_8830867C_048* arg0, unk_func_8830867C_02C_0CC_000* arg1);
 void BattleInfoWidget_FormatLocationName(char* arg0, s32 arg1, s32 arg2);
@@ -968,31 +909,31 @@ void LabPCList_DrawLocationCaption(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 a
 s32 LabPCList_DrawLocationCrossfadeWidget(unk_func_882173EC* arg0, s32 arg1, s32 arg2);
 void LabPCList_LocationCrossfadeWidget_Start(unk_func_882173EC* arg0, s32 arg1, s32 arg2, WidgetPoint arg3);
 
-s32 LabPCList_CompareByPointer(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareByLevelAsc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareByLevelDesc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareByHpAsc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareByHpDesc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareByAttackAsc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareByAttackDesc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareByDefenseAsc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareByDefenseDesc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareBySpeedAsc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareBySpeedDesc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareBySpecialAsc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareBySpecialDesc(unk_func_88316128*, unk_func_88316128*);
-s32 LabPCList_CompareById(unk_func_88316128*, unk_func_88316128*);
+s32 LabPCList_CompareByPointer(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareByLevelAsc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareByLevelDesc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareByHpAsc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareByHpDesc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareByAttackAsc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareByAttackDesc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareByDefenseAsc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareByDefenseDesc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareBySpeedAsc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareBySpeedDesc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareBySpecialAsc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareBySpecialDesc(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
+s32 LabPCList_CompareById(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
 s32 LabPCList_CompareByPokemonColumn(unk_func_8830867C_02C_0CC*, unk_func_8830867C_02C_0CC*);
-s32 LabPCList_CompareByOtName(unk_func_88316128* arg0, unk_func_88316128* arg1);
-s32 LabPCList_CompareByNickname(unk_func_88316128*, unk_func_88316128*);
+s32 LabPCList_CompareByOtName(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1);
+s32 LabPCList_CompareByNickname(unk_func_8830867C_02C_0CC_000*, unk_func_8830867C_02C_0CC_000*);
 s32 LabPCList_CompareBySpeciesDexOrder(unk_func_8830867C_02C_0CC*, unk_func_8830867C_02C_0CC*);
 s32 LabPCList_CompareBySpeciesRawId(unk_func_8830867C_02C_0CC*, unk_func_8830867C_02C_0CC*);
-int LabPCList_FilterByLevelRange(unk_func_8830867C_02C_0CC* arg0, u8* arg1);
-s32 LabPCList_FilterByAnyType(unk_func_8830867C_02C_0CC* arg0, unk_func_8830867C_02C_C54_01C* arg1);
-s32 LabPCList_FilterByAnyMove(unk_func_8830867C_02C_0CC* arg0, unk_func_8830867C_02C_C54_024* arg1);
-s32 LabPCList_FilterBySpeciesId(unk_func_8830867C_02C_0CC* arg0, s32* arg1);
-s32 LabPCList_FilterByExactTypePair(unk_func_8830867C_02C_0CC* arg0, unk_func_8830867C_02C_C54_014* arg1);
-s32 LabPCList_FilterByCategoryBit(unk_func_88316128* arg0, u8* arg1);
+int LabPCList_FilterByLevelRange(unk_func_8830867C_02C_0CC_000* arg0, u8* arg1);
+s32 LabPCList_FilterByAnyType(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_C54_01C* arg1);
+s32 LabPCList_FilterByAnyMove(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_C54_024* arg1);
+s32 LabPCList_FilterBySpeciesId(unk_func_8830867C_02C_0CC_000* arg0, s32* arg1);
+s32 LabPCList_FilterByExactTypePair(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_C54_014* arg1);
+s32 LabPCList_FilterByCategoryBit(unk_func_8830867C_02C_0CC_000* arg0, u8* arg1);
 void LabPCList_AllocateBoxSlots(unk_func_8830867C_02C_0E4*, s32, s32, MemoryPool*);
 void LabPCList_LoadAllBoxes(unk_func_8830867C_02C_144*);
 void LabPCList_FlattenEntries(unk_func_88200FA0_030_038*, unk_func_8830867C_02C_144*);

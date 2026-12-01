@@ -98,7 +98,7 @@ void LabPC_LoadAllBoxes(unk_func_88205880_00D0* arg0, s32 arg1, s32 arg2, s32 ar
     }
 }
 
-s32 LabPC_NoEmptyBoxAvailable(unk_func_88205880_A030* arg0) {
+s32 LabPC_NoEmptyBoxAvailable(unk_func_88200FA0_030_038* arg0) {
     s32 i;
     unk_func_88205880_00D0** var_a0 = arg0->unk_00;
 
@@ -111,7 +111,7 @@ s32 LabPC_NoEmptyBoxAvailable(unk_func_88205880_A030* arg0) {
     return 1;
 }
 
-s32 LabPC_AllBoxesEmpty(unk_func_88205880_A030* arg0) {
+s32 LabPC_AllBoxesEmpty(unk_func_88200FA0_030_038* arg0) {
     s32 i;
     unk_func_88205880_00D0** var_a0 = arg0->unk_00;
 
@@ -550,18 +550,18 @@ void LabPC_BoxPairSelector_GetSelectedBoxes(unk_func_882025E0_1A9780* arg0, unk_
                                             unk_func_88205880_00D0** arg2) {
     switch (arg0->unk_2C) {
         case 0:
-            *arg1 = arg0->unk_24[0]->unk_2C->unk_00[arg0->unk_24[0]->unk_38];
+            *arg1 = arg0->unk_24[0]->unk_2C.boxes->unk_00[arg0->unk_24[0]->unk_38];
             *arg2 = NULL;
             break;
 
         case 1:
-            *arg1 = arg0->unk_24[0]->unk_2C->unk_00[arg0->unk_34];
-            *arg2 = arg0->unk_24[0]->unk_2C->unk_00[arg0->unk_24[0]->unk_38];
+            *arg1 = arg0->unk_24[0]->unk_2C.boxes->unk_00[arg0->unk_34];
+            *arg2 = arg0->unk_24[0]->unk_2C.boxes->unk_00[arg0->unk_24[0]->unk_38];
             break;
 
         case 2:
-            *arg1 = arg0->unk_24[0]->unk_2C->unk_00[arg0->unk_24[0]->unk_38];
-            *arg2 = arg0->unk_24[1]->unk_2C->unk_00[arg0->unk_24[1]->unk_38];
+            *arg1 = arg0->unk_24[0]->unk_2C.boxes->unk_00[arg0->unk_24[0]->unk_38];
+            *arg2 = arg0->unk_24[1]->unk_2C.boxes->unk_00[arg0->unk_24[1]->unk_38];
             break;
     }
 }
@@ -596,8 +596,8 @@ void LabPC_BoxPairSelector_GetSelectedBoxIds(unk_func_882025E0_1A9780* arg0, Wid
 
 void LabPC_DisableEmptyBoxes(unk_func_88200FA0_030_030* arg0) {
     s32 i;
-    s32 count = arg0->unk_2C->unk_08;
-    unk_func_88205880_00D0** temp_v0 = arg0->unk_2C->unk_00;
+    s32 count = arg0->unk_2C.boxes->unk_08;
+    unk_func_88205880_00D0** temp_v0 = arg0->unk_2C.boxes->unk_00;
 
     for (i = 0; i < count; i++) {
         if (temp_v0[i]->unk_690 == 0) {
@@ -610,8 +610,8 @@ void LabPC_DisableEmptyBoxes(unk_func_88200FA0_030_030* arg0) {
 
 void LabPC_DisableNonEmptyBoxes(unk_func_88200FA0_030_030* arg0) {
     s32 i;
-    s32 count = arg0->unk_2C->unk_08;
-    unk_func_88205880_00D0** temp_v0 = arg0->unk_2C->unk_00;
+    s32 count = arg0->unk_2C.boxes->unk_08;
+    unk_func_88205880_00D0** temp_v0 = arg0->unk_2C.boxes->unk_00;
 
     for (i = 0; i < count; i++) {
         if (temp_v0[i]->unk_690 > 0) {
@@ -700,8 +700,8 @@ s32 LabPC_BoxPairSelector_IsInitialStage(unk_func_882025E0_1A9780* arg0) {
 }
 
 void LabPC_BoxPairSelector_ReorderSwap(unk_func_882025E0_1A9780* arg0) {
-    unk_func_88205880_00D0** temp_v0 = &arg0->unk_24[0]->unk_2C->unk_00[arg0->unk_34];
-    unk_func_88205880_00D0** temp_a2 = &arg0->unk_24[0]->unk_2C->unk_00[arg0->unk_24[0]->unk_38];
+    unk_func_88205880_00D0** temp_v0 = &arg0->unk_24[0]->unk_2C.boxes->unk_00[arg0->unk_34];
+    unk_func_88205880_00D0** temp_a2 = &arg0->unk_24[0]->unk_2C.boxes->unk_00[arg0->unk_24[0]->unk_38];
     unk_func_88205880_00D0* temp_a3;
 
     temp_a3 = *temp_a2;
@@ -711,8 +711,8 @@ void LabPC_BoxPairSelector_ReorderSwap(unk_func_882025E0_1A9780* arg0) {
 
 void LabPC_BoxPairSelector_ExchangeSwap(unk_func_882025E0_1A9780* arg0) {
     unk_func_88205880_00D0* temp_a3;
-    unk_func_88205880_00D0** temp_v0 = &arg0->unk_24[0]->unk_2C->unk_00[arg0->unk_24[0]->unk_38];
-    unk_func_88205880_00D0** temp_a1 = &arg0->unk_24[1]->unk_2C->unk_00[arg0->unk_24[1]->unk_38];
+    unk_func_88205880_00D0** temp_v0 = &arg0->unk_24[0]->unk_2C.boxes->unk_00[arg0->unk_24[0]->unk_38];
+    unk_func_88205880_00D0** temp_a1 = &arg0->unk_24[1]->unk_2C.boxes->unk_00[arg0->unk_24[1]->unk_38];
 
     temp_a3 = *temp_a1;
     *temp_a1 = *temp_v0;
@@ -746,7 +746,7 @@ s32 LabPC_BoxPairSelector_HandleInput(unk_func_882025E0_1A9780* arg0, Controller
             } else if (var_a2 & 4) {
                 switch (arg0->unk_2C) {
                     case 0:
-                        if (LabPC_AllBoxesEmpty(arg0->unk_24[0]->unk_2C) != 0) {
+                        if (LabPC_AllBoxesEmpty(arg0->unk_24[0]->unk_2C.boxes) != 0) {
                             Audio_PlaySoundEffectById(SFX_MENU_ERROR);
                             ((func8850A10C)Memmap_GetFragmentVaddr(WidgetTree_SetMessagePanelText))(
                                 arg0->unk_00.unk_20->unk_60, arg0->unk_3C[0].unk_00, arg0->unk_3C[0].unk_04,
@@ -754,7 +754,7 @@ s32 LabPC_BoxPairSelector_HandleInput(unk_func_882025E0_1A9780* arg0, Controller
                             ((func8850A3CC)Memmap_GetFragmentVaddr(WidgetTree_RunMessagePanelWithSound))(
                                 arg0->unk_00.unk_20->unk_60, arg1);
                             var_a2 = 1;
-                        } else if (LabPC_NoEmptyBoxAvailable(arg0->unk_24[1]->unk_2C) != 0) {
+                        } else if (LabPC_NoEmptyBoxAvailable(arg0->unk_24[1]->unk_2C.boxes) != 0) {
                             Audio_PlaySoundEffectById(SFX_MENU_ERROR);
                             ((func8850A10C)Memmap_GetFragmentVaddr(WidgetTree_SetMessagePanelText))(
                                 arg0->unk_00.unk_20->unk_60, arg0->unk_3C[4].unk_00, arg0->unk_3C[4].unk_04,
@@ -770,7 +770,7 @@ s32 LabPC_BoxPairSelector_HandleInput(unk_func_882025E0_1A9780* arg0, Controller
                         break;
 
                     case 1:
-                        if (LabPC_AllBoxesEmpty(arg0->unk_24[0]->unk_2C) != 0) {
+                        if (LabPC_AllBoxesEmpty(arg0->unk_24[0]->unk_2C.boxes) != 0) {
                             Audio_PlaySoundEffectById(SFX_MENU_ERROR);
                             ((func8850A10C)Memmap_GetFragmentVaddr(WidgetTree_SetMessagePanelText))(
                                 arg0->unk_00.unk_20->unk_60, arg0->unk_3C[1].unk_00, arg0->unk_3C[1].unk_04,
@@ -788,8 +788,8 @@ s32 LabPC_BoxPairSelector_HandleInput(unk_func_882025E0_1A9780* arg0, Controller
                         break;
 
                     case 2:
-                        if ((LabPC_AllBoxesEmpty(arg0->unk_24[0]->unk_2C) != 0) ||
-                            (LabPC_AllBoxesEmpty(arg0->unk_24[1]->unk_2C) != 0)) {
+                        if ((LabPC_AllBoxesEmpty(arg0->unk_24[0]->unk_2C.boxes) != 0) ||
+                            (LabPC_AllBoxesEmpty(arg0->unk_24[1]->unk_2C.boxes) != 0)) {
                             Audio_PlaySoundEffectById(SFX_MENU_ERROR);
                             ((func8850A10C)Memmap_GetFragmentVaddr(WidgetTree_SetMessagePanelText))(
                                 arg0->unk_00.unk_20->unk_60, arg0->unk_3C[2].unk_00, arg0->unk_3C[2].unk_04,
@@ -805,7 +805,7 @@ s32 LabPC_BoxPairSelector_HandleInput(unk_func_882025E0_1A9780* arg0, Controller
                         break;
 
                     case 3:
-                        if (LabPC_AllBoxesEmpty(arg0->unk_24[0]->unk_2C) != 0) {
+                        if (LabPC_AllBoxesEmpty(arg0->unk_24[0]->unk_2C.boxes) != 0) {
                             Audio_PlaySoundEffectById(SFX_MENU_ERROR);
                             ((func8850A10C)Memmap_GetFragmentVaddr(WidgetTree_SetMessagePanelText))(
                                 arg0->unk_00.unk_20->unk_60, arg0->unk_3C[3].unk_00, arg0->unk_3C[3].unk_04,
@@ -1068,10 +1068,10 @@ s32 LabPC_DrawBoxLabelTab(unk_func_8820399C* arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if defined(VERSION_JP)
-void func_88203ED8(unk_func_88203ED8* arg0, s32 arg1, s32 arg2, unk_func_88205880_A030* arg3, WidgetNode* arg4,
+void func_88203ED8(unk_func_88203ED8* arg0, s32 arg1, s32 arg2, unk_func_88200FA0_030_038* arg3, WidgetNode* arg4,
                    unk_func_88201DA0* arg5, FontContext* arg6, MemoryPool* arg8) {
 #else
-void func_88203ED8(unk_func_88203ED8* arg0, s32 arg1, s32 arg2, unk_func_88205880_A030* arg3, WidgetNode* arg4,
+void func_88203ED8(unk_func_88203ED8* arg0, s32 arg1, s32 arg2, unk_func_88200FA0_030_038* arg3, WidgetNode* arg4,
                    unk_func_88201DA0* arg5, FontContext* arg6, char** arg7, MemoryPool* arg8) {
 #endif
     static Color_RGBA8 D_88217C60 = { 0x6C, 0x6C, 0x7E, 0xFF };
@@ -1488,7 +1488,7 @@ s32 LabPC_GetDirtyBoxMask(unk_func_88203ED8* arg0) {
     u32 temp_v0;
     unk_func_88205880_00D0** var_s1;
 
-    var_s1 = arg0->unk_38->unk_2C->unk_00;
+    var_s1 = arg0->unk_38->unk_2C.boxes->unk_00;
 
     for (i = 0; i < SAVE_BOX_COUNT; i++) {
         if ((var_s1[i]->unk_694 != 0x21) || (i != var_s1[i]->unk_698)) {
@@ -1505,7 +1505,7 @@ s32 LabPC_GetDirtyBoxMask(unk_func_88203ED8* arg0) {
         }
     }
 
-    var_s1 = arg0->unk_3C->unk_2C->unk_00;
+    var_s1 = arg0->unk_3C->unk_2C.boxes->unk_00;
 
     for (i = 0; i < SAVE_BOX_COUNT; i++) {
         if ((var_s1[i]->unk_694 != 0x11) || (i != var_s1[i]->unk_698)) {
@@ -1533,7 +1533,7 @@ void LabPC_SaveModifiedBoxes(unk_func_88203ED8* arg0, s32 arg1) {
     ((func88500A6C)Memmap_GetFragmentVaddr(WidgetTree_SelectPage))(arg0->unk_84->unk_40, 2);
     Ui_SendMessageAndPollInput(NULL);
 
-    var_s1 = arg0->unk_38->unk_2C->unk_00;
+    var_s1 = arg0->unk_38->unk_2C.boxes->unk_00;
 
     for (i = 0; i < SAVE_BOX_COUNT; i++) {
         if (var_s1[i]->unk_69C != 0) {
@@ -1542,7 +1542,7 @@ void LabPC_SaveModifiedBoxes(unk_func_88203ED8* arg0, s32 arg1) {
         }
     }
 
-    var_s1 = arg0->unk_3C->unk_2C->unk_00;
+    var_s1 = arg0->unk_3C->unk_2C.boxes->unk_00;
 
     for (i = 0; i < SAVE_BOX_COUNT; i++) {
         if (var_s1[i]->unk_69C != 0) {
@@ -1700,7 +1700,7 @@ s32 func_882052F4(unk_func_88203ED8_064* arg0, Controller* arg1) {
                         LabPC_CheckBox_ShowBox(
                             arg0->unk_24->unk_5C,
                             (unk_func_88205880_00D0*)((s32*)arg0->unk_24->unk_6C->unk_24[0]
-                                                          ->unk_2C->unk_00)[arg0->unk_24->unk_6C->unk_24[0]->unk_38],
+                                                          ->unk_2C.boxes->unk_00)[arg0->unk_24->unk_6C->unk_24[0]->unk_38],
                             tmp | arg0->unk_24->unk_6C->unk_24[0]->unk_38);
 
                         arg0->unk_24->unk_6C->unk_24[0]->unk_00.unk_24(arg0->unk_24->unk_6C->unk_24[0], 0x100);
