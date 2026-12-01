@@ -339,7 +339,7 @@ void BattleAnim_PokeBallLand(ActivePokemon* owner, ActivePokemon* animated_pokem
 
 // fly start
 void BattleAnim_FlyStart(UNUSED ActivePokemon* owner, ActivePokemon* animated_pokemon) {
-    Vec3f_SetComponentsDuplicate(&(&animated_pokemon->modelTransform)->unk_00, 0.0f, 0.0f, 0.0f);
+    Vec3f_SetComponentsDuplicate(&animated_pokemon->modelTransform.unk_00, 0.0f, 0.0f, 0.0f);
     Vec3f_SetComponentsDuplicate(&animated_pokemon->modelTransform.rotation, 0.0f, 0.0f, 0.0f);
     BattleAnim_InitSwayOffset(animated_pokemon, sModelTransformConstants[0], NINETY_DEGREES);
     BattleScene_ShowSecondaryModelsStaggeredFrame(animated_pokemon);
@@ -374,7 +374,7 @@ void BattleAnim_Fly(ActivePokemon* owner, ActivePokemon* animated_pokemon) {
 
 // waterfall init
 void BattleAnim_WaterfallStart(UNUSED ActivePokemon* owner, ActivePokemon* animated_pokemon) {
-    Vec3f_SetComponentsDuplicate(&(&animated_pokemon->modelTransform)->unk_00, 0.0f, 0.0f, 0.0f);
+    Vec3f_SetComponentsDuplicate(&animated_pokemon->modelTransform.unk_00, 0.0f, 0.0f, 0.0f);
     Vec3f_SetComponentsDuplicate(&animated_pokemon->modelTransform.rotation, 0.0f, 0.0f, 0.0f);
     BattleAnim_InitSwayOffset(animated_pokemon, sModelTransformConstants[0], NINETY_DEGREES);
     animated_pokemon->modelTransformTimer++;

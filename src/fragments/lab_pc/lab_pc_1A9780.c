@@ -1470,7 +1470,7 @@ u32 LabPC_BoxHasUnsavedChanges(unk_func_88205880_00D0* arg0, s32 arg1, s32 arg2,
     var_s1 = arg0->unk_000;
     for (i = 0; i < arg0->unk_690; i++, var_s1++) {
         bzero(&sp34, sizeof(BattleMon));
-        Deck_ReadEntries(&(&sp34)->species.id, 1, temp_v0);
+        Deck_ReadEntries((u8*)&sp34, 1, temp_v0);
         if (bcmp(&sp34, var_s1, sizeof(BattleMon)) != 0) {
             sp90 = 1;
             break;

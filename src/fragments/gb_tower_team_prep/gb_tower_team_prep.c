@@ -22,7 +22,7 @@ void GbTower_LoadPartyFromDeck(s32 arg0) {
 
     if (GbSave_EnsureMainDataLoaded(arg0) != 0) {
         temp_v0 = Deck_Open(0x20, arg0, 0, 0);
-        D_82A00360 = Deck_ReadEntries(&D_82A00378->species.id, 6, temp_v0);
+        D_82A00360 = Deck_ReadEntries((u8*)D_82A00378, 6, temp_v0);
         Deck_CloseAndFlush(temp_v0);
     }
 

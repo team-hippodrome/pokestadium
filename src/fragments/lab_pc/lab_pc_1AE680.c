@@ -514,7 +514,7 @@ void LabPC_InitBoxTypeSelector(unk_func_8820BE14_02C_078* arg0, s32 arg1, s32 ar
     arg0->unk_2C->unk_00.unk_28 |= 0x400;
     arg0->unk_2C->unk_00.unk_28 &= ~1;
 
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&(&arg0->unk_00)->unk_00, &arg0->unk_2C->unk_00.unk_00);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_00.unk_00, &arg0->unk_2C->unk_00.unk_00);
 
     TableView_Initialize(&arg0->unk_38, arg4, 0x10, 3, 3);
 
@@ -882,7 +882,7 @@ void LabPC_SwapMenu_RefreshHighlight(unk_func_8820B12C_02C* arg0) {
         if (i == arg0->unk_1C) {
             var_v0 = 1;
         }
-        arg0->unk_20[i]->unk_00.unk_00.unk_00.unk_24(&(&arg0->unk_20[i]->unk_00.unk_00)->unk_00, (var_v0 & temp_s3) | temp_s4);
+        arg0->unk_20[i]->unk_00.unk_00.unk_00.unk_24(&arg0->unk_20[i]->unk_00.unk_00.unk_00, (var_v0 & temp_s3) | temp_s4);
     }
 }
 
@@ -2265,7 +2265,7 @@ s32 LabPC_DeckHasChanged(unk_func_8820BE14_06C_000* arg0, s32 arg1, s32 arg2, s3
 
         for (i = 0; i < arg0->unk_04.unk_08; i++, var_s1++) {
             bzero(&sp34, sizeof(BattleMon));
-            Deck_ReadEntries(&(&sp34)->species.id, 1, temp_v0);
+            Deck_ReadEntries((u8*)&sp34, 1, temp_v0);
             if (bcmp(&sp34, *var_s1, sizeof(BattleMon)) != 0) {
                 arg0->unk_00 = 1;
                 sp90 = 1;
@@ -2823,7 +2823,7 @@ void func_8820BE14(unk_func_8820BE14* arg0, s32 arg1, s32 arg2, s32 arg3, Memory
                   LAB_PC_TEXT_ARG(arg6) arg4);
 
     ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&temp_s0_4->unk_00, &arg0->unk_2C->unk_00.unk_00);
-    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&(&arg0->unk_00)->unk_00, arg0->unk_30.unk_08);
+    ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&arg0->unk_00.unk_00, arg0->unk_30.unk_08);
     ((func8850068C)Memmap_GetFragmentVaddr(WidgetTree_AppendChild))(&temp_s0_4->unk_00, &arg0->unk_68->unk_00.unk_00);
 }
 

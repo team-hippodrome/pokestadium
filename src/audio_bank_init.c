@@ -142,7 +142,7 @@ s32 Audio_InitBanks(void) {
     // Read the first archive sub header from 0x16F2804, into D_800FC6EC
     D_800FC6EC = alHeapAlloc(audio_heap, 3, 4);
     Rom_DmaRead(D_800FC6E8->seqArray[0].offset, D_800FC6EC, sizeof(File2SubHeader1));
-    Audio_RelocateOffsets(&D_800FC6EC->offset1, D_800FC6E8->seqArray[0].offset, sizeof(File2SubHeader1) / sizeof(u32));
+    Audio_RelocateOffsets((u32*)D_800FC6EC, D_800FC6E8->seqArray[0].offset, sizeof(File2SubHeader1) / sizeof(u32));
 
     // Read the first file from the sub header into D_800FC6DC (0x16F2814)
     Rom_DmaRead(D_800FC6EC->offset1, D_800FC6DC, D_800FC6EC->offset2 - D_800FC6EC->offset1);
