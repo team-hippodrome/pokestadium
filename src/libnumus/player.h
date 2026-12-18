@@ -52,9 +52,6 @@ typedef struct song_t {
     /* 0x0C */ u32* pitchbend_data;
     /* 0x10 */ envelope_t* env_table;
     /* 0x14 */ s32* drum_table;
-    /* 0x18 */ char unk18[0x10];
-    /* 0x28 */ f32* detune;
-    /* 0x2C */ u32* samples;
 } song_t; // size >= 0x18
 
 typedef struct fx_t {
@@ -102,7 +99,7 @@ typedef struct channel_t {
     /* 0x084 */ f32 bendrange;
     /* 0x088 */ f32 pitchbend;
     /* 0x08C */ song_t* song_addr;
-    /* 0x090 */ song_t* sample_bank;
+    /* 0x090 */ SoundBank* sample_bank; // as queued by Audio_PlayMusicSequence / Audio_PlaySoundEffect
     /* 0x094 */ u8* pbase;
     /* 0x098 */ u8* pdrums;
     /* 0x09C */ u8* ppitchbendbase_offset;
