@@ -1223,7 +1223,7 @@ void Audio_ProcessCommandQueue(void) {
 u8* Audio_PlayMusicSequenceHandler(u8* buf) {
     song_t* song_handle;
     song_t* song_data;
-    song_t* sample_bank_ptr;
+    SoundBank* sample_bank_ptr;
     channel_t* cp;
     u32 i;
     u32 count;
@@ -1812,7 +1812,7 @@ s32 Audio_PlayerFrameHandler(UNUSED void* node) {
 
 void Audio_DecodeVoiceCommandStream(channel_t* arg0) {
     s32 pad[2];
-    song_t* bank;
+    SoundBank* bank;
     u8* var_s0;
     u8 temp_a0;
     u8 tmp;
@@ -1878,7 +1878,7 @@ void Audio_DecodeVoiceCommandStream(channel_t* arg0) {
             }
 
             wave = arg0->wave;
-            sample = bank->samples[wave];
+            sample = (u32)bank->wave_list[wave];
             arg0->sample = sample;
             arg0->base_note = bank->detune[wave] + tmp;
         } else {
