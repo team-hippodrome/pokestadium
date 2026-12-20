@@ -2,7 +2,7 @@
 
 ## Overview
 
-The central data structure throughout the entire codebase is `unk_func_8830867C_02C` — a **0xCE0-byte monolithic context struct** that represents the entire runtime state of the Lab PC List screen. Its name comes from the decompiler's automated naming convention: the function at address `0x8830867C` (`0x8015489C` at runtime), accessed at offset `0x02C`(`0x80154D5C`at runtime).
+The central data structure throughout the entire codebase is `unk_func_8830867C_02C` — a **0xCE0-byte monolithic context struct** that represents the entire runtime state of the Lab PC List screen. Its name comes from the decompiler's automated naming convention: the function at address `0x8830867C` (`0x8015489C` at runtime), accessed at offset `0x02C`(`0x80154D5C`at runtime). 
 
 ---
 
@@ -128,3 +128,23 @@ Every file in the project is ultimately about reading from or writing to `unk_fu
 | `unk_144.unk_00` | Category array pointer — restored to `main_struct + 0x0E4` to keep `FlattenEntries` from crashing |
 
 The crafted OT names in box 12 of the GB save encode these exact values, routed through `Pokemon_FromGbRecord → BattleMon` field mapping, landing precisely at `main_struct + 0x12C` via the overflow write.
+
+---
+
+## Runtime Addresses (Pokémon Stadium US v1.0)
+
+Determined via MCP breakpoint at `LabPCList_BuildWidget` (0x8015489C), reading CPU register `a0`:
+
+| Field | Address | Notes |
+|-------|---------|-------|
+| **main_struct** | **0x801B4820** | Obtained from `a0` at LabPCList_BuildWidget entry |
+| unk_0E4 (category array) | 0x801B4904 | main_struct + 0xE4 |
+| unk_144 (TableView) | 0x801B4964 | main_struct + 0x144 |
+
+**Method:** Connected to PJ64 debug protocol (port 9123), set breakpoint at LabPCList_BuildWidget, navigated to Lab PC List screen, read `a0` register value at breakpoint hit.
+
+**Verification:** Value is stable across multiple reads; in expected address range (0x801B0000–0x801FFFFF within N64 RAM); struct loads successfully when accessed.
+
+**Usage in gen_lab_ace_save.py:** Default address updated from placeholder `0x80200000` to actual `0x801B4820`. The exploit byte generation recalculates based on this address:
+- Corruption target (TableView pointer): 0x801B4904 (main_struct + 0x0E4)
+- Encoded as bytes in box 12 OT names: `80 1B 49 04` (big-endian)

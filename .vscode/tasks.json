@@ -25,6 +25,38 @@
                 "reveal": "silent",
                 "panel": "dedicated"
             }
+        },
+        {
+            "label": "start-pj64-debug-server",
+            "type": "shell",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/pj64-debug-server.py"
+            ],
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "stop-pj64-debug-server",
+            "type": "shell",
+            "command": "lsof",
+            "args": [
+                "-ti:5678"
+            ],
+            "isBackground": false,
+            "problemMatcher": []
+        },
+        {
+            "label": "build ROM and line table",
+            "type": "shell",
+            "command": "make -j8 RUN_CC_CHECK=0 && python3 tools/gen_line_table.py",
+            "group": "build",
+            "problemMatcher": []
         }
     ]
 }

@@ -245,11 +245,13 @@ def generate_save(main_struct_addr):
     gbrec[0x02] = 0x01          # HP lo = 1
     gbrec[0x03] = 0x05          # level = 5
 
-    # ★ tableview category pointer (BM.unk_18 << 16 | BM.unk_1A)
-    gbrec[0x15] = (tableview_ptr >> 24) & 0xFF
-    gbrec[0x16] = (tableview_ptr >> 16) & 0xFF
-    gbrec[0x17] = (tableview_ptr >>  8) & 0xFF
-    gbrec[0x18] = (tableview_ptr      ) & 0xFF
+    # ★ tableview category pointer split into unk_18 (high 16) and unk_1A (low 16)
+    # GbRec[0x15-0x16] → BM.unk_18 (high 16 bits), big-endian
+    gbrec[0x15] = (tableview_ptr >> 24) & 0xFF  # high byte of high 16
+    gbrec[0x16] = (tableview_ptr >> 16) & 0xFF  # low byte of high 16
+    # GbRec[0x17-0x18] → BM.unk_1A (low 16 bits), big-endian
+    gbrec[0x17] = (tableview_ptr >>  8) & 0xFF  # high byte of low 16
+    gbrec[0x18] = (tableview_ptr      ) & 0xFF  # low byte of low 16
 
     # ★ loop count (BM.unk_20[0..3], big-endian u32)
     gbrec[0x1D] = (loop_count >> 24) & 0xFF
@@ -299,7 +301,7 @@ def main():
     parser = argparse.ArgumentParser(
         description="Generate a Gen 1 .sav triggering the Lab PC List overflow")
     parser.add_argument(
-        "--addr", type=lambda x: int(x, 16), default=0x80200000,
+        "--addr", type=lambda x: int(x, 16), default=0x801B4820,
         help="Main struct address in hex (default: 80200000 placeholder)")
     parser.add_argument(
         "-o", "--output", default="lab_ace.sav",
@@ -316,8 +318,8 @@ def main():
     tv = addr + 0x0E4
     print(f"Lab PC List ACE Save Generator")
     print(f"══════════════════════════════")
-    if addr == 0x80200000:
-        print(f"Main struct  : 0x{addr:08X}  (PLACEHOLDER — get real addr from emulator)")
+    if addr == 0x801B4820:
+        print(f"Main struct  : 0x{addr:08X}  (actual runtime address from LabPCList_BuildWidget)")
     else:
         print(f"Main struct  : 0x{addr:08X}")
     print(f"unk_0E4 array: 0x{tv:08X}")

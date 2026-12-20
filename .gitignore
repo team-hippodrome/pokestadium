@@ -34,3 +34,4 @@ tools/vtxdis
 tools/permuter
 tools/n64
 .DS_Store
+/vscode-extension/node_modules

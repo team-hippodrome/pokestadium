@@ -1,0 +1,129 @@
+{
+  "name": "pj64-debugger",
+  "displayName": "PJ64 Pokémon Stadium Debugger",
+  "description": "Debug adapter for PJ64 emulator running Pokémon Stadium",
+  "version": "1.0.0",
+  "publisher": "pokestadium",
+  "engines": {
+    "vscode": "^1.50.0"
+  },
+  "categories": [
+    "Debuggers"
+  ],
+  "activationEvents": [
+    "workspaceContains:.vscode/launch.json",
+    "onDebugInitialConfiguration",
+    "onDebug:pj64"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "debuggers": [
+      {
+        "type": "pj64",
+        "label": "PJ64 Pokémon Stadium",
+        "runtime": "python3",
+        "configurationAttributes": {
+          "launch": {
+            "properties": {
+              "emulator": {
+                "type": "string",
+                "description": "pj64-stadium executable; started with `<emulator> <rom> --agent <port>` when nothing listens on the port."
+              },
+              "rom": {
+                "type": "string",
+                "description": "ROM to load when starting the emulator.",
+                "default": "${workspaceFolder}/build/pokestadium-us.z64"
+              },
+              "port": {
+                "type": "number",
+                "description": "Agent server port.",
+                "default": 9123
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "Pause the emulator once the debugger connects.",
+                "default": false
+              },
+              "sourceRoot": {
+                "type": "string",
+                "description": "Decomp checkout whose src/**/*.c maps functions to lines.",
+                "default": "${workspaceFolder}"
+              },
+              "lineTable": {
+                "type": "string",
+                "description": "Line table from tools/gen_line_table.py; without it breakpoints stop at function entries.",
+                "default": "${workspaceFolder}/build/pokestadium-us.lines.json"
+              }
+            }
+          },
+          "attach": {
+            "properties": {
+              "emulator": {
+                "type": "string",
+                "description": "pj64-stadium executable; started with `<emulator> <rom> --agent <port>` when nothing listens on the port."
+              },
+              "rom": {
+                "type": "string",
+                "description": "ROM to load when starting the emulator.",
+                "default": "${workspaceFolder}/build/pokestadium-us.z64"
+              },
+              "port": {
+                "type": "number",
+                "description": "Agent server port.",
+                "default": 9123
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "Pause the emulator once the debugger connects.",
+                "default": false
+              },
+              "sourceRoot": {
+                "type": "string",
+                "description": "Decomp checkout whose src/**/*.c maps functions to lines.",
+                "default": "${workspaceFolder}"
+              },
+              "lineTable": {
+                "type": "string",
+                "description": "Line table from tools/gen_line_table.py; without it breakpoints stop at function entries.",
+                "default": "${workspaceFolder}/build/pokestadium-us.lines.json"
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "name": "PJ64 Pokémon Stadium",
+            "type": "pj64",
+            "request": "launch",
+            "emulator": "",
+            "rom": "${workspaceFolder}/build/pokestadium-us.z64",
+            "port": 9123,
+            "stopOnEntry": false,
+            "sourceRoot": "${workspaceFolder}"
+          }
+        ],
+        "languages": [
+          "c"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "c"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.50.0",
+    "@types/node": "^14.0.0",
+    "typescript": "^4.0.0"
+  },
+  "dependencies": {
+    "vscode-debugadapter": "^1.42.0"
+  }
+}

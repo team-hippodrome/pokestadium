@@ -1,0 +1,47 @@
+═══════════════════════════════════════════════════════════════════════════════
+EMULATOR DEBUG TASK — SUMMARY
+═══════════════════════════════════════════════════════════════════════════════
+
+OBJECTIVE:
+  Read the main_struct address (a0 register) from Pokémon Stadium at the
+  LabPCList_BuildWidget breakpoint to verify the Lab PC List overflow exploit.
+
+CURRENT STATUS: ❌ BLOCKED
+  → Emulator is NOT currently running on port 9123
+  → Cannot connect to establish breakpoint and read register
+
+DELIVERABLES CREATED:
+  ✅ emulator_debug.py
+     → Python script to connect via JSON-RPC protocol
+     → Automatically navigates menus and reads a0 register
+     → Run with: python3 emulator_debug.py
+
+  ✅ EMULATOR_DEBUG_GUIDE.md
+     → Comprehensive guide with prerequisites and troubleshooting
+     → Expected output examples
+     → Post-verification steps
+
+  ✅ EMULATOR_CONNECTION_STATUS.md
+     → Current status and verification steps performed
+     → What's needed to complete the task
+     → Expected output format
+
+NEXT STEPS (when emulator is running):
+  1. Start PJ64 2.4+ with JSON debug protocol enabled on port 9123
+  2. Load Pokémon Stadium (US v1.0) ROM
+  3. Load symbols from decomp (LabPCList_BuildWidget must be resolvable)
+  4. Run: python3 emulator_debug.py
+  5. Script will output address in format: 0x80XXXXXX
+
+EXPECTED RESULT:
+  When emulator is running, the script will output:
+  
+  [+] ═══════════════════════════════════════════
+  [+] SUCCESS!
+  [+] main_struct address: 0x80XXXXXX
+  [+] ═══════════════════════════════════════════
+  
+  To regenerate exploit if address differs:
+    python3 gen_lab_ace_save.py --addr 0x80XXXXXX -o lab_ace.sav
+
+═══════════════════════════════════════════════════════════════════════════════
