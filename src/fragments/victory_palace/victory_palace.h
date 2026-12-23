@@ -3,6 +3,23 @@
 
 #include "global.h"
 
+// Carousel ring-buffer slot pairing a species ID with its loaded 3D Pokemon model and DisplayObject.
+typedef struct HallOfFameStatueSlot {
+    /* 0x000 */ s32 speciesId;
+    /* 0x004 */ ModelLoadResult* loadedModel;
+    /* 0x008 */ DisplayObject displayObj;
+} HallOfFameStatueSlot; // size = 0x170
+
+// Per-species statue pose entry (scale, frozen animation frame, and pedestal-relative XYZ offset).
+typedef struct HallOfFameModelPose {
+    /* 0x00 */ f32 scale;
+    /* 0x04 */ u16 animFrame;
+    /* 0x06 */ u16 pad_06;
+    /* 0x08 */ f32 offsetX;
+    /* 0x0C */ f32 offsetY;
+    /* 0x10 */ f32 offsetZ;
+} HallOfFameModelPose; // size = 0x14
+
 #if !defined(VERSION_JP)
 extern char** gVictoryPokemonNames;
 #endif

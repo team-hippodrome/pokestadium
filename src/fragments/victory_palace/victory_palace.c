@@ -23,25 +23,10 @@
 #include "src/stage_loader.h"
 #include "src/util.h"
 
-typedef struct unk_D_82607420 {
-    /* 0x000 */ s32 unk_000;
-    /* 0x004 */ ModelLoadResult* unk_004;
-    /* 0x008 */ DisplayObject unk_008;
-} unk_D_82607420; // size = 0x170
-
-typedef struct unk_D_82604180 {
-    /* 0x00 */ f32 unk_00;
-    /* 0x04 */ u16 unk_04;
-    /* 0x06 */ u16 unk_06;
-    /* 0x08 */ f32 unk_08;
-    /* 0x0C */ f32 unk_0C;
-    /* 0x10 */ f32 unk_10;
-} unk_D_82604180; // size = 0x14
-
 static s32 pad_D_82607410[2];
 static GraphNode* sSceneRootNode;
 static ModelLoadContext* sModelLoadCtx;
-static unk_D_82607420 sStatueSlots[5];
+static HallOfFameStatueSlot sStatueSlots[5];
 static s16 sCenterSlotIdx;
 static s16 sPendingLoadSlot;
 static s16 sSelectedSpeciesIdx;
@@ -150,7 +135,7 @@ static char sHallOfFameCupNameUltra[] = "ウルトラカップ";
 static char sHallOfFameCupNameGymCastle[] = "ジムリーダーのしろ";
 // Apostrophe printed before the year of the Nintendo Cups.
 static char sHallOfFameCupYearApostrophe[] = "’";
-static unk_D_82604180 sSpeciesModelPoses[] = {
+static HallOfFameModelPose sSpeciesModelPoses[] = {
     {
         4.5f,
         0x0000,
@@ -2144,16 +2129,16 @@ void HallOfFame_DrawOverlay(void) {
     Font_BeginTranslucentTextRendering();
 
     if (sDebugPoseEditorActive == 1) {
-        unk_D_82604180* sp7C = &sSpeciesModelPoses[sSelectedSpeciesIdx % sCarouselSpeciesCount];
+        HallOfFameModelPose* sp7C = &sSpeciesModelPoses[sSelectedSpeciesIdx % sCarouselSpeciesCount];
 
         Font_SetActive(2, VICTORY_PALACE_LETTER_SPACING);
         Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF); // #FFFFFF
         Font_Printf(0x1E, 0x8C, " --- No.%03d ---", (sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1);
-        Font_Printf(0x1E, 0x98, " SCALE %3.1f", sp7C->unk_00);
-        Font_Printf(0x1E, 0xA4, " FRAME %d", sp7C->unk_04);
-        Font_Printf(0x1E, 0xBC, " POS-X %3.1f", sp7C->unk_08);
-        Font_Printf(0x1E, 0xC8, " POS-Y %3.1f", sp7C->unk_0C);
-        Font_Printf(0x1E, 0xD4, " POS-Z %3.1f", sp7C->unk_10);
+        Font_Printf(0x1E, 0x98, " SCALE %3.1f", sp7C->scale);
+        Font_Printf(0x1E, 0xA4, " FRAME %d", sp7C->animFrame);
+        Font_Printf(0x1E, 0xBC, " POS-X %3.1f", sp7C->offsetX);
+        Font_Printf(0x1E, 0xC8, " POS-Y %3.1f", sp7C->offsetY);
+        Font_Printf(0x1E, 0xD4, " POS-Z %3.1f", sp7C->offsetZ);
 #if defined(VERSION_JP)
     } else if ((sShowInfoOverlay == 1) && (HallOfFame_HasSpeciesRecord((sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1) != 0)) {
         unk_func_800228F0 sp58;
@@ -2309,35 +2294,35 @@ void HallOfFame_InitStatueModel(s16 arg0) {
     s32 tmp = 0xF000;
     f32 temp_fs0;
     s32 idx = (sCenterSlotIdx + arg0 + 5) % 5;
-    unk_D_82607420* temp_s0 = &sStatueSlots[idx];
-    unk_D_82604180* temp_s1 = &sSpeciesModelPoses[temp_s0->unk_000 - 1];
+    HallOfFameStatueSlot* temp_s0 = &sStatueSlots[idx];
+    HallOfFameModelPose* temp_s1 = &sSpeciesModelPoses[temp_s0->speciesId - 1];
 
-    if (HallOfFame_HasSpeciesRecord(temp_s0->unk_000) == 0) {
+    if (HallOfFame_HasSpeciesRecord(temp_s0->speciesId) == 0) {
         return;
     }
 
-    temp_s0->unk_008.effectSlot = 0xFF;
-    Model_InitDisplayObject(&temp_s0->unk_008, 0, temp_s0->unk_000, temp_s0->unk_004->nodes[0]);
+    temp_s0->displayObj.effectSlot = 0xFF;
+    Model_InitDisplayObject(&temp_s0->displayObj, 0, temp_s0->speciesId, temp_s0->loadedModel->nodes[0]);
 
-    if (temp_s0->unk_000 == 144) {
-        ModelAnim_SetAnimation(&temp_s0->unk_008, 11);
+    if (temp_s0->speciesId == 144) {
+        ModelAnim_SetAnimation(&temp_s0->displayObj, 11);
     } else {
-        ModelAnim_SetAnimation(&temp_s0->unk_008, 1);
+        ModelAnim_SetAnimation(&temp_s0->displayObj, 1);
     }
 
-    temp_s0->unk_008.node.renderFlags &= ~0x40;
-    Vec3f_SetComponentsDuplicate(&temp_s0->unk_008.scale, temp_s1->unk_00, temp_s1->unk_00, temp_s1->unk_00);
+    temp_s0->displayObj.node.renderFlags &= ~0x40;
+    Vec3f_SetComponentsDuplicate(&temp_s0->displayObj.scale, temp_s1->scale, temp_s1->scale, temp_s1->scale);
 
     temp_fs0 = (tmp * 6.283f) / 65536.0f;
-    temp_s0->unk_008.position.x =
-        ((-temp_s1->unk_08 * __cosf(temp_fs0)) - (__sinf(temp_fs0) * temp_s1->unk_10)) + (arg0 * 600);
-    temp_s0->unk_008.position.y = temp_s1->unk_0C;
-    temp_s0->unk_008.position.z = (temp_s1->unk_08 * __sinf(temp_fs0)) - (__cosf(temp_fs0) * temp_s1->unk_10);
+    temp_s0->displayObj.position.x =
+        ((-temp_s1->offsetX * __cosf(temp_fs0)) - (__sinf(temp_fs0) * temp_s1->offsetZ)) + (arg0 * 600);
+    temp_s0->displayObj.position.y = temp_s1->offsetY;
+    temp_s0->displayObj.position.z = (temp_s1->offsetX * __sinf(temp_fs0)) - (__cosf(temp_fs0) * temp_s1->offsetZ);
 
-    temp_s0->unk_008.rotation.y = tmp;
-    temp_s0->unk_008.transformAnim.frameFixed = temp_s1->unk_04 << 0x10;
-    temp_s0->unk_008.transformAnim.speedFixed = 0;
-    temp_s0->unk_008.textureMode = sStatueTextureMode;
+    temp_s0->displayObj.rotation.y = tmp;
+    temp_s0->displayObj.transformAnim.frameFixed = temp_s1->animFrame << 0x10;
+    temp_s0->displayObj.transformAnim.speedFixed = 0;
+    temp_s0->displayObj.textureMode = sStatueTextureMode;
 }
 
 /**
@@ -2364,7 +2349,7 @@ void func_82602570(void) {
 void HallOfFame_ClearCarouselSlot(s16 arg0) {
     s32 sp1C = (sCenterSlotIdx + arg0 + 5) % 5;
 
-    ModelRenderer_ClearDisplayObject(&sStatueSlots[sp1C].unk_008);
+    ModelRenderer_ClearDisplayObject(&sStatueSlots[sp1C].displayObj);
     ModelRenderer_ClearDisplayObject(&sPedestalObjects[sp1C]);
 }
 
@@ -2378,8 +2363,8 @@ void HallOfFame_RequestStatueModelLoad(s16 arg0) {
 
     sPendingLoadSlot = (sCenterSlotIdx + arg0 + 5) % 5;
     sp24.raw = 0;
-    sStatueSlots[sPendingLoadSlot].unk_000 = idx;
-    PokeIcon_RequestFrameLoadWithVariant(sModelLoadCtx, sStatueSlots[sPendingLoadSlot].unk_000, sp24, sPendingLoadSlot);
+    sStatueSlots[sPendingLoadSlot].speciesId = idx;
+    PokeIcon_RequestFrameLoadWithVariant(sModelLoadCtx, sStatueSlots[sPendingLoadSlot].speciesId, sp24, sPendingLoadSlot);
 }
 
 /**
@@ -2398,10 +2383,10 @@ void HallOfFame_LoadCenterStatueVariant(s16 arg0) {
         sp54.raw = 0;
     }
     sPendingLoadSlot = (sCenterSlotIdx + arg0 + 5) % 5;
-    sStatueSlots[sPendingLoadSlot].unk_000 = temp_s1;
+    sStatueSlots[sPendingLoadSlot].speciesId = temp_s1;
     PokeIcon_RequestFrameLoadWithVariant(sModelLoadCtx, temp_s1, sp54, sPendingLoadSlot);
     PokeIcon_WaitFrameLoad(sModelLoadCtx);
-    sStatueSlots[sPendingLoadSlot].unk_004 = sModelLoadCtx->loadedModel;
+    sStatueSlots[sPendingLoadSlot].loadedModel = sModelLoadCtx->loadedModel;
 }
 
 /**
@@ -2438,24 +2423,24 @@ void func_826028CC(void) {
  */
 void HallOfFame_UpdateCenterStatueTransform(void) {
     s32 idx = (sCenterSlotIdx + 5) % 5;
-    unk_D_82604180* temp_s1;
-    unk_D_82607420* temp_s0;
+    HallOfFameModelPose* temp_s1;
+    HallOfFameStatueSlot* temp_s0;
     f32 temp_fs0;
 
     temp_s0 = &sStatueSlots[idx];
-    temp_s1 = &sSpeciesModelPoses[temp_s0->unk_000 - 1];
+    temp_s1 = &sSpeciesModelPoses[temp_s0->speciesId - 1];
 
-    temp_fs0 = (temp_s0->unk_008.rotation.y * 6.283) / 65536.0;
+    temp_fs0 = (temp_s0->displayObj.rotation.y * 6.283) / 65536.0;
 
-    temp_s0->unk_008.scale.x = temp_s1->unk_00;
-    temp_s0->unk_008.scale.y = temp_s1->unk_00;
-    temp_s0->unk_008.scale.z = temp_s1->unk_00;
+    temp_s0->displayObj.scale.x = temp_s1->scale;
+    temp_s0->displayObj.scale.y = temp_s1->scale;
+    temp_s0->displayObj.scale.z = temp_s1->scale;
 
-    temp_s0->unk_008.transformAnim.frameFixed = temp_s1->unk_04 << 0x10;
+    temp_s0->displayObj.transformAnim.frameFixed = temp_s1->animFrame << 0x10;
 
-    temp_s0->unk_008.position.x = (-temp_s1->unk_08 * __cosf(temp_fs0)) - (__sinf(temp_fs0) * temp_s1->unk_10);
-    temp_s0->unk_008.position.y = temp_s1->unk_0C;
-    temp_s0->unk_008.position.z = (temp_s1->unk_08 * __sinf(temp_fs0)) - (__cosf(temp_fs0) * temp_s1->unk_10);
+    temp_s0->displayObj.position.x = (-temp_s1->offsetX * __cosf(temp_fs0)) - (__sinf(temp_fs0) * temp_s1->offsetZ);
+    temp_s0->displayObj.position.y = temp_s1->offsetY;
+    temp_s0->displayObj.position.z = (temp_s1->offsetX * __sinf(temp_fs0)) - (__cosf(temp_fs0) * temp_s1->offsetZ);
 }
 
 /**
@@ -2599,8 +2584,8 @@ s32 HallOfFame_HandleBrowseInput(s16* arg0) {
 s32 HallOfFame_IdleLoop(void) {
     UNUSED s16 pad;
     s16 sp54 = 2;
-    unk_D_82604180* temp_s0;
-    unk_D_82607420* temp_v0;
+    HallOfFameModelPose* temp_s0;
+    HallOfFameStatueSlot* temp_v0;
 
     while (sp54 == 2) {
         HallOfFame_PollInput();
@@ -2632,50 +2617,50 @@ s32 HallOfFame_IdleLoop(void) {
             }
         } else {
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_CUP)) {
-                temp_s0->unk_10 -= 10.0f;
+                temp_s0->offsetZ -= 10.0f;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_CDOWN)) {
-                temp_s0->unk_10 += 10.0f;
+                temp_s0->offsetZ += 10.0f;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_CLEFT)) {
-                temp_s0->unk_08 -= 10.0f;
+                temp_s0->offsetX -= 10.0f;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_CRIGHT)) {
-                temp_s0->unk_08 += 10.0f;
+                temp_s0->offsetX += 10.0f;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_DDOWN)) {
-                temp_s0->unk_0C -= 10.0f;
+                temp_s0->offsetY -= 10.0f;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_DUP)) {
-                temp_s0->unk_0C += 10.0f;
+                temp_s0->offsetY += 10.0f;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_L)) {
-                temp_s0->unk_00 -= 0.1f;
+                temp_s0->scale -= 0.1f;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_R)) {
-                temp_s0->unk_00 += 0.1f;
+                temp_s0->scale += 0.1f;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_DLEFT)) {
-                temp_s0->unk_04 -= 1;
+                temp_s0->animFrame -= 1;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_DRIGHT)) {
-                temp_s0->unk_04 += 1;
+                temp_s0->animFrame += 1;
             }
         }
 
         HallOfFame_UpdateCenterStatueTransform();
         temp_v0 = &sStatueSlots[sCenterSlotIdx % 5];
         if ((sSpotlightActive == 1) && (sAutoRotateEnabled == 1)) {
-            temp_v0->unk_008.rotation.y += 0x100;
+            temp_v0->displayObj.rotation.y += 0x100;
         }
         HallOfFame_DrawFrame();
     }
@@ -2697,7 +2682,7 @@ s32 HallOfFame_ScrollPrevSlow(void) {
         HallOfFame_PollInput();
 
         for (j = 0; j < 5; j++) {
-            sStatueSlots[j].unk_008.position.x += 50.0f;
+            sStatueSlots[j].displayObj.position.x += 50.0f;
         }
 
         HallOfFame_ShiftCarouselPropsX(50.0f);
@@ -2723,7 +2708,7 @@ s32 HallOfFame_ScrollNextSlow(void) {
         HallOfFame_PollInput();
 
         for (j = 0; j < 5; j++) {
-            sStatueSlots[j].unk_008.position.x -= 50.0f;
+            sStatueSlots[j].displayObj.position.x -= 50.0f;
         }
 
         HallOfFame_ShiftCarouselPropsX(-50.0f);
@@ -2749,7 +2734,7 @@ s32 HallOfFame_ScrollPrevFast(void) {
         HallOfFame_PollInput();
 
         for (j = 0; j < 5; j++) {
-            sStatueSlots[j].unk_008.position.x += 100.0f;
+            sStatueSlots[j].displayObj.position.x += 100.0f;
         }
 
         HallOfFame_ShiftCarouselPropsX(100.0f);
@@ -2775,7 +2760,7 @@ s32 HallOfFame_ScrollNextFast(void) {
         HallOfFame_PollInput();
 
         for (j = 0; j < 5; j++) {
-            sStatueSlots[j].unk_008.position.x -= 100.0f;
+            sStatueSlots[j].displayObj.position.x -= 100.0f;
         }
 
         HallOfFame_ShiftCarouselPropsX(-100.0f);
@@ -2796,7 +2781,7 @@ s32 HallOfFame_WaitModelLoad(void) {
         HallOfFame_PollInput();
         HallOfFame_DrawFrame();
     }
-    sStatueSlots[sPendingLoadSlot].unk_004 = sModelLoadCtx->loadedModel;
+    sStatueSlots[sPendingLoadSlot].loadedModel = sModelLoadCtx->loadedModel;
     return 2;
 }
 
@@ -2877,7 +2862,7 @@ void HallOfFame_RunGallery(void) {
  * glyph callback. Skips spawning an empty Mew (#151) pedestal if Mew is unobtained.
  */
 void HallOfFame_SpawnPedestal(s32 arg0, f32 arg1) {
-    if ((sStatueSlots[arg0].unk_000 != 151) || (HallOfFame_HasSpeciesRecord(151) != 0)) {
+    if ((sStatueSlots[arg0].speciesId != 151) || (HallOfFame_HasSpeciesRecord(151) != 0)) {
         DisplayObject* temp_s0 = &sPedestalObjects[arg0];
 
         temp_s0->effectSlot = arg0;
@@ -2897,7 +2882,7 @@ void HallOfFame_SpawnPedestal(s32 arg0, f32 arg1) {
         ModelAnim_ClearEventTrack(temp_s0);
 #endif
         temp_s0->transformAnim.speedFixed = 0;
-        *(u8*)Util_ConvertAddrToVirtAddr(&D_800AF770[arg0]) = sStatueSlots[arg0].unk_000 - 1;
+        *(u8*)Util_ConvertAddrToVirtAddr(&D_800AF770[arg0]) = sStatueSlots[arg0].speciesId - 1;
     }
 }
 
@@ -2992,7 +2977,7 @@ void HallOfFame_InitGallery(void) {
     ptr->transformAnim.speedFixed = 0;
 
     for (j = 0; j < 5; j++) {
-        ModelRenderer_AttachDisplayObject(&sStatueSlots[j].unk_008);
+        ModelRenderer_AttachDisplayObject(&sStatueSlots[j].displayObj);
     }
 
     sModelLoadCtx = PokeIcon_AllocFramebuffers(9);
@@ -3000,7 +2985,7 @@ void HallOfFame_InitGallery(void) {
     for (j = -2; j < 3; j++) {
         HallOfFame_RequestStatueModelLoad(j);
         PokeIcon_WaitFrameLoad(sModelLoadCtx);
-        sStatueSlots[sPendingLoadSlot].unk_004 = sModelLoadCtx->loadedModel;
+        sStatueSlots[sPendingLoadSlot].loadedModel = sModelLoadCtx->loadedModel;
     }
 
     for (j = -1; j < 2; j++) {
