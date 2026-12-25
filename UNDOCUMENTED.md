@@ -8,8 +8,8 @@
 - Variables with a real name: **1,608 / 6,215 (25.9%)** (4,607 still `D_XXXXXXXX` / `jtbl_XXXXXXXX`)
 - Functions still using m2c `temp_*` / `var_*` locals: **1,604**
 - Functions with generic `arg0`, `arg1`, ... parameters: **3,673 / 7,920 (46.4%)**
-- Structs with generic fields (`unk_XX`, `pad`, `field_XX`): **777 / 1,099**
-- Struct fields with a real name: **3,089 / 7,293 (42.4%)**
+- Structs with generic fields (`unk_XX`, `pad`, `field_XX`): **775 / 1,099**
+- Struct fields with a real name: **3,159 / 7,293 (43.3%)**
 - Raw `*(T *)(base + 0xNN)` offset accesses that bypass a struct field: **29**
 <!-- AUTO_UNDOCUMENTED:END -->
 
@@ -404,10 +404,8 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `RattataRacer` | `src/fragments/rattata_game/rattata_game.h` | 30 | 30 |
 | `unk_D_8122B2C0` | `include/global.h` | 120 | 30 |
 | `unk_D_84229EB0` | `src/fragments/rental_team_selection/rental_team_selection.h` | 29 | 29 |
-| `RentalCarouselState` | `src/fragments/rental_team_selection/rental_team_selection.h` | 26 | 26 |
 | `unk_func_88205880_0098_008` | `src/fragments/lab_widget_tree/lab_widget_tree.h` | 26 | 26 |
 | `BattleAiScoredMove` | `src/fragments/battle_engine/battle_engine.h` | 23 | 23 |
-| `RentalTeamTray` | `src/fragments/rental_team_selection/rental_team_selection.h` | 23 | 23 |
 | `RibbonMesh` | `src/fragments/battle_engine/battle_engine.h` | 23 | 23 |
 | `DoubleTextureTrail` | `src/fragments/battle_engine/battle_engine.h` | 22 | 22 |
 | `unk_func_8821421C_02C_06C_02C` | `src/fragments/lab_pc/lab_pc.h` | 22 | 22 |
@@ -421,7 +419,6 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `unk_D_843C3508` | `src/fragments/battle_engine/battle_engine.h` | 20 | 20 |
 | `unk_D_861054C0` | `src/fragments/clefairy_game/clefairy_game.c` | 20 | 20 |
 | `unk_func_8830867C` | `src/fragments/lab_pc_list/lab_pc_list.h` | 20 | 20 |
-| `BattleMonRuntime` | `src/3D140.h` | 51 | 19 |
 | `unk_D_86404778` | `src/fragments/drowzee_game/drowzee_game.h` | 19 | 19 |
 | `unk_func_8820B12C_02C` | `src/fragments/lab_pc/lab_pc.h` | 19 | 19 |
 | `unk_func_88203ED8` | `src/fragments/lab_widget_tree/lab_widget_tree.h` | 18 | 18 |
@@ -436,3 +433,6 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `unk_D_82508B30` | `src/fragments/minigame_select/minigame_select.h` | 16 | 16 |
 | `unk_D_82F20A88` | `src/fragments/trade_machine/trade_machine.h` | 16 | 16 |
 | `unk_D_843C5568` | `src/fragments/battle_engine/battle_engine.h` | 16 | 16 |
+| `unk_func_8001B1FC` | `src/poke_icon.h` | 16 | 16 |
+| `unk_func_80031270` | `src/gallery.h` | 16 | 16 |
+| `AIDifficultyConfig` | `src/fragments/battle_engine/battle_engine.h` | 15 | 15 |
