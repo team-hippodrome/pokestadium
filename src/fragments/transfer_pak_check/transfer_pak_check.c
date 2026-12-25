@@ -70,7 +70,7 @@ static GraphNode* D_82D0AC0C;
 #define PAKUI_ALL_MODES_CLEARED 0x1F8
 #endif
 
-static s16 D_82D06FA0 = 7;
+static s16 D_82D06FA0 = 7; // Menu cursor: an entry of D_82D09F1C, or 7 after B (TransferPak_MenuHandleInput).
 #if defined(VERSION_JP)
 // JP text for message IDs 0-28 of string table 0xE (cup, ball, round and Gym names), which
 // the other versions read with Text_GetString. PakUi_DrawDataSummaryPanel indexes it with
@@ -2885,7 +2885,7 @@ void PakUi_UpdateMenuDisplayFrame(s32 arg0, s32 arg1) {
 
     if (arg1 != 0) {
         unk_D_82D09F1C* ptr = &D_82D09F1C[D_82D06FA0];
-        PakUi_DrawRotatingCorners(ptr->unk_00, ptr->unk_02, ptr->unk_04, ptr->unk_06, 0xFF, 0xF0, 0x64, 0xFF);
+        PakUi_DrawRotatingCorners(ptr->x, ptr->y, ptr->width, ptr->height, 0xFF, 0xF0, 0x64, 0xFF);
     }
 
     PakUi_DrawStatusPopup(&D_82D0ABD0);
@@ -3214,13 +3214,13 @@ s32 TransferPak_MenuHandleInput(void) {
     } else if (BTN_IS_PRESSED(gPlayer1Controller, BTN_B)) {
         var_a3 = 7;
     } else if (BTN_IS_PRESSED(gPlayer1Controller, BTN_DUP)) {
-        sp24 = D_82D09F1C[D_82D06FA0].unk_08;
+        sp24 = D_82D09F1C[D_82D06FA0].up;
     } else if (BTN_IS_PRESSED(gPlayer1Controller, BTN_DDOWN)) {
-        sp24 = D_82D09F1C[D_82D06FA0].unk_09;
+        sp24 = D_82D09F1C[D_82D06FA0].down;
     } else if (BTN_IS_PRESSED(gPlayer1Controller, BTN_DLEFT)) {
-        sp24 = D_82D09F1C[D_82D06FA0].unk_0A;
+        sp24 = D_82D09F1C[D_82D06FA0].left;
     } else if (BTN_IS_PRESSED(gPlayer1Controller, BTN_DRIGHT)) {
-        sp24 = D_82D09F1C[D_82D06FA0].unk_0B;
+        sp24 = D_82D09F1C[D_82D06FA0].right;
     } else if (BTN_IS_PRESSED(gPlayer1Controller, BTN_CRIGHT) && (D_82D0AB90.clearedModes == PAKUI_ALL_MODES_CLEARED)) {
         Audio_PlaySoundEffectById(SFX_MENU_CONFIRM);
         var_a3 = -1;

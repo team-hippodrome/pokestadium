@@ -375,27 +375,27 @@ void ComputePokemonStat(s32 arg0, BattleMon* arg1) {
     switch (arg0) {
         case 1:
             spA = gSpeciesData[arg1->level].baseHitPoints;
-            spC = arg1->unk_14;
+            spC = arg1->hpStatExp;
             break;
 
         case 2:
             spA = gSpeciesData[arg1->level].baseAttack;
-            spC = arg1->unk_16;
+            spC = arg1->attackStatExp;
             break;
 
         case 3:
             spA = gSpeciesData[arg1->level].baseDefense;
-            spC = arg1->unk_18;
+            spC = arg1->defenseStatExp;
             break;
 
         case 4:
             spA = gSpeciesData[arg1->level].baseSpeed;
-            spC = arg1->unk_1A;
+            spC = arg1->speedStatExp;
             break;
 
         case 5:
             spA = gSpeciesData[arg1->level].baseSpecial;
-            spC = arg1->unk_1C;
+            spC = arg1->specialStatExp;
             break;
     }
 
@@ -405,7 +405,7 @@ void ComputePokemonStat(s32 arg0, BattleMon* arg1) {
         }
     }
 
-    tmp = D_843C5240[0].unk_24;
+    tmp = D_843C5240[0].dvs;
 
     switch (arg0) {
         case 1:
@@ -513,7 +513,7 @@ void InitBattleParameters(void) {
             }
         }
 
-        D_843C4DCC = sBattleUser->unk_26;
+        D_843C4DCC = sBattleUser->level;
         if (sBattleCritFlag != 0) {
             D_843C4DCC *= 2;
         }
@@ -776,7 +776,7 @@ void Battle_InitPokemonRuntimeState(ActivePokemon* arg0) {
     sp24->moves[1] = sp34->moves[1];
     sp24->moves[2] = sp34->moves[2];
     sp24->moves[3] = sp34->moves[3];
-    sp24->unk_24 = sp34->unk_1E;
+    sp24->dvs = sp34->dvs;
 
     sp24->pp[0] = sp34->pp[0];
     sp24->pp[1] = sp34->pp[1];
@@ -809,7 +809,7 @@ void Battle_InitPokemonRuntimeState(ActivePokemon* arg0) {
         }
     }
 
-    sp24->unk_26 = sp34->level;
+    sp24->level = sp34->level;
     sp24->maxHp = sp34->maxHp;
     sp24->modifiedAttack = sp34->attack;
     sp24->modifiedDefense = sp34->defense;
@@ -926,7 +926,7 @@ void Battle_ResolveMoveDamage(void) {
             switch (sBattleUser->moveCache.moveId) {
                 case 0x45:
                 case 0x65:
-                    var_s0 = sBattleUser->unk_26;
+                    var_s0 = sBattleUser->level;
                     break;
 
                 case 0x31:
@@ -938,7 +938,7 @@ void Battle_ResolveMoveDamage(void) {
                     break;
 
                 default:
-                    var_s0 = sBattleUser->unk_26;
+                    var_s0 = sBattleUser->level;
                     var_s0 = (var_s0 >> 1) + var_s0;
                     do {
                         do {
@@ -1044,9 +1044,9 @@ void Battle_ApplyPoisonOrBurnDamage(void) {
     u16 var_a0;
 
     if (sBattleUser->currentHp != 0xFFFF) {
-        sBattleUser->unk_0E = sBattleUser->currentHp;
+        sBattleUser->statusHp = sBattleUser->currentHp;
     } else {
-        sBattleUser->unk_0E = sBattleUser->displayHp;
+        sBattleUser->statusHp = sBattleUser->displayHp;
     }
 
     var_a0 = (sBattleUser->maxHp >> 4) & 0xFFFF;
@@ -1059,13 +1059,13 @@ void Battle_ApplyPoisonOrBurnDamage(void) {
         var_a0 *= sBattleUser->toxicCounter;
     }
 
-    if (sBattleUser->unk_0E < var_a0) {
-        sBattleUser->unk_0E = 0;
+    if (sBattleUser->statusHp < var_a0) {
+        sBattleUser->statusHp = 0;
     } else {
-        sBattleUser->unk_0E -= var_a0;
+        sBattleUser->statusHp -= var_a0;
     }
 
-    sBattleUser->unk_10 = sBattleUser->unk_0E;
+    sBattleUser->seedHp = sBattleUser->statusHp;
 }
 
 /* Stage Leech Seed HP transfer, including the Toxic-counter multiplier and healing cap. */
@@ -1074,9 +1074,9 @@ void Battle_ApplyLeechSeedDamage(void) {
 
     if (!(sBattleUser->pendingStatusCondition & 0x18)) {
         if (sBattleUser->currentHp != 0xFFFF) {
-            sBattleUser->unk_10 = sBattleUser->currentHp;
+            sBattleUser->seedHp = sBattleUser->currentHp;
         } else {
-            sBattleUser->unk_10 = sBattleUser->displayHp;
+            sBattleUser->seedHp = sBattleUser->displayHp;
         }
     }
 
@@ -1090,18 +1090,18 @@ void Battle_ApplyLeechSeedDamage(void) {
         var_a0 *= sBattleUser->toxicCounter;
     }
 
-    if (sBattleUser->unk_10 < var_a0) {
-        var_a0 = sBattleUser->unk_10;
-        sBattleUser->unk_10 = 0;
+    if (sBattleUser->seedHp < var_a0) {
+        var_a0 = sBattleUser->seedHp;
+        sBattleUser->seedHp = 0;
     } else {
-        sBattleUser->unk_10 -= var_a0;
+        sBattleUser->seedHp -= var_a0;
     }
 
-    sBattleTarget->unk_10 = sBattleTarget->displayHp;
-    sBattleTarget->unk_10 += var_a0;
+    sBattleTarget->seedHp = sBattleTarget->displayHp;
+    sBattleTarget->seedHp += var_a0;
 
-    if (sBattleTarget->maxHp < sBattleTarget->unk_10) {
-        sBattleTarget->unk_10 = sBattleTarget->maxHp;
+    if (sBattleTarget->maxHp < sBattleTarget->seedHp) {
+        sBattleTarget->seedHp = sBattleTarget->maxHp;
     }
 }
 
@@ -1120,7 +1120,7 @@ s32 Battle_ApplyResidualEffects(void) {
             BATTLE_QUEUE_MESSAGE1(sBattleMessageQueues->buffer[8], 1, Battle_GetActiveMonNickname(sActivePokemon[sBattleScene.scene->actingSide]));
         }
         Battle_ApplyPoisonOrBurnDamage();
-        sBattleTarget->unk_0E = sBattleTarget->displayHp;
+        sBattleTarget->statusHp = sBattleTarget->displayHp;
     }
 
     if (sBattleUser->volatileStatusFlags & 0x80) {
@@ -1269,9 +1269,9 @@ s32 Battle_CheckCriticalHit(void) {
 
     sBattleCritFlag = 0;
     if (sBattleMechanicsSetting[0] == 1) {
-        sp18 = (gBaseStats[sBattleUser->id].baseDefense + 0x4C) >> 2;
+        sp18 = (gBaseStats[sBattleUser->id].baseSpeed + 0x4C) >> 2;
     } else {
-        sp18 = gBaseStats[sBattleUser->id].baseDefense >> 1;
+        sp18 = gBaseStats[sBattleUser->id].baseSpeed >> 1;
     }
 
     if (sBattleUser->moveCache.power == 0) {
@@ -1449,11 +1449,11 @@ s32 Battle_CheckMonCanAct(void) {
 
         sBattleUser->immobilizedReason &= 0xFFEF;
 #if defined(VERSION_JP)
-        move_name = gMoveDisplayInfo[sBattleUser->usedMove - 1].unk_04;
+        move_name = gMoveDisplayInfo[sBattleUser->usedMove - 1].name;
 #elif defined(VERSION_ES) || defined(VERSION_IT)
         BATTLE_SET_MESSAGE_TOKEN(0x1D, Text_GetString(NULL, 0, sMoveNameTable, sBattleUser->usedMove - 1));
 #else
-        BATTLE_SET_MESSAGE_TOKEN(0x1D, gMoveDisplayInfo[sBattleUser->usedMove - 1].unk_04);
+        BATTLE_SET_MESSAGE_TOKEN(0x1D, gMoveDisplayInfo[sBattleUser->usedMove - 1].name);
 #endif
         BATTLE_QUEUE_MESSAGE1(sBattleMessageQueues->buffer[1], 0xF, move_name);
         sBattleScene.scene->moveEffectKind = MOVE_PRESENTATION_UNABLE_TO_ACT;
@@ -1728,7 +1728,7 @@ void Battle_CheckDefeatAtStatusHp(ActivePokemon* arg0) {
 
     for (i = 0; i < BattleScene_GetTeamMemberTeamSize(arg0); i++) {
         if (i == ptr1->rosterIndex) {
-            var_s2 += arg0->state.runtime.unk_0E;
+            var_s2 += arg0->state.runtime.statusHp;
         } else {
             temp_v0 = &arg0->teamRoster->pokemonPicked[i];
             var_s2 += temp_v0->hp;
@@ -1759,7 +1759,7 @@ void Battle_CheckDefeatAtSeedHp(ActivePokemon* arg0) {
 
     for (i = 0; i < BattleScene_GetTeamMemberTeamSize(arg0); i++) {
         if (i == ptr1->rosterIndex) {
-            var_s2 += arg0->state.runtime.unk_10;
+            var_s2 += arg0->state.runtime.seedHp;
         } else {
             temp_v0 = &arg0->teamRoster->pokemonPicked[i];
             var_s2 += temp_v0->hp;
@@ -1852,7 +1852,7 @@ s32 Battle_CheckSideDefeatAfterResidualStatus(ActivePokemon* arg0) {
 
     if (arg0->state.runtime.pendingStatusCondition & 0x18) {
         var_s2 = 0;
-        if (arg0->state.runtime.unk_0E == 0) {
+        if (arg0->state.runtime.statusHp == 0) {
             for (i = 0; i < BattleScene_GetTeamMemberTeamSize(arg0); i++) {
                 temp_v0 = &arg0->teamRoster->pokemonPicked[i];
                 var_s2 += temp_v0->hp;
@@ -1890,11 +1890,11 @@ s32 Battle_CheckFaintAfterMove(void) {
         Battle_CheckDefeatAtCurrentHp(sActivePokemon[sBattleScene.scene->actingSide]);
         return 0;
     } else if ((sBattleUser->displayHp != 0) && (sBattleTarget->displayHp != 0) && (sBattleUser->pendingStatusCondition & 0x18) &&
-               (sBattleUser->unk_0E == 0)) {
+               (sBattleUser->statusHp == 0)) {
         Battle_CheckDefeatAtStatusHp(sActivePokemon[sBattleScene.scene->actingSide]);
         return 0;
     } else if ((sBattleUser->displayHp != 0) && (sBattleTarget->displayHp != 0) && (sBattleUser->volatileStatusFlags & 0x80) &&
-               (sBattleUser->unk_10 == 0)) {
+               (sBattleUser->seedHp == 0)) {
         Battle_CheckDefeatAtSeedHp(sActivePokemon[sBattleScene.scene->actingSide]);
         return 0;
     }

@@ -43,68 +43,105 @@ typedef struct unk_D_84229EB0_00024 {
     /* 0x4D2C */ char unk4D2C[0x4];
 } unk_D_84229EB0_00024; // size = 0x4D30
 
+// RentalTeamTray.state; Rental_TeamSlotsUpdate runs one function per state.
+typedef enum RentalTrayState {
+    RENTAL_TRAY_HIDDEN = 0,
+    RENTAL_TRAY_NOT_YET_IN = 1, // Initialized; Rental_TeamTrayOpen slides it in.
+    RENTAL_TRAY_OPEN_SLOT = 2,  // Empties the slot under the cursor for the next pick.
+    RENTAL_TRAY_PICKING = 3,    // The carousel takes the input.
+    RENTAL_TRAY_SLIDE_IN = 4,
+    RENTAL_TRAY_SLIDE_OUT = 5,
+    RENTAL_TRAY_SLOT_CARD = 6,    // Summary card of a chosen Pokemon.
+    RENTAL_TRAY_CONFIRM = 7,      // Prompt for entering a battle with the team.
+    RENTAL_TRAY_GRID = 8,         // The cursor moves over the six slots.
+    RENTAL_TRAY_SAVED = 9,        // Prompt after Rental_SaveTeamToDeck succeeds.
+    RENTAL_TRAY_SAVE_FAILED = 10, // Prompt when there is no free registered team slot.
+    RENTAL_TRAY_OPEN_SLOT_CARD = 11,
+    RENTAL_TRAY_CURSOR_COLUMN = 12,    // The cursor slides left or right.
+    RENTAL_TRAY_CURSOR_ROW = 13,       // The cursor slides up or down.
+    RENTAL_TRAY_CONFIRM_REGISTER = 14, // Prompt for registering the team.
+    RENTAL_TRAY_LEVEL_CAP = 15,        // Warning that no three Pokemon meet the cup's total level.
+    RENTAL_TRAY_CLOSE_PROMPT = 16      // Closes the grid's prompt, then asks to confirm again.
+} RentalTrayState;
+
 typedef struct RentalTeamTray {
-    /* 0x0000 */ u8 unk_0000;
-    /* 0x0001 */ u8 unk_0001;
-    /* 0x0002 */ u8 unk_0002;
-    /* 0x0003 */ u8 unk_0003;
-    /* 0x0004 */ u8 unk_0004;
-    /* 0x0006 */ s16 unk_0006;
-    /* 0x0008 */ s16 unk_0008;
-    /* 0x000A */ s16 unk_000A;
-    /* 0x000C */ s16 unk_000C;
-    /* 0x000E */ s16 unk_000E;
-    /* 0x0010 */ s16 unk_0010;
-    /* 0x0012 */ s16 unk_0012;
-    /* 0x0014 */ s16 unk_0014;
-    /* 0x0016 */ s16 unk_0016;
-    /* 0x0018 */ s16 unk_0018;
-    /* 0x001A */ s16 unk_001A;
-    /* 0x001C */ u16 unk_001C;
-    /* 0x001E */ char unk_001E[2];
+    /* 0x0000 */ u8 registerTeam; // Nonzero when registering a team, 0 when entering a battle.
+    /* 0x0001 */ u8 state;        // RentalTrayState.
+    /* 0x0002 */ u8 controllerIndex;
+    /* 0x0003 */ u8 redrawFrames;  // Frames left to redraw, one for each framebuffer.
+    /* 0x0004 */ u8 startEnabled;  // START accepts the team as it is.
+    /* 0x0006 */ s16 pokemonCount; // Filled slots.
+    /* 0x0008 */ s16 targetCount;  // The team is complete at this many Pokemon.
+    /* 0x000A */ s16 stateTimer;
+    /* 0x000C */ s16 slideTick; // Signed cursor slide progress, up to slideLength.
+    /* 0x000E */ s16 slideLength;
+    /* 0x0010 */ s16 column;
+    /* 0x0012 */ s16 row;
+    /* 0x0014 */ s16 homeX; // Resting position; x and y include the slide.
+    /* 0x0016 */ s16 homeY;
+    /* 0x0018 */ s16 x;
+    /* 0x001A */ s16 y;
+    /* 0x001C */ u16 trainerId;
+    /* 0x001E */ char trainerName[2];
     /* 0x0020 */ char unk0020[0x10];
-    /* 0x0030 */ unk_D_838067F0_0168_0000 unk_0030[6];
-    /* 0x4D40 */ struct RentalCarouselState* unk_4D40;
-    /* 0x4D44 */ unk_D_8423D3A8* unk_4D44;
+    /* 0x0030 */ unk_D_838067F0_0168_0000 slots[6];
+    /* 0x4D40 */ struct RentalCarouselState* carousel;
+    /* 0x4D44 */ unk_D_8423D3A8* preview;
     /* 0x4D48 */ struct unk_D_84229EB0* unk_4D48;
 } RentalTeamTray; // size = 0x4D4C
 
 typedef struct RentalRoster {
-    /* 0x00 */ u32 unk_00; // Big-endian archive count; followed by this many BattleMon records.
-    /* 0x04 */ BattleMon unk_04[1];
+    /* 0x00 */ u32 count; // Big-endian archive count; followed by this many BattleMon records.
+    /* 0x04 */ BattleMon pokemon[1];
 } RentalRoster; // size >= 0x58
 
 // Carousel sources: 0 is the party, 1 to SAVE_BOX_COUNT are the GB boxes, then the rental Pokémon.
 #define RENTAL_SOURCE_RENTALS (SAVE_BOX_COUNT + 1)
 #define RENTAL_SOURCE_COUNT (SAVE_BOX_COUNT + 2)
 
+// RentalCarouselState.state; Rental_CarouselTick runs one function per state.
+typedef enum RentalCarouselStateId {
+    RENTAL_CAROUSEL_NOT_YET_IN = 1, // Initialized; Rental_CarouselOpen slides it in.
+    RENTAL_CAROUSEL_HIDDEN = 2,
+    RENTAL_CAROUSEL_INPUT = 3,
+    RENTAL_CAROUSEL_SETTLED = 4, // Waits until the tray sets pendingState.
+    RENTAL_CAROUSEL_SLIDE_IN = 5,
+    RENTAL_CAROUSEL_SLIDE_OUT = 6,
+    RENTAL_CAROUSEL_BOX_SLIDE = 7,     // L or R changes the source.
+    RENTAL_CAROUSEL_ROW_SCROLL = 8,    // The list scrolls one row.
+    RENTAL_CAROUSEL_CURSOR_COLUMN = 9, // The cursor slides left or right.
+    RENTAL_CAROUSEL_CURSOR_ROW = 10,   // The cursor slides up or down.
+    RENTAL_CAROUSEL_CARD = 11          // Summary card of the Pokemon under the cursor.
+} RentalCarouselStateId;
+
 typedef struct RentalCarouselState {
-    /* 0x00000 */ u8 unk_00000;
-    /* 0x00001 */ u8 unk_00001;
-    /* 0x00002 */ u8 unk_00002;
-    /* 0x00003 */ u8 unk_00003;
-    /* 0x00004 */ u8 unk_00004;
-    /* 0x00005 */ u8 unk_00005;
-    /* 0x00006 */ u8 unk_00006;
-    /* 0x00007 */ u8 unk_00007;
-    /* 0x00008 */ u8 unk_00008;
-    /* 0x00009 */ u8 unk_00009;
-    /* 0x0000A */ s16 unk_0000A;
-    /* 0x0000C */ s16 unk_0000C;
-    /* 0x0000E */ s16 unk_0000E;
-    /* 0x00010 */ s16 unk_00010;
-    /* 0x00012 */ s16 unk_00012;
-    /* 0x00014 */ s16 unk_00014;
-    /* 0x00016 */ s16 unk_00016;
-    /* 0x00018 */ s16 unk_00018;
-    /* 0x0001A */ s16 unk_0001A;
-    /* 0x0001C */ unk_D_838067F0_003C unk_0001C[RENTAL_SOURCE_RENTALS];
-    /* 0x0013C */ RentalRoster* unk_0013C;
-    /* 0x00140 */ unk_D_838067F0_0168* unk_00140;
+    /* 0x00000 */ u8 registerTeam; // Nonzero when registering a team, 0 when entering a battle.
+    /* 0x00001 */ u8 state;        // RentalCarouselStateId.
+    /* 0x00002 */ u8 pendingState; // Taken over in RENTAL_CAROUSEL_SETTLED; 0 for none.
+    /* 0x00003 */ u8 controllerIndex;
+    /* 0x00004 */ u8 gbPort;      // Transfer Pak port of the party and boxes.
+    /* 0x00005 */ u8 source;      // 0 to RENTAL_SOURCE_RENTALS.
+    /* 0x00006 */ u8 firstRow;    // List row shown at the top.
+    /* 0x00007 */ u8 repeatTimer; // Cursor repeat countdown; repeatDelay starts at 8, then 2.
+    /* 0x00008 */ u8 repeatDelay;
+    /* 0x00009 */ u8 redrawFrames; // Frames left to redraw, one for each framebuffer.
+    /* 0x0000A */ s16 stateTimer;
+    /* 0x0000C */ s16 column;
+    /* 0x0000E */ s16 row;   // Cursor row on screen, 0 to 3.
+    /* 0x00010 */ s16 homeX; // Resting position; x and y include the slide.
+    /* 0x00012 */ s16 homeY;
+    /* 0x00014 */ s16 x;
+    /* 0x00016 */ s16 y;
+    /* 0x00018 */ s16 slideTick; // Signed slide progress, up to slideLength.
+    /* 0x0001A */ s16 slideLength;
+    /* 0x0001C */ unk_D_838067F0_003C
+        sourceEntries[RENTAL_SOURCE_RENTALS]; // Entries of the party and each box that meet the rules.
+    /* 0x0013C */ RentalRoster* rentalRoster;
+    /* 0x00140 */ unk_D_838067F0_0168* topRow; // Row of the rows ring drawn at the top.
     /* 0x00144 */ char unk00144[0x4];
-    /* 0x00148 */ unk_D_838067F0_0168 unk_00148[8];
-    /* 0x13608 */ RentalTeamTray* unk_13608;
-    /* 0x1360C */ unk_D_8423D3A8* unk_1360C;
+    /* 0x00148 */ unk_D_838067F0_0168 rows[8];
+    /* 0x13608 */ RentalTeamTray* teamTray;
+    /* 0x1360C */ unk_D_8423D3A8* preview;
 } RentalCarouselState; // size = 0x13610
 
 typedef struct unk_D_84229EB0 {
@@ -167,7 +204,7 @@ char* TeamSelection_GetLabelText(s32 arg0);
 // The Japanese version has no text tables: each label is a literal at its use site.
 #if defined(VERSION_JP)
 #define LABEL_TEXT(id, jpText) (jpText)
-#define MOVE_NAME(move) gMoveDisplayInfo[(move) - 1].unk_04
+#define MOVE_NAME(move) gMoveDisplayInfo[(move)-1].name
 #define LETTER_SPACING(jpSpacing) (jpSpacing)
 #else
 #define LABEL_TEXT(id, jpText) TeamSelection_GetLabelText(id)

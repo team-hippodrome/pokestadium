@@ -569,6 +569,9 @@ s32 LabItem_DrawItemRow(u8* arg0, s32 arg1, s32 arg2) {
         Font_Printf(arg1 + 0xB4, arg2 + 8, "×%02d", arg0[1]);
     }
     Font_EndTexturedTextRendering();
+    //!bug No return value: LabItem_ItemRowWidget_Draw passes on what the last call left in v0, and
+    // WidgetTree_Draw skips the row's child widgets when it is nonzero.
+    //@src/fragments/lab_widget_tree/lab_widget_tree.c
 }
 #else
 s32 LabItem_DrawItemRow(u8* arg0, s32 arg1, s32 arg2, s32 arg3) {

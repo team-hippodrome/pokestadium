@@ -28,14 +28,14 @@ typedef struct PakUi_StatusPopup {
 } PakUi_StatusPopup; // size = 0x10
 
 typedef struct unk_D_82D09F1C {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s8 unk_08;
-    /* 0x09 */ s8 unk_09;
-    /* 0x0A */ s8 unk_0A;
-    /* 0x0B */ s8 unk_0B;
+    /* 0x00 */ s16 x;
+    /* 0x02 */ s16 y;
+    /* 0x04 */ s16 width;
+    /* 0x06 */ s16 height;
+    /* 0x08 */ s8 up; // Menu entry each D-pad direction moves to; -1 for none.
+    /* 0x09 */ s8 down;
+    /* 0x0A */ s8 left;
+    /* 0x0B */ s8 right;
 } unk_D_82D09F1C; // size = 0xC
 
 s32 Pak_CheckPiIntegrity(s32 arg0);
