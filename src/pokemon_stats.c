@@ -1205,7 +1205,7 @@ void VictoryPalace_SaveSpeciesRecord(BattleMon* arg0, s16 arg1, u8 arg2) {
         sp24.unk_00 = arg1;
     }
     sp24.unk_01 = arg0->level;
-    sp24.unk_02 = arg0->unk_0E;
+    sp24.unk_02 = arg0->otId;
     Text_TranscodeName(sp24.unk_04, arg0->nickname);
 #if defined(VERSION_JP)
     Text_TranscodeName(sp24.unk_0A, arg0->unk_40);

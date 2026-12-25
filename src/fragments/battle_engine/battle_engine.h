@@ -176,7 +176,7 @@ typedef struct PokemonBattleCues {
     /* 0xA90 */ char chargeCues[0x60];
     /* 0xAF0 */ MovePresentationCue sleepIdleCue;
     /* 0xB00 */ MovePresentationCue flyingIdleCue;
-    /* 0xB10 */ MovePresentationCue unk_B10;
+    /* 0xB10 */ MovePresentationCue alternateFaintCue;
     /* 0xB20 */ MovePresentationCue hitReactionOverride;
     /* 0xB30 */ char unkB30[0x51];
     /* 0xB81 */ u8 wakeUpEventTrack;

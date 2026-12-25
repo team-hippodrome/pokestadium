@@ -681,7 +681,7 @@ void TeamSelection_Open(s16 arg0, s32 arg1, s16 arg2) {
 void TeamSelection_RunInputLoop(s16 arg0, s16 arg1, s16 arg2) {
     s32 var_s0 = 1;
 
-    Input_SetRepeatController(&gControllers[D_842168A0.unk_00003]);
+    Input_SetRepeatController(&gControllers[D_842168A0.controllerIndex]);
 
     while (var_s0 != 0) {
         Controller_PollInputs();
@@ -779,15 +779,15 @@ s32 Team_CommitSelectionToTrainer(unk_D_8423D3D8* arg0, s16 arg1) {
             var_s0 = 1;
         }
     } else {
-        arg0->unk_04->unk_018 = D_84211B50.unk_001C;
+        arg0->unk_04->unk_018 = D_84211B50.trainerId;
         if (gSessionContext.mode != 0) {
-            HAL_Strcpy(arg0->unk_04->trainerName, D_84211B50.unk_001E);
+            HAL_Strcpy(arg0->unk_04->trainerName, D_84211B50.trainerName);
         }
-        HAL_Strcpy(arg0->unk_04->rosterInfo->unk_014, D_84211B50.unk_001E);
+        HAL_Strcpy(arg0->unk_04->rosterInfo->unk_014, D_84211B50.trainerName);
 
-        if (D_84211B50.unk_0006 > 0) {
-            for (i = 0; i < D_84211B50.unk_0006; i++) {
-                Trainer_AddPokemon(arg0->unk_04, &D_84211B50.unk_0030[i].unk_004);
+        if (D_84211B50.pokemonCount > 0) {
+            for (i = 0; i < D_84211B50.pokemonCount; i++) {
+                Trainer_AddPokemon(arg0->unk_04, &D_84211B50.slots[i].unk_004);
             }
             var_s0 = 1;
         }
@@ -1062,7 +1062,7 @@ void RegisteredTeam_Register(void) {
 
         main_pool_pop_state('regi');
 
-        if (D_84211B50.unk_0006 != 0) {
+        if (D_84211B50.pokemonCount != 0) {
             break;
         }
     }
@@ -1076,7 +1076,7 @@ void RegisteredTeam_Browse(void) {
     Controller_PollInputs();
     TeamSelection_Update(4, 0);
     TeamSelection_RenderFrame(4, 2, 0);
-    Input_SetRepeatController(&gControllers[D_842168A0.unk_00003]);
+    Input_SetRepeatController(&gControllers[D_842168A0.controllerIndex]);
 
     do {
         Controller_PollInputs();
@@ -1093,7 +1093,7 @@ void RegisteredTeam_Delete(void) {
     Controller_PollInputs();
     TeamSelection_Update(4, 0);
     TeamSelection_RenderFrame(4, 3, 0);
-    Input_SetRepeatController(&gControllers[D_842168A0.unk_00003]);
+    Input_SetRepeatController(&gControllers[D_842168A0.controllerIndex]);
 
     do {
         Controller_PollInputs();

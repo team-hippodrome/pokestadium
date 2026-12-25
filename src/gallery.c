@@ -737,7 +737,7 @@ void Gallery_CopyPhotoMonFromBattleMon(unk_D_83407AC8* arg0, BattleMon* arg1) {
     s32 i;
 
     bzero(arg0, sizeof(unk_D_83407AC8));
-    arg0->unk_00 = arg1->unk_0E;
+    arg0->unk_00 = arg1->otId;
     arg0->unk_02 = arg1->species.id;
 
     for (i = 0; i < 11; i++) {
@@ -754,7 +754,7 @@ void Gallery_CopyBattleMonFromPhotoMon(BattleMon* arg0, unk_D_83407AC8* arg1) {
 
     bzero(arg0, sizeof(BattleMon));
 
-    arg0->unk_0E = arg1->unk_00;
+    arg0->otId = arg1->unk_00;
     arg0->species.id = arg1->unk_02;
 
     for (i = 0; i < 11; i++) {

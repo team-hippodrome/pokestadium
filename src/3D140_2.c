@@ -977,7 +977,7 @@ void AudioFrameUpdate(s32 arg0) {
             return;
         }
 
-        if (D_800FCB18[0]->unk_26 < D_800FCB18[1]->unk_26) {
+        if (D_800FCB18[0]->level < D_800FCB18[1]->level) {
             var_t2 = 0;
             var_t4 = 1;
         } else {
@@ -1023,7 +1023,7 @@ void AudioFrameUpdate(s32 arg0) {
                 return;
             }
 
-            if (((((D_800FCB18[var_t4]->unk_26 - D_800FCB18[var_t2]->unk_26) * 0x64U) / D_800FCB18[var_t2]->unk_26) >=
+            if (((((D_800FCB18[var_t4]->level - D_800FCB18[var_t2]->level) * 0x64U) / D_800FCB18[var_t2]->level) >=
                  0x15) &&
                 ((((u32)D_800FCB18[var_t2]->displayHp * 100) / D_800FCB18[var_t2]->maxHp) < 0x28) &&
                 ((((u32)D_800FCB18[var_t4]->displayHp * 100) / D_800FCB18[var_t4]->maxHp) >= 0x51)) {
@@ -1401,22 +1401,22 @@ void ProcessAudioInfo(s32 arg0, BattleMonRuntime* arg1) {
             return;
         }
 
-        if (((f32)D_800FCB18[side ^ 1]->unk_26 - (f32)(D_800FCB18[side])->unk_26) >
-            ((f32)(D_800FCB18[side])->unk_26 * 2.0f)) {
+        if (((f32)D_800FCB18[side ^ 1]->level - (f32)(D_800FCB18[side])->level) >
+            ((f32)(D_800FCB18[side])->level * 2.0f)) {
             D_800FCCB1 = 1;
             D_800FCCBA[side] = 0;
             return;
         }
 
-        if (((f32)(D_800FCB18[side])->unk_26 * 0.3f) <
-            ((f32)D_800FCB18[side ^ 1]->unk_26 - (f32)(D_800FCB18[side])->unk_26)) {
+        if (((f32)(D_800FCB18[side])->level * 0.3f) <
+            ((f32)D_800FCB18[side ^ 1]->level - (f32)(D_800FCB18[side])->level)) {
             D_800FCCB1 = 1;
             D_800FCCBA[side] = 0;
             return;
         }
 
-        if (((f32)D_800FCB18[side ^ 1]->unk_26 * 0.3f) <
-            ((f32)(D_800FCB18[side])->unk_26 - (f32)D_800FCB18[side ^ 1]->unk_26)) {
+        if (((f32)D_800FCB18[side ^ 1]->level * 0.3f) <
+            ((f32)(D_800FCB18[side])->level - (f32)D_800FCB18[side ^ 1]->level)) {
             D_800FCCB1 = 1;
 #if defined(VERSION_JP)
             if ((D_800FCCD6[side] != 0) && (D_800FCCBA[side] != 0)) {
@@ -1566,8 +1566,8 @@ void RemovePlayer(u32 arg0) {
         Audio_QueueSequenceId(VOICE(0xC4));
         D_800783D0 = 0;
     } else if ((D_800FCCA4 >= 0x64U) && (D_800FCCB2 == 0) && (D_800783EC == 0)) {
-        if (((f32)D_800FCB18[sp1F]->unk_26 * (3.0 / 10.0)) <
-            ((f32)D_800FCB18[sp1F ^ 1]->unk_26 - D_800FCB18[sp1F]->unk_26)) {
+        if (((f32)D_800FCB18[sp1F]->level * (3.0 / 10.0)) <
+            ((f32)D_800FCB18[sp1F ^ 1]->level - D_800FCB18[sp1F]->level)) {
             Audio_QueueSoundAvoidingRecent(D_80077FC0);
         } else {
             Audio_QueueSoundAvoidingRecent(D_80077FD0);
@@ -2865,13 +2865,13 @@ u32 Battle_EstimateMoveDamage(u32 moveId, BattleMonRuntime* attacker, BattleMonR
                 case 0x31:
                     return 0x14;
                 case 0x45:
-                    return attacker->unk_26;
+                    return attacker->level;
                 case 0x52:
                     return 0x28;
                 case 0x65:
-                    return attacker->unk_26;
+                    return attacker->level;
                 case 0x95:
-                    return ((f32)attacker->unk_26 * 1.5f);
+                    return ((f32)attacker->level * 1.5f);
                 default:
                     return 0;
             }
@@ -2940,7 +2940,7 @@ u32 Battle_EstimateMoveDamage(u32 moveId, BattleMonRuntime* attacker, BattleMonR
         var_f0 = 1.0f;
     }
 
-    baseDamage = ((((f32)(((attacker->unk_26 * 2) / 5) + 2) * (f32)power) * var_f2) / var_f0) / 50.0f;
+    baseDamage = ((((f32)(((attacker->level * 2) / 5) + 2) * (f32)power) * var_f2) / var_f0) / 50.0f;
 
     defType0Idx = Battle_MapCategoryIdToCompactIndex(defender->types[0]);
     defType1Idx = Battle_MapCategoryIdToCompactIndex(defender->types[1]);

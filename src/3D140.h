@@ -21,8 +21,8 @@ typedef struct BattleMonRuntime {
     /* 0x06 */ char unk06[0x5];
     /* 0x0B */ u8 id;
     /* 0x0C */ u16 displayHp;
-    /* 0x0E */ u16 unk_0E;
-    /* 0x10 */ u16 unk_10;
+    /* 0x0E */ u16 statusHp; // HP after poison or burn damage; copied to displayHp when it is shown.
+    /* 0x10 */ u16 seedHp;   // HP after Leech Seed; copied to displayHp when it is shown.
     /* 0x12 */ u16 currentHp;
     /* 0x14 */ u8 unk_14;
     /* 0x15 */ u8 pendingStatusCondition;
@@ -31,8 +31,8 @@ typedef struct BattleMonRuntime {
     /* 0x1E */ u8 unk_1E;
     /* 0x1F */ u8 moves[4];
     /* 0x23 */ char unk23[0x1];
-    /* 0x24 */ u16 unk_24; // Packed determinant values; copied by Transform.
-    /* 0x26 */ u8 unk_26; // Level used by damage calculation.
+    /* 0x24 */ u16 dvs;  // Packed as in BattleMon; copied by Transform.
+    /* 0x26 */ u8 level; // Used by damage calculation.
     /* 0x28 */ u16 maxHp;
     /* 0x2A */ u16 modifiedAttack;
     /* 0x2C */ u16 modifiedDefense;

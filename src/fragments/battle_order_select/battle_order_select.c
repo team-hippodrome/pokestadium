@@ -785,7 +785,7 @@ void BattleMenu_DrawOrderSelectPanel_MonDetail(BattleOrderInputState* input_stat
         move_type_style = &sPokemonTypeStyles[gMoveDisplayInfo[pokemon_to_summarize->moves[i] - 1].type];
         Font_SetActive(4, -2);
         Gfx_SetEnvColor(move_type_style->color.r, move_type_style->color.g, move_type_style->color.b, 0xFF);
-        Font_Printf(x + 332, (i * 20) + y + 7, gMoveDisplayInfo[pokemon_to_summarize->moves[i] - 1].unk_04);
+        Font_Printf(x + 332, (i * 20) + y + 7, gMoveDisplayInfo[pokemon_to_summarize->moves[i] - 1].name);
         Font_SetActive(4, -4);
         Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF); // #FFFFFF
         Font_Printf(x + 435, (i * 20) + y + 7, "%2d", pokemon_to_summarize->pp[i] & 0x3F);

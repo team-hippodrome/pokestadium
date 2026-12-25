@@ -6,11 +6,12 @@
 #include "game_state.h"
 #include "table_view.h"
 
+// Stat IDs of CalculateStatValue and GetPokemonDV, in the order of SpeciesData's base stats.
 #define STAT_HP 1
-#define STAT_SPECIAL 2
-#define STAT_SPEED 3
-#define STAT_DEFENSE 4
-#define STAT_ATTACK 5
+#define STAT_ATTACK 2
+#define STAT_DEFENSE 3
+#define STAT_SPEED 4
+#define STAT_SPECIAL 5
 
 // Shifted, one-based view used by gBaseStats. Its named stat fields and
 // unk_13 address the same bytes as SpeciesData's stats and growthRate.
@@ -22,10 +23,10 @@ typedef struct PokemonStats {
     /* 0x04 */ u8 unk_04;
     /* 0x05 */ u8 unk_05;
     /* 0x06 */ u8 baseHP;
-    /* 0x07 */ u8 baseSpecial;
-    /* 0x08 */ u8 baseSpeed;
-    /* 0x09 */ u8 baseDefense;
-    /* 0x0A */ u8 baseAttack;
+    /* 0x07 */ u8 baseAttack;
+    /* 0x08 */ u8 baseDefense;
+    /* 0x09 */ u8 baseSpeed;
+    /* 0x0A */ u8 baseSpecial;
     /* 0x0B */ char unk0B[0x4];
     /* 0x0F */ u8 unk_0F[1];
     /* 0x10 */ char unk10[0x3];

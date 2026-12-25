@@ -406,14 +406,14 @@ void Battle_MarkIllegalMoves(ActivePokemon* pokemon, u16 pokemon_id, SpeciesLear
             }
 
             for (i = 0; i < 10; i++) {
-                if ((red_blue_learnset->unk_00[i] != 0) && (pokemon_runtime->unk_26 >= red_blue_learnset->unk_00[i]) &&
+                if ((red_blue_learnset->unk_00[i] != 0) && (pokemon_runtime->level >= red_blue_learnset->unk_00[i]) &&
                     (red_blue_learnset->unk_0A[i] == pokemon_runtime->moves[move_index])) {
                     pokemon->state.moveSlotIllegality[move_index] = 0;
                 }
             }
 
             for (i = 0; i < 10; i++) {
-                if ((yellow_learnset->unk_00[i] != 0) && (pokemon_runtime->unk_26 >= yellow_learnset->unk_00[i]) &&
+                if ((yellow_learnset->unk_00[i] != 0) && (pokemon_runtime->level >= yellow_learnset->unk_00[i]) &&
                     (yellow_learnset->unk_0A[i] == pokemon_runtime->moves[move_index])) {
                     pokemon->state.moveSlotIllegality[move_index] = 0;
                 }
@@ -1578,7 +1578,7 @@ void BattleScene_TickQueueList3Selector2OrC(ActivePokemon* active_pokemon) {
 void BattleScene_TickQueueList3Selector2OrCFromB10(ActivePokemon* active_pokemon) {
     s32 first_effect_frame;
 
-    sCurrentAnimation = &sSideBattleCues[BattleScene_GetParticipantSideIndex(active_pokemon)]->unk_B10;
+    sCurrentAnimation = &sSideBattleCues[BattleScene_GetParticipantSideIndex(active_pokemon)]->alternateFaintCue;
     if (sCurrentAnimation->unk_09 == 1) {
         first_effect_frame = sCurrentAnimation->frameCounter - 76;
     } else {

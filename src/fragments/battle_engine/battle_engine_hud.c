@@ -36,7 +36,7 @@
 
 // Name of move id `move` (1-based).
 #if defined(VERSION_JP)
-#define BATTLE_HUD_MOVE_NAME(move) gMoveDisplayInfo[(move) - 1].unk_04
+#define BATTLE_HUD_MOVE_NAME(move) gMoveDisplayInfo[(move) - 1].name
 #else
 #define BATTLE_HUD_MOVE_NAME(move) Text_GetString(NULL, 0, sMoveNameTable, (move) - 1)
 #endif

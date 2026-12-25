@@ -41,34 +41,34 @@ void Rental_DrawBoxTab(s16 arg0, s16 arg1, u8* arg2, s16 arg3) {
 }
 
 void Rental_DrawBoxTabs(RentalCarouselState* arg0) {
-    s16 temp_s0 = arg0->unk_00014 - BOX_TABS_X_OFFSET;
-    s16 sp3C = arg0->unk_00016 - 0x20;
+    s16 temp_s0 = arg0->x - BOX_TABS_X_OFFSET;
+    s16 sp3C = arg0->y - 0x20;
 
     Rental_DrawBoxTabFrame(temp_s0, sp3C, (BOX_TAB_START * 2) + (RENTAL_SOURCE_COUNT * BOX_TAB_WIDTH));
 
     gSPDisplayList(gDisplayListHead++, gUiEnvTintTextureDL);
 
-    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(0), sp3C + 4, D_2001A20, arg0->unk_0001C[0].unk_00);
-    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(1), sp3C + 4, D_2002560, arg0->unk_0001C[1].unk_00);
-    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(2), sp3C + 4, D_2002B00, arg0->unk_0001C[2].unk_00);
-    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(3), sp3C + 4, D_20030A0, arg0->unk_0001C[3].unk_00);
-    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(4), sp3C + 4, D_2003640, arg0->unk_0001C[4].unk_00);
-    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(5), sp3C + 4, D_2003BE0, arg0->unk_0001C[5].unk_00);
-    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(6), sp3C + 4, D_2004180, arg0->unk_0001C[6].unk_00);
-    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(7), sp3C + 4, D_2004720, arg0->unk_0001C[7].unk_00);
-    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(8), sp3C + 4, D_2004CC0, arg0->unk_0001C[8].unk_00);
+    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(0), sp3C + 4, D_2001A20, arg0->sourceEntries[0].unk_00);
+    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(1), sp3C + 4, D_2002560, arg0->sourceEntries[1].unk_00);
+    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(2), sp3C + 4, D_2002B00, arg0->sourceEntries[2].unk_00);
+    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(3), sp3C + 4, D_20030A0, arg0->sourceEntries[3].unk_00);
+    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(4), sp3C + 4, D_2003640, arg0->sourceEntries[4].unk_00);
+    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(5), sp3C + 4, D_2003BE0, arg0->sourceEntries[5].unk_00);
+    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(6), sp3C + 4, D_2004180, arg0->sourceEntries[6].unk_00);
+    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(7), sp3C + 4, D_2004720, arg0->sourceEntries[7].unk_00);
+    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(8), sp3C + 4, D_2004CC0, arg0->sourceEntries[8].unk_00);
 #if !defined(VERSION_JP)
-    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(9), sp3C + 4, D_2005260, arg0->unk_0001C[9].unk_00);
-    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(10), sp3C + 4, D_2005800, arg0->unk_0001C[10].unk_00);
-    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(11), sp3C + 4, D_2005DA0, arg0->unk_0001C[11].unk_00);
-    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(12), sp3C + 4, D_2006340, arg0->unk_0001C[12].unk_00);
+    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(9), sp3C + 4, D_2005260, arg0->sourceEntries[9].unk_00);
+    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(10), sp3C + 4, D_2005800, arg0->sourceEntries[10].unk_00);
+    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(11), sp3C + 4, D_2005DA0, arg0->sourceEntries[11].unk_00);
+    Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(12), sp3C + 4, D_2006340, arg0->sourceEntries[12].unk_00);
 #endif
     Rental_DrawBoxTab(temp_s0 + BOX_TAB_X(RENTAL_SOURCE_RENTALS), sp3C + 4, D_2001FC0, 0x97);
 
-    if (arg0->unk_00001 != 7) {
-        Gfx_DrawTextureRgba16(temp_s0 + (arg0->unk_00005 * BOX_TAB_WIDTH) + (BOX_TAB_START - 4), sp3C,
+    if (arg0->state != RENTAL_CAROUSEL_BOX_SLIDE) {
+        Gfx_DrawTextureRgba16(temp_s0 + (arg0->source * BOX_TAB_WIDTH) + (BOX_TAB_START - 4), sp3C,
                               BOX_TAB_CURSOR_WIDTH, 0xE, D_2001080, BOX_TAB_CURSOR_WIDTH, 0);
-        Gfx_DrawTextureRgba16(temp_s0 + (arg0->unk_00005 * BOX_TAB_WIDTH) + (BOX_TAB_START - 4), sp3C + 0xE,
+        Gfx_DrawTextureRgba16(temp_s0 + (arg0->source * BOX_TAB_WIDTH) + (BOX_TAB_START - 4), sp3C + 0xE,
                               BOX_TAB_CURSOR_WIDTH, 0xE, D_2001550, BOX_TAB_CURSOR_WIDTH, 0);
     }
 
@@ -80,7 +80,7 @@ s32 Rental_CountAvailableBoxes(RentalCarouselState* arg0) {
     s16 var_v1 = 1;
 
     for (i = 0; i < RENTAL_SOURCE_RENTALS; i++) {
-        if (arg0->unk_0001C[i].unk_00 != 0) {
+        if (arg0->sourceEntries[i].unk_00 != 0) {
             var_v1++;
         }
     }
@@ -184,23 +184,23 @@ void Rental_DrawCarouselScrollbar(s16 arg0, s16 arg1, RentalCarouselState* arg2)
     s16 temp_a3;
     s16 var_v1;
 
-    temp_a3 = arg2->unk_00006 + arg2->unk_0000E;
+    temp_a3 = arg2->firstRow + arg2->row;
 
-    if (arg2->unk_00005 < RENTAL_SOURCE_RENTALS) {
-        var_v1 = ((arg2->unk_0001C[arg2->unk_00005].unk_00 + 2) / 3);
+    if (arg2->source < RENTAL_SOURCE_RENTALS) {
+        var_v1 = ((arg2->sourceEntries[arg2->source].unk_00 + 2) / 3);
     } else {
-        var_v1 = ((arg2->unk_0013C->unk_00 + 2) / 3);
+        var_v1 = ((arg2->rentalRoster->count + 2) / 3);
     }
 
     if (var_v1 < 4) {
         var_v1 = 4;
     }
 
-    if ((arg2->unk_00001 == 8) || (arg2->unk_00001 == 0xA)) {
-        if (arg2->unk_00018 > 0) {
-            sp5E = ((((temp_a3 * 4) + arg2->unk_00018) * 0x98) - 0x260) / ((var_v1 * 4) - 4);
+    if ((arg2->state == RENTAL_CAROUSEL_ROW_SCROLL) || (arg2->state == RENTAL_CAROUSEL_CURSOR_ROW)) {
+        if (arg2->slideTick > 0) {
+            sp5E = ((((temp_a3 * 4) + arg2->slideTick) * 0x98) - 0x260) / ((var_v1 * 4) - 4);
         } else {
-            sp5E = ((((temp_a3 * 4) + arg2->unk_00018) * 0x98) + 0x260) / ((var_v1 * 4) - 4);
+            sp5E = ((((temp_a3 * 4) + arg2->slideTick) * 0x98) + 0x260) / ((var_v1 * 4) - 4);
         }
     } else {
         sp5E = (temp_a3 * 0x98) / (var_v1 - 1);
@@ -229,7 +229,7 @@ void Rental_DrawCarouselScrollbar(s16 arg0, s16 arg1, RentalCarouselState* arg2)
 
     gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
 
-    if (arg2->unk_00001 == 3) {
+    if (arg2->state == RENTAL_CAROUSEL_INPUT) {
         D_842115E8 = (D_842115E8 + 1) % 8;
     }
 }
@@ -239,7 +239,7 @@ void Rental_DrawBoxMonRow(RentalCarouselState* arg0, s16 arg1, s16 arg2, unk_D_8
 
     for (i = 0; i < 3; i++) {
         if ((arg3->unk_0000[i].unk_004.species.id != 0) &&
-            (Rental_CanAddMonToTeam(arg0->unk_13608, &arg3->unk_0000[i & 0xFFFFFFFF]) != 0)) {
+            (Rental_CanAddMonToTeam(arg0->teamTray, &arg3->unk_0000[i & 0xFFFFFFFF]) != 0)) {
             TeamSelection_DrawColoredFrame(arg1 + i * 0x84, arg2, 0x84, 0x2C, 0x64, 0x64, 0xC8, 0xFF);
         } else {
             TeamSelection_DrawColoredFrame(arg1 + i * 0x84, arg2, 0x84, 0x2C, 0x3C, 0x3C, 0xA0, 0xFF);
@@ -260,7 +260,7 @@ void Rental_DrawBoxMonRow(RentalCarouselState* arg0, s16 arg1, s16 arg2, unk_D_8
     gDPSetPrimColor(gDisplayListHead++, 0, 0, 40, 100, 220, 255);
 
     for (i = 0; i < 3; i++) {
-        if (Rental_TeamContainsMon(arg0->unk_13608, &arg3->unk_0000[i & 0xFFFFFFFF]) != 0) {
+        if (Rental_TeamContainsMon(arg0->teamTray, &arg3->unk_0000[i & 0xFFFFFFFF]) != 0) {
             Gfx_DrawTextureIa8(arg1 + (i * 0x84) + 0x2E, arg2 + 0xB, 0x48, 0x1C, D_200AC00, 0x48, 0);
         }
     }
@@ -271,8 +271,8 @@ void Rental_DrawBoxMonRow(RentalCarouselState* arg0, s16 arg1, s16 arg2, unk_D_8
 
     for (i = 0; i < 3; i++) {
         if ((arg3->unk_0000[i].unk_004.species.id != 0) &&
-            (Rental_TeamContainsMon(arg0->unk_13608, &arg3->unk_0000[i & 0xFFFFFFFF]) == 0)) {
-            if (Rental_CanAddMonToTeam(arg0->unk_13608, &arg3->unk_0000[i & 0xFFFFFFFF]) != 0) {
+            (Rental_TeamContainsMon(arg0->teamTray, &arg3->unk_0000[i & 0xFFFFFFFF]) == 0)) {
+            if (Rental_CanAddMonToTeam(arg0->teamTray, &arg3->unk_0000[i & 0xFFFFFFFF]) != 0) {
                 Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             } else {
                 Gfx_SetEnvColor(0x32, 0x32, 0xC8, 0x80);
@@ -300,10 +300,10 @@ void Rental_CarouselDraw(RentalCarouselState* arg0, s32 arg1) {
     s16 temp_s3_3;
     s16 temp_s7;
 
-    spB0 = arg0->unk_00014;
-    temp_s7 = arg0->unk_00016;
+    spB0 = arg0->x;
+    temp_s7 = arg0->y;
 
-    if ((arg0->unk_00001 != 1) && (arg0->unk_00001 != 2) && ((arg1 != 0) || (arg0->unk_00009 != 0))) {
+    if ((arg0->state != RENTAL_CAROUSEL_NOT_YET_IN) && (arg0->state != RENTAL_CAROUSEL_HIDDEN) && ((arg1 != 0) || (arg0->redrawFrames != 0))) {
         Rental_DrawBoxTabs(arg0);
 
         TeamSelection_DrawCornerFrame(spB0, temp_s7, 0x1B4, 0xD4);
@@ -324,14 +324,14 @@ void Rental_CarouselDraw(RentalCarouselState* arg0, s32 arg1) {
 
         gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
 
-        if (arg0->unk_00001 == 7) {
-            s16 sp9E = spB0 - ((arg0->unk_00018 * 0x194) / 8);
-            s16 tmp3 = (((arg0->unk_0001A > 0) ? 0x194 : -0x194) + sp9E);
+        if (arg0->state == RENTAL_CAROUSEL_BOX_SLIDE) {
+            s16 sp9E = spB0 - ((arg0->slideTick * 0x194) / 8);
+            s16 tmp3 = (((arg0->slideLength > 0) ? 0x194 : -0x194) + sp9E);
             s32 pad;
 
             Gfx_SetScissorRect(&gDisplayListHead, spB0 + 0x24, temp_s7 + 4, 0x18C, 0xCC);
-            Rental_DrawBoxNameBanner(sp9E + 0x24, temp_s7 + 4, arg0->unk_00140->unk_268C);
-            Rental_DrawBoxNameBanner(tmp3 + 0x24, temp_s7 + 4, arg0->unk_00140);
+            Rental_DrawBoxNameBanner(sp9E + 0x24, temp_s7 + 4, arg0->topRow->unk_268C);
+            Rental_DrawBoxNameBanner(tmp3 + 0x24, temp_s7 + 4, arg0->topRow);
 
             gSPDisplayList(gDisplayListHead++, gUiEnvTintTextureDL);
             gDPLoadTextureBlock(gDisplayListHead++, D_2000C40, G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 4, 0,
@@ -343,7 +343,7 @@ void Rental_CarouselDraw(RentalCarouselState* arg0, s32 arg1) {
 
             gSPDisplayList(gDisplayListHead++, gUiRestoreTextureDL);
 
-            var_s1_2 = arg0->unk_00140;
+            var_s1_2 = arg0->topRow;
             for (i = 0; i < 4; i++) {
                 Rental_DrawBoxMonRow(arg0, tmp3 + 0x24, temp_s7 + (i * 0x2C) + 0x20, var_s1_2);
                 var_s1_2 = var_s1_2->unk_2688;
@@ -355,18 +355,18 @@ void Rental_CarouselDraw(RentalCarouselState* arg0, s32 arg1) {
             }
 
             Gfx_SetScissorRect(&gDisplayListHead, 0, 0, 0x280, 0x1E0);
-        } else if (arg0->unk_00001 == 8) {
-            temp_s3_3 = temp_s7 - ((arg0->unk_00018 * 0x2C) / 4);
-            Rental_DrawBoxNameBanner(spB0 + 0x24, temp_s7 + 4, arg0->unk_00140);
+        } else if (arg0->state == RENTAL_CAROUSEL_ROW_SCROLL) {
+            temp_s3_3 = temp_s7 - ((arg0->slideTick * 0x2C) / 4);
+            Rental_DrawBoxNameBanner(spB0 + 0x24, temp_s7 + 4, arg0->topRow);
             Gfx_SetScissorRect(&gDisplayListHead, spB0 + 0x24, temp_s7 + 0x20, 0x18C, 0xB0);
-            if (arg0->unk_0001A > 0) {
-                var_s1_2 = arg0->unk_00140->unk_268C;
+            if (arg0->slideLength > 0) {
+                var_s1_2 = arg0->topRow->unk_268C;
                 for (i = 0; i < 5; i++) {
                     Rental_DrawBoxMonRow(arg0, spB0 + 0x24, temp_s3_3 + (i * 0x2C) + 0x20, var_s1_2);
                     var_s1_2 = var_s1_2->unk_2688;
                 }
             } else {
-                var_s1_2 = arg0->unk_00140;
+                var_s1_2 = arg0->topRow;
                 for (i = 0; i < 5; i++) {
                     Rental_DrawBoxMonRow(arg0, spB0 + 0x24, (temp_s3_3 + (i * 0x2C)) - 0xC, var_s1_2);
                     var_s1_2 = var_s1_2->unk_2688;
@@ -374,8 +374,8 @@ void Rental_CarouselDraw(RentalCarouselState* arg0, s32 arg1) {
             }
             Gfx_SetScissorRect(&gDisplayListHead, 0, 0, 0x280, 0x1E0);
         } else {
-            Rental_DrawBoxNameBanner(spB0 + 0x24, temp_s7 + 4, arg0->unk_00140);
-            var_s1_2 = arg0->unk_00140;
+            Rental_DrawBoxNameBanner(spB0 + 0x24, temp_s7 + 4, arg0->topRow);
+            var_s1_2 = arg0->topRow;
 
             for (i = 0; i < 4; i++) {
                 Rental_DrawBoxMonRow(arg0, spB0 + 0x24, temp_s7 + (i * 0x2C) + 0x20, var_s1_2);
@@ -383,35 +383,35 @@ void Rental_CarouselDraw(RentalCarouselState* arg0, s32 arg1) {
             }
         }
 
-        if (arg0->unk_00001 == 0xA) {
-            s16 tmp1 = (arg0->unk_0000C * 0x84) + 0x24;
-            s16 tmp2 = (arg0->unk_0000E * 0x2C) + 0x20;
+        if (arg0->state == RENTAL_CAROUSEL_CURSOR_ROW) {
+            s16 tmp1 = (arg0->column * 0x84) + 0x24;
+            s16 tmp2 = (arg0->row * 0x2C) + 0x20;
 
-            if (arg0->unk_00018 > 0) {
-                tmp2 = ((tmp2 + ((arg0->unk_00018 * 0x2C) / 4)) - 0x2C);
+            if (arg0->slideTick > 0) {
+                tmp2 = ((tmp2 + ((arg0->slideTick * 0x2C) / 4)) - 0x2C);
             } else {
-                tmp2 = (tmp2 + ((arg0->unk_00018 * 0x2C) / 4) + 0x2C);
+                tmp2 = (tmp2 + ((arg0->slideTick * 0x2C) / 4) + 0x2C);
             }
             TeamSelection_DrawAnimatedGoldCorners(spB0 + tmp1, temp_s7 + tmp2, 0x84, 0x2C);
-        } else if (arg0->unk_00001 == 9) {
-            s16 tmp1 = (arg0->unk_0000C * 0x84) + 0x24;
-            s16 tmp2 = (arg0->unk_0000E * 0x2C) + 0x20;
+        } else if (arg0->state == RENTAL_CAROUSEL_CURSOR_COLUMN) {
+            s16 tmp1 = (arg0->column * 0x84) + 0x24;
+            s16 tmp2 = (arg0->row * 0x2C) + 0x20;
 
-            if (arg0->unk_00018 > 0) {
-                tmp1 = ((tmp1 + ((arg0->unk_00018 * 0x84) / 4)) - 0x84);
+            if (arg0->slideTick > 0) {
+                tmp1 = ((tmp1 + ((arg0->slideTick * 0x84) / 4)) - 0x84);
             } else {
-                tmp1 = (tmp1 + ((arg0->unk_00018 * 0x84) / 4) + 0x84);
+                tmp1 = (tmp1 + ((arg0->slideTick * 0x84) / 4) + 0x84);
             }
             TeamSelection_DrawAnimatedGoldCorners(spB0 + tmp1, temp_s7 + tmp2, 0x84, 0x2C);
-        } else if ((arg0->unk_00001 == 3) || (arg0->unk_00001 == 8)) {
-            s16 tmp1 = (arg0->unk_0000C * 0x84) + 0x24;
-            s16 tmp2 = (arg0->unk_0000E * 0x2C) + 0x20;
+        } else if ((arg0->state == RENTAL_CAROUSEL_INPUT) || (arg0->state == RENTAL_CAROUSEL_ROW_SCROLL)) {
+            s16 tmp1 = (arg0->column * 0x84) + 0x24;
+            s16 tmp2 = (arg0->row * 0x2C) + 0x20;
 
             TeamSelection_DrawAnimatedGoldCorners(spB0 + tmp1, temp_s7 + tmp2, 0x84, 0x2C);
         }
 
-        if (arg0->unk_00009 > 0) {
-            arg0->unk_00009--;
+        if (arg0->redrawFrames > 0) {
+            arg0->redrawFrames--;
         }
     }
 }
@@ -431,18 +431,18 @@ void Rental_MarkMatchingPlayerPikachu(RentalCarouselState* arg0, BattleMon* arg1
     GbSavePlayerIdentity sp38;
     GbSavePlayerIdentity sp28;
 
-    if ((arg0->unk_00004 < 4) && (GbSave_GetPortGame(arg0->unk_00004) == 7) && (arg1->species.id == 0x19)) {
-        GbSave_CopyPlayerIdentity(arg0->unk_00004, &sp28);
+    if ((arg0->gbPort < 4) && (GbSave_GetPortGame(arg0->gbPort) == 7) && (arg1->species.id == 0x19)) {
+        GbSave_CopyPlayerIdentity(arg0->gbPort, &sp28);
 #if defined(VERSION_JP)
         _bcopy(arg1->unk_3D, sp38.unk_02, 3);
         _bcopy(arg1->unk_4D, sp38.unk_02 + 3, 3);
-        sp38.unk_00 = arg1->unk_0E;
+        sp38.unk_00 = arg1->otId;
         if (*(u64*)&sp38 == *(u64*)&sp28) {
             arg1->rentalInfo |= 0x80;
         }
 #else
         _bcopy(arg1->unk_46, sp38.unk_02, 11);
-        sp38.unk_00 = arg1->unk_0E;
+        sp38.unk_00 = arg1->otId;
         if (GbSave_PlayerIdentityMatches((u16*)&sp38, &sp28) != 0) {
             arg1->rentalInfo |= 0x80;
         }
@@ -457,8 +457,8 @@ s32 Rental_FillPageFromRoster(RentalCarouselState* arg0, unk_D_838067F0_0168* ar
     unk_D_838067F0_003C* temp_s5;
     DeckHandle* var_v0;
 
-    arg1->unk_2690 = arg0->unk_00004;
-    arg1->unk_2692 = arg0->unk_00005;
+    arg1->unk_2690 = arg0->gbPort;
+    arg1->unk_2692 = arg0->source;
     var_s3 = 0;
 
     for (i = 0; i < 3; i++) {
@@ -466,14 +466,14 @@ s32 Rental_FillPageFromRoster(RentalCarouselState* arg0, unk_D_838067F0_0168* ar
         arg1->unk_0000[i].raw = 0;
     }
 
-    if (arg0->unk_00005 < RENTAL_SOURCE_RENTALS) {
-        temp_s5 = &arg0->unk_0001C[arg0->unk_00005];
+    if (arg0->source < RENTAL_SOURCE_RENTALS) {
+        temp_s5 = &arg0->sourceEntries[arg0->source];
 
-        if (arg0->unk_00004 < 4) {
-            if (arg0->unk_00005 == 0) {
-                var_v0 = Deck_Open(0x20, arg0->unk_00004, 0, 0);
+        if (arg0->gbPort < 4) {
+            if (arg0->source == 0) {
+                var_v0 = Deck_Open(0x20, arg0->gbPort, 0, 0);
             } else {
-                var_v0 = Deck_Open(0x21, arg0->unk_00004, arg0->unk_00005 - 1, 0);
+                var_v0 = Deck_Open(0x21, arg0->gbPort, arg0->source - 1, 0);
             }
 
             if (var_v0 != NULL) {
@@ -491,8 +491,8 @@ s32 Rental_FillPageFromRoster(RentalCarouselState* arg0, unk_D_838067F0_0168* ar
     } else if (arg3 != NULL) {
         i = arg2 * 3;
         for (j = 0; j < 3; j++) {
-            if (i < arg3->unk_00) {
-                _bcopy(&arg3->unk_04[i++], &arg1->unk_0000[var_s3].unk_004, sizeof(arg3->unk_04[0]));
+            if (i < arg3->count) {
+                _bcopy(&arg3->pokemon[i++], &arg1->unk_0000[var_s3].unk_004, sizeof(arg3->pokemon[0]));
                 Pokemon_SetDisplayNameFromOt(&arg1->unk_0000[var_s3++].unk_004);
             }
         }
@@ -501,13 +501,13 @@ s32 Rental_FillPageFromRoster(RentalCarouselState* arg0, unk_D_838067F0_0168* ar
     for (i = 0; i < var_s3; i++) {
         PokeIcon_LoadModelTextureForMon(arg1->unk_0000[i].unk_058, 0, &arg1->unk_0000[i].unk_004);
 
-        arg1->unk_0000[i].unk_000 = arg0->unk_00004;
-        arg1->unk_0000[i].unk_001 = arg0->unk_00005;
+        arg1->unk_0000[i].unk_000 = arg0->gbPort;
+        arg1->unk_0000[i].unk_001 = arg0->source;
         arg1->unk_0000[i].unk_002 = (arg2 * 3) + i;
         arg1->unk_0000[i].unk_003 = arg1->unk_0000[i].unk_004.species.id;
 
         arg1->unk_0000[i].unk_004.rentalSlot = (arg2 * 3) + i;
-        arg1->unk_0000[i].unk_004.rentalInfo = (arg0->unk_00004 * 0x10) | arg0->unk_00005;
+        arg1->unk_0000[i].unk_004.rentalInfo = (arg0->gbPort * 0x10) | arg0->source;
 
         Rental_MarkMatchingPlayerPikachu(arg0, &arg1->unk_0000[i].unk_004);
     }
@@ -516,16 +516,16 @@ s32 Rental_FillPageFromRoster(RentalCarouselState* arg0, unk_D_838067F0_0168* ar
 }
 
 void Rental_CarouselHiddenTick(RentalCarouselState* arg0) {
-    arg0->unk_00014 = arg0->unk_00010;
-    arg0->unk_00016 = arg0->unk_00012 + 0x1E0;
+    arg0->x = arg0->homeX;
+    arg0->y = arg0->homeY + 0x1E0;
 }
 
 void Rental_CarouselSettledTick(RentalCarouselState* arg0) {
-    arg0->unk_00014 = arg0->unk_00010;
-    arg0->unk_00016 = arg0->unk_00012;
-    if (arg0->unk_00002 != 0) {
-        arg0->unk_00001 = arg0->unk_00002;
-        arg0->unk_00002 = 0;
+    arg0->x = arg0->homeX;
+    arg0->y = arg0->homeY;
+    if (arg0->pendingState != 0) {
+        arg0->state = arg0->pendingState;
+        arg0->pendingState = 0;
     }
 }
 
@@ -533,71 +533,71 @@ void Rental_CarouselConfirmDialogTick(RentalCarouselState* arg0) {
     unk_D_838067F0_0168* sp2C;
     s32 temp_v0;
 
-    sp2C = Rental_GetPage(arg0->unk_00140, arg0->unk_0000E);
-    temp_v0 = TeamSelection_Preview_GetSelectionState(arg0->unk_1360C);
+    sp2C = Rental_GetPage(arg0->topRow, arg0->row);
+    temp_v0 = TeamSelection_Preview_GetSelectionState(arg0->preview);
 
     if (temp_v0 == 1) {
-        if (Rental_AssignMonToSlot(arg0->unk_13608, &sp2C->unk_0000[arg0->unk_0000C]) != 0) {
-            arg0->unk_00009 = 2;
-            arg0->unk_00001 = 4;
+        if (Rental_AssignMonToSlot(arg0->teamTray, &sp2C->unk_0000[arg0->column]) != 0) {
+            arg0->redrawFrames = 2;
+            arg0->state = RENTAL_CAROUSEL_SETTLED;
         }
     } else if ((s16)temp_v0 == 2) {
-        arg0->unk_00001 = 3;
+        arg0->state = RENTAL_CAROUSEL_INPUT;
     }
 
-    arg0->unk_00014 = arg0->unk_00010;
-    arg0->unk_00016 = arg0->unk_00012;
+    arg0->x = arg0->homeX;
+    arg0->y = arg0->homeY;
 }
 
 void Rental_CarouselSlideInTick(RentalCarouselState* arg0) {
-    arg0->unk_0000A++;
-    if (arg0->unk_0000A <= 0) {
-        arg0->unk_00016 = arg0->unk_00012 + 0x1E0;
-    } else if (arg0->unk_0000A == 0xA) {
-        arg0->unk_00001 = 4;
-        arg0->unk_0000A = 0;
-        arg0->unk_00016 = arg0->unk_00012;
+    arg0->stateTimer++;
+    if (arg0->stateTimer <= 0) {
+        arg0->y = arg0->homeY + 0x1E0;
+    } else if (arg0->stateTimer == 0xA) {
+        arg0->state = RENTAL_CAROUSEL_SETTLED;
+        arg0->stateTimer = 0;
+        arg0->y = arg0->homeY;
     } else {
-        arg0->unk_00016 = (arg0->unk_00012 - (arg0->unk_0000A * 0x30)) + 0x1E0;
+        arg0->y = (arg0->homeY - (arg0->stateTimer * 0x30)) + 0x1E0;
     }
-    arg0->unk_00014 = arg0->unk_00010;
-    arg0->unk_00009 = 2;
+    arg0->x = arg0->homeX;
+    arg0->redrawFrames = 2;
 }
 
 void Rental_CarouselSlideOutTick(RentalCarouselState* arg0) {
-    arg0->unk_0000A++;
-    if (arg0->unk_0000A == 0xA) {
-        arg0->unk_00001 = 2;
-        arg0->unk_0000A = 0;
-        arg0->unk_00016 = arg0->unk_00012 + 0x1E0;
+    arg0->stateTimer++;
+    if (arg0->stateTimer == 0xA) {
+        arg0->state = RENTAL_CAROUSEL_HIDDEN;
+        arg0->stateTimer = 0;
+        arg0->y = arg0->homeY + 0x1E0;
     } else {
-        arg0->unk_00016 = arg0->unk_00012 + (arg0->unk_0000A * 0x30);
+        arg0->y = arg0->homeY + (arg0->stateTimer * 0x30);
     }
-    arg0->unk_00014 = arg0->unk_00010;
-    arg0->unk_00009 = 2;
+    arg0->x = arg0->homeX;
+    arg0->redrawFrames = 2;
 }
 
 void Rental_CarouselConfirmMon(RentalCarouselState* arg0) {
-    unk_D_838067F0_0168* sp3C = Rental_GetPage(arg0->unk_00140, arg0->unk_0000E);
+    unk_D_838067F0_0168* sp3C = Rental_GetPage(arg0->topRow, arg0->row);
     s32 var_t1;
     s16 tmp1;
     s16 tmp2;
 
-    if (Rental_CanAddMonToTeam(arg0->unk_13608, &sp3C->unk_0000[arg0->unk_0000C]) != 0) {
-        if (arg0->unk_00000 == 0) {
+    if (Rental_CanAddMonToTeam(arg0->teamTray, &sp3C->unk_0000[arg0->column]) != 0) {
+        if (arg0->registerTeam == 0) {
             var_t1 = 1;
         } else {
             var_t1 = 3;
         }
 
-        tmp1 = arg0->unk_00010 + (arg0->unk_0000C * 0x84) + 0x20;
-        tmp2 = arg0->unk_00012 + (arg0->unk_0000E * 0x2C) + 0x1C;
-        tmp1 = TeamSelection_Preview_StartFull(arg0->unk_1360C, arg0->unk_00003, 0x30, 0xEC, tmp1, tmp2,
-                                               &sp3C->unk_0000[arg0->unk_0000C], var_t1);
+        tmp1 = arg0->homeX + (arg0->column * 0x84) + 0x20;
+        tmp2 = arg0->homeY + (arg0->row * 0x2C) + 0x1C;
+        tmp1 = TeamSelection_Preview_StartFull(arg0->preview, arg0->controllerIndex, 0x30, 0xEC, tmp1, tmp2,
+                                               &sp3C->unk_0000[arg0->column], var_t1);
 
         if (tmp1 != 0) {
             Audio_PlaySoundEffectById(SFX_MENU_CONFIRM);
-            arg0->unk_00001 = 0xB;
+            arg0->state = RENTAL_CAROUSEL_CARD;
         }
     } else {
         Audio_PlaySoundEffectById(SFX_MENU_ERROR);
@@ -605,75 +605,75 @@ void Rental_CarouselConfirmMon(RentalCarouselState* arg0) {
 }
 
 void Rental_CarouselCursorUp(RentalCarouselState* arg0) {
-    if (arg0->unk_00007 == 0) {
-        if (arg0->unk_0000E != 0) {
-            arg0->unk_0000E--;
-            arg0->unk_00018 = -1;
-            arg0->unk_0001A = -4;
-            arg0->unk_00001 = 0xA;
+    if (arg0->repeatTimer == 0) {
+        if (arg0->row != 0) {
+            arg0->row--;
+            arg0->slideTick = -1;
+            arg0->slideLength = -4;
+            arg0->state = RENTAL_CAROUSEL_CURSOR_ROW;
             Audio_PlaySoundEffectById(SFX_MENU_SCROLL);
-        } else if ((arg0->unk_00006 > 0) && (Rental_FillPageFromRoster(arg0, arg0->unk_00140->unk_268C,
-                                                                       arg0->unk_00006 - 1, arg0->unk_0013C) != 0)) {
-            arg0->unk_00006--;
-            arg0->unk_00140 = arg0->unk_00140->unk_268C;
-            arg0->unk_00018 = -1;
-            arg0->unk_0001A = -4;
-            arg0->unk_00001 = 8;
+        } else if ((arg0->firstRow > 0) && (Rental_FillPageFromRoster(arg0, arg0->topRow->unk_268C,
+                                                                       arg0->firstRow - 1, arg0->rentalRoster) != 0)) {
+            arg0->firstRow--;
+            arg0->topRow = arg0->topRow->unk_268C;
+            arg0->slideTick = -1;
+            arg0->slideLength = -4;
+            arg0->state = RENTAL_CAROUSEL_ROW_SCROLL;
             Audio_PlaySoundEffectById(SFX_MENU_SCROLL);
         }
 
-        arg0->unk_00007 = arg0->unk_00008;
-        arg0->unk_00008 = 2;
+        arg0->repeatTimer = arg0->repeatDelay;
+        arg0->repeatDelay = 2;
     }
 }
 
 void Rental_CarouselCursorDown(RentalCarouselState* arg0) {
-    if (arg0->unk_00007 == 0) {
-        if (arg0->unk_0000E != 3) {
-            arg0->unk_0000E++;
-            arg0->unk_00018 = 1;
-            arg0->unk_0001A = 4;
-            arg0->unk_00001 = 0xA;
+    if (arg0->repeatTimer == 0) {
+        if (arg0->row != 3) {
+            arg0->row++;
+            arg0->slideTick = 1;
+            arg0->slideLength = 4;
+            arg0->state = RENTAL_CAROUSEL_CURSOR_ROW;
             Audio_PlaySoundEffectById(SFX_MENU_SCROLL);
-        } else if (Rental_FillPageFromRoster(arg0, Rental_GetPage(arg0->unk_00140, 4), arg0->unk_00006 + 4,
-                                             arg0->unk_0013C) != 0) {
-            arg0->unk_00006++;
-            arg0->unk_00140 = arg0->unk_00140->unk_2688;
-            arg0->unk_00018 = 1;
-            arg0->unk_0001A = 4;
-            arg0->unk_00001 = 8;
+        } else if (Rental_FillPageFromRoster(arg0, Rental_GetPage(arg0->topRow, 4), arg0->firstRow + 4,
+                                             arg0->rentalRoster) != 0) {
+            arg0->firstRow++;
+            arg0->topRow = arg0->topRow->unk_2688;
+            arg0->slideTick = 1;
+            arg0->slideLength = 4;
+            arg0->state = RENTAL_CAROUSEL_ROW_SCROLL;
             Audio_PlaySoundEffectById(SFX_MENU_SCROLL);
         }
-        arg0->unk_00007 = arg0->unk_00008;
-        arg0->unk_00008 = 2;
+        arg0->repeatTimer = arg0->repeatDelay;
+        arg0->repeatDelay = 2;
     }
 }
 
 void Rental_CarouselCursorLeft(RentalCarouselState* arg0) {
-    if (arg0->unk_00007 == 0) {
-        if (arg0->unk_0000C > 0) {
-            arg0->unk_0000C--;
-            arg0->unk_00018 = -1;
-            arg0->unk_0001A = -4;
-            arg0->unk_00001 = 9;
+    if (arg0->repeatTimer == 0) {
+        if (arg0->column > 0) {
+            arg0->column--;
+            arg0->slideTick = -1;
+            arg0->slideLength = -4;
+            arg0->state = RENTAL_CAROUSEL_CURSOR_COLUMN;
             Audio_PlaySoundEffectById(SFX_MENU_SCROLL);
         }
-        arg0->unk_00007 = arg0->unk_00008;
-        arg0->unk_00008 = 2;
+        arg0->repeatTimer = arg0->repeatDelay;
+        arg0->repeatDelay = 2;
     }
 }
 
 void Rental_CarouselCursorRight(RentalCarouselState* arg0) {
-    if (arg0->unk_00007 == 0) {
-        if (arg0->unk_0000C < 2) {
-            arg0->unk_0000C++;
-            arg0->unk_00018 = 1;
-            arg0->unk_0001A = 4;
-            arg0->unk_00001 = 9;
+    if (arg0->repeatTimer == 0) {
+        if (arg0->column < 2) {
+            arg0->column++;
+            arg0->slideTick = 1;
+            arg0->slideLength = 4;
+            arg0->state = RENTAL_CAROUSEL_CURSOR_COLUMN;
             Audio_PlaySoundEffectById(SFX_MENU_SCROLL);
         }
-        arg0->unk_00007 = arg0->unk_00008;
-        arg0->unk_00008 = 2;
+        arg0->repeatTimer = arg0->repeatDelay;
+        arg0->repeatDelay = 2;
     }
 }
 
@@ -682,26 +682,26 @@ void Rental_CarouselNextBox(RentalCarouselState* arg0) {
     s16 i;
     unk_D_838067F0_0168* var_s1;
 
-    var_s0 = (arg0->unk_00005 + 1) % RENTAL_SOURCE_COUNT;
-    while ((var_s0 < RENTAL_SOURCE_RENTALS) && (arg0->unk_0001C[var_s0].unk_00 == 0)) {
+    var_s0 = (arg0->source + 1) % RENTAL_SOURCE_COUNT;
+    while ((var_s0 < RENTAL_SOURCE_RENTALS) && (arg0->sourceEntries[var_s0].unk_00 == 0)) {
         var_s0 = (var_s0 + 1) % RENTAL_SOURCE_COUNT;
     }
 
-    if (var_s0 != arg0->unk_00005) {
+    if (var_s0 != arg0->source) {
         Audio_PlaySoundEffectById(SFX_PAGE_CHANGE);
-        arg0->unk_00005 = var_s0;
-        arg0->unk_00140 = Rental_GetPage(arg0->unk_00140, 4);
-        arg0->unk_00006 = 0;
+        arg0->source = var_s0;
+        arg0->topRow = Rental_GetPage(arg0->topRow, 4);
+        arg0->firstRow = 0;
 
-        var_s1 = arg0->unk_00140;
+        var_s1 = arg0->topRow;
         for (i = 0; i < 4; i++) {
-            Rental_FillPageFromRoster(arg0, var_s1, arg0->unk_00006 + i, arg0->unk_0013C);
+            Rental_FillPageFromRoster(arg0, var_s1, arg0->firstRow + i, arg0->rentalRoster);
             var_s1 = var_s1->unk_2688;
         }
 
-        arg0->unk_00018 = 0;
-        arg0->unk_0001A = 8;
-        arg0->unk_00001 = 7;
+        arg0->slideTick = 0;
+        arg0->slideLength = 8;
+        arg0->state = RENTAL_CAROUSEL_BOX_SLIDE;
     }
 }
 
@@ -710,56 +710,56 @@ void Rental_CarouselPrevBox(RentalCarouselState* arg0) {
     s16 i;
     unk_D_838067F0_0168* var_s1;
 
-    var_s0 = (arg0->unk_00005 + RENTAL_SOURCE_RENTALS) % RENTAL_SOURCE_COUNT;
-    while ((var_s0 < RENTAL_SOURCE_RENTALS) && (arg0->unk_0001C[var_s0].unk_00 == 0)) {
+    var_s0 = (arg0->source + RENTAL_SOURCE_RENTALS) % RENTAL_SOURCE_COUNT;
+    while ((var_s0 < RENTAL_SOURCE_RENTALS) && (arg0->sourceEntries[var_s0].unk_00 == 0)) {
         var_s0 = (var_s0 + RENTAL_SOURCE_RENTALS) % RENTAL_SOURCE_COUNT;
     }
 
-    if (var_s0 != arg0->unk_00005) {
+    if (var_s0 != arg0->source) {
         Audio_PlaySoundEffectById(SFX_PAGE_CHANGE);
-        arg0->unk_00005 = var_s0;
-        arg0->unk_00140 = Rental_GetPage(arg0->unk_00140, 4);
-        arg0->unk_00006 = 0;
+        arg0->source = var_s0;
+        arg0->topRow = Rental_GetPage(arg0->topRow, 4);
+        arg0->firstRow = 0;
 
-        var_s1 = arg0->unk_00140;
+        var_s1 = arg0->topRow;
         for (i = 0; i < 4; i++) {
-            Rental_FillPageFromRoster(arg0, var_s1, arg0->unk_00006 + i, arg0->unk_0013C);
+            Rental_FillPageFromRoster(arg0, var_s1, arg0->firstRow + i, arg0->rentalRoster);
             var_s1 = var_s1->unk_2688;
         }
 
-        arg0->unk_00018 = 0;
-        arg0->unk_0001A = -8;
-        arg0->unk_00001 = 7;
+        arg0->slideTick = 0;
+        arg0->slideLength = -8;
+        arg0->state = RENTAL_CAROUSEL_BOX_SLIDE;
     }
 }
 
 void Rental_CarouselCancel(RentalCarouselState* arg0) {
-    s32 temp_v0 = Rental_RemoveHighlightedSlot(arg0->unk_13608);
+    s32 temp_v0 = Rental_RemoveHighlightedSlot(arg0->teamTray);
 
     if (temp_v0 != -1) {
         if (temp_v0 == 1) {
-            arg0->unk_00009 = 2;
-            arg0->unk_00001 = 4;
+            arg0->redrawFrames = 2;
+            arg0->state = RENTAL_CAROUSEL_SETTLED;
             Audio_PlaySoundEffectById(SFX_MENU_BACK);
         }
     } else {
-        arg0->unk_00009 = 2;
-        arg0->unk_0000A = 0;
-        arg0->unk_00001 = 6;
+        arg0->redrawFrames = 2;
+        arg0->stateTimer = 0;
+        arg0->state = RENTAL_CAROUSEL_SLIDE_OUT;
         Audio_PlaySoundEffectById(SFX_MENU_BACK);
     }
 }
 
 void Rental_CarouselStartPressed(RentalCarouselState* arg0) {
-    if (Rental_ClearCurrentSlotSelection(arg0->unk_13608) != 0) {
-        arg0->unk_00009 = 2;
-        arg0->unk_00001 = 4;
+    if (Rental_ClearCurrentSlotSelection(arg0->teamTray) != 0) {
+        arg0->redrawFrames = 2;
+        arg0->state = RENTAL_CAROUSEL_SETTLED;
         Audio_PlaySoundEffectById(SFX_MENU_CONFIRM);
     }
 }
 
 void Rental_CarouselHandleInput(RentalCarouselState* arg0) {
-    Controller* cont = &gControllers[arg0->unk_00003];
+    Controller* cont = &gControllers[arg0->controllerIndex];
 
     if (BTN_IS_PRESSED(cont, BTN_A)) {
         Rental_CarouselConfirmMon(arg0);
@@ -780,30 +780,30 @@ void Rental_CarouselHandleInput(RentalCarouselState* arg0) {
     } else if (BTN_IS_DOWN(cont, BTN_DDOWN)) {
         Rental_CarouselCursorDown(arg0);
     } else {
-        arg0->unk_00008 = 8;
-        arg0->unk_00007 = 0;
+        arg0->repeatDelay = 8;
+        arg0->repeatTimer = 0;
     }
 
-    arg0->unk_00014 = arg0->unk_00010;
-    arg0->unk_00016 = arg0->unk_00012;
-    arg0->unk_00009 = 2;
+    arg0->x = arg0->homeX;
+    arg0->y = arg0->homeY;
+    arg0->redrawFrames = 2;
 }
 
 void Rental_CarouselScrollTick(RentalCarouselState* arg0) {
-    if (arg0->unk_0001A > 0) {
-        arg0->unk_00018++;
-        if (arg0->unk_00018 >= arg0->unk_0001A) {
-            arg0->unk_00001 = 3;
+    if (arg0->slideLength > 0) {
+        arg0->slideTick++;
+        if (arg0->slideTick >= arg0->slideLength) {
+            arg0->state = RENTAL_CAROUSEL_INPUT;
         }
     } else {
-        arg0->unk_00018--;
-        if (arg0->unk_0001A >= arg0->unk_00018) {
-            arg0->unk_00001 = 3;
+        arg0->slideTick--;
+        if (arg0->slideLength >= arg0->slideTick) {
+            arg0->state = RENTAL_CAROUSEL_INPUT;
         }
     }
-    arg0->unk_00014 = arg0->unk_00010;
-    arg0->unk_00016 = arg0->unk_00012;
-    arg0->unk_00009 = 2;
+    arg0->x = arg0->homeX;
+    arg0->y = arg0->homeY;
+    arg0->redrawFrames = 2;
 }
 
 s32 Rental_MonHasLegalMoveset(BattleMon* arg0) {
@@ -837,7 +837,7 @@ s32 Rental_MonMeetsCategoryFilter(BattleMon* arg0, s16 arg1, s16 arg2, s16 arg3)
 }
 
 s32 Rental_BuildBoxFilterIndex(RentalCarouselState* arg0, s16 arg1, s16 arg2) {
-    unk_D_838067F0_003C* ptr = &arg0->unk_0001C[arg1];
+    unk_D_838067F0_003C* ptr = &arg0->sourceEntries[arg1];
     BattleMon sp50;
     s32 var_s0;
     s16 var_s2;
@@ -849,11 +849,11 @@ s32 Rental_BuildBoxFilterIndex(RentalCarouselState* arg0, s16 arg1, s16 arg2) {
     ptr->unk_00 = 0;
     var_s2 = 0;
 
-    if (arg0->unk_00004 < 4) {
+    if (arg0->gbPort < 4) {
         if (arg1 == 0) {
-            var_v0 = Deck_Open(0x20, arg0->unk_00004, 0, 0);
+            var_v0 = Deck_Open(0x20, arg0->gbPort, 0, 0);
         } else {
-            var_v0 = Deck_Open(0x21, arg0->unk_00004, arg1 - 1, 0);
+            var_v0 = Deck_Open(0x21, arg0->gbPort, arg1 - 1, 0);
         }
 
         if (var_v0 != NULL) {
@@ -928,40 +928,40 @@ s32 Rental_PrimeCarousel(RentalCarouselState* arg0, RentalTeamTray* arg1, unk_D_
                          s16 arg5, s16 arg6, s16 arg7, RentalRoster* arg8) {
     s16 i;
 
-    arg0->unk_00000 = arg3;
-    arg0->unk_00001 = 1;
-    arg0->unk_00002 = 0;
-    arg0->unk_00003 = arg6;
-    arg0->unk_00004 = arg7;
-    arg0->unk_00005 = RENTAL_SOURCE_RENTALS;
-    arg0->unk_00006 = 0;
-    arg0->unk_00007 = 0;
-    arg0->unk_00008 = 8;
-    arg0->unk_0000A = 0;
-    arg0->unk_0000C = 0;
-    arg0->unk_0000E = 0;
-    arg0->unk_00016 = arg5 + 0x1E0;
-    arg0->unk_00010 = arg4;
-    arg0->unk_00014 = arg4;
-    arg0->unk_00012 = arg5;
-    arg0->unk_0013C = arg8;
-    arg0->unk_13608 = arg1;
-    arg0->unk_1360C = arg2;
-    arg0->unk_00140 = &arg0->unk_00148[0];
+    arg0->registerTeam = arg3;
+    arg0->state = RENTAL_CAROUSEL_NOT_YET_IN;
+    arg0->pendingState = 0;
+    arg0->controllerIndex = arg6;
+    arg0->gbPort = arg7;
+    arg0->source = RENTAL_SOURCE_RENTALS;
+    arg0->firstRow = 0;
+    arg0->repeatTimer = 0;
+    arg0->repeatDelay = 8;
+    arg0->stateTimer = 0;
+    arg0->column = 0;
+    arg0->row = 0;
+    arg0->y = arg5 + 0x1E0;
+    arg0->homeX = arg4;
+    arg0->x = arg4;
+    arg0->homeY = arg5;
+    arg0->rentalRoster = arg8;
+    arg0->teamTray = arg1;
+    arg0->preview = arg2;
+    arg0->topRow = &arg0->rows[0];
 
     for (i = 0; i < 8; i++) {
-        arg0->unk_00148[i].unk_2688 = &arg0->unk_00148[(i + 1) & 7];
-        arg0->unk_00148[i].unk_268C = &arg0->unk_00148[(i - 1) & 7];
+        arg0->rows[i].unk_2688 = &arg0->rows[(i + 1) & 7];
+        arg0->rows[i].unk_268C = &arg0->rows[(i - 1) & 7];
     }
 
     for (i = SAVE_BOX_COUNT; i >= 0; i--) {
         if (Rental_BuildBoxFilterIndex(arg0, i, gSessionContext.ruleCategory) > 0) {
-            arg0->unk_00005 = i;
+            arg0->source = i;
         }
     }
 
     for (i = 0; i < 4; i++) {
-        Rental_FillPageFromRoster(arg0, &arg0->unk_00148[i], i, arg0->unk_0013C);
+        Rental_FillPageFromRoster(arg0, &arg0->rows[i], i, arg0->rentalRoster);
     }
 
     return 2;
@@ -970,54 +970,54 @@ s32 Rental_PrimeCarousel(RentalCarouselState* arg0, RentalTeamTray* arg1, unk_D_
 s32 Rental_CarouselTick(RentalCarouselState* arg0) {
     s32 sp1C = 0;
 
-    if (arg0->unk_00007 > 0) {
-        arg0->unk_00007--;
+    if (arg0->repeatTimer > 0) {
+        arg0->repeatTimer--;
     }
 
-    switch (arg0->unk_00001) {
-        case 1:
+    switch (arg0->state) {
+        case RENTAL_CAROUSEL_NOT_YET_IN:
             Rental_CarouselHiddenTick(arg0);
             break;
 
-        case 2:
+        case RENTAL_CAROUSEL_HIDDEN:
             Rental_CarouselHiddenTick(arg0);
             break;
 
-        case 4:
+        case RENTAL_CAROUSEL_SETTLED:
             Rental_CarouselSettledTick(arg0);
             break;
 
-        case 3:
+        case RENTAL_CAROUSEL_INPUT:
             Rental_CarouselHandleInput(arg0);
             break;
 
-        case 7:
+        case RENTAL_CAROUSEL_BOX_SLIDE:
             Rental_CarouselScrollTick(arg0);
             break;
 
-        case 8:
+        case RENTAL_CAROUSEL_ROW_SCROLL:
             Rental_CarouselScrollTick(arg0);
             break;
 
-        case 9:
+        case RENTAL_CAROUSEL_CURSOR_COLUMN:
             Rental_CarouselScrollTick(arg0);
             break;
 
-        case 10:
+        case RENTAL_CAROUSEL_CURSOR_ROW:
             Rental_CarouselScrollTick(arg0);
             break;
 
-        case 5:
+        case RENTAL_CAROUSEL_SLIDE_IN:
             Rental_CarouselSlideInTick(arg0);
             sp1C = 1;
             break;
 
-        case 6:
+        case RENTAL_CAROUSEL_SLIDE_OUT:
             Rental_CarouselSlideOutTick(arg0);
             sp1C = 1;
             break;
 
-        case 11:
+        case RENTAL_CAROUSEL_CARD:
             Rental_CarouselConfirmDialogTick(arg0);
             break;
     }
@@ -1025,62 +1025,62 @@ s32 Rental_CarouselTick(RentalCarouselState* arg0) {
 }
 
 s32 Rental_CarouselOpen(RentalCarouselState* arg0, s16 arg1) {
-    if (arg0->unk_00001 != 1) {
+    if (arg0->state != RENTAL_CAROUSEL_NOT_YET_IN) {
         return 0;
     }
-    arg0->unk_00001 = 5;
-    arg0->unk_0000A = -arg1;
+    arg0->state = RENTAL_CAROUSEL_SLIDE_IN;
+    arg0->stateTimer = -arg1;
     return 1;
 }
 
 s32 Rental_CarouselResumeAfterAssign(RentalCarouselState* arg0) {
-    if (arg0->unk_00001 != 2) {
+    if (arg0->state != RENTAL_CAROUSEL_HIDDEN) {
         return 0;
     }
-    arg0->unk_00001 = 5;
-    arg0->unk_0000A = 0;
+    arg0->state = RENTAL_CAROUSEL_SLIDE_IN;
+    arg0->stateTimer = 0;
     return 1;
 }
 
 s32 Rental_CarouselAcknowledgeAssign(RentalCarouselState* arg0) {
-    if (arg0->unk_00001 != 4) {
+    if (arg0->state != RENTAL_CAROUSEL_SETTLED) {
         return 0;
     }
-    arg0->unk_00002 = 6;
-    arg0->unk_0000A = 0;
+    arg0->pendingState = RENTAL_CAROUSEL_SLIDE_OUT;
+    arg0->stateTimer = 0;
     return 1;
 }
 
 void Rental_CarouselRequestRedraw(RentalCarouselState* arg0) {
-    arg0->unk_00009 = 2;
+    arg0->redrawFrames = 2;
 }
 
 void Rental_CarouselSkipToSelectableMon(RentalCarouselState* arg0) {
     s32 i;
 
     for (i = 0; i < 12; i++) {
-        if (Rental_CanAddMonToTeam(arg0->unk_13608,
-                                   &Rental_GetPage(arg0->unk_00140, arg0->unk_0000E)->unk_0000[arg0->unk_0000C]) != 0) {
+        if (Rental_CanAddMonToTeam(arg0->teamTray,
+                                   &Rental_GetPage(arg0->topRow, arg0->row)->unk_0000[arg0->column]) != 0) {
             break;
         }
 
-        arg0->unk_0000C++;
-        if (arg0->unk_0000C == 3) {
-            arg0->unk_0000C = 0;
-            arg0->unk_0000E = (arg0->unk_0000E + 1) & 3;
+        arg0->column++;
+        if (arg0->column == 3) {
+            arg0->column = 0;
+            arg0->row = (arg0->row + 1) & 3;
         }
     }
 }
 
 s32 Rental_CarouselResumeInput(RentalCarouselState* arg0) {
-    if (arg0->unk_00001 == 4) {
+    if (arg0->state == RENTAL_CAROUSEL_SETTLED) {
         Rental_CarouselSkipToSelectableMon(arg0);
-        arg0->unk_00002 = 3;
+        arg0->pendingState = RENTAL_CAROUSEL_INPUT;
         return 1;
     }
     return 0;
 }
 
 s32 Rental_CarouselIsIdle(RentalCarouselState* arg0) {
-    return arg0->unk_00001 == 2;
+    return arg0->state == RENTAL_CAROUSEL_HIDDEN;
 }
