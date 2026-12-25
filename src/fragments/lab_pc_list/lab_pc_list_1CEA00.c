@@ -2193,7 +2193,7 @@ s32 LabPCList_ApplyVitaminItem(unk_func_8830867C_02C_0CC_000* arg0, unk_func_883
                 temp_s0->unk_16 = 0x6400;
             }
             temp_s0->attack =
-                CalculateStatValue(STAT_SPECIAL, temp_s0->species.id, temp_s0->unk_16, temp_s0->level, temp_s0->unk_1E);
+                CalculateStatValue(STAT_ATTACK, temp_s0->species.id, temp_s0->unk_16, temp_s0->level, temp_s0->unk_1E);
             *arg3 = temp_s0->attack;
             break;
 
@@ -2205,7 +2205,7 @@ s32 LabPCList_ApplyVitaminItem(unk_func_8830867C_02C_0CC_000* arg0, unk_func_883
                 temp_s0->unk_18 = 0x6400;
             }
             temp_s0->defense =
-                CalculateStatValue(STAT_SPEED, temp_s0->species.id, temp_s0->unk_18, temp_s0->level, temp_s0->unk_1E);
+                CalculateStatValue(STAT_DEFENSE, temp_s0->species.id, temp_s0->unk_18, temp_s0->level, temp_s0->unk_1E);
             *arg3 = temp_s0->defense;
             break;
 
@@ -2217,7 +2217,7 @@ s32 LabPCList_ApplyVitaminItem(unk_func_8830867C_02C_0CC_000* arg0, unk_func_883
                 temp_s0->unk_1A = 0x6400;
             }
             temp_s0->speed =
-                CalculateStatValue(STAT_DEFENSE, temp_s0->species.id, temp_s0->unk_1A, temp_s0->level, temp_s0->unk_1E);
+                CalculateStatValue(STAT_SPEED, temp_s0->species.id, temp_s0->unk_1A, temp_s0->level, temp_s0->unk_1E);
             *arg3 = temp_s0->speed;
             break;
 
@@ -2229,7 +2229,7 @@ s32 LabPCList_ApplyVitaminItem(unk_func_8830867C_02C_0CC_000* arg0, unk_func_883
                 temp_s0->unk_1C = 0x6400;
             }
             temp_s0->special =
-                CalculateStatValue(STAT_ATTACK, temp_s0->species.id, temp_s0->unk_1C, temp_s0->level, temp_s0->unk_1E);
+                CalculateStatValue(STAT_SPECIAL, temp_s0->species.id, temp_s0->unk_1C, temp_s0->level, temp_s0->unk_1E);
             *arg3 = temp_s0->special;
             break;
 

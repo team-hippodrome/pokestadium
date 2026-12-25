@@ -1288,25 +1288,25 @@ u16 GetPokemonDV(s32 statId, u16 dvBits) { // GetPokemonDV
 
     switch (statId) {
         case STAT_HP:                            // HP DV (derived from the LSBs of other DVs)
-            dvValue = ((dvBits & 0x1000) >> 9)   // Special DV bit 0 → HP DV bit 0
-                      | ((dvBits & 0x0100) >> 6) // Speed DV bit 0 → HP DV bit 1
-                      | ((dvBits & 0x0010) >> 3) // Defense DV bit 0 → HP DV bit 2
-                      | (dvBits & 0x0001);       // Attack DV bit 0 → HP DV bit 3
-            break;
-
-        case STAT_SPECIAL: // Special DV
-            dvValue = (dvBits >> 12) & 0xF;
-            break;
-
-        case STAT_SPEED: // Speed DV
-            dvValue = (dvBits >> 8) & 0xF;
-            break;
-
-        case STAT_DEFENSE: // Defense DV
-            dvValue = (dvBits >> 4) & 0xF;
+            dvValue = ((dvBits & 0x1000) >> 9)   // Attack DV bit 0 → HP DV bit 0
+                      | ((dvBits & 0x0100) >> 6) // Defense DV bit 0 → HP DV bit 1
+                      | ((dvBits & 0x0010) >> 3) // Speed DV bit 0 → HP DV bit 2
+                      | (dvBits & 0x0001);       // Special DV bit 0 → HP DV bit 3
             break;
 
         case STAT_ATTACK: // Attack DV
+            dvValue = (dvBits >> 12) & 0xF;
+            break;
+
+        case STAT_DEFENSE: // Defense DV
+            dvValue = (dvBits >> 8) & 0xF;
+            break;
+
+        case STAT_SPEED: // Speed DV
+            dvValue = (dvBits >> 4) & 0xF;
+            break;
+
+        case STAT_SPECIAL: // Special DV
             dvValue = dvBits & 0xF;
             break;
     }
@@ -1323,17 +1323,17 @@ u32 CalculateStatValue(s32 statId, s32 speciesId, u16 statModifier, u16 level, u
         case STAT_HP:
             baseStat = gBaseStats[speciesId].baseHP;
             break;
-        case STAT_SPECIAL:
-            baseStat = gBaseStats[speciesId].baseSpecial;
-            break;
-        case STAT_SPEED:
-            baseStat = gBaseStats[speciesId].baseSpeed;
+        case STAT_ATTACK:
+            baseStat = gBaseStats[speciesId].baseAttack;
             break;
         case STAT_DEFENSE:
             baseStat = gBaseStats[speciesId].baseDefense;
             break;
-        case STAT_ATTACK:
-            baseStat = gBaseStats[speciesId].baseAttack;
+        case STAT_SPEED:
+            baseStat = gBaseStats[speciesId].baseSpeed;
+            break;
+        case STAT_SPECIAL:
+            baseStat = gBaseStats[speciesId].baseSpecial;
             break;
     }
 

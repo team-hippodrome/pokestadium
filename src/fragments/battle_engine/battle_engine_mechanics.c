@@ -1269,9 +1269,9 @@ s32 Battle_CheckCriticalHit(void) {
 
     sBattleCritFlag = 0;
     if (sBattleMechanicsSetting[0] == 1) {
-        sp18 = (gBaseStats[sBattleUser->id].baseDefense + 0x4C) >> 2;
+        sp18 = (gBaseStats[sBattleUser->id].baseSpeed + 0x4C) >> 2;
     } else {
-        sp18 = gBaseStats[sBattleUser->id].baseDefense >> 1;
+        sp18 = gBaseStats[sBattleUser->id].baseSpeed >> 1;
     }
 
     if (sBattleUser->moveCache.power == 0) {
