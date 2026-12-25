@@ -23,63 +23,48 @@
 #include "src/stage_loader.h"
 #include "src/util.h"
 
-typedef struct unk_D_82607420 {
-    /* 0x000 */ s32 unk_000;
-    /* 0x004 */ ModelLoadResult* unk_004;
-    /* 0x008 */ DisplayObject unk_008;
-} unk_D_82607420; // size = 0x170
-
-typedef struct unk_D_82604180 {
-    /* 0x00 */ f32 unk_00;
-    /* 0x04 */ u16 unk_04;
-    /* 0x06 */ u16 unk_06;
-    /* 0x08 */ f32 unk_08;
-    /* 0x0C */ f32 unk_0C;
-    /* 0x10 */ f32 unk_10;
-} unk_D_82604180; // size = 0x14
-
 static s32 pad_D_82607410[2];
-static GraphNode* D_82607418;
-static ModelLoadContext* D_8260741C;
-static unk_D_82607420 D_82607420[5];
-static s16 D_82607B50;
-static s16 D_82607B52;
-static s16 D_82607B54;
+static GraphNode* sSceneRootNode;
+static ModelLoadContext* sModelLoadCtx;
+static HallOfFameStatueSlot sStatueSlots[5];
+static s16 sCenterSlotIdx;
+static s16 sPendingLoadSlot;
+static s16 sSelectedSpeciesIdx;
 static s32 pad_D_82607B58[2];
-static DisplayObject D_82607B60[5];
-static DisplayObject D_82608268;
-static DisplayObject D_826083D0;
-static unk_D_86002F30* D_82608538;
-static s16 D_8260853C;
-static s16 D_8260853E;
-static s16 D_82608540;
-static s16 D_82608542;
-static s16 D_82608544;
-static s16 D_82608546;
-static s16 D_82608548;
-static s16 D_8260854A;
-static s16 D_8260854C;
-static s16 D_8260854E;
-static s16 D_82608550;
-static s16 D_82608552;
+static DisplayObject sPedestalObjects[5];
+static DisplayObject sBgWallObject;      // Archive 0xB7 node 0: paneled burgundy back wall.
+static DisplayObject sBgSpotlightObject; // Archive 0xB7 node 1: overhead spotlight vignette cone.
+static unk_D_86002F30* sPedestalModelAsset;
+static s16 sCameraPitch;
+static s16 sCameraYaw;
+static s16 sCameraDistance;
+static s16 sShowInfoOverlay;
+static s16 sShowSpeciesGrid;
+static s16 sStatueTextureMode;
+static s16 sDebugPoseEditorActive; // Hidden debug model-pose editor toggle (0 in retail).
+static s16 sAutoRotateEnabled;
+static s16 sSpotlightActive;
+static s16 sSpotlightDelayFrames;
+static s16 sSpotlightIntensity;
+static s16 sGalleryState;
 static s16 D_82608554;
 static s16 D_82608556;
-static CameraNode* D_82608558;
+static CameraNode* sCameraNode;
 static FontContext* sHallOfFameFont;
 static s32 pad_D_82608560[2];
-static u16 D_82608568[151][0x640];
-static s16 D_8267E4E8;
-static u16 D_8267E4EA;
-static u16 D_8267E4EC;
-static u32 D_8267E4F0;
-static s32 D_8267E4F4;
-static f32 D_8267E4F8[150];
-static s32 D_8267E750;
-static s32 D_8267E754;
-static s32 D_8267E758;
+static u16 sSpeciesIconTextures[151][0x640]; // Preloaded 40x40 RGBA16 portraits for the 150/151 grid.
+static s16 sAll150Inducted;
+static u16 sInductedCount;
+static u16 sOverlayFrameCounter;
+static u32 sCarouselSpeciesCount;
+static s32 sGridOpenFrames;
+static f32 sGridIconScales[150];
+static s32 sAll151Celebration;
+static s32 sCelebrationTimer;
+static s32 sPressStartBlinkFrame;
 #if !defined(VERSION_JP)
 static char** sHallOfFameText;
-char** gVictoryPokemonNames;
+char** gVictoryPokemonNames; // Read by DisplayList_BuildDigitOrGlyphSegment (//@src/fragments/model_callback_library/model_callback_library_258080.c).
 #endif
 
 #if defined(VERSION_JP)
@@ -117,7 +102,7 @@ static char sHallOfFameCaughtCountSuffix[] = "ぴきそろいました。";
 // "Congratulations."
 static char sHallOfFameCongratulations[] = "おめでとうございます。";
 // "Trainer"
-static char sHallOfFamePlayerTrainerName[] = "トレーナー";
+static char sHallOfFameRentalTrainerName[] = "トレーナー";
 // "Rental"
 static char sHallOfFameRentalLabel[] = "レンタル";
 // "Write dummy data for all 151?\n(Yes...A  No...B)"
@@ -132,25 +117,25 @@ static char sHallOfFameWriteDummyPromptEn[] = "will you write dummy data?\n(yes.
 static char sHallOfFameEraseDataPromptEn[] = "will you erase data?\n(yes...A no...B)";
 static char sHallOfFameWrite151DummyPromptEn[] = "will you write 151 dummy data?\n(yes...A no...B)";
 static char sHallOfFameErase151PromptEn[] = "will you erase 151 data?\n(yes...A no...B)";
-static char sHallOfFamePlayerTrainerNameEn[] = "trainer";
+static char sHallOfFameRentalTrainerNameEn[] = "trainer";
 #endif
 // "Nintendo Cup 97"
-static char D_826040E0[] = "ニンテンドウカップ　９７";
+static char sHallOfFameCupNameNintendo97[] = "ニンテンドウカップ　９７";
 // "Nintendo Cup 98"
-static char D_826040FC[] = "ニンテンドウカップ　９８";
+static char sHallOfFameCupNameNintendo98[] = "ニンテンドウカップ　９８";
 // "Nintendo Cup 99"
-static char D_82604118[] = "ニンテンドウカップ　９９";
+static char sHallOfFameCupNameNintendo99[] = "ニンテンドウカップ　９９";
 // "Fancy Cup"
-static char D_82604134[] = "ファンシーカップ";
+static char sHallOfFameCupNameFancy[] = "ファンシーカップ";
 // "Yellow Cup"
-static char D_82604148[] = "イエローカップ";
+static char sHallOfFameCupNameYellow[] = "イエローカップ";
 // "Ultra Cup"
-static char D_82604158[] = "ウルトラカップ";
+static char sHallOfFameCupNameUltra[] = "ウルトラカップ";
 // "Gym Leader Castle"
-static char D_82604168[] = "ジムリーダーのしろ";
+static char sHallOfFameCupNameGymCastle[] = "ジムリーダーのしろ";
 // Apostrophe printed before the year of the Nintendo Cups.
 static char sHallOfFameCupYearApostrophe[] = "’";
-static unk_D_82604180 D_82604180[] = {
+static HallOfFameModelPose sSpeciesModelPoses[] = {
     {
         4.5f,
         0x0000,
@@ -1363,7 +1348,7 @@ static unk_D_82604180 D_82604180[] = {
 static Gfx D_82604D50[] = {
     gsSPEndDisplayList(),
 };
-static u32 D_82604D58[] = {
+static u32 sGoldBorderBottomCornerTex[] = {
     0x00000000, 0x00000000, 0x080110C3, 0x31473189, 0x294518C3, 0x10410001, 0x6B0D6B0D, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x080110C3, 0x31473187, 0x294718C3, 0x10430841, 0x62CB6B0D, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -1425,7 +1410,7 @@ static u32 D_82604D58[] = {
 static Gfx D_82605558[] = {
     gsSPEndDisplayList(),
 };
-static u32 D_82605560[] = {
+static u32 sGoldBorderTopCornerTex[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x08000000, 0x08000800, 0x08000000, 0x08000000, 0x00000000, 0x00000000, 0x00000000,
@@ -1487,7 +1472,7 @@ static u32 D_82605560[] = {
 static Gfx D_82605D60[] = {
     gsSPEndDisplayList(),
 };
-static u32 D_82605D68[] = {
+static u32 sGoldBorderEdgeTex[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -1507,7 +1492,7 @@ static u32 D_82605D68[] = {
 static Gfx D_82605F68[] = {
     gsSPEndDisplayList(),
 };
-static u32 D_82605F70[] = {
+static u32 sSilverBorderBottomCornerTex[] = {
     0x00000000, 0x00000000, 0x080120C3, 0x398949CB, 0x394520C5, 0x10810001, 0x9CDF9CDF, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x080120C3, 0x398941C9, 0x394728C5, 0x10810801, 0x94DF9CDF, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -1569,7 +1554,7 @@ static u32 D_82605F70[] = {
 static Gfx D_82606770[] = {
     gsSPEndDisplayList(),
 };
-static u32 D_82606778[] = {
+static u32 sSilverBorderTopCornerTex[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000840, 0x00000840, 0x08400000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -1631,7 +1616,7 @@ static u32 D_82606778[] = {
 static Gfx D_82606F78[] = {
     gsSPEndDisplayList(),
 };
-static u32 D_82606F80[] = {
+static u32 sSilverBorderEdgeTex[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -1648,13 +1633,13 @@ static u32 D_82606F80[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000,
 };
-static char* D_82607180[] = {
-    D_826040E0, D_826040FC, D_82604118, D_82604134, D_82604148, D_82604158, D_82604168,
+static char* sHallOfFameJpCupNames[] = {
+    sHallOfFameCupNameNintendo97, sHallOfFameCupNameNintendo98, sHallOfFameCupNameNintendo99, sHallOfFameCupNameFancy, sHallOfFameCupNameYellow, sHallOfFameCupNameUltra, sHallOfFameCupNameGymCastle,
 };
-static s32 D_8260719C[] = {
-    0x000000A8, 0x000000A8, 0x000000A8, 0x00000070, 0x00000062, 0x00000062, 0x0000007E,
+static s32 sHallOfFameJpCupNameWidths[] = {
+    168, 168, 168, 112, 98, 98, 126,
 };
-static Gfx D_826071B8[] = {
+static Gfx sInfoBorderSetupDL[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN |
@@ -1671,26 +1656,26 @@ static Gfx D_826071B8[] = {
     gsDPSetCombineMode(G_CC_DECALRGBA, G_CC_DECALRGBA),
     gsSPEndDisplayList(),
 };
-static u32 D_82607228[] = {
+static u32 sSceneGeoLayout[] = {
     0x0C00FFFF, 0x05000000,
     0x0B00001E, 0x00000000,
     0x014000F0, 0x00000000,
     0x00000005, 0x000003E8,
     0x05000000, 0x0D000000,
     0x05000000, 0x14000000,
-    0x002D0019, 0xFFFFFF28,
-    0x08000000, VictoryPalace_UpdateLeftPillarGlow,
+    0x002D0019, 0xFFFFFF28, // #FFFFFF
+    0x08000000, HallOfFame_UpdateSpotlightKeyLight,
     0x00000000, 0x14000000,
-    0x002D0019, 0x96966428,
-    0x08000000, VictoryPalace_UpdateRightPillarGlow,
-    0x00000000, 0x16646464,
+    0x002D0019, 0x96966428, // #969664
+    0x08000000, HallOfFame_UpdateAmbientFillLight,
+    0x00000000, 0x16646464, // #646464
     0x0F000003, 0x05000000,
     0x0A000000, &D_800AC840,
     0x06000000, 0x06000000,
     0x06000000, 0x06000000,
     0x01000000, 0x00000000,
 };
-static Gfx D_826072B0[] = {
+static Gfx sSpeciesGridSetupDL[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN |
@@ -1709,25 +1694,33 @@ static Gfx D_826072B0[] = {
 };
 static s32 pad_82607320[2] = { 0, 0 };
 
-void VictoryPalace_CheckAllCaught(void) {
+/**
+ * Checks whether all 151 species have Hall of Fame records and the Amnesia Psyduck prize flag
+ * (options field 0x1F) has not yet been set. Sets sAll151Celebration to trigger the 151-species
+ * celebration grid and exit return code 1 into Stage_RunDemoScene(0x1A).
+ */
+void HallOfFame_CheckAll151Inducted(void) {
     s32 i;
     s32 var_s1;
 
     if (Save_GetOptionsField1F() != 1) {
         var_s1 = 0;
         for (i = 0; i < 151; i++) {
-            if (VictoryPalace_SpeciesObtained(i + 1) != 0) {
+            if (HallOfFame_HasSpeciesRecord(i + 1) != 0) {
                 var_s1++;
             }
         }
 
-        if (var_s1 == 0x97) {
-            D_8267E750 = 1;
+        if (var_s1 == 151) {
+            sAll151Celebration = 1;
         }
     }
 }
 
-s32 VictoryPalace_StringsEqual(s8* arg0, s8* arg1) {
+/**
+ * Returns 1 if two NUL-terminated byte strings are identical, or 0 otherwise.
+ */
+s32 HallOfFame_StringsEqual(s8* arg0, s8* arg1) {
     while (*arg0 == *arg1) {
         if (*arg0 == 0) {
             return 1;
@@ -1738,37 +1731,46 @@ s32 VictoryPalace_StringsEqual(s8* arg0, s8* arg1) {
     return 0;
 }
 
-s32 VictoryPalace_IsCurrentSpeciesOwnedByPlayer(void) {
+/**
+ * Returns 1 if the currently centered species' Hall of Fame record was inducted using a Rental
+ * Pokemon (trainer ID 0 and OT matching the default 'TRAINER' label), or 0 for a player-owned
+ * Game Boy Pokemon.
+ */
+s32 HallOfFame_IsCurrentSpeciesRental(void) {
     s32 sp44 = 0;
     unk_func_800228F0 sp20;
 #if defined(VERSION_JP)
 
-    VictoryPalace_LoadSpeciesRecord(&sp20, (D_82607B54 % D_8267E4F0) + 1);
-    if ((sp20.unk_02 == 0) && (VictoryPalace_StringsEqual(&sp20.unk_14, (s8*)sHallOfFamePlayerTrainerName) == 1)) {
+    VictoryPalace_LoadSpeciesRecord(&sp20, (sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1);
+    if ((sp20.unk_02 == 0) && (HallOfFame_StringsEqual(&sp20.unk_14, (s8*)sHallOfFameRentalTrainerName) == 1)) {
         sp44 = 1;
     }
 #else
     char* tmp;
 
-    VictoryPalace_LoadSpeciesRecord(&sp20, (D_82607B54 % D_8267E4F0) + 1);
+    VictoryPalace_LoadSpeciesRecord(&sp20, (sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1);
     tmp = Text_GetPlayerLabel(1);
-    if ((sp20.unk_02 == 0) && (VictoryPalace_StringsEqual(&sp20.unk_14, tmp) == 1)) {
+    if ((sp20.unk_02 == 0) && (HallOfFame_StringsEqual(&sp20.unk_14, tmp) == 1)) {
         sp44 = 1;
     }
 #endif
     return sp44;
 }
 
-Gfx* VictoryPalace_DrawFrameBorder(Gfx* arg0) {
-    s32 temp_v0 = VictoryPalace_IsCurrentSpeciesOwnedByPlayer();
+/**
+ * Appends display list commands to draw the 9-slice Poke Ball border around the species info
+ * card, selecting the gold texture set for player-owned Pokemon or the silver set for Rentals.
+ */
+Gfx* HallOfFame_DrawInfoFrameBorder(Gfx* arg0) {
+    s32 temp_v0 = HallOfFame_IsCurrentSpeciesRental();
 
-    gSPDisplayList(arg0++, D_826071B8);
+    gSPDisplayList(arg0++, sInfoBorderSetupDL);
 
     if (temp_v0 == 0) {
-        gDPLoadTextureBlock(arg0++, D_82605560, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
+        gDPLoadTextureBlock(arg0++, sGoldBorderTopCornerTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
                             G_TX_MIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
     } else {
-        gDPLoadTextureBlock(arg0++, D_82606778, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
+        gDPLoadTextureBlock(arg0++, sSilverBorderTopCornerTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
                             G_TX_MIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
     }
 
@@ -1776,10 +1778,10 @@ Gfx* VictoryPalace_DrawFrameBorder(Gfx* arg0) {
     gSPTextureRectangle(arg0++, 0x03E0, 0x0058, 0x0460, 0x00D8, G_TX_RENDERTILE, 0x0400, 0, 0x0400, 0x0400);
 
     if (temp_v0 == 0) {
-        gDPLoadTextureBlock(arg0++, D_82604D58, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
+        gDPLoadTextureBlock(arg0++, sGoldBorderBottomCornerTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
                             G_TX_MIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
     } else {
-        gDPLoadTextureBlock(arg0++, D_82605F70, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
+        gDPLoadTextureBlock(arg0++, sSilverBorderBottomCornerTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
                             G_TX_MIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
     }
 
@@ -1787,10 +1789,10 @@ Gfx* VictoryPalace_DrawFrameBorder(Gfx* arg0) {
     gSPTextureRectangle(arg0++, 0x03E0, 0x0278, 0x0460, 0x02F8, G_TX_RENDERTILE, 0x0400, 0, 0x0400, 0x0400);
 
     if (temp_v0 == 0) {
-        gDPLoadTextureBlock(arg0++, D_82605D68, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP,
+        gDPLoadTextureBlock(arg0++, sGoldBorderEdgeTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP,
                             G_TX_MIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
     } else {
-        gDPLoadTextureBlock(arg0++, D_82606F80, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP,
+        gDPLoadTextureBlock(arg0++, sSilverBorderEdgeTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP,
                             G_TX_MIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
     }
 
@@ -1802,14 +1804,23 @@ Gfx* VictoryPalace_DrawFrameBorder(Gfx* arg0) {
     return arg0;
 }
 
-s32 VictoryPalace_SpeciesObtained(s32 arg0) {
+/**
+ * Returns non-zero if the given 1-based species ID has a saved Hall of Fame record.
+ */
+s32 HallOfFame_HasSpeciesRecord(s32 arg0) {
     UNUSED s32 pad;
     unk_func_800228F0 sp18;
 
     return VictoryPalace_LoadSpeciesRecord(&sp18, arg0);
 }
 
-s32 VictoryPalace_UpdateLeftPillarGlow(s32 arg0, unk_D_86002F34_alt18* arg1) {
+/**
+ * Geo light callback (event 2) for the primary overhead warm spotlight. Aligns the light
+ * direction relative to the camera, ramps intensity over 5 frames when the center pedestal
+ * settles, and updates both the nameplate brightness (D_800AF770[5]) and wall spotlight cone
+ * (sBgSpotlightObject.effectSlot).
+ */
+s32 HallOfFame_UpdateSpotlightKeyLight(s32 arg0, unk_D_86002F34_alt18* arg1) {
     u8* ptr;
     s16 idx = 5;
     s16 sp30; // FAKE: Vec3f_CalculateDistanceAngles writes f32; s16 preserves the matching stack layout.
@@ -1825,27 +1836,32 @@ s32 VictoryPalace_UpdateLeftPillarGlow(s32 arg0, unk_D_86002F34_alt18* arg1) {
 
         ptr = &D_800AF770[idx];
 
-        if (D_8260854C == 1) {
-            D_8260854E = 5;
-            if (D_82608550 < 5) {
-                D_82608550++;
+        if (sSpotlightActive == 1) {
+            sSpotlightDelayFrames = 5;
+            if (sSpotlightIntensity < 5) {
+                sSpotlightIntensity++;
             }
-        } else if (D_82608550 > 0) {
-            D_82608550--;
+        } else if (sSpotlightIntensity > 0) {
+            sSpotlightIntensity--;
         }
 
-        arg1->unk_18.r = (D_82608550 * 0xFF) / 5;
-        arg1->unk_18.g = (D_82608550 * 0xFF) / 5;
-        arg1->unk_18.b = (D_82608550 * 0x96) / 5;
-        arg1->unk_18.a = (D_82608550 * 0x28) / 5;
+        arg1->unk_18.r = (sSpotlightIntensity * 0xFF) / 5;
+        arg1->unk_18.g = (sSpotlightIntensity * 0xFF) / 5;
+        arg1->unk_18.b = (sSpotlightIntensity * 0x96) / 5;
+        arg1->unk_18.a = (sSpotlightIntensity * 0x28) / 5;
 
-        *ptr = (D_82608550 * 0xFF) / 5;
-        D_826083D0.effectSlot = *ptr;
+        *ptr = (sSpotlightIntensity * 0xFF) / 5;
+        sBgSpotlightObject.effectSlot = *ptr;
     }
     return 0;
 }
 
-s32 VictoryPalace_UpdateRightPillarGlow(s32 arg0, unk_D_86002F34_alt18* arg1) {
+/**
+ * Geo light callback (event 2) for the secondary fill light. Crossfades from cool blue
+ * under-lighting (#0A64FF) while scrolling to warm golden fill (#969664) as sSpotlightIntensity
+ * ramps from 0 to 5.
+ */
+s32 HallOfFame_UpdateAmbientFillLight(s32 arg0, unk_D_86002F34_alt18* arg1) {
     UNUSED s32 pad;
     f32 sp30;
     s16 sp2E;
@@ -1858,60 +1874,86 @@ s32 VictoryPalace_UpdateRightPillarGlow(s32 arg0, unk_D_86002F34_alt18* arg1) {
         arg1->unk_1C = -0x2000 - sp2E;
         arg1->unk_1E = sp2C + 0x6000;
 
-        arg1->unk_18.r = (((D_82608550 * 0x96) - (D_82608550 * 0xA)) + 0x32) / 5;
-        arg1->unk_18.g = (((D_82608550 * 0x96) - (D_82608550 * 0x64)) + 0x1F4) / 5;
-        arg1->unk_18.b = (((D_82608550 * 0x64) - (D_82608550 * 0xFF)) + 0x4FB) / 5;
-        arg1->unk_18.a = (((D_82608550 * 0x28) - (D_82608550 * 0xFF)) + 0x4FB) / 5;
+        arg1->unk_18.r = (((sSpotlightIntensity * 0x96) - (sSpotlightIntensity * 0xA)) + 0x32) / 5;
+        arg1->unk_18.g = (((sSpotlightIntensity * 0x96) - (sSpotlightIntensity * 0x64)) + 0x1F4) / 5;
+        arg1->unk_18.b = (((sSpotlightIntensity * 0x64) - (sSpotlightIntensity * 0xFF)) + 0x4FB) / 5;
+        arg1->unk_18.a = (((sSpotlightIntensity * 0x28) - (sSpotlightIntensity * 0xFF)) + 0x4FB) / 5;
     }
     return 0;
 }
 
+/**
+ * Empty stub function.
+ */
 void func_82600C00(void) {
 }
 
+/**
+ * Empty stub function.
+ */
 void func_82600C08(void) {
 }
 
-void VictoryPalace_InitCamera(void) {
-    D_82608558 = (CameraNode*)D_82607418->children;
-    D_8260853C = 0x450;
-    D_8260853E = 0;
-    D_82608540 = 0x578;
-    D_82608558->perspective.nearPlane = 100.0f;
-    D_82608558->perspective.farPlane = 12800.0f;
-    D_82608558->perspective.verticalFieldOfView = 30.0f;
-    D_82608558->view.targetPosition.x = 0.0f;
-    D_82608558->view.targetPosition.y = 20.0f;
-    D_82608558->view.targetPosition.z = 0.0f;
-    Camera_ComputeEyeFromAngles(&D_82608558->view.targetPosition, &D_82608558->view.eyePosition, D_82608540, D_8260853C,
-                                D_8260853E);
+/**
+ * Configures the Hall of Fame perspective camera (FOV 30, near 100, far 12800, target (0, 20, 0),
+ * distance 1400, pitch 0x450) and registers it as the active global camera on non-JP builds.
+ */
+void HallOfFame_InitCamera(void) {
+    sCameraNode = (CameraNode*)sSceneRootNode->children;
+    sCameraPitch = 0x450;
+    sCameraYaw = 0;
+    sCameraDistance = 1400;
+    sCameraNode->perspective.nearPlane = 100.0f;
+    sCameraNode->perspective.farPlane = 12800.0f;
+    sCameraNode->perspective.verticalFieldOfView = 30.0f;
+    sCameraNode->view.targetPosition.x = 0.0f;
+    sCameraNode->view.targetPosition.y = 20.0f;
+    sCameraNode->view.targetPosition.z = 0.0f;
+    Camera_ComputeEyeFromAngles(&sCameraNode->view.targetPosition, &sCameraNode->view.eyePosition, sCameraDistance, sCameraPitch,
+                                sCameraYaw);
 #if !defined(VERSION_JP)
-    D_8006F088 = D_82608558;
+    D_8006F088 = sCameraNode;
 #endif
 }
 
+/**
+ * Empty stub function.
+ */
 void func_82600CFC(void) {
 }
 
-void VictoryPalace_PollInput(void) {
+/**
+ * Starts and reads controller inputs for the current frame and resets button repeat state.
+ */
+void HallOfFame_PollInput(void) {
     Cont_StartReadInputs();
     Cont_ReadInputs();
     Input_ResetRepeatState();
 }
 
+/**
+ * Empty stub function.
+ */
 void func_82600D34(void) {
 }
 
+/**
+ * Empty stub function.
+ */
 void func_82600D3C(void) {
 }
 
-void VictoryPalace_DrawSpeciesIcon(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
+/**
+ * Draws a single preloaded 40x40 RGBA16 Pokemon icon from sSpeciesIconTextures at (x + 30, y + 20)
+ * scaled by the given factor, if that species has a Hall of Fame record.
+ */
+void HallOfFame_DrawGridSpeciesIcon(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
     s32 tmp1 = 2560.0f / arg2;
     s32 tmp2 = 2560.0f / arg2;
 
-    if (VictoryPalace_SpeciesObtained(arg3 + 1) != 0) {
+    if (HallOfFame_HasSpeciesRecord(arg3 + 1) != 0) {
 
-        gDPLoadTextureBlock(gDisplayListHead++, D_82608568[arg3], G_IM_FMT_RGBA, G_IM_SIZ_16b, 40, 40, 0,
+        gDPLoadTextureBlock(gDisplayListHead++, sSpeciesIconTextures[arg3], G_IM_FMT_RGBA, G_IM_SIZ_16b, 40, 40, 0,
                             G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK,
                             G_TX_NOLOD, G_TX_NOLOD);
         gSPTextureRectangle(gDisplayListHead++, (s32)(((arg0 + 0x1E) - (8.0f * arg2)) * 4.0f),
@@ -1921,51 +1963,61 @@ void VictoryPalace_DrawSpeciesIcon(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
     }
 }
 
-void VictoryPalace_DrawSpeciesGrid(void) {
+/**
+ * Draws the 15x10 completion grid of species 1-150 with a 30-frame rippling column sine wave
+ * (immediate during the 151 celebration or after 61 frames in manual grid view), plus Mew (#151)
+ * centered beneath the grid when obtained.
+ */
+void HallOfFame_DrawSpeciesGrid(void) {
     s32 i;
     f32 tmp;
 
-    D_8267E4F4++;
+    sGridOpenFrames++;
 
-    gSPDisplayList(gDisplayListHead++, D_826072B0);
+    gSPDisplayList(gDisplayListHead++, sSpeciesGridSetupDL);
 
     for (i = 0; i < 150; i++) {
 
-        if (D_8267E750 == 1) {
-            D_8267E4F8[i] +=
-                (((__sinf(((((D_8267E4EC - ((i % 15) * 2)) + 0x1C) % 30) * 6.28f) / 30.0f) * 0.2f) + 1.25f) -
-                 D_8267E4F8[i]) /
+        if (sAll151Celebration == 1) {
+            sGridIconScales[i] +=
+                (((__sinf(((((sOverlayFrameCounter - ((i % 15) * 2)) + 0x1C) % 30) * 6.28f) / 30.0f) * 0.2f) + 1.25f) -
+                 sGridIconScales[i]) /
                 3.0f;
-        } else if (D_8267E4F4 >= 0x3D) {
-            D_8267E4F8[i] +=
-                (((__sinf(((((D_8267E4EC - ((i % 15) * 2)) + 0x1C) % 30) * 6.28f) / 30.0f) * 0.2f) + 1.25f) -
-                 D_8267E4F8[i]) /
+        } else if (sGridOpenFrames >= 61) {
+            sGridIconScales[i] +=
+                (((__sinf(((((sOverlayFrameCounter - ((i % 15) * 2)) + 0x1C) % 30) * 6.28f) / 30.0f) * 0.2f) + 1.25f) -
+                 sGridIconScales[i]) /
                 3.0f;
         }
-        tmp = D_8267E4F8[i];
-        VictoryPalace_DrawSpeciesIcon(((i % 15) * 0x10) + 0x12, ((i / 15) * 0x10) + 0x12, tmp, i);
+        tmp = sGridIconScales[i];
+        HallOfFame_DrawGridSpeciesIcon(((i % 15) * 0x10) + 0x12, ((i / 15) * 0x10) + 0x12, tmp, i);
     }
 
-    if (VictoryPalace_SpeciesObtained(0x97) != 0) {
-        VictoryPalace_DrawSpeciesIcon(0x82, 0xB2, 1.25f, 0x96);
+    if (HallOfFame_HasSpeciesRecord(151) != 0) {
+        HallOfFame_DrawGridSpeciesIcon(130, 178, 1.25f, 150);
     }
 }
 
-void VictoryPalace_DrawOverlay(void) {
-    static u8 D_82607328[] = {
+/**
+ * Renders all 2D overlays on top of the 3D gallery: the hidden debug model-pose editor,
+ * the species Hall of Fame info card (with Poké Ball border and Round 2 R-2 badge), the 150/151
+ * completion icon grid, and the pulsing 'PRESS START' prompt.
+ */
+void HallOfFame_DrawOverlay(void) {
+    static u8 sSolidWhiteTex2x2[] = {
         0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
     };
-    static Color_RGB8 D_82607330 = { 0x00, 0x00, 0x1E };
-    static Color_RGB8 D_82607334 = { 0x00, 0x00, 0x96 };
+    static Color_RGB8 D_82607330 = { 0x00, 0x00, 0x1E }; // #00001E
+    static Color_RGB8 D_82607334 = { 0x00, 0x00, 0x96 }; // #000096
 
     UNUSED s32 pad[1];
     Color_RGB8 sp1C8 = D_82607330; //{ 0x00, 0x00, 0x1E };
     Color_RGB8 sp1C4 = D_82607334; //{ 0x00, 0x00, 0x96 };
 
-    D_8267E4EC++;
+    sOverlayFrameCounter++;
 
-    if (D_82608548 == 1) {
-        gDPSetPrimColor(gDisplayListHead++, 0, 0, 0, 0, 255, 100);
+    if (sDebugPoseEditorActive == 1) {
+        gDPSetPrimColor(gDisplayListHead++, 0, 0, 0, 0, 255, 100); // #0000FF
 
         gDPPipeSync(gDisplayListHead++);
 
@@ -1978,20 +2030,20 @@ void VictoryPalace_DrawOverlay(void) {
         gDPSetRenderMode(gDisplayListHead++, G_RM_PASS, G_RM_ZB_XLU_SURF2);
         gDPSetCombineMode(gDisplayListHead++, G_CC_PRIMITIVE, G_CC_PASS2);
 
-        gDPLoadTextureBlock(gDisplayListHead++, D_82607328, G_IM_FMT_IA, G_IM_SIZ_16b, 2, 2, 0,
+        gDPLoadTextureBlock(gDisplayListHead++, sSolidWhiteTex2x2, G_IM_FMT_IA, G_IM_SIZ_16b, 2, 2, 0,
                             G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK,
                             G_TX_NOLOD, G_TX_NOLOD);
         gSPTextureRectangle(gDisplayListHead++, 0x006C, 0x0224, 0x032C, 0x0390, G_TX_RENDERTILE, 0, 0, 0, 0);
         Ui_DrawBorderedPanelNoFill(0x19, 0x87, 0xB4, 0x5F);
-    } else if (D_82608542 == 1) {
+    } else if (sShowInfoOverlay == 1) {
         unk_func_800228F0 sp158;
 #if !defined(VERSION_JP)
         UNUSED s32 pad2[1];
 #endif
 
-        VictoryPalace_LoadSpeciesRecord(&sp158, (D_82607B54 % D_8267E4F0) + 1);
+        VictoryPalace_LoadSpeciesRecord(&sp158, (sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1);
 
-        gDPSetPrimColor(gDisplayListHead++, 0, 0, 0, 0, 0, 150);
+        gDPSetPrimColor(gDisplayListHead++, 0, 0, 0, 0, 0, 150); // #000000
 
         gDPPipeSync(gDisplayListHead++);
 
@@ -2004,12 +2056,12 @@ void VictoryPalace_DrawOverlay(void) {
         gDPSetRenderMode(gDisplayListHead++, G_RM_PASS, G_RM_ZB_XLU_SURF2);
         gDPSetCombineMode(gDisplayListHead++, G_CC_PRIMITIVE, G_CC_PASS2);
 
-        gDPLoadTextureBlock(gDisplayListHead++, D_82607328, G_IM_FMT_IA, G_IM_SIZ_16b, 2, 2, 0,
+        gDPLoadTextureBlock(gDisplayListHead++, sSolidWhiteTex2x2, G_IM_FMT_IA, G_IM_SIZ_16b, 2, 2, 0,
                             G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK,
                             G_TX_NOLOD, G_TX_NOLOD);
         gSPTextureRectangle(gDisplayListHead++, 0x00A8, 0x0060, 0x0458, 0x02F0, G_TX_RENDERTILE, 0, 0, 0, 0);
 
-        gDisplayListHead = VictoryPalace_DrawFrameBorder(gDisplayListHead);
+        gDisplayListHead = HallOfFame_DrawInfoFrameBorder(gDisplayListHead);
 
         if (sp158.unk_00 & 0x80) {
 #if defined(VERSION_JP)
@@ -2029,8 +2081,8 @@ void VictoryPalace_DrawOverlay(void) {
                                 G_TX_NOLOD, G_TX_NOLOD);
 
             // JP places the badge after the cup name using the name's stored width.
-            gSPTextureRectangle(gDisplayListHead++, (D_8260719C[cup] + 0x47) << 2, 0x0264,
-                                (D_8260719C[cup] + 0x57) << 2, 0x02A4, G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
+            gSPTextureRectangle(gDisplayListHead++, (sHallOfFameJpCupNameWidths[cup] + 0x47) << 2, 0x0264,
+                                (sHallOfFameJpCupNameWidths[cup] + 0x57) << 2, 0x02A4, G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
 #else
             gDPLoadTextureBlock(gDisplayListHead++, D_3008200, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
                                 G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK,
@@ -2043,8 +2095,8 @@ void VictoryPalace_DrawOverlay(void) {
                                 G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
 #endif
         }
-    } else if (D_82608544 == 1) {
-        gDPSetPrimColor(gDisplayListHead++, 0, 0, 0, 0, 0, 180);
+    } else if (sShowSpeciesGrid == 1) {
+        gDPSetPrimColor(gDisplayListHead++, 0, 0, 0, 0, 0, 180); // #000000
 
         gDPPipeSync(gDisplayListHead++);
 
@@ -2057,7 +2109,7 @@ void VictoryPalace_DrawOverlay(void) {
         gDPSetRenderMode(gDisplayListHead++, G_RM_PASS, G_RM_ZB_XLU_SURF2);
         gDPSetCombineMode(gDisplayListHead++, G_CC_PRIMITIVE, G_CC_PASS2);
 
-        gDPLoadTextureBlock(gDisplayListHead++, D_82607328, G_IM_FMT_IA, G_IM_SIZ_16b, 2, 2, 0,
+        gDPLoadTextureBlock(gDisplayListHead++, sSolidWhiteTex2x2, G_IM_FMT_IA, G_IM_SIZ_16b, 2, 2, 0,
                             G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK,
                             G_TX_NOLOD, G_TX_NOLOD);
         gSPTextureRectangle(gDisplayListHead++, 0x0080, 0x0058, 0x0480, VICTORY_PALACE_GRID_PANEL_BOTTOM << 2,
@@ -2066,51 +2118,52 @@ void VictoryPalace_DrawOverlay(void) {
         Ui_DrawBorderedPanelNoFill(0x1E, 0x14, 0x104, VICTORY_PALACE_GRID_PANEL_BOTTOM - 0x12);
     }
 
-    if (D_82608544 == 1) {
-        VictoryPalace_DrawSpeciesGrid();
+    if (sShowSpeciesGrid == 1) {
+        HallOfFame_DrawSpeciesGrid();
 
+        // Samples pixel (0,0) (transparent alpha=0) of the last loaded icon texture across the panel.
         gSPTextureRectangle(gDisplayListHead++, 0x0080, 0x0058, 0x0480, VICTORY_PALACE_GRID_PANEL_BOTTOM << 2,
                             G_TX_RENDERTILE, 0, 0, 0, 0);
     }
 
     Font_BeginTranslucentTextRendering();
 
-    if (D_82608548 == 1) {
-        unk_D_82604180* sp7C = &D_82604180[D_82607B54 % D_8267E4F0];
+    if (sDebugPoseEditorActive == 1) {
+        HallOfFameModelPose* sp7C = &sSpeciesModelPoses[sSelectedSpeciesIdx % sCarouselSpeciesCount];
 
         Font_SetActive(2, VICTORY_PALACE_LETTER_SPACING);
-        Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
-        Font_Printf(0x1E, 0x8C, " --- No.%03d ---", (D_82607B54 % D_8267E4F0) + 1);
-        Font_Printf(0x1E, 0x98, " SCALE %3.1f", sp7C->unk_00);
-        Font_Printf(0x1E, 0xA4, " FRAME %d", sp7C->unk_04);
-        Font_Printf(0x1E, 0xBC, " POS-X %3.1f", sp7C->unk_08);
-        Font_Printf(0x1E, 0xC8, " POS-Y %3.1f", sp7C->unk_0C);
-        Font_Printf(0x1E, 0xD4, " POS-Z %3.1f", sp7C->unk_10);
+        Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF); // #FFFFFF
+        Font_Printf(0x1E, 0x8C, " --- No.%03d ---", (sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1);
+        Font_Printf(0x1E, 0x98, " SCALE %3.1f", sp7C->scale);
+        Font_Printf(0x1E, 0xA4, " FRAME %d", sp7C->animFrame);
+        Font_Printf(0x1E, 0xBC, " POS-X %3.1f", sp7C->offsetX);
+        Font_Printf(0x1E, 0xC8, " POS-Y %3.1f", sp7C->offsetY);
+        Font_Printf(0x1E, 0xD4, " POS-Z %3.1f", sp7C->offsetZ);
 #if defined(VERSION_JP)
-    } else if ((D_82608542 == 1) && (VictoryPalace_SpeciesObtained((D_82607B54 % D_8267E4F0) + 1) != 0)) {
+    } else if ((sShowInfoOverlay == 1) && (HallOfFame_HasSpeciesRecord((sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1) != 0)) {
         unk_func_800228F0 sp58;
 
-        VictoryPalace_LoadSpeciesRecord(&sp58, (D_82607B54 % D_8267E4F0) + 1);
+        VictoryPalace_LoadSpeciesRecord(&sp58, (sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1);
         Font_SetActive(2, -2);
-        Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
+        Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF); // #FFFFFF
         Font_Printf(0x58, 0x2E, "%s", sHallOfFameNameLabel);
         Font_Printf(0x58, 0x42, "%s", sHallOfFameLevelLabel);
         Font_Printf(0x58, 0x56, "%s", sHallOfFameTrainerLabel);
         Font_Printf(0x58, 0x6A, "ID");
         Font_Printf(0x4C, 0x86, "%s", sHallOfFameInductedLabel);
 
-        if (VictoryPalace_IsCurrentSpeciesOwnedByPlayer() > 0) {
-            Gfx_SetEnvColor(0x64, 0x64, 0xC8, 0xFF);
+        if (HallOfFame_IsCurrentSpeciesRental() > 0) {
+            Gfx_SetEnvColor(0x64, 0x64, 0xC8, 0xFF); // #6464C8
             Font_Printf(0xD4, 0x6C, "%s", sHallOfFameRentalLabel);
         }
 
         Font_EnableTwoCycleTexturing();
-        Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
+        Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF); // #FFFFFF
 
-        if (VictoryPalace_IsCurrentSpeciesOwnedByPlayer() == 0) {
-            Gfx_SetPrimColor(0xC8, 0xC8, 0, 0xFF);
+        if (HallOfFame_IsCurrentSpeciesRental() == 0) {
+            Gfx_SetPrimColor(0xC8, 0xC8, 0, 0xFF); // #C8C800
         } else {
-            Gfx_SetPrimColor(0x64, 0x64, 0xC8, 0xFF);
+            Gfx_SetPrimColor(0x64, 0x64, 0xC8, 0xFF); // #6464C8
         }
 
         Font_SetActive(8, -2);
@@ -2119,7 +2172,7 @@ void VictoryPalace_DrawOverlay(void) {
         Font_Printf(0x8C, 0x42, "%d", sp58.unk_01);
         Font_Printf(0x8C, 0x56, "%s", sp58.unk_14);
         Font_Printf(0x8C, 0x6A, "%05d", sp58.unk_02);
-        Font_Printf(0x46, 0x98, "%s", D_82607180[((sp58.unk_00 & 0x7F) - 1) % 7]);
+        Font_Printf(0x46, 0x98, "%s", sHallOfFameJpCupNames[((sp58.unk_00 & 0x7F) - 1) % 7]);
         // The three Nintendo Cups also get an apostrophe before their year.
         if ((((sp58.unk_00 & 0x7F) - 1) % 7) < 3) {
             Font_Printf(0xCB, 0x98, "%s", sHallOfFameCupYearApostrophe);
@@ -2127,17 +2180,17 @@ void VictoryPalace_DrawOverlay(void) {
         Font_DisableTwoCycleTexturing();
     }
 
-    if (D_82608544 == 1) {
+    if (sShowSpeciesGrid == 1) {
         Font_SetActive(2, -2);
-        Gfx_SetEnvColor(0xFF, 0x64, 0x64, 0xFF);
-        Font_Printf(0xAA, 0xC3, "%d", D_8267E4EA);
-        Gfx_SetEnvColor(0xFF, 0xFF, 0x64, 0xFF);
+        Gfx_SetEnvColor(0xFF, 0x64, 0x64, 0xFF); // #FF6464
+        Font_Printf(0xAA, 0xC3, "%d", sInductedCount);
+        Gfx_SetEnvColor(0xFF, 0xFF, 0x64, 0xFF); // #FFFF64
         Font_Printf(0xC8, 0xC3, "%s", sHallOfFameCaughtCountSuffix);
         Font_Printf(0x2A, 0xC3, "%s", sHallOfFameCongratulations);
-    } else if ((D_8267E4E8 == 1) && (D_82608542 == 0) && (D_82608552 == 2) && (D_82608550 == 5)) {
-        u16 temp_v1_70 = D_8267E758 % 32;
+    } else if ((sAll150Inducted == 1) && (sShowInfoOverlay == 0) && (sGalleryState == 2) && (sSpotlightIntensity == 5)) {
+        u16 temp_v1_70 = sPressStartBlinkFrame % 32;
 
-        D_8267E758++;
+        sPressStartBlinkFrame++;
         Font_SetActive(2, -2);
         if (temp_v1_70 < 0x10) {
             Gfx_SetEnvColor(0xFF, 0xFF, 0x64, (temp_v1_70 * 0xFF) / 15);
@@ -2145,17 +2198,17 @@ void VictoryPalace_DrawOverlay(void) {
             Gfx_SetEnvColor(0xFF, 0xFF, 0x64, ((-temp_v1_70 * 0xFF) + 0x1EE1) / 15);
         }
         // FAKE: the count is passed to a format string that does not use it.
-        Font_Printf(0x6E, 0xA2, "PUSH START", D_8267E4EA);
-    } else if (D_8267E4E8 == 1) {
-        D_8267E758 = 0;
+        Font_Printf(0x6E, 0xA2, "PUSH START", sInductedCount);
+    } else if (sAll150Inducted == 1) {
+        sPressStartBlinkFrame = 0;
     }
 
 #else
-    } else if ((D_82608542 == 1) && (VictoryPalace_SpeciesObtained((D_82607B54 % D_8267E4F0) + 1) != 0)) {
+    } else if ((sShowInfoOverlay == 1) && (HallOfFame_HasSpeciesRecord((sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1) != 0)) {
         unk_func_800228F0 sp58;
 
-        VictoryPalace_LoadSpeciesRecord(&sp58, (D_82607B54 % D_8267E4F0) + 1);
-        Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
+        VictoryPalace_LoadSpeciesRecord(&sp58, (sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1);
+        Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF); // #FFFFFF
         Font_SetActive(2, 0);
         Font_Printf(0x58, 0x2E, "%s", Text_GetString(NULL, 0, sHallOfFameText, 0));
         Font_Printf(0x58, 0x42, "%s", Text_GetString(NULL, 0, sHallOfFameText, 1));
@@ -2163,18 +2216,18 @@ void VictoryPalace_DrawOverlay(void) {
         Font_Printf(0x58, 0x6A, "ID");
         Font_Printf(0x4C, 0x86, "%s", Text_GetString(NULL, 0, sHallOfFameText, 4));
 
-        if (VictoryPalace_IsCurrentSpeciesOwnedByPlayer() > 0) {
-            Gfx_SetEnvColor(0x64, 0x64, 0xC8, 0xFF);
+        if (HallOfFame_IsCurrentSpeciesRental() > 0) {
+            Gfx_SetEnvColor(0x64, 0x64, 0xC8, 0xFF); // #6464C8
             Font_Printf(0xD4, 0x6C, "%s", Text_GetString(NULL, 0, sHallOfFameText, 3));
         }
 
         Font_EnableTwoCycleTexturing();
-        Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
+        Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF); // #FFFFFF
 
-        if (VictoryPalace_IsCurrentSpeciesOwnedByPlayer() == 0) {
-            Gfx_SetPrimColor(0xC8, 0xC8, 0, 0xFF);
+        if (HallOfFame_IsCurrentSpeciesRental() == 0) {
+            Gfx_SetPrimColor(0xC8, 0xC8, 0, 0xFF); // #C8C800
         } else {
-            Gfx_SetPrimColor(0x64, 0x64, 0xC8, 0xFF);
+            Gfx_SetPrimColor(0x64, 0x64, 0xC8, 0xFF); // #6464C8
         }
 
         Font_SetActive(8, 0);
@@ -2190,19 +2243,19 @@ void VictoryPalace_DrawOverlay(void) {
     Font_SetActive(2, 0);
     Font_SetLineHeight(0xC);
 
-    if (D_82608544 == 1) {
+    if (sShowSpeciesGrid == 1) {
         char sp38[32];
         UNUSED s32 pad3[1];
 
-        Gfx_SetEnvColor(0xFF, 0xFF, 0x64, 0xFF);
-        Text_SetNumberToken(3, D_8267E4EA);
+        Gfx_SetEnvColor(0xFF, 0xFF, 0x64, 0xFF); // #FFFF64
+        Text_SetNumberToken(3, sInductedCount);
         Font_Printf(0xBE, 0xC2, "%s", Text_GetString(sp38, 0x20, sHallOfFameText, 5));
         Font_Printf(0x2A, 0xC3, "%s", Text_GetString(NULL, 0, sHallOfFameText, 6));
-    } else if ((D_8267E4E8 == 1) && (D_82608542 == 0) && (D_82608552 == 2) && (D_82608550 == 5)) {
-        u16 temp_v1_70 = D_8267E758 % 32;
+    } else if ((sAll150Inducted == 1) && (sShowInfoOverlay == 0) && (sGalleryState == 2) && (sSpotlightIntensity == 5)) {
+        u16 temp_v1_70 = sPressStartBlinkFrame % 32;
         char* sp2C;
 
-        D_8267E758++;
+        sPressStartBlinkFrame++;
         if (temp_v1_70 < 0x10) {
             Gfx_SetEnvColor(0xFF, 0xFF, 0x64, (temp_v1_70 * 0xFF) / 15);
         } else {
@@ -2210,460 +2263,555 @@ void VictoryPalace_DrawOverlay(void) {
         }
         sp2C = Text_GetString(NULL, 0, sHallOfFameText, 0x14);
         Font_Printf(0xA0 - (Font_MeasureTextExtent(0, 0, sp2C) / 2), 0xA2, "%s", sp2C);
-    } else if (D_8267E4E8 == 1) {
-        D_8267E758 = 0;
+    } else if (sAll150Inducted == 1) {
+        sPressStartBlinkFrame = 0;
     }
 
 #endif
     Font_EndTexturedTextRendering();
 }
 
-void VictoryPalace_DrawFrame(void) {
+/**
+ * Draws one complete Hall of Fame frame: clears color buffer to deep navy (0x02A9 / #002952) and
+ * depth buffer, renders the 3D scene graph, draws 2D overlays, and advances the frame.
+ */
+void HallOfFame_DrawFrame(void) {
     BgStage_DrawFrame();
-    GfxImage_FillCurrent(&gDisplayListHead, 0x2A9);
+    GfxImage_FillCurrent(&gDisplayListHead, 0x2A9); // #002952 (RGB5A1)
     GfxImage_ClearDepthRectangle(&gDisplayListHead, 0, 0, 0x140, 0xF0);
-    Geo_RenderRootNode(D_82607418);
-    VictoryPalace_DrawOverlay();
+    Geo_RenderRootNode(sSceneRootNode);
+    HallOfFame_DrawOverlay();
     BgStage_AdvanceFrame();
 }
 
-void VictoryPalace_InitCarouselModel(s16 arg0) {
+/**
+ * Initializes a carousel slot's 3D Pokemon statue DisplayObject using its sSpeciesModelPoses
+ * scale, frozen animation frame, and rotated pivot offset. Uses animation 11 for Articuno (#144)
+ * and animation 1 for all other species.
+ */
+void HallOfFame_InitStatueModel(s16 arg0) {
     UNUSED s32 pad[3];
     s32 tmp = 0xF000;
     f32 temp_fs0;
-    s32 idx = (D_82607B50 + arg0 + 5) % 5;
-    unk_D_82607420* temp_s0 = &D_82607420[idx];
-    unk_D_82604180* temp_s1 = &D_82604180[temp_s0->unk_000 - 1];
+    s32 idx = (sCenterSlotIdx + arg0 + 5) % 5;
+    HallOfFameStatueSlot* temp_s0 = &sStatueSlots[idx];
+    HallOfFameModelPose* temp_s1 = &sSpeciesModelPoses[temp_s0->speciesId - 1];
 
-    if (VictoryPalace_SpeciesObtained(temp_s0->unk_000) == 0) {
+    if (HallOfFame_HasSpeciesRecord(temp_s0->speciesId) == 0) {
         return;
     }
 
-    temp_s0->unk_008.effectSlot = 0xFF;
-    Model_InitDisplayObject(&temp_s0->unk_008, 0, temp_s0->unk_000, temp_s0->unk_004->nodes[0]);
+    temp_s0->displayObj.effectSlot = 0xFF;
+    Model_InitDisplayObject(&temp_s0->displayObj, 0, temp_s0->speciesId, temp_s0->loadedModel->nodes[0]);
 
-    if (temp_s0->unk_000 == 0x90) {
-        ModelAnim_SetAnimation(&temp_s0->unk_008, 0xB);
+    if (temp_s0->speciesId == 144) {
+        ModelAnim_SetAnimation(&temp_s0->displayObj, 11);
     } else {
-        ModelAnim_SetAnimation(&temp_s0->unk_008, 1);
+        ModelAnim_SetAnimation(&temp_s0->displayObj, 1);
     }
 
-    temp_s0->unk_008.node.renderFlags &= ~0x40;
-    Vec3f_SetComponentsDuplicate(&temp_s0->unk_008.scale, temp_s1->unk_00, temp_s1->unk_00, temp_s1->unk_00);
+    temp_s0->displayObj.node.renderFlags &= ~0x40;
+    Vec3f_SetComponentsDuplicate(&temp_s0->displayObj.scale, temp_s1->scale, temp_s1->scale, temp_s1->scale);
 
     temp_fs0 = (tmp * 6.283f) / 65536.0f;
-    temp_s0->unk_008.position.x =
-        ((-temp_s1->unk_08 * __cosf(temp_fs0)) - (__sinf(temp_fs0) * temp_s1->unk_10)) + (arg0 * 0x258);
-    temp_s0->unk_008.position.y = temp_s1->unk_0C;
-    temp_s0->unk_008.position.z = (temp_s1->unk_08 * __sinf(temp_fs0)) - (__cosf(temp_fs0) * temp_s1->unk_10);
+    temp_s0->displayObj.position.x =
+        ((-temp_s1->offsetX * __cosf(temp_fs0)) - (__sinf(temp_fs0) * temp_s1->offsetZ)) + (arg0 * 600);
+    temp_s0->displayObj.position.y = temp_s1->offsetY;
+    temp_s0->displayObj.position.z = (temp_s1->offsetX * __sinf(temp_fs0)) - (__cosf(temp_fs0) * temp_s1->offsetZ);
 
-    temp_s0->unk_008.rotation.y = tmp;
-    temp_s0->unk_008.transformAnim.frameFixed = temp_s1->unk_04 << 0x10;
-    temp_s0->unk_008.transformAnim.speedFixed = 0;
-    temp_s0->unk_008.textureMode = D_82608546;
+    temp_s0->displayObj.rotation.y = tmp;
+    temp_s0->displayObj.transformAnim.frameFixed = temp_s1->animFrame << 0x10;
+    temp_s0->displayObj.transformAnim.speedFixed = 0;
+    temp_s0->displayObj.textureMode = sStatueTextureMode;
 }
 
-void VictoryPalace_SpawnCarouselEntry(s16 arg0) {
-    s32 sp1C = (D_82607B50 + arg0 + 5) % 5;
+/**
+ * Spawns both the 3D Pokemon statue and its 3D nameplate pedestal for the given relative
+ * carousel slot offset (-2..+2).
+ */
+void HallOfFame_SpawnCarouselSlot(s16 arg0) {
+    s32 sp1C = (sCenterSlotIdx + arg0 + 5) % 5;
 
-    VictoryPalace_InitCarouselModel(arg0);
-    HallOfFame_SpawnPokeIcon(sp1C, arg0 * 600.0f);
+    HallOfFame_InitStatueModel(arg0);
+    HallOfFame_SpawnPedestal(sp1C, arg0 * 600.0f);
 }
 
+/**
+ * Empty stub function.
+ */
 void func_82602570(void) {
 }
 
-void VictoryPalace_ClearCarouselSlot(s16 arg0) {
-    s32 sp1C = (D_82607B50 + arg0 + 5) % 5;
+/**
+ * Clears both the 3D Pokemon statue and pedestal DisplayObjects for the given relative slot
+ * offset once it scrolls offscreen.
+ */
+void HallOfFame_ClearCarouselSlot(s16 arg0) {
+    s32 sp1C = (sCenterSlotIdx + arg0 + 5) % 5;
 
-    ModelRenderer_ClearDisplayObject(&D_82607420[sp1C].unk_008);
-    ModelRenderer_ClearDisplayObject(&D_82607B60[sp1C]);
+    ModelRenderer_ClearDisplayObject(&sStatueSlots[sp1C].displayObj);
+    ModelRenderer_ClearDisplayObject(&sPedestalObjects[sp1C]);
 }
 
-void VictoryPalace_RequestCarouselIconLoad(s16 arg0) {
+/**
+ * Queues an asynchronous 3D Pokemon model load (with default color variant 0) for the given
+ * relative carousel slot offset.
+ */
+void HallOfFame_RequestStatueModelLoad(s16 arg0) {
     arg1_func_80010CA8 sp24;
-    s16 idx = ((D_82607B54 + arg0 + D_8267E4F0) % D_8267E4F0) + 1;
+    s16 idx = ((sSelectedSpeciesIdx + arg0 + sCarouselSpeciesCount) % sCarouselSpeciesCount) + 1;
 
-    D_82607B52 = (D_82607B50 + arg0 + 5) % 5;
+    sPendingLoadSlot = (sCenterSlotIdx + arg0 + 5) % 5;
     sp24.raw = 0;
-    D_82607420[D_82607B52].unk_000 = idx;
-    PokeIcon_RequestFrameLoadWithVariant(D_8260741C, D_82607420[D_82607B52].unk_000, sp24, D_82607B52);
+    sStatueSlots[sPendingLoadSlot].speciesId = idx;
+    PokeIcon_RequestFrameLoadWithVariant(sModelLoadCtx, sStatueSlots[sPendingLoadSlot].speciesId, sp24, sPendingLoadSlot);
 }
 
-void VictoryPalace_LoadCurrentCarouselIcon(s16 arg0) {
+/**
+ * Synchronously reloads a carousel slot's 3D Pokemon model using the nickname-based color
+ * variant computed from its Hall of Fame save record.
+ */
+void HallOfFame_LoadCenterStatueVariant(s16 arg0) {
     arg1_func_80010CA8 sp54;
-    s16 temp_s1 = ((D_82607B54 + arg0 + D_8267E4F0) % D_8267E4F0) + 1;
+    s16 temp_s1 = ((sSelectedSpeciesIdx + arg0 + sCarouselSpeciesCount) % sCarouselSpeciesCount) + 1;
     unk_func_800228F0 sp2C;
 
-    if (VictoryPalace_SpeciesObtained(temp_s1) != 0) {
+    if (HallOfFame_HasSpeciesRecord(temp_s1) != 0) {
         VictoryPalace_LoadSpeciesRecord(&sp2C, temp_s1);
         Model_ComputeNicknameColorVariantFromRecord(&sp54, &sp2C, temp_s1);
     } else {
         sp54.raw = 0;
     }
-    D_82607B52 = (D_82607B50 + arg0 + 5) % 5;
-    D_82607420[D_82607B52].unk_000 = temp_s1;
-    PokeIcon_RequestFrameLoadWithVariant(D_8260741C, temp_s1, sp54, D_82607B52);
-    PokeIcon_WaitFrameLoad(D_8260741C);
-    D_82607420[D_82607B52].unk_004 = D_8260741C->loadedModel;
+    sPendingLoadSlot = (sCenterSlotIdx + arg0 + 5) % 5;
+    sStatueSlots[sPendingLoadSlot].speciesId = temp_s1;
+    PokeIcon_RequestFrameLoadWithVariant(sModelLoadCtx, temp_s1, sp54, sPendingLoadSlot);
+    PokeIcon_WaitFrameLoad(sModelLoadCtx);
+    sStatueSlots[sPendingLoadSlot].loadedModel = sModelLoadCtx->loadedModel;
 }
 
-void VictoryPalace_ScrollCarousel(f32 arg0) {
+/**
+ * Shifts all 5 pedestal DisplayObjects and both background layers (wall and spotlight cone)
+ * horizontally by delta_x.
+ */
+void HallOfFame_ShiftCarouselPropsX(f32 arg0) {
     s32 i;
 
     // clang-format off
-    for (i = 0; i < 5; i++) { D_82607B60[i].position.x += arg0; }
+    for (i = 0; i < 5; i++) { sPedestalObjects[i].position.x += arg0; }
     // clang-format on
-    D_82608268.position.x += arg0;
-    D_826083D0.position.x += arg0;
+    sBgWallObject.position.x += arg0;
+    sBgSpotlightObject.position.x += arg0;
 }
 
-void VictoryPalace_SetBackgroundPositionX(f32 arg0) {
-    D_82608268.position.x = arg0;
-    D_826083D0.position.x = arg0;
+/**
+ * Sets position.x of both background layers (burgundy wall and spotlight vignette cone) to pos_x.
+ */
+void HallOfFame_SetBackgroundPosX(f32 arg0) {
+    sBgWallObject.position.x = arg0;
+    sBgSpotlightObject.position.x = arg0;
 }
 
+/**
+ * Empty stub function.
+ */
 void func_826028CC(void) {
 }
 
-void VictoryPalace_UpdateCarouselModelRotation(void) {
-    s32 idx = (D_82607B50 + 5) % 5;
-    unk_D_82604180* temp_s1;
-    unk_D_82607420* temp_s0;
+/**
+ * Recomputes the centered statue's scale, frozen animation frame, and rotated (X, Y, Z) pivot
+ * offset from sSpeciesModelPoses each idle frame.
+ */
+void HallOfFame_UpdateCenterStatueTransform(void) {
+    s32 idx = (sCenterSlotIdx + 5) % 5;
+    HallOfFameModelPose* temp_s1;
+    HallOfFameStatueSlot* temp_s0;
     f32 temp_fs0;
 
-    temp_s0 = &D_82607420[idx];
-    temp_s1 = &D_82604180[temp_s0->unk_000 - 1];
+    temp_s0 = &sStatueSlots[idx];
+    temp_s1 = &sSpeciesModelPoses[temp_s0->speciesId - 1];
 
-    temp_fs0 = (temp_s0->unk_008.rotation.y * 6.283) / 65536.0;
+    temp_fs0 = (temp_s0->displayObj.rotation.y * 6.283) / 65536.0;
 
-    temp_s0->unk_008.scale.x = temp_s1->unk_00;
-    temp_s0->unk_008.scale.y = temp_s1->unk_00;
-    temp_s0->unk_008.scale.z = temp_s1->unk_00;
+    temp_s0->displayObj.scale.x = temp_s1->scale;
+    temp_s0->displayObj.scale.y = temp_s1->scale;
+    temp_s0->displayObj.scale.z = temp_s1->scale;
 
-    temp_s0->unk_008.transformAnim.frameFixed = temp_s1->unk_04 << 0x10;
+    temp_s0->displayObj.transformAnim.frameFixed = temp_s1->animFrame << 0x10;
 
-    temp_s0->unk_008.position.x = (-temp_s1->unk_08 * __cosf(temp_fs0)) - (__sinf(temp_fs0) * temp_s1->unk_10);
-    temp_s0->unk_008.position.y = temp_s1->unk_0C;
-    temp_s0->unk_008.position.z = (temp_s1->unk_08 * __sinf(temp_fs0)) - (__cosf(temp_fs0) * temp_s1->unk_10);
+    temp_s0->displayObj.position.x = (-temp_s1->offsetX * __cosf(temp_fs0)) - (__sinf(temp_fs0) * temp_s1->offsetZ);
+    temp_s0->displayObj.position.y = temp_s1->offsetY;
+    temp_s0->displayObj.position.z = (temp_s1->offsetX * __sinf(temp_fs0)) - (__cosf(temp_fs0) * temp_s1->offsetZ);
 }
 
-void VictoryPalace_ShowSpeciesInfo(void) {
+/**
+ * Plays the confirm SFX and opens the species Hall of Fame info card overlay.
+ */
+void HallOfFame_ShowInfoOverlay(void) {
     Audio_PlaySoundEffectById(SFX_MENU_CONFIRM);
-    D_82608542 = 1;
+    sShowInfoOverlay = 1;
 }
 
-void VictoryPalace_ShowSpeciesGrid(void) {
+/**
+ * Plays the confirm SFX, opens the 150/151 completion icon grid, resets the grid frame timer,
+ * and initializes all 150 icon scale factors to 1.25f.
+ */
+void HallOfFame_ShowSpeciesGrid(void) {
     s32 i;
 
     Audio_PlaySoundEffectById(SFX_MENU_CONFIRM);
-    D_82608544 = 1;
-    D_8267E4F4 = 0;
+    sShowSpeciesGrid = 1;
+    sGridOpenFrames = 0;
 
     // clang-format off
-    for (i = 0; i < 150; i++) { D_8267E4F8[i] = 1.25f; }
+    for (i = 0; i < 150; i++) { sGridIconScales[i] = 1.25f; }
     // clang-format on
 }
 
-void VictoryPalace_HideSpeciesGrid(void) {
+/**
+ * Plays the cancel SFX and closes the 150/151 completion icon grid.
+ */
+void HallOfFame_HideSpeciesGrid(void) {
     Audio_PlaySoundEffectById(SFX_MENU_BACK);
-    D_82608544 = 0;
+    sShowSpeciesGrid = 0;
 }
 
-void VictoryPalace_HideOverlays(void) {
+/**
+ * Plays the cancel SFX and closes both the species info card and completion grid overlays.
+ */
+void HallOfFame_HideOverlays(void) {
     Audio_PlaySoundEffectById(SFX_MENU_BACK);
-    D_82608542 = 0;
-    D_82608544 = 0;
+    sShowInfoOverlay = 0;
+    sShowSpeciesGrid = 0;
 }
 
-void VictoryPalace_ResetPillarGlow(s32 arg0) {
-    if ((D_82608542 != 0) || (D_82608544 != 0)) {
-        VictoryPalace_HideOverlays();
+/**
+ * Prepares the gallery for a carousel scroll: dismisses any active overlay (or plays the scroll
+ * SFX), turns off the spotlight flag, and resets the 5-frame settle delay counter.
+ */
+void HallOfFame_OnBeginScroll(s32 arg0) {
+    if ((sShowInfoOverlay != 0) || (sShowSpeciesGrid != 0)) {
+        HallOfFame_HideOverlays();
     } else {
         Audio_PlaySoundEffectById(SFX_MENU_SCROLL);
     }
-    D_8260854C = 0;
-    D_8260854E = 5;
+    sSpotlightActive = 0;
+    sSpotlightDelayFrames = 5;
 }
 
-s32 VictoryPalace_HandleInput(s16* arg0) {
+/**
+ * Handles normal gallery browsing controls: L/R fast single-step scroll, D-Left/D-Right normal
+ * scroll, A to toggle the species info card, B to dismiss overlays or exit, and Start to toggle
+ * the 150/151 completion grid.
+ */
+s32 HallOfFame_HandleBrowseInput(s16* arg0) {
     if (BTN_IS_DOWN(gPlayer1Controller, BTN_L)) {
-        VictoryPalace_SpawnCarouselEntry(-2);
-        D_82607B50 = (D_82607B50 + 4) % 5;
-        D_82607B54 = ((D_82607B54 + D_8267E4F0) - 1) % D_8267E4F0;
-        VictoryPalace_RequestCarouselIconLoad(-2);
+        HallOfFame_SpawnCarouselSlot(-2);
+        sCenterSlotIdx = (sCenterSlotIdx + 4) % 5;
+        sSelectedSpeciesIdx = ((sSelectedSpeciesIdx + sCarouselSpeciesCount) - 1) % sCarouselSpeciesCount;
+        HallOfFame_RequestStatueModelLoad(-2);
         *arg0 = 6;
-        VictoryPalace_ResetPillarGlow(D_82607B54 + 1);
+        HallOfFame_OnBeginScroll(sSelectedSpeciesIdx + 1);
         return 1;
     }
 
     if (BTN_IS_DOWN(gPlayer1Controller, BTN_R)) {
-        VictoryPalace_SpawnCarouselEntry(2);
-        D_82607B50 = (D_82607B50 + 1) % 5;
-        D_82607B54 = (D_82607B54 + 1) % D_8267E4F0;
-        VictoryPalace_RequestCarouselIconLoad(2);
+        HallOfFame_SpawnCarouselSlot(2);
+        sCenterSlotIdx = (sCenterSlotIdx + 1) % 5;
+        sSelectedSpeciesIdx = (sSelectedSpeciesIdx + 1) % sCarouselSpeciesCount;
+        HallOfFame_RequestStatueModelLoad(2);
         *arg0 = 7;
-        VictoryPalace_ResetPillarGlow(D_82607B54 + 1);
+        HallOfFame_OnBeginScroll(sSelectedSpeciesIdx + 1);
         return 1;
     }
 
     if (BTN_IS_DOWN(gPlayer1Controller, BTN_DLEFT)) {
-        VictoryPalace_SpawnCarouselEntry(-2);
-        D_82607B50 = (D_82607B50 + 4) % 5;
-        D_82607B54 = ((D_82607B54 + D_8267E4F0) - 1) % D_8267E4F0;
-        VictoryPalace_RequestCarouselIconLoad(-2);
+        HallOfFame_SpawnCarouselSlot(-2);
+        sCenterSlotIdx = (sCenterSlotIdx + 4) % 5;
+        sSelectedSpeciesIdx = ((sSelectedSpeciesIdx + sCarouselSpeciesCount) - 1) % sCarouselSpeciesCount;
+        HallOfFame_RequestStatueModelLoad(-2);
         *arg0 = 3;
-        VictoryPalace_ResetPillarGlow(D_82607B54 + 1);
+        HallOfFame_OnBeginScroll(sSelectedSpeciesIdx + 1);
         return 1;
     }
 
     if (BTN_IS_DOWN(gPlayer1Controller, BTN_DRIGHT)) {
-        VictoryPalace_SpawnCarouselEntry(2);
-        D_82607B50 = (D_82607B50 + 1) % 5;
-        D_82607B54 = (D_82607B54 + 1) % D_8267E4F0;
-        VictoryPalace_RequestCarouselIconLoad(2);
+        HallOfFame_SpawnCarouselSlot(2);
+        sCenterSlotIdx = (sCenterSlotIdx + 1) % 5;
+        sSelectedSpeciesIdx = (sSelectedSpeciesIdx + 1) % sCarouselSpeciesCount;
+        HallOfFame_RequestStatueModelLoad(2);
         *arg0 = 4;
-        VictoryPalace_ResetPillarGlow(D_82607B54 + 1);
+        HallOfFame_OnBeginScroll(sSelectedSpeciesIdx + 1);
         return 1;
     }
 
     if (BTN_IS_PRESSED(gPlayer1Controller, BTN_A)) {
-        if (D_82608544 == 1) {
-            D_82608544 = 0;
+        if (sShowSpeciesGrid == 1) {
+            sShowSpeciesGrid = 0;
         }
-        if (VictoryPalace_SpeciesObtained((D_82607B54 % D_8267E4F0) + 1) != 0) {
-            if (D_82608542 == 0) {
-                VictoryPalace_ShowSpeciesInfo();
+        if (HallOfFame_HasSpeciesRecord((sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1) != 0) {
+            if (sShowInfoOverlay == 0) {
+                HallOfFame_ShowInfoOverlay();
             } else {
-                VictoryPalace_HideOverlays();
+                HallOfFame_HideOverlays();
             }
         }
     } else if (BTN_IS_PRESSED(gPlayer1Controller, BTN_B)) {
-        if (D_82608542 == 0) {
-            if (D_82608544 == 0) {
+        if (sShowInfoOverlay == 0) {
+            if (sShowSpeciesGrid == 0) {
                 *arg0 = 0;
                 Audio_PlaySoundEffectById(SFX_MENU_BACK);
                 return 1;
             }
         }
-        VictoryPalace_HideOverlays();
-    } else if ((D_8267E4E8 == 1) && (BTN_IS_PRESSED(gPlayer1Controller, BTN_START))) {
-        if (D_82608544 == 0) {
-            VictoryPalace_ShowSpeciesGrid();
+        HallOfFame_HideOverlays();
+    } else if ((sAll150Inducted == 1) && (BTN_IS_PRESSED(gPlayer1Controller, BTN_START))) {
+        if (sShowSpeciesGrid == 0) {
+            HallOfFame_ShowSpeciesGrid();
         } else {
-            VictoryPalace_HideSpeciesGrid();
+            HallOfFame_HideSpeciesGrid();
         }
-        D_82608542 = 0;
+        sShowInfoOverlay = 0;
     }
 
     return 0;
 }
 
-s32 HallOfFame_HandleGalleryInput(void) {
+/**
+ * Runs the idle gallery state (state 2): handles the post-scroll settle delay and nickname-tint
+ * reload, dispatches browse input / 151 celebration countdown / hidden debug model-pose editor,
+ * updates and rotates the center statue, and renders each frame.
+ */
+s32 HallOfFame_IdleLoop(void) {
     UNUSED s16 pad;
     s16 sp54 = 2;
-    unk_D_82604180* temp_s0;
-    unk_D_82607420* temp_v0;
+    HallOfFameModelPose* temp_s0;
+    HallOfFameStatueSlot* temp_v0;
 
     while (sp54 == 2) {
-        VictoryPalace_PollInput();
-        temp_s0 = &D_82604180[D_82607B54 % D_8267E4F0];
+        HallOfFame_PollInput();
+        temp_s0 = &sSpeciesModelPoses[sSelectedSpeciesIdx % sCarouselSpeciesCount];
 
-        if (D_8260854C == 0) {
-            if (D_8260854E > 0) {
-                D_8260854E -= 1;
+        if (sSpotlightActive == 0) {
+            if (sSpotlightDelayFrames > 0) {
+                sSpotlightDelayFrames -= 1;
             } else {
-                if (VictoryPalace_SpeciesObtained((D_82607B54 % D_8267E4F0) + 1) != 0) {
-                    VictoryPalace_LoadCurrentCarouselIcon(0);
+                if (HallOfFame_HasSpeciesRecord((sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1) != 0) {
+                    HallOfFame_LoadCenterStatueVariant(0);
                 }
-                D_8260854C = 1;
-                D_82608550 = 0;
+                sSpotlightActive = 1;
+                sSpotlightIntensity = 0;
             }
         }
 
-        if (D_82608548 == 0) {
-            if (D_8267E750 == 0) {
-                if (VictoryPalace_HandleInput(&sp54) != 0) {
+        if (sDebugPoseEditorActive == 0) {
+            if (sAll151Celebration == 0) {
+                if (HallOfFame_HandleBrowseInput(&sp54) != 0) {
                     break;
                 }
             } else {
-                D_8267E754--;
-                if (D_8267E754 <= 0) {
+                sCelebrationTimer--;
+                if (sCelebrationTimer <= 0) {
                     sp54 = 0;
                     break;
                 }
             }
         } else {
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_CUP)) {
-                temp_s0->unk_10 -= 10.0f;
+                temp_s0->offsetZ -= 10.0f;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_CDOWN)) {
-                temp_s0->unk_10 += 10.0f;
+                temp_s0->offsetZ += 10.0f;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_CLEFT)) {
-                temp_s0->unk_08 -= 10.0f;
+                temp_s0->offsetX -= 10.0f;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_CRIGHT)) {
-                temp_s0->unk_08 += 10.0f;
+                temp_s0->offsetX += 10.0f;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_DDOWN)) {
-                temp_s0->unk_0C -= 10.0f;
+                temp_s0->offsetY -= 10.0f;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_DUP)) {
-                temp_s0->unk_0C += 10.0f;
+                temp_s0->offsetY += 10.0f;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_L)) {
-                temp_s0->unk_00 -= 0.1f;
+                temp_s0->scale -= 0.1f;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_R)) {
-                temp_s0->unk_00 += 0.1f;
+                temp_s0->scale += 0.1f;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_DLEFT)) {
-                temp_s0->unk_04 -= 1;
+                temp_s0->animFrame -= 1;
             }
 
             if (BTN_IS_DOWN(gPlayer1Controller, BTN_DRIGHT)) {
-                temp_s0->unk_04 += 1;
+                temp_s0->animFrame += 1;
             }
         }
 
-        VictoryPalace_UpdateCarouselModelRotation();
-        temp_v0 = &D_82607420[D_82607B50 % 5];
-        if ((D_8260854C == 1) && (D_8260854A == 1)) {
-            temp_v0->unk_008.rotation.y += 0x100;
+        HallOfFame_UpdateCenterStatueTransform();
+        temp_v0 = &sStatueSlots[sCenterSlotIdx % 5];
+        if ((sSpotlightActive == 1) && (sAutoRotateEnabled == 1)) {
+            temp_v0->displayObj.rotation.y += 0x100;
         }
-        VictoryPalace_DrawFrame();
+        HallOfFame_DrawFrame();
     }
     return sp54;
 }
 
-s32 HallOfFame_ScrollRight(void) {
+/**
+ * Animates scrolling to the previous species (D-Left) by shifting all statues, pedestals, and
+ * background layers +50.0f/frame over 12 frames (+600.0f total), retiring slot +2 on frame 11.
+ */
+s32 HallOfFame_ScrollPrevSlow(void) {
     s16 i;
     s16 j;
 
     for (i = 0; i < 12; i++) {
-        if (i == 0xB) {
-            VictoryPalace_ClearCarouselSlot(2);
+        if (i == 11) {
+            HallOfFame_ClearCarouselSlot(2);
         }
-        VictoryPalace_PollInput();
+        HallOfFame_PollInput();
 
         for (j = 0; j < 5; j++) {
-            D_82607420[j].unk_008.position.x += 50.0f;
+            sStatueSlots[j].displayObj.position.x += 50.0f;
         }
 
-        VictoryPalace_ScrollCarousel(50.0f);
-        VictoryPalace_DrawFrame();
+        HallOfFame_ShiftCarouselPropsX(50.0f);
+        HallOfFame_DrawFrame();
     }
 
-    VictoryPalace_SetBackgroundPositionX(0.0f);
+    HallOfFame_SetBackgroundPosX(0.0f);
     return 5;
 }
 
-s32 HallOfFame_ScrollLeft(void) {
+/**
+ * Animates scrolling to the next species (D-Right) by shifting all statues, pedestals, and
+ * background layers -50.0f/frame over 12 frames (-600.0f total), retiring slot -2 on frame 11.
+ */
+s32 HallOfFame_ScrollNextSlow(void) {
     s16 i;
     s16 j;
 
     for (i = 0; i < 12; i++) {
-        if (i == 0xB) {
-            VictoryPalace_ClearCarouselSlot(-2);
+        if (i == 11) {
+            HallOfFame_ClearCarouselSlot(-2);
         }
-        VictoryPalace_PollInput();
+        HallOfFame_PollInput();
 
         for (j = 0; j < 5; j++) {
-            D_82607420[j].unk_008.position.x -= 50.0f;
+            sStatueSlots[j].displayObj.position.x -= 50.0f;
         }
 
-        VictoryPalace_ScrollCarousel(-50.0f);
-        VictoryPalace_DrawFrame();
+        HallOfFame_ShiftCarouselPropsX(-50.0f);
+        HallOfFame_DrawFrame();
     }
 
-    VictoryPalace_SetBackgroundPositionX(0.0f);
+    HallOfFame_SetBackgroundPosX(0.0f);
     return 5;
 }
 
-s32 HallOfFame_PageRight(void) {
+/**
+ * Animates fast scrolling to the previous species (L button) by shifting all carousel objects
+ * +100.0f/frame over 6 frames (+600.0f total, 2x speed), retiring slot +2 on frame 5.
+ */
+s32 HallOfFame_ScrollPrevFast(void) {
     s16 i;
     s16 j;
 
     for (i = 0; i < 6; i++) {
         if (i == 5) {
-            VictoryPalace_ClearCarouselSlot(2);
+            HallOfFame_ClearCarouselSlot(2);
         }
-        VictoryPalace_PollInput();
+        HallOfFame_PollInput();
 
         for (j = 0; j < 5; j++) {
-            D_82607420[j].unk_008.position.x += 100.0f;
+            sStatueSlots[j].displayObj.position.x += 100.0f;
         }
 
-        VictoryPalace_ScrollCarousel(100.0f);
-        VictoryPalace_DrawFrame();
+        HallOfFame_ShiftCarouselPropsX(100.0f);
+        HallOfFame_DrawFrame();
     }
 
-    VictoryPalace_SetBackgroundPositionX(0.0f);
+    HallOfFame_SetBackgroundPosX(0.0f);
     return 5;
 }
 
-s32 HallOfFame_PageLeft(void) {
+/**
+ * Animates fast scrolling to the next species (R button) by shifting all carousel objects
+ * -100.0f/frame over 6 frames (-600.0f total, 2x speed), retiring slot -2 on frame 5.
+ */
+s32 HallOfFame_ScrollNextFast(void) {
     s16 i;
     s16 j;
 
     for (i = 0; i < 6; i++) {
         if (i == 5) {
-            VictoryPalace_ClearCarouselSlot(-2);
+            HallOfFame_ClearCarouselSlot(-2);
         }
-        VictoryPalace_PollInput();
+        HallOfFame_PollInput();
 
         for (j = 0; j < 5; j++) {
-            D_82607420[j].unk_008.position.x -= 100.0f;
+            sStatueSlots[j].displayObj.position.x -= 100.0f;
         }
 
-        VictoryPalace_ScrollCarousel(-100.0f);
-        VictoryPalace_DrawFrame();
+        HallOfFame_ShiftCarouselPropsX(-100.0f);
+        HallOfFame_DrawFrame();
     }
 
-    VictoryPalace_SetBackgroundPositionX(0.0f);
+    HallOfFame_SetBackgroundPosX(0.0f);
     return 5;
 }
 
-s32 HallOfFame_WaitFramebuffer(void) {
-    while (PokeIcon_PollFrameLoad(D_8260741C) == 0) {
-        VictoryPalace_PollInput();
-        VictoryPalace_DrawFrame();
+/**
+ * Waits for the asynchronous offscreen 3D Pokemon model load to finish while keeping the
+ * gallery rendering, stores the loaded model into sStatueSlots[sPendingLoadSlot], and returns
+ * to idle state 2.
+ */
+s32 HallOfFame_WaitModelLoad(void) {
+    while (PokeIcon_PollFrameLoad(sModelLoadCtx) == 0) {
+        HallOfFame_PollInput();
+        HallOfFame_DrawFrame();
     }
-    D_82607420[D_82607B52].unk_004 = D_8260741C->loadedModel;
+    sStatueSlots[sPendingLoadSlot].loadedModel = sModelLoadCtx->loadedModel;
     return 2;
 }
 
+/**
+ * Runs the top-level Hall of Fame lifecycle: fades in, starts either the 151-species celebration
+ * (track 0x47, auto-grid, 160-frame timer) or normal gallery BGM (track 0x0F), dispatches the
+ * gallery state machine until exit, and fades out to white.
+ */
 void HallOfFame_RunGallery(void) {
     s16 tmp = 2;
 
-    D_82608552 = tmp;
+    sGalleryState = tmp;
 
 #if !defined(VERSION_JP)
-    StageLoader_RunFrames(0xA);
+    StageLoader_RunFrames(10);
 #endif
-    StageFade_StartFromOpaque(0x10);
-    VictoryPalace_CheckAllCaught();
+    StageFade_StartFromOpaque(16);
+    HallOfFame_CheckAll151Inducted();
 
-    if (D_8267E750 == 1) {
+    if (sAll151Celebration == 1) {
         Audio_StartMusicTrack(0x47);
-        D_8267E754 = 0xA0;
-        D_82608544 = 1;
+        sCelebrationTimer = 160;
+        sShowSpeciesGrid = 1;
     } else {
         Audio_PlayMusicIfChanged(0xF);
     }
 
     while (StageContext_GetFadeMode() != 0) {
-        VictoryPalace_PollInput();
-        VictoryPalace_DrawFrame();
+        HallOfFame_PollInput();
+        HallOfFame_DrawFrame();
     }
 
     while (tmp != 0) {
@@ -2672,48 +2820,53 @@ void HallOfFame_RunGallery(void) {
                 break;
 
             case 2:
-                tmp = HallOfFame_HandleGalleryInput();
+                tmp = HallOfFame_IdleLoop();
                 break;
 
             case 3:
-                tmp = HallOfFame_ScrollRight();
+                tmp = HallOfFame_ScrollPrevSlow();
                 break;
 
             case 4:
-                tmp = HallOfFame_ScrollLeft();
+                tmp = HallOfFame_ScrollNextSlow();
                 break;
 
             case 6:
-                tmp = HallOfFame_PageRight();
+                tmp = HallOfFame_ScrollPrevFast();
                 break;
 
             case 7:
-                tmp = HallOfFame_PageLeft();
+                tmp = HallOfFame_ScrollNextFast();
                 break;
 
             case 5:
-                tmp = HallOfFame_WaitFramebuffer();
+                tmp = HallOfFame_WaitModelLoad();
                 break;
         }
-        D_82608552 = tmp;
+        sGalleryState = tmp;
     }
 
-    StageContext_SetClearColor(0xFFFF);
-    StageFade_StartFromTransparent(0x16);
-    Audio_FadeOutAll(0x3C);
+    StageContext_SetClearColor(0xFFFF); // #FFFFFF (RGB5A1)
+    StageFade_StartFromTransparent(22);
+    Audio_FadeOutAll(60);
 
     while (StageContext_GetFadeMode() != 1) {
-        VictoryPalace_PollInput();
-        VictoryPalace_DrawFrame();
+        HallOfFame_PollInput();
+        HallOfFame_DrawFrame();
     }
 }
 
-void HallOfFame_SpawnPokeIcon(s32 arg0, f32 arg1) {
-    if ((D_82607420[arg0].unk_000 != 151) || (VictoryPalace_SpeciesObtained(151) != 0)) {
-        DisplayObject* temp_s0 = &D_82607B60[arg0];
+/**
+ * Spawns the 3D marble-and-gold pedestal (model archive 0xB6) for the given carousel ring slot
+ * at pos_x and publishes its 0-based species index to D_800AF770[slot] for the 3D nameplate
+ * glyph callback. Skips spawning an empty Mew (#151) pedestal if Mew is unobtained.
+ */
+void HallOfFame_SpawnPedestal(s32 arg0, f32 arg1) {
+    if ((sStatueSlots[arg0].speciesId != 151) || (HallOfFame_HasSpeciesRecord(151) != 0)) {
+        DisplayObject* temp_s0 = &sPedestalObjects[arg0];
 
         temp_s0->effectSlot = arg0;
-        Model_InitDisplayObject(temp_s0, 0, 0xB6, D_82608538->nodes[0]);
+        Model_InitDisplayObject(temp_s0, 0, 0xB6, sPedestalModelAsset->nodes[0]);
         temp_s0->node.renderFlags &= ~0x40;
         temp_s0->rotation.x = 0;
         temp_s0->rotation.y = 0;
@@ -2729,10 +2882,16 @@ void HallOfFame_SpawnPokeIcon(s32 arg0, f32 arg1) {
         ModelAnim_ClearEventTrack(temp_s0);
 #endif
         temp_s0->transformAnim.speedFixed = 0;
-        *(u8*)Util_ConvertAddrToVirtAddr(&D_800AF770[arg0]) = D_82607420[arg0].unk_000 - 1;
+        *(u8*)Util_ConvertAddrToVirtAddr(&D_800AF770[arg0]) = sStatueSlots[arg0].speciesId - 1;
     }
 }
 
+/**
+ * Initializes the Hall of Fame 3D scene and state: builds the geo layout, preloads all 151
+ * 40x40 grid icon textures, tallies inducted species, attaches the 0xB7 background wall and
+ * spotlight vignette layers, preloads 5 carousel statue slots and 3 visible pedestals, and
+ * initializes the camera.
+ */
 void HallOfFame_InitGallery(void) {
     s32 i;
     s16 j;
@@ -2741,44 +2900,44 @@ void HallOfFame_InitGallery(void) {
     DisplayObject* ptr;
     unk_D_86002F30* temp_s0_2;
 
-    D_82608546 = 0;
-    D_82608548 = 0;
-    D_8260854A = 1;
-    D_82607B50 = 2;
-    D_82607B54 = 0;
+    sStatueTextureMode = 0;
+    sDebugPoseEditorActive = 0;
+    sAutoRotateEnabled = 1;
+    sCenterSlotIdx = 2;
+    sSelectedSpeciesIdx = 0;
 
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
-    D_82607418 = process_geo_layout(temp_v0, &D_82607228);
+    sSceneRootNode = process_geo_layout(temp_v0, &sSceneGeoLayout);
     MainPool_FinalizeAllocation(temp_v0);
     ModelRenderer_InitDisplayRoots();
     PokeIcon_OpenModelArchives();
     PokeIcon_OpenModelArchive();
 
     for (i = 0; i < 151; i++) {
-        PokeIcon_LoadModelTextureForMon(D_82608568[i], i + 1, NULL);
+        PokeIcon_LoadModelTextureForMon(sSpeciesIconTextures[i], i + 1, NULL);
     }
 
-    D_8267E4E8 = 1;
-    D_8267E4EA = 0;
+    sAll150Inducted = 1;
+    sInductedCount = 0;
 
     for (i = 0; i < 150; i++) {
-        if (VictoryPalace_SpeciesObtained(i + 1) != 0) {
-            D_8267E4EA += 1;
+        if (HallOfFame_HasSpeciesRecord(i + 1) != 0) {
+            sInductedCount += 1;
         } else {
-            D_8267E4E8 = 0;
+            sAll150Inducted = 0;
         }
     }
 
-    D_8267E4F0 = 150;
-    if (VictoryPalace_SpeciesObtained(151) != 0) {
-        D_8267E4EA++;
-        D_8267E4F0 = 151;
+    sCarouselSpeciesCount = 150;
+    if (HallOfFame_HasSpeciesRecord(151) != 0) {
+        sInductedCount++;
+        sCarouselSpeciesCount = 151;
     }
     temp_s0 = Model_LoadByArchiveIndex(0xB7);
 
-    ptr = &D_82608268;
-    ModelRenderer_AttachDisplayObject(&D_82608268);
-    Model_InitDisplayObject(&D_82608268, 0, 0xB7, temp_s0->nodes[0]);
+    ptr = &sBgWallObject;
+    ModelRenderer_AttachDisplayObject(&sBgWallObject);
+    Model_InitDisplayObject(&sBgWallObject, 0, 0xB7, temp_s0->nodes[0]);
 
     ptr->node.renderFlags &= ~0x40;
     ptr->position.x = 0.0f;
@@ -2797,9 +2956,9 @@ void HallOfFame_InitGallery(void) {
     ptr->transformAnim.speedFixed = 0;
 
     temp_s0_2 = Model_LoadByArchiveIndex(0xB7);
-    ptr = &D_826083D0;
-    ModelRenderer_AttachDisplayObject(&D_826083D0);
-    Model_InitDisplayObject(&D_826083D0, 0, 0xB7, temp_s0_2->nodes[1]);
+    ptr = &sBgSpotlightObject;
+    ModelRenderer_AttachDisplayObject(&sBgSpotlightObject);
+    Model_InitDisplayObject(&sBgSpotlightObject, 0, 0xB7, temp_s0_2->nodes[1]);
 
     ptr->node.renderFlags &= ~0x40;
     ptr->position.x = 0.0f;
@@ -2818,43 +2977,49 @@ void HallOfFame_InitGallery(void) {
     ptr->transformAnim.speedFixed = 0;
 
     for (j = 0; j < 5; j++) {
-        ModelRenderer_AttachDisplayObject(&D_82607420[j].unk_008);
+        ModelRenderer_AttachDisplayObject(&sStatueSlots[j].displayObj);
     }
 
-    D_8260741C = PokeIcon_AllocFramebuffers(9);
+    sModelLoadCtx = PokeIcon_AllocFramebuffers(9);
 
     for (j = -2; j < 3; j++) {
-        VictoryPalace_RequestCarouselIconLoad(j);
-        PokeIcon_WaitFrameLoad(D_8260741C);
-        D_82607420[D_82607B52].unk_004 = D_8260741C->loadedModel;
+        HallOfFame_RequestStatueModelLoad(j);
+        PokeIcon_WaitFrameLoad(sModelLoadCtx);
+        sStatueSlots[sPendingLoadSlot].loadedModel = sModelLoadCtx->loadedModel;
     }
 
     for (j = -1; j < 2; j++) {
-        VictoryPalace_InitCarouselModel(j);
+        HallOfFame_InitStatueModel(j);
     }
 
     for (i = 0; i < 5; i++) {
-        ModelRenderer_AttachDisplayObject(&D_82607B60[i]);
+        ModelRenderer_AttachDisplayObject(&sPedestalObjects[i]);
     }
 
-    D_82608538 = Model_LoadByArchiveIndex(0xB6);
+    sPedestalModelAsset = Model_LoadByArchiveIndex(0xB6);
 
     for (i = 1; i < 4; i++) {
-        HallOfFame_SpawnPokeIcon(i, (i - 2) * 600.0f);
+        HallOfFame_SpawnPedestal(i, (i - 2) * 600.0f);
     }
 
-    D_82608542 = 0;
-    D_8260854C = 1;
-    D_82608550 = 0;
-    D_8260854E = 5;
+    sShowInfoOverlay = 0;
+    sSpotlightActive = 1;
+    sSpotlightIntensity = 0;
+    sSpotlightDelayFrames = 5;
 
-    VictoryPalace_InitCamera();
+    HallOfFame_InitCamera();
 }
 
+/**
+ * Fragment entry point for Victory Palace (Hall of Fame). Pushes main-pool state 'VICH',
+ * allocates display lists and StageContext, loads UI/plate assets and model_callback_library,
+ * runs the Hall of Fame gallery, frees resources, and returns sAll151Celebration (1 triggers
+ * Stage_RunDemoScene(0x1A) for the Amnesia Psyduck prize).
+ */
 s32 HallOfFame_Main(s32 arg0, s32 arg1) {
     StageContext* sp24;
 
-    D_8267E750 = 0;
+    sAll151Celebration = 0;
 
     main_pool_push_state('VICH');
 
@@ -2884,5 +3049,5 @@ s32 HallOfFame_Main(s32 arg0, s32 arg1) {
 
     main_pool_pop_state('VICH');
 
-    return D_8267E750;
+    return sAll151Celebration;
 }
