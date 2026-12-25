@@ -436,13 +436,13 @@ void Rental_MarkMatchingPlayerPikachu(RentalCarouselState* arg0, BattleMon* arg1
 #if defined(VERSION_JP)
         _bcopy(arg1->unk_3D, sp38.unk_02, 3);
         _bcopy(arg1->unk_4D, sp38.unk_02 + 3, 3);
-        sp38.unk_00 = arg1->unk_0E;
+        sp38.unk_00 = arg1->otId;
         if (*(u64*)&sp38 == *(u64*)&sp28) {
             arg1->rentalInfo |= 0x80;
         }
 #else
         _bcopy(arg1->unk_46, sp38.unk_02, 11);
-        sp38.unk_00 = arg1->unk_0E;
+        sp38.unk_00 = arg1->otId;
         if (GbSave_PlayerIdentityMatches((u16*)&sp38, &sp28) != 0) {
             arg1->rentalInfo |= 0x80;
         }

@@ -294,7 +294,7 @@ s32 Battle_GetDisplayModelId(ActivePokemon* active_pokemon, UNUSED s32 unused) {
 
 char* Battle_GetActiveMoveName(ActivePokemon* active_pokemon) {
 #if defined(VERSION_JP)
-    return gMoveDisplayInfo[active_pokemon->state.runtime.usedMove - 1].unk_04;
+    return gMoveDisplayInfo[active_pokemon->state.runtime.usedMove - 1].name;
 #else
     return Text_GetString(NULL, 0, sMoveNameTable, active_pokemon->state.runtime.usedMove - 1);
 #endif

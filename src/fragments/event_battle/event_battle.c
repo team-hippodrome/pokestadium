@@ -1680,13 +1680,13 @@ void EventBattle_MarkPartnerPikachu(BattleMon* pokemon, s16 controller_port) {
         // The JP identity is 8 bytes (ID and a 6-byte name), so it is compared as one u64.
         _bcopy(pokemon->unk_3D, pokemon_trainer_identity.unk_02, 3);
         _bcopy(pokemon->unk_4D, pokemon_trainer_identity.unk_02 + 3, 3);
-        pokemon_trainer_identity.unk_00 = pokemon->unk_0E;
+        pokemon_trainer_identity.unk_00 = pokemon->otId;
         if (*(u64*)&pokemon_trainer_identity == *(u64*)&cartridge_player_identity) {
             pokemon->rentalInfo |= 0x80;
         }
 #else
         _bcopy(pokemon->unk_46, pokemon_trainer_identity.unk_02, 11);
-        pokemon_trainer_identity.unk_00 = pokemon->unk_0E;
+        pokemon_trainer_identity.unk_00 = pokemon->otId;
         if (GbSave_PlayerIdentityMatches((u16*)&pokemon_trainer_identity, &cartridge_player_identity)) {
             pokemon->rentalInfo |= 0x80;
         }

@@ -36,14 +36,14 @@ typedef struct BattleMon {
     /* 0x08 */ u8 unk_08;
     /* 0x09 */ u8 moves[4];
     /* 0x0D */ u8 pad0D;
-    /* 0x0E */ u16 unk_0E;
-    /* 0x10 */ u32 unk_10;
-    /* 0x14 */ u16 unk_14;
-    /* 0x16 */ u16 unk_16;
-    /* 0x18 */ u16 unk_18;
-    /* 0x1A */ u16 unk_1A;
-    /* 0x1C */ u16 unk_1C;
-    /* 0x1E */ u16 unk_1E;
+    /* 0x0E */ u16 otId; // Original Trainer's ID number.
+    /* 0x10 */ u32 exp;
+    /* 0x14 */ u16 hpStatExp; // Stat experience, raised by battles and vitamins.
+    /* 0x16 */ u16 attackStatExp;
+    /* 0x18 */ u16 defenseStatExp;
+    /* 0x1A */ u16 speedStatExp;
+    /* 0x1C */ u16 specialStatExp;
+    /* 0x1E */ u16 dvs; // 4 bits each from the high end: Attack, Defense, Speed, Special (GetPokemonDV).
     /* 0x20 */ u8 pp[4];
     /* 0x24 */ u8 level;
     /* 0x25 */ u8 unk_25;

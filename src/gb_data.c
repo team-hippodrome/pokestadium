@@ -1208,14 +1208,14 @@ void Pokemon_FromGbRecord(BattleMon* arg0, GbPokemonRecord* arg1) {
     arg0->type2 = arg1->unk_06;
     arg0->unk_08 = arg1->unk_07;
 
-    arg0->unk_0E = GbData_ReadU16BE(arg1->unk_0C);
-    arg0->unk_10 = GbData_ReadU24BE(arg1->unk_0E);
-    arg0->unk_14 = GbData_ReadU16BE(arg1->unk_11);
-    arg0->unk_16 = GbData_ReadU16BE(arg1->unk_13);
-    arg0->unk_18 = GbData_ReadU16BE(arg1->unk_15);
-    arg0->unk_1A = GbData_ReadU16BE(arg1->unk_17);
-    arg0->unk_1C = GbData_ReadU16BE(arg1->unk_19);
-    arg0->unk_1E = GbData_ReadU16BE(arg1->unk_1B);
+    arg0->otId = GbData_ReadU16BE(arg1->unk_0C);
+    arg0->exp = GbData_ReadU24BE(arg1->unk_0E);
+    arg0->hpStatExp = GbData_ReadU16BE(arg1->unk_11);
+    arg0->attackStatExp = GbData_ReadU16BE(arg1->unk_13);
+    arg0->defenseStatExp = GbData_ReadU16BE(arg1->unk_15);
+    arg0->speedStatExp = GbData_ReadU16BE(arg1->unk_17);
+    arg0->specialStatExp = GbData_ReadU16BE(arg1->unk_19);
+    arg0->dvs = GbData_ReadU16BE(arg1->unk_1B);
 
     memcpy(arg0->moves, arg1->unk_08, 4);
     memcpy(arg0->pp, arg1->unk_1D, 4);
@@ -1246,14 +1246,14 @@ void Pokemon_ToGbRecord(BattleMon* arg0, GbPokemonRecord* arg1) {
     arg1->unk_06 = arg0->type2;
     arg1->unk_07 = arg0->unk_08;
 
-    GbData_WriteU16BE(arg1->unk_0C, arg0->unk_0E);
-    GbData_WriteU24BE(arg1->unk_0E, arg0->unk_10);
-    GbData_WriteU16BE(arg1->unk_11, arg0->unk_14);
-    GbData_WriteU16BE(arg1->unk_13, arg0->unk_16);
-    GbData_WriteU16BE(arg1->unk_15, arg0->unk_18);
-    GbData_WriteU16BE(arg1->unk_17, arg0->unk_1A);
-    GbData_WriteU16BE(arg1->unk_19, arg0->unk_1C);
-    GbData_WriteU16BE(arg1->unk_1B, arg0->unk_1E);
+    GbData_WriteU16BE(arg1->unk_0C, arg0->otId);
+    GbData_WriteU24BE(arg1->unk_0E, arg0->exp);
+    GbData_WriteU16BE(arg1->unk_11, arg0->hpStatExp);
+    GbData_WriteU16BE(arg1->unk_13, arg0->attackStatExp);
+    GbData_WriteU16BE(arg1->unk_15, arg0->defenseStatExp);
+    GbData_WriteU16BE(arg1->unk_17, arg0->speedStatExp);
+    GbData_WriteU16BE(arg1->unk_19, arg0->specialStatExp);
+    GbData_WriteU16BE(arg1->unk_1B, arg0->dvs);
 
     memcpy(arg1->unk_08, arg0->moves, 4);
     memcpy(arg1->unk_1D, arg0->pp, 4);
@@ -1359,12 +1359,12 @@ u32 CalculateStatValue(s32 statId, s32 speciesId, u16 statModifier, u16 level, u
 }
 
 void Pokemon_RecalcStats(BattleMon* arg0) {
-    arg0->level = Pokemon_LevelFromExp(arg0->species.id, arg0->unk_10);
-    arg0->maxHp = CalculateStatValue(1, arg0->species.id, arg0->unk_14, arg0->level, arg0->unk_1E);
-    arg0->attack = CalculateStatValue(2, arg0->species.id, arg0->unk_16, arg0->level, arg0->unk_1E);
-    arg0->defense = CalculateStatValue(3, arg0->species.id, arg0->unk_18, arg0->level, arg0->unk_1E);
-    arg0->speed = CalculateStatValue(4, arg0->species.id, arg0->unk_1A, arg0->level, arg0->unk_1E);
-    arg0->special = CalculateStatValue(5, arg0->species.id, arg0->unk_1C, arg0->level, arg0->unk_1E);
+    arg0->level = Pokemon_LevelFromExp(arg0->species.id, arg0->exp);
+    arg0->maxHp = CalculateStatValue(1, arg0->species.id, arg0->hpStatExp, arg0->level, arg0->dvs);
+    arg0->attack = CalculateStatValue(2, arg0->species.id, arg0->attackStatExp, arg0->level, arg0->dvs);
+    arg0->defense = CalculateStatValue(3, arg0->species.id, arg0->defenseStatExp, arg0->level, arg0->dvs);
+    arg0->speed = CalculateStatValue(4, arg0->species.id, arg0->speedStatExp, arg0->level, arg0->dvs);
+    arg0->special = CalculateStatValue(5, arg0->species.id, arg0->specialStatExp, arg0->level, arg0->dvs);
 }
 
 u16 Pokemon_StatExpForTarget(s32 arg0, s32 arg1, u16 arg2, u16 arg3, u16 arg4) {

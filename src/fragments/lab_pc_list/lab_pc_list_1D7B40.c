@@ -3342,7 +3342,7 @@ void BattleInfoWidget_SetMoveSlots(unk_func_8830867C_040* arg0, unk_func_8830867
     for (i = 0; i < 4; i++) {
         if (i < arg1->unk_04) {
             arg0->unk_30[i].unk_04 = D_88317360[arg1->unk_00[i] - 1];
-            arg0->unk_30[i].unk_00->unk_40 = gMoveDisplayInfo[D_88315634_jp[arg0->unk_30[i].unk_04]].unk_04;
+            arg0->unk_30[i].unk_00->unk_40 = gMoveDisplayInfo[D_88315634_jp[arg0->unk_30[i].unk_04]].name;
             arg0->unk_30[i].unk_00->unk_30 = (((func884000C4)Memmap_GetFragmentVaddr(LabPC_GetTypeColor))(
                                                   Move_GetDisplayInfo(arg1->unk_00[i])->unk_00[1]))
                                                  ->unk_04;
@@ -4120,31 +4120,31 @@ s32 LabPCList_CheckVitaminIneligibility(s32 arg0, BattleMon* arg1) {
 
     switch (arg0) {
         case 35:
-            if (arg1->unk_14 >= 0x6400) {
+            if (arg1->hpStatExp >= 0x6400) {
                 var_v1 = 1;
             }
             break;
 
         case 36:
-            if (arg1->unk_16 >= 0x6400) {
+            if (arg1->attackStatExp >= 0x6400) {
                 var_v1 = 1;
             }
             break;
 
         case 37:
-            if (arg1->unk_18 >= 0x6400) {
+            if (arg1->defenseStatExp >= 0x6400) {
                 var_v1 = 1;
             }
             break;
 
         case 38:
-            if (arg1->unk_1A >= 0x6400) {
+            if (arg1->speedStatExp >= 0x6400) {
                 var_v1 = 1;
             }
             break;
 
         case 39:
-            if (arg1->unk_1C >= 0x6400) {
+            if (arg1->specialStatExp >= 0x6400) {
                 var_v1 = 1;
             }
             break;

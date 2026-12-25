@@ -441,7 +441,7 @@ void Trade_DrawInfoBox(unk_D_82F20A10* arg0) {
                 if (Trade_IsMoveInvalid(sp11C->moves[i]) == 0) {
                     sp70 = &D_80071D88[gMoveDisplayInfo[sp11C->moves[i] - 1].type].color;
 #if defined(VERSION_JP)
-                    sp74 = gMoveDisplayInfo[sp11C->moves[i] - 1].unk_04;
+                    sp74 = gMoveDisplayInfo[sp11C->moves[i] - 1].name;
                 } else {
                     sp70 = &sp6C;
                     sp74 = "？？？？？？？";

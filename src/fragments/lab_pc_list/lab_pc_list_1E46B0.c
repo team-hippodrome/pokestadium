@@ -508,7 +508,7 @@ s32 LabPCList_CompareBySpecialDesc(unk_func_8830867C_02C_0CC_000* arg0, unk_func
 }
 
 s32 LabPCList_CompareById(unk_func_8830867C_02C_0CC_000* arg0, unk_func_8830867C_02C_0CC_000* arg1) {
-    s32 var_v0 = arg0->unk_08.unk_0E - arg1->unk_08.unk_0E;
+    s32 var_v0 = arg0->unk_08.otId - arg1->unk_08.otId;
     s32 ret;
 
     if (var_v0 != 0) {

@@ -1125,7 +1125,7 @@ void BattleScene_CompleteWinnerExtendedFade(UNUSED CameraNode* camera) {
 void BattleScene_UpdateAlternateFaintAnimation(CameraNode* camera) {
     UNUSED s32 pad[2];
     ActivePokemonState* acting_pokemon_state = &sActivePokemon[!sBattleScene.scene->actingSide]->state;
-    MovePresentationCue* move_cue = &sSideBattleCues[!sBattleScene.scene->actingSide]->unk_B10;
+    MovePresentationCue* move_cue = &sSideBattleCues[!sBattleScene.scene->actingSide]->alternateFaintCue;
 
     if (BattleAnim_IsAssetLoadBusy(sActivePokemon[!sBattleScene.scene->actingSide]) == 0) {
         if (sBattleScene.scene->stepFrameTimer == 0x1D) {
@@ -3247,8 +3247,8 @@ void BattleScene_PhaseResidualDamageAfterMove(CameraNode* camera) {
 
                 if (acting_runtime->pendingStatusCondition & 0x18) {
                     BattleBox_Open(4);
-                    acting_runtime->displayHp = acting_runtime->unk_0E;
-                    other_runtime->displayHp = other_runtime->unk_0E;
+                    acting_runtime->displayHp = acting_runtime->statusHp;
+                    other_runtime->displayHp = other_runtime->statusHp;
                     if (acting_runtime->pendingStatusCondition & 0x10) {
                         BattleAnim_QueueEffectList(6, sActingPokemon);
                     } else {
@@ -3258,8 +3258,8 @@ void BattleScene_PhaseResidualDamageAfterMove(CameraNode* camera) {
                 } else {
                     BattleBox_Open(5);
                     Audio_PlayCommand(0x22, 0, 0);
-                    acting_runtime->displayHp = acting_runtime->unk_10;
-                    other_runtime->displayHp = other_runtime->unk_10;
+                    acting_runtime->displayHp = acting_runtime->seedHp;
+                    other_runtime->displayHp = other_runtime->seedHp;
                     BattleAnim_QueueEffectList(0xA, sActingPokemon);
                     BattleScene_ResetCameraFrameCounter();
                     sBattleScene.scene->phaseStep = RESIDUAL_STEP_WAIT_LEECH_DAMAGE;
@@ -3284,8 +3284,8 @@ void BattleScene_PhaseResidualDamageAfterMove(CameraNode* camera) {
                 } else if (acting_runtime->volatileStatusFlags & 0x80) {
                     BattleScene_ResetCameraFrameCounter();
                     Audio_PlayCommand(0x22, 0, 0);
-                    acting_runtime->displayHp = acting_runtime->unk_10;
-                    other_runtime->displayHp = other_runtime->unk_10;
+                    acting_runtime->displayHp = acting_runtime->seedHp;
+                    other_runtime->displayHp = other_runtime->seedHp;
                     BattleAnim_QueueEffectList(0xA, sActingPokemon);
                     sBattleScene.scene->phaseStep += 1;
                 } else {
@@ -3448,8 +3448,8 @@ void BattleScene_PhaseResidualDamageWithoutMove(CameraNode* camera) {
 
                 if (acting_runtime->pendingStatusCondition & 0x18) {
                     BattleBox_Open(4);
-                    acting_runtime->displayHp = acting_runtime->unk_0E;
-                    other_runtime->displayHp = other_runtime->unk_0E;
+                    acting_runtime->displayHp = acting_runtime->statusHp;
+                    other_runtime->displayHp = other_runtime->statusHp;
                     if (acting_runtime->pendingStatusCondition & 0x10) {
                         BattleAnim_QueueEffectList(6, sActingPokemon);
                     } else {
@@ -3458,8 +3458,8 @@ void BattleScene_PhaseResidualDamageWithoutMove(CameraNode* camera) {
                     sBattleScene.scene->phaseStep += 1;
                 } else {
                     BattleBox_Open(5);
-                    acting_runtime->displayHp = acting_runtime->unk_10;
-                    other_runtime->displayHp = other_runtime->unk_10;
+                    acting_runtime->displayHp = acting_runtime->seedHp;
+                    other_runtime->displayHp = other_runtime->seedHp;
                     BattleAnim_QueueEffectList(0xA, sActingPokemon);
                     sBattleScene.scene->phaseStep = RESIDUAL_STEP_WAIT_LEECH_DAMAGE;
                 }
@@ -3481,8 +3481,8 @@ void BattleScene_PhaseResidualDamageWithoutMove(CameraNode* camera) {
                     sBattleScene.scene->actingSide = !sBattleScene.scene->actingSide;
                 } else if (acting_runtime->volatileStatusFlags & 0x80) {
                     Audio_PlayCommand(0x22, 0, 0);
-                    acting_runtime->displayHp = acting_runtime->unk_10;
-                    other_runtime->displayHp = other_runtime->unk_10;
+                    acting_runtime->displayHp = acting_runtime->seedHp;
+                    other_runtime->displayHp = other_runtime->seedHp;
                     BattleAnim_QueueEffectList(0xA, sActingPokemon);
                     sBattleScene.scene->phaseStep += 1;
                 } else {
@@ -3544,8 +3544,8 @@ void BattleScene_PhaseResidualDamageFaintCheck(CameraNode* camera) {
             BattleAnim_CleanupEffects(1);
             BattleScene_CameraShotTargetClose(camera, sActivePokemon[sBattleScene.scene->actingSide]);
             BattleScene_EnterStateRow(sActivePokemon[sBattleScene.scene->actingSide], 0xD);
-            acting_runtime->displayHp = acting_runtime->unk_0E;
-            other_runtime->displayHp = other_runtime->unk_0E;
+            acting_runtime->displayHp = acting_runtime->statusHp;
+            other_runtime->displayHp = other_runtime->statusHp;
             sBattleScene.scene->phaseStep += 1;
             break;
 

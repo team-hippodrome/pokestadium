@@ -2176,60 +2176,60 @@ s32 LabPCList_ApplyVitaminItem(unk_func_8830867C_02C_0CC_000* arg0, unk_func_883
             sp34 = 1;
 
             *arg2 = temp_s0->maxHp;
-            temp_s0->unk_14 += 0xA00;
-            if (temp_s0->unk_14 >= 0x6401) {
-                temp_s0->unk_14 = 0x6400;
+            temp_s0->hpStatExp += 0xA00;
+            if (temp_s0->hpStatExp >= 0x6401) {
+                temp_s0->hpStatExp = 0x6400;
             }
             temp_s0->maxHp =
-                CalculateStatValue(STAT_HP, temp_s0->species.id, temp_s0->unk_14, temp_s0->level, temp_s0->unk_1E);
+                CalculateStatValue(STAT_HP, temp_s0->species.id, temp_s0->hpStatExp, temp_s0->level, temp_s0->dvs);
             *arg3 = temp_s0->maxHp;
             break;
 
         case 36:
             sp34 = 2;
             *arg2 = temp_s0->attack;
-            temp_s0->unk_16 += 0xA00;
-            if (temp_s0->unk_16 >= 0x6401) {
-                temp_s0->unk_16 = 0x6400;
+            temp_s0->attackStatExp += 0xA00;
+            if (temp_s0->attackStatExp >= 0x6401) {
+                temp_s0->attackStatExp = 0x6400;
             }
             temp_s0->attack =
-                CalculateStatValue(STAT_ATTACK, temp_s0->species.id, temp_s0->unk_16, temp_s0->level, temp_s0->unk_1E);
+                CalculateStatValue(STAT_ATTACK, temp_s0->species.id, temp_s0->attackStatExp, temp_s0->level, temp_s0->dvs);
             *arg3 = temp_s0->attack;
             break;
 
         case 37:
             sp34 = 3;
             *arg2 = temp_s0->defense;
-            temp_s0->unk_18 += 0xA00;
-            if (temp_s0->unk_18 >= 0x6401) {
-                temp_s0->unk_18 = 0x6400;
+            temp_s0->defenseStatExp += 0xA00;
+            if (temp_s0->defenseStatExp >= 0x6401) {
+                temp_s0->defenseStatExp = 0x6400;
             }
             temp_s0->defense =
-                CalculateStatValue(STAT_DEFENSE, temp_s0->species.id, temp_s0->unk_18, temp_s0->level, temp_s0->unk_1E);
+                CalculateStatValue(STAT_DEFENSE, temp_s0->species.id, temp_s0->defenseStatExp, temp_s0->level, temp_s0->dvs);
             *arg3 = temp_s0->defense;
             break;
 
         case 38:
             sp34 = 4;
             *arg2 = temp_s0->speed;
-            temp_s0->unk_1A += 0xA00;
-            if (temp_s0->unk_1A >= 0x6401) {
-                temp_s0->unk_1A = 0x6400;
+            temp_s0->speedStatExp += 0xA00;
+            if (temp_s0->speedStatExp >= 0x6401) {
+                temp_s0->speedStatExp = 0x6400;
             }
             temp_s0->speed =
-                CalculateStatValue(STAT_SPEED, temp_s0->species.id, temp_s0->unk_1A, temp_s0->level, temp_s0->unk_1E);
+                CalculateStatValue(STAT_SPEED, temp_s0->species.id, temp_s0->speedStatExp, temp_s0->level, temp_s0->dvs);
             *arg3 = temp_s0->speed;
             break;
 
         case 39:
             sp34 = 5;
             *arg2 = temp_s0->special;
-            temp_s0->unk_1C += 0xA00;
-            if (temp_s0->unk_1C >= 0x6401) {
-                temp_s0->unk_1C = 0x6400;
+            temp_s0->specialStatExp += 0xA00;
+            if (temp_s0->specialStatExp >= 0x6401) {
+                temp_s0->specialStatExp = 0x6400;
             }
             temp_s0->special =
-                CalculateStatValue(STAT_SPECIAL, temp_s0->species.id, temp_s0->unk_1C, temp_s0->level, temp_s0->unk_1E);
+                CalculateStatValue(STAT_SPECIAL, temp_s0->species.id, temp_s0->specialStatExp, temp_s0->level, temp_s0->dvs);
             *arg3 = temp_s0->special;
             break;
 
@@ -2237,7 +2237,7 @@ s32 LabPCList_ApplyVitaminItem(unk_func_8830867C_02C_0CC_000* arg0, unk_func_883
             sp34 = 0;
             *arg2 = temp_s0->level;
             sp3A = temp_s0->maxHp;
-            temp_s0->unk_10 = Pokemon_ExpForLevel(temp_s0->species.id, (temp_s0->level + 1) & 0xFFFF);
+            temp_s0->exp = Pokemon_ExpForLevel(temp_s0->species.id, (temp_s0->level + 1) & 0xFFFF);
             Pokemon_RecalcStats(&arg0->unk_08);
             temp_s0->hp = (temp_s0->hp + temp_s0->maxHp) - sp3A;
             *arg3 = temp_s0->level;

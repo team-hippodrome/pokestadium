@@ -167,7 +167,7 @@ char* TeamSelection_GetLabelText(s32 arg0);
 // The Japanese version has no text tables: each label is a literal at its use site.
 #if defined(VERSION_JP)
 #define LABEL_TEXT(id, jpText) (jpText)
-#define MOVE_NAME(move) gMoveDisplayInfo[(move) - 1].unk_04
+#define MOVE_NAME(move) gMoveDisplayInfo[(move) - 1].name
 #define LETTER_SPACING(jpSpacing) (jpSpacing)
 #else
 #define LABEL_TEXT(id, jpText) TeamSelection_GetLabelText(id)

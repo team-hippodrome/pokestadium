@@ -990,13 +990,13 @@ s32 LabPC_DrawTrainerInfoWidget(unk_func_88205880_0098_008_054* arg0, s32 arg1, 
     Font_Printf(arg1 + 0x18, arg2 + 0x2C, "ＩＤ／");
     Font_Printf(arg1 + 0x18, arg2 + 0x44, "おや／");
     Font_Printf(arg1 + 0xE8, arg2 + 0x2C, "けいけんち／");
-    Font_Printf(arg1 + 0x4E, arg2 + 0x2C, "%05d", arg0->unk_2C->unk_0E);
+    Font_Printf(arg1 + 0x4E, arg2 + 0x2C, "%05d", arg0->unk_2C->otId);
     Font_Printf(arg1 + 0x4E, arg2 + 0x44, (char*)LAB_OT_NAME(arg0->unk_2C));
-    Font_Printf(arg1 + 0x154, arg2 + 0x2C, "%7d", arg0->unk_2C->unk_10);
+    Font_Printf(arg1 + 0x154, arg2 + 0x2C, "%7d", arg0->unk_2C->exp);
 
     if ((arg0->unk_2C->species.id > 0) && (arg0->unk_2C->species.id < 0x98)) {
         s32 sp40 = (arg0->unk_2C->level == 0x64) ? 0x64 : arg0->unk_2C->level + 1;
-        s32 sp3C = LabPC_ComputeExpForLevel(arg0->unk_2C->species.id, sp40) - arg0->unk_2C->unk_10;
+        s32 sp3C = LabPC_ComputeExpForLevel(arg0->unk_2C->species.id, sp40) - arg0->unk_2C->exp;
 
         Font_Printf(arg1 + 0xE8, arg2 + 0x44, "あと");
         Font_Printf(arg1 + 0x178, arg2 + 0x44, "で");
@@ -1022,13 +1022,13 @@ s32 LabPC_DrawTrainerInfoWidget(unk_func_88205880_0098_008_054* arg0, s32 arg1, 
     Gfx_SetEnvColor(D_88605B44.r, D_88605B44.g, D_88605B44.b, D_88605B44.a);
     sp70 = Text_GetString(NULL, 0, D_8861C510, 0xD);
     Font_Printf(arg1 + 0x18, arg2 + 0x2C, sp70);
-    Font_Printf(Font_MeasureTextExtent(0, 0, sp70) + arg1 + 0x18, arg2 + 0x2C, "%05d", arg0->unk_2C->unk_0E);
+    Font_Printf(Font_MeasureTextExtent(0, 0, sp70) + arg1 + 0x18, arg2 + 0x2C, "%05d", arg0->unk_2C->otId);
     sp70 = Text_GetString(NULL, 0, D_8861C510, 0xE);
     Font_Printf(arg1 + 0x18, arg2 + 0x44, sp70);
     Font_Printf(Font_MeasureTextExtent(0, 0, sp70) + arg1 + 0x18, arg2 + 0x44, (char*)LAB_OT_NAME(arg0->unk_2C));
     sp70 = Text_GetString(NULL, 0, D_8861C510, 0xF);
     Font_Printf(arg1 + 0xE8, arg2 + 0x2C, sp70);
-    Font_Printf(Font_MeasureTextExtent(0, 0, sp70) + arg1 + 0xE8, arg2 + 0x2C, "%d", arg0->unk_2C->unk_10);
+    Font_Printf(Font_MeasureTextExtent(0, 0, sp70) + arg1 + 0xE8, arg2 + 0x2C, "%d", arg0->unk_2C->exp);
 
     if ((arg0->unk_2C->species.id > 0) && (arg0->unk_2C->species.id < 0x98)) {
         s32 sp6C = (arg0->unk_2C->level == 0x64) ? 0x64 : arg0->unk_2C->level + 1;
@@ -1037,7 +1037,7 @@ s32 LabPC_DrawTrainerInfoWidget(unk_func_88205880_0098_008_054* arg0, s32 arg1, 
         s32 sp44;
 
         Text_SetNumberToken(
-            6, (char*)(LabPC_ComputeExpForLevel(arg0->unk_2C->species.id, sp6C) - arg0->unk_2C->unk_10));
+            6, (char*)(LabPC_ComputeExpForLevel(arg0->unk_2C->species.id, sp6C) - arg0->unk_2C->exp));
         Text_GetString(sp48, sizeof(sp48), D_8861C510, 0x10);
         sp44 = Font_MeasureTextExtent(0, 0, sp48);
         Font_Printf(arg1 + 0xE8, arg2 + 0x44, sp48);

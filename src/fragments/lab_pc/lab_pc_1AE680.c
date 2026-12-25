@@ -180,24 +180,24 @@ void func_88206110(BattleMon* arg0) {
         var_v0 = D_88217D10[temp_a2];
     }
 
-    arg0->unk_10 = var_v0->unk_04;
+    arg0->exp = var_v0->unk_04;
     arg0->moves[0] = temp_a1[i].unk_08;
     arg0->moves[1] = temp_a1[i].unk_09;
     arg0->moves[2] = temp_a1[i].unk_0A;
     arg0->moves[3] = temp_a1[i].unk_0B;
 
 #if defined(VERSION_JP)
-    arg0->unk_0E = 1999;
+    arg0->otId = 1999;
 #else
-    arg0->unk_0E = 0x7D0;
+    arg0->otId = 0x7D0;
 #endif
-    arg0->unk_14 = 0;
-    arg0->unk_16 = 0;
-    arg0->unk_18 = 0;
-    arg0->unk_1A = 0;
-    arg0->unk_1C = 0;
+    arg0->hpStatExp = 0;
+    arg0->attackStatExp = 0;
+    arg0->defenseStatExp = 0;
+    arg0->speedStatExp = 0;
+    arg0->specialStatExp = 0;
 
-    arg0->unk_1E = (s16)(u16)guRandom();
+    arg0->dvs = (s16)(u16)guRandom();
 
     arg0->type1 = gSpeciesData[arg0->species.id - 1].type1;
     arg0->type2 = gSpeciesData[arg0->species.id - 1].type2;
