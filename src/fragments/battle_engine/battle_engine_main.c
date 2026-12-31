@@ -184,7 +184,7 @@ s32 Battle_StageGeoDispatchCallback(s32 event, GraphNode* node) {
 }
 // called every frame: bug boy in GLC
 // Orient the first stage light relative to the current camera's viewing axis.
-s32 Battle_StageLightAngleCallbackA(s32 event, unk_D_86002F34_alt18* light) {
+s32 Battle_StageLightAngleCallbackA(s32 event, LightNode* light) {
     UNUSED s32 pad;
     f32 distance;
     s16 angle_x;
@@ -193,15 +193,15 @@ s32 Battle_StageLightAngleCallbackA(s32 event, unk_D_86002F34_alt18* light) {
     if (event == 2) {
         Vec3f_CalculateDistanceAngles(&D_8006F088->view.targetPosition, &D_8006F088->view.eyePosition, &distance,
                                       &angle_x, &angle_y);
-        light->unk_1C = angle_x + 0x2000;
-        light->unk_1E = angle_y - 0x2000;
+        light->angleX = angle_x + 0x2000;
+        light->angleY = angle_y - 0x2000;
     }
     return 0;
 }
 
 // called every frame: bug boy in GLC
 // The second light uses the opposite elevation and an azimuth offset of 135 degrees.
-s32 Battle_StageLightAngleCallbackB(s32 event, unk_D_86002F34_alt18* light) {
+s32 Battle_StageLightAngleCallbackB(s32 event, LightNode* light) {
     UNUSED s32 pad;
     f32 distance;
     s16 angle_x;
@@ -210,8 +210,8 @@ s32 Battle_StageLightAngleCallbackB(s32 event, unk_D_86002F34_alt18* light) {
     if (event == 2) {
         Vec3f_CalculateDistanceAngles(&D_8006F088->view.targetPosition, &D_8006F088->view.eyePosition, &distance,
                                       &angle_x, &angle_y);
-        light->unk_1C = -0x2000 - angle_x;
-        light->unk_1E = angle_y + 0x6000;
+        light->angleX = -0x2000 - angle_x;
+        light->angleY = angle_y + 0x6000;
     }
     return 0;
 }

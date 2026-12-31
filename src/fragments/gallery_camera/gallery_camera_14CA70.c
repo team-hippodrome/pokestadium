@@ -376,7 +376,7 @@ static s32 D_8690B5F4;
 static s32 D_8690B5F8;
 
 s32 GalleryCamera_BgAngleCallbackA(s32 arg0, GraphNode* arg1) {
-    unk_D_86002F34_alt18* ptr = (unk_D_86002F34_alt18*)arg1;
+    LightNode* ptr = (LightNode*)arg1;
     f32 sp28;
     s16 sp26;
     s16 sp24;
@@ -384,14 +384,14 @@ s32 GalleryCamera_BgAngleCallbackA(s32 arg0, GraphNode* arg1) {
     if (arg0 == 2) {
         Vec3f_CalculateDistanceAngles(&D_8006F088->view.targetPosition, &D_8006F088->view.eyePosition, &sp28, &sp26,
                                       &sp24);
-        ptr->unk_1C = sp26 + 0x2000;
-        ptr->unk_1E = sp24 - 0x2000;
+        ptr->angleX = sp26 + 0x2000;
+        ptr->angleY = sp24 - 0x2000;
     }
     return 0;
 }
 
 s32 GalleryCamera_BgAngleCallbackB(s32 arg0, GraphNode* arg1) {
-    unk_D_86002F34_alt18* ptr = (unk_D_86002F34_alt18*)arg1;
+    LightNode* ptr = (LightNode*)arg1;
     f32 sp28;
     s16 sp26;
     s16 sp24;
@@ -399,8 +399,8 @@ s32 GalleryCamera_BgAngleCallbackB(s32 arg0, GraphNode* arg1) {
     if (arg0 == 2) {
         Vec3f_CalculateDistanceAngles(&D_8006F088->view.targetPosition, &D_8006F088->view.eyePosition, &sp28, &sp26,
                                       &sp24);
-        ptr->unk_1C = -0x2000 - sp26;
-        ptr->unk_1E = sp24 + 0x6000;
+        ptr->angleX = -0x2000 - sp26;
+        ptr->angleY = sp24 + 0x6000;
     }
     return 0;
 }

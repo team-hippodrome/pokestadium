@@ -547,7 +547,7 @@ s32 Gallery_SetScenePoseCamera(s32 arg0, CameraNode* arg1) {
     return 0;
 }
 
-s32 Gallery_SetCameraAngleOffsets(s32 arg0, unk_D_86002F34_alt18* arg1) {
+s32 Gallery_SetCameraAngleOffsets(s32 arg0, LightNode* arg1) {
     UNUSED s32 pad;
     f32 sp28;
     s16 sp26;
@@ -556,13 +556,13 @@ s32 Gallery_SetCameraAngleOffsets(s32 arg0, unk_D_86002F34_alt18* arg1) {
     if (arg0 == 2) {
         Vec3f_CalculateDistanceAngles(&D_8006F088->view.targetPosition, &D_8006F088->view.eyePosition, &sp28, &sp26,
                                       &sp24);
-        arg1->unk_1C = (s16)(sp26 + 0x2000);
-        arg1->unk_1E = (s16)(sp24 - 0x2000);
+        arg1->angleX = (s16)(sp26 + 0x2000);
+        arg1->angleY = (s16)(sp24 - 0x2000);
     }
     return 0;
 }
 
-s32 Gallery_SetCameraAngleOffsetsAlternate(s32 arg0, unk_D_86002F34_alt18* arg1) {
+s32 Gallery_SetCameraAngleOffsetsAlternate(s32 arg0, LightNode* arg1) {
     UNUSED s32 pad;
     f32 sp28;
     s16 sp26;
@@ -571,8 +571,8 @@ s32 Gallery_SetCameraAngleOffsetsAlternate(s32 arg0, unk_D_86002F34_alt18* arg1)
     if (arg0 == 2) {
         Vec3f_CalculateDistanceAngles(&D_8006F088->view.targetPosition, &D_8006F088->view.eyePosition, &sp28, &sp26,
                                       &sp24);
-        arg1->unk_1C = (s16)(-0x2000 - sp26);
-        arg1->unk_1E = (s16)(sp24 + 0x6000);
+        arg1->angleX = (s16)(-0x2000 - sp26);
+        arg1->angleY = (s16)(sp24 + 0x6000);
     }
     return 0;
 }

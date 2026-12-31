@@ -147,17 +147,17 @@ static u16 sDioramaClearedModes;
  */
 s32 Diorama_LightCallback(s32 arg0, GraphNode* arg1) {
     if (arg0 == 2) {
-        unk_D_86002F34_alt18* ptr = (unk_D_86002F34_alt18*)arg1;
+        LightNode* ptr = (LightNode*)arg1;
 
         sDioramaLight->rotationX += sDioramaLight->rotationXStep;
         sDioramaLight->rotationY += sDioramaLight->rotationYStep;
 
-        ptr->unk_1C = sDioramaLight->rotationX;
-        ptr->unk_1E = sDioramaLight->rotationY;
-        ptr->unk_18.r = sDioramaLight->r;
-        ptr->unk_18.g = sDioramaLight->g;
-        ptr->unk_18.b = sDioramaLight->b;
-        ptr->unk_18.a = sDioramaLight->a;
+        ptr->angleX = sDioramaLight->rotationX;
+        ptr->angleY = sDioramaLight->rotationY;
+        ptr->color.r = sDioramaLight->r;
+        ptr->color.g = sDioramaLight->g;
+        ptr->color.b = sDioramaLight->b;
+        ptr->color.a = sDioramaLight->a;
     }
 
     return 0;

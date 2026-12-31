@@ -35,13 +35,13 @@ typedef struct unk_func_800228F0 {
     /* 0x01 */ u8 unk_01;
     /* 0x02 */ u16 unk_02;
     /* 0x04 */ char unk_04[16];
-    /* 0x14 */ char unk_14[16];
-} unk_func_800228F0; // size >= 0x28
+    /* 0x14 */ char playerLabel[16];
+} HallOfFameRecord; // size >= 0x28
 
 u16 Pokemon_LevelFromExp(s32 arg0, u32 arg1);
 void Pokemon_PrepareBattleMon(BattleMon* arg0);
 void Pokemon_SetDisplayNameFromOt(BattleMon* arg0);
-s32 VictoryPalace_LoadSpeciesRecord(unk_func_800228F0*, u16);
+s32 HallOfFame_LoadSpeciesRecord(HallOfFameRecord*, u16);
 void VictoryPalace_SaveSpeciesRecord(BattleMon* arg0, s16 arg1, u8 arg2);
 s32 GbSave_PlayerIdentityMatches(u16* arg0, GbSavePlayerIdentity* arg1);
 u8 Move_GetIdFromTableIndex(s32 tm_hm_index);

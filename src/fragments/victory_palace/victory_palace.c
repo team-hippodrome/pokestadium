@@ -22,6 +22,7 @@
 #include "src/memory.h"
 #include "src/stage_loader.h"
 #include "src/util.h"
+#include "pokemon.h"
 
 static s32 pad_D_82607410[2];
 static GraphNode* sSceneRootNode;
@@ -35,8 +36,8 @@ static DisplayObject sPedestalObjects[5];
 static DisplayObject sBgWallObject;      // Archive 0xB7 node 0: paneled burgundy back wall.
 static DisplayObject sBgSpotlightObject; // Archive 0xB7 node 1: overhead spotlight vignette cone.
 static unk_D_86002F30* sPedestalModelAsset;
-static s16 sCameraPitch;
-static s16 sCameraYaw;
+static s16 sCameraRotY;
+static s16 sCameraRotX;
 static s16 sCameraDistance;
 static s16 sShowInfoOverlay;
 static s16 sShowSpeciesGrid;
@@ -1720,13 +1721,13 @@ void HallOfFame_CheckAll151Inducted(void) {
 /**
  * Returns 1 if two NUL-terminated byte strings are identical, or 0 otherwise.
  */
-s32 HallOfFame_StringsEqual(s8* arg0, s8* arg1) {
-    while (*arg0 == *arg1) {
-        if (*arg0 == 0) {
+s32 HallOfFame_StringsEqual(s8* string1, s8* string2) {
+    while (*string1 == *string2) {
+        if (*string1 == 0) {
             return 1;
         }
-        arg0++;
-        arg1++;
+        string1++;
+        string2++;
     }
     return 0;
 }
@@ -1737,81 +1738,81 @@ s32 HallOfFame_StringsEqual(s8* arg0, s8* arg1) {
  * Game Boy Pokemon.
  */
 s32 HallOfFame_IsCurrentSpeciesRental(void) {
-    s32 sp44 = 0;
-    unk_func_800228F0 sp20;
+    s32 is_rental = 0;
+    HallOfFameRecord hof_slot;
 #if defined(VERSION_JP)
 
-    VictoryPalace_LoadSpeciesRecord(&sp20, (sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1);
-    if ((sp20.unk_02 == 0) && (HallOfFame_StringsEqual(&sp20.unk_14, (s8*)sHallOfFameRentalTrainerName) == 1)) {
-        sp44 = 1;
+    VictoryPalace_LoadSpeciesRecord(&hof_slot, (sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1);
+    if ((hof_slot.unk_02 == 0) && (HallOfFame_StringsEqual(&hof_slot.unk_14, (s8*)sHallOfFameRentalTrainerName) == 1)) {
+        is_rental = 1;
     }
 #else
-    char* tmp;
+    char* player_label;
 
-    VictoryPalace_LoadSpeciesRecord(&sp20, (sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1);
-    tmp = Text_GetPlayerLabel(1);
-    if ((sp20.unk_02 == 0) && (HallOfFame_StringsEqual(&sp20.unk_14, tmp) == 1)) {
-        sp44 = 1;
+    HallOfFame_LoadSpeciesRecord(&hof_slot, (sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1);
+    player_label = Text_GetPlayerLabel(1);
+    if ((hof_slot.unk_02 == 0) && (HallOfFame_StringsEqual(&hof_slot.playerLabel, player_label) == 1)) {
+        is_rental = 1;
     }
 #endif
-    return sp44;
+    return is_rental;
 }
 
 /**
  * Appends display list commands to draw the 9-slice Poke Ball border around the species info
  * card, selecting the gold texture set for player-owned Pokemon or the silver set for Rentals.
  */
-Gfx* HallOfFame_DrawInfoFrameBorder(Gfx* arg0) {
-    s32 temp_v0 = HallOfFame_IsCurrentSpeciesRental();
+Gfx* HallOfFame_DrawInfoFrameBorder(Gfx* gfx) {
+    s32 is_rental = HallOfFame_IsCurrentSpeciesRental();
 
-    gSPDisplayList(arg0++, sInfoBorderSetupDL);
+    gSPDisplayList(gfx++, sInfoBorderSetupDL);
 
-    if (temp_v0 == 0) {
-        gDPLoadTextureBlock(arg0++, sGoldBorderTopCornerTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
+    if (is_rental == 0) {
+        gDPLoadTextureBlock(gfx++, sGoldBorderTopCornerTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
                             G_TX_MIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
     } else {
-        gDPLoadTextureBlock(arg0++, sSilverBorderTopCornerTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
+        gDPLoadTextureBlock(gfx++, sSilverBorderTopCornerTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
                             G_TX_MIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
     }
 
-    gSPTextureRectangle(arg0++, 0x00A0, 0x0058, 0x0120, 0x00D8, G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
-    gSPTextureRectangle(arg0++, 0x03E0, 0x0058, 0x0460, 0x00D8, G_TX_RENDERTILE, 0x0400, 0, 0x0400, 0x0400);
+    gSPTextureRectangle(gfx++, 0x00A0, 0x0058, 0x0120, 0x00D8, G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
+    gSPTextureRectangle(gfx++, 0x03E0, 0x0058, 0x0460, 0x00D8, G_TX_RENDERTILE, 0x0400, 0, 0x0400, 0x0400);
 
-    if (temp_v0 == 0) {
-        gDPLoadTextureBlock(arg0++, sGoldBorderBottomCornerTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
+    if (is_rental == 0) {
+        gDPLoadTextureBlock(gfx++, sGoldBorderBottomCornerTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
                             G_TX_MIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
     } else {
-        gDPLoadTextureBlock(arg0++, sSilverBorderBottomCornerTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
+        gDPLoadTextureBlock(gfx++, sSilverBorderBottomCornerTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
                             G_TX_MIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
     }
 
-    gSPTextureRectangle(arg0++, 0x00A0, 0x0278, 0x0120, 0x02F8, G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
-    gSPTextureRectangle(arg0++, 0x03E0, 0x0278, 0x0460, 0x02F8, G_TX_RENDERTILE, 0x0400, 0, 0x0400, 0x0400);
+    gSPTextureRectangle(gfx++, 0x00A0, 0x0278, 0x0120, 0x02F8, G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
+    gSPTextureRectangle(gfx++, 0x03E0, 0x0278, 0x0460, 0x02F8, G_TX_RENDERTILE, 0x0400, 0, 0x0400, 0x0400);
 
-    if (temp_v0 == 0) {
-        gDPLoadTextureBlock(arg0++, sGoldBorderEdgeTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP,
+    if (is_rental == 0) {
+        gDPLoadTextureBlock(gfx++, sGoldBorderEdgeTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP,
                             G_TX_MIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
     } else {
-        gDPLoadTextureBlock(arg0++, sSilverBorderEdgeTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP,
+        gDPLoadTextureBlock(gfx++, sSilverBorderEdgeTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP,
                             G_TX_MIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
     }
 
-    gSPTextureRectangle(arg0++, 0x0120, 0x0058, 0x03E0, 0x0098, G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
-    gSPTextureRectangleFlip(arg0++, 0x00A0, 0x00D8, 0x00E0, 0x0278, G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
-    gSPTextureRectangleFlip(arg0++, 0x0420, 0x00D8, 0x0460, 0x0278, G_TX_RENDERTILE, 0, 0x0200, 0x0400, 0x0400);
-    gSPTextureRectangle(arg0++, 0x0120, 0x02B8, 0x03E0, 0x02F8, G_TX_RENDERTILE, 0, 0x0200, 0x0400, 0x0400);
+    gSPTextureRectangle(gfx++, 0x0120, 0x0058, 0x03E0, 0x0098, G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
+    gSPTextureRectangleFlip(gfx++, 0x00A0, 0x00D8, 0x00E0, 0x0278, G_TX_RENDERTILE, 0, 0, 0x0400, 0x0400);
+    gSPTextureRectangleFlip(gfx++, 0x0420, 0x00D8, 0x0460, 0x0278, G_TX_RENDERTILE, 0, 0x0200, 0x0400, 0x0400);
+    gSPTextureRectangle(gfx++, 0x0120, 0x02B8, 0x03E0, 0x02F8, G_TX_RENDERTILE, 0, 0x0200, 0x0400, 0x0400);
 
-    return arg0;
+    return gfx;
 }
 
 /**
  * Returns non-zero if the given 1-based species ID has a saved Hall of Fame record.
  */
-s32 HallOfFame_HasSpeciesRecord(s32 arg0) {
+s32 HallOfFame_HasSpeciesRecord(s32 species) {
     UNUSED s32 pad;
-    unk_func_800228F0 sp18;
+    HallOfFameRecord hall_of_game_record;
 
-    return VictoryPalace_LoadSpeciesRecord(&sp18, arg0);
+    return HallOfFame_LoadSpeciesRecord(&hall_of_game_record, species);
 }
 
 /**
@@ -1820,19 +1821,19 @@ s32 HallOfFame_HasSpeciesRecord(s32 arg0) {
  * settles, and updates both the nameplate brightness (D_800AF770[5]) and wall spotlight cone
  * (sBgSpotlightObject.effectSlot).
  */
-s32 HallOfFame_UpdateSpotlightKeyLight(s32 arg0, unk_D_86002F34_alt18* arg1) {
+s32 HallOfFame_UpdateSpotlightKeyLight(s32 event, LightNode* light) {
     u8* ptr;
     s16 idx = 5;
-    s16 sp30; // FAKE: Vec3f_CalculateDistanceAngles writes f32; s16 preserves the matching stack layout.
-    s16 sp2E;
-    s16 sp2C;
+    s16 distance; // FAKE: Vec3f_CalculateDistanceAngles writes f32; s16 preserves the matching stack layout.
+    s16 angle_x;
+    s16 angle_y;
 
-    if (arg0 == 2) {
+    if (event == 2) {
 
-        Vec3f_CalculateDistanceAngles(&D_8006F088->view.targetPosition, &D_8006F088->view.eyePosition, &sp30, &sp2E,
-                                      &sp2C);
-        arg1->unk_1C = sp2E + 0x2000;
-        arg1->unk_1E = sp2C - 0x2000;
+        Vec3f_CalculateDistanceAngles(&D_8006F088->view.targetPosition, &D_8006F088->view.eyePosition, &distance, &angle_x,
+                                      &angle_y);
+        light->angleX = angle_x + 0x2000;
+        light->angleY = angle_y - 0x2000;
 
         ptr = &D_800AF770[idx];
 
@@ -1845,10 +1846,10 @@ s32 HallOfFame_UpdateSpotlightKeyLight(s32 arg0, unk_D_86002F34_alt18* arg1) {
             sSpotlightIntensity--;
         }
 
-        arg1->unk_18.r = (sSpotlightIntensity * 0xFF) / 5;
-        arg1->unk_18.g = (sSpotlightIntensity * 0xFF) / 5;
-        arg1->unk_18.b = (sSpotlightIntensity * 0x96) / 5;
-        arg1->unk_18.a = (sSpotlightIntensity * 0x28) / 5;
+        light->color.r = (sSpotlightIntensity * 0xFF) / 5;
+        light->color.g = (sSpotlightIntensity * 0xFF) / 5;
+        light->color.b = (sSpotlightIntensity * 0x96) / 5;
+        light->color.a = (sSpotlightIntensity * 0x28) / 5;
 
         *ptr = (sSpotlightIntensity * 0xFF) / 5;
         sBgSpotlightObject.effectSlot = *ptr;
@@ -1861,23 +1862,23 @@ s32 HallOfFame_UpdateSpotlightKeyLight(s32 arg0, unk_D_86002F34_alt18* arg1) {
  * under-lighting (#0A64FF) while scrolling to warm golden fill (#969664) as sSpotlightIntensity
  * ramps from 0 to 5.
  */
-s32 HallOfFame_UpdateAmbientFillLight(s32 arg0, unk_D_86002F34_alt18* arg1) {
+s32 HallOfFame_UpdateAmbientFillLight(s32 event, LightNode* light) {
     UNUSED s32 pad;
-    f32 sp30;
-    s16 sp2E;
-    s16 sp2C;
+    f32 distance;
+    s16 angle_x;
+    s16 angle_y;
 
-    if (arg0 == 2) {
-        Vec3f_CalculateDistanceAngles(&D_8006F088->view.targetPosition, &D_8006F088->view.eyePosition, &sp30, &sp2E,
-                                      &sp2C);
+    if (event == 2) {
+        Vec3f_CalculateDistanceAngles(&D_8006F088->view.targetPosition, &D_8006F088->view.eyePosition, &distance, &angle_x,
+                                      &angle_y);
 
-        arg1->unk_1C = -0x2000 - sp2E;
-        arg1->unk_1E = sp2C + 0x6000;
+        light->angleX = -0x2000 - angle_x;
+        light->angleY = angle_y + 0x6000;
 
-        arg1->unk_18.r = (((sSpotlightIntensity * 0x96) - (sSpotlightIntensity * 0xA)) + 0x32) / 5;
-        arg1->unk_18.g = (((sSpotlightIntensity * 0x96) - (sSpotlightIntensity * 0x64)) + 0x1F4) / 5;
-        arg1->unk_18.b = (((sSpotlightIntensity * 0x64) - (sSpotlightIntensity * 0xFF)) + 0x4FB) / 5;
-        arg1->unk_18.a = (((sSpotlightIntensity * 0x28) - (sSpotlightIntensity * 0xFF)) + 0x4FB) / 5;
+        light->color.r = (((sSpotlightIntensity * 0x96) - (sSpotlightIntensity * 0xA)) + 0x32) / 5;
+        light->color.g = (((sSpotlightIntensity * 0x96) - (sSpotlightIntensity * 0x64)) + 0x1F4) / 5;
+        light->color.b = (((sSpotlightIntensity * 0x64) - (sSpotlightIntensity * 0xFF)) + 0x4FB) / 5;
+        light->color.a = (((sSpotlightIntensity * 0x28) - (sSpotlightIntensity * 0xFF)) + 0x4FB) / 5;
     }
     return 0;
 }
@@ -1900,8 +1901,8 @@ void func_82600C08(void) {
  */
 void HallOfFame_InitCamera(void) {
     sCameraNode = (CameraNode*)sSceneRootNode->children;
-    sCameraPitch = 0x450;
-    sCameraYaw = 0;
+    sCameraRotY = 0x450;
+    sCameraRotX = 0;
     sCameraDistance = 1400;
     sCameraNode->perspective.nearPlane = 100.0f;
     sCameraNode->perspective.farPlane = 12800.0f;
@@ -1909,8 +1910,8 @@ void HallOfFame_InitCamera(void) {
     sCameraNode->view.targetPosition.x = 0.0f;
     sCameraNode->view.targetPosition.y = 20.0f;
     sCameraNode->view.targetPosition.z = 0.0f;
-    Camera_ComputeEyeFromAngles(&sCameraNode->view.targetPosition, &sCameraNode->view.eyePosition, sCameraDistance, sCameraPitch,
-                                sCameraYaw);
+    Camera_ComputeEyeFromAngles(&sCameraNode->view.targetPosition, &sCameraNode->view.eyePosition, sCameraDistance, sCameraRotY,
+                                sCameraRotX);
 #if !defined(VERSION_JP)
     D_8006F088 = sCameraNode;
 #endif
@@ -1947,19 +1948,19 @@ void func_82600D3C(void) {
  * Draws a single preloaded 40x40 RGBA16 Pokemon icon from sSpeciesIconTextures at (x + 30, y + 20)
  * scaled by the given factor, if that species has a Hall of Fame record.
  */
-void HallOfFame_DrawGridSpeciesIcon(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
-    s32 tmp1 = 2560.0f / arg2;
-    s32 tmp2 = 2560.0f / arg2;
+void HallOfFame_DrawGridSpeciesIcon(s32 x, s32 y, f32 texture_spread_factor, s32 species) {
+    s32 texture_spread_x = 2560.0f / texture_spread_factor;
+    s32 texture_spread_y = 2560.0f / texture_spread_factor;
 
-    if (HallOfFame_HasSpeciesRecord(arg3 + 1) != 0) {
+    if (HallOfFame_HasSpeciesRecord(species + 1) != 0) {
 
-        gDPLoadTextureBlock(gDisplayListHead++, sSpeciesIconTextures[arg3], G_IM_FMT_RGBA, G_IM_SIZ_16b, 40, 40, 0,
+        gDPLoadTextureBlock(gDisplayListHead++, sSpeciesIconTextures[species], G_IM_FMT_RGBA, G_IM_SIZ_16b, 40, 40, 0,
                             G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK,
                             G_TX_NOLOD, G_TX_NOLOD);
-        gSPTextureRectangle(gDisplayListHead++, (s32)(((arg0 + 0x1E) - (8.0f * arg2)) * 4.0f),
-                            (s32)(((arg1 + 0x14) - (8.0f * arg2)) * 4.0f),
-                            (s32)(((8.0f * arg2) + (arg0 + 0x1E)) * 4.0f),
-                            (s32)(((8.0f * arg2) + (arg1 + 0x14)) * 4.0f), G_TX_RENDERTILE, 0, 0, tmp1, tmp2);
+        gSPTextureRectangle(gDisplayListHead++, (s32)(((x + 30) - (8.0f * texture_spread_factor)) * 4.0f),
+                            (s32)(((y + 20) - (8.0f * texture_spread_factor)) * 4.0f),
+                            (s32)(((8.0f * texture_spread_factor) + (x + 0x1E)) * 4.0f),
+                            (s32)(((8.0f * texture_spread_factor) + (y + 0x14)) * 4.0f), G_TX_RENDERTILE, 0, 0, texture_spread_x, texture_spread_y);
     }
 }
 
@@ -2036,12 +2037,12 @@ void HallOfFame_DrawOverlay(void) {
         gSPTextureRectangle(gDisplayListHead++, 0x006C, 0x0224, 0x032C, 0x0390, G_TX_RENDERTILE, 0, 0, 0, 0);
         Ui_DrawBorderedPanelNoFill(0x19, 0x87, 0xB4, 0x5F);
     } else if (sShowInfoOverlay == 1) {
-        unk_func_800228F0 sp158;
+        HallOfFameRecord sp158;
 #if !defined(VERSION_JP)
         UNUSED s32 pad2[1];
 #endif
 
-        VictoryPalace_LoadSpeciesRecord(&sp158, (sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1);
+        HallOfFame_LoadSpeciesRecord(&sp158, (sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1);
 
         gDPSetPrimColor(gDisplayListHead++, 0, 0, 0, 0, 0, 150); // #000000
 
@@ -2205,9 +2206,9 @@ void HallOfFame_DrawOverlay(void) {
 
 #else
     } else if ((sShowInfoOverlay == 1) && (HallOfFame_HasSpeciesRecord((sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1) != 0)) {
-        unk_func_800228F0 sp58;
+        HallOfFameRecord sp58;
 
-        VictoryPalace_LoadSpeciesRecord(&sp58, (sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1);
+        HallOfFame_LoadSpeciesRecord(&sp58, (sSelectedSpeciesIdx % sCarouselSpeciesCount) + 1);
         Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF); // #FFFFFF
         Font_SetActive(2, 0);
         Font_Printf(0x58, 0x2E, "%s", Text_GetString(NULL, 0, sHallOfFameText, 0));
@@ -2234,7 +2235,7 @@ void HallOfFame_DrawOverlay(void) {
         Font_Printf(0x84, 0x2A, "%s", sp58.unk_04);
         Font_SetActive(4, 0);
         Font_Printf(0x8C, 0x42, "%d", sp58.unk_01);
-        Font_Printf(0x8C, 0x56, "%s", sp58.unk_14);
+        Font_Printf(0x8C, 0x56, "%s", sp58.playerLabel);
         Font_Printf(0x8C, 0x6A, "%05d", sp58.unk_02);
         Font_Printf(0x46, 0x98, "%s", Text_GetString(NULL, 0, sHallOfFameText, (((sp58.unk_00 & 0x7F) - 1) % 7) + 7));
         Font_DisableTwoCycleTexturing();
@@ -2289,51 +2290,51 @@ void HallOfFame_DrawFrame(void) {
  * scale, frozen animation frame, and rotated pivot offset. Uses animation 11 for Articuno (#144)
  * and animation 1 for all other species.
  */
-void HallOfFame_InitStatueModel(s16 arg0) {
+void HallOfFame_InitStatueModel(s16 raw_index) {
     UNUSED s32 pad[3];
     s32 tmp = 0xF000;
     f32 temp_fs0;
-    s32 idx = (sCenterSlotIdx + arg0 + 5) % 5;
-    HallOfFameStatueSlot* temp_s0 = &sStatueSlots[idx];
-    HallOfFameModelPose* temp_s1 = &sSpeciesModelPoses[temp_s0->speciesId - 1];
+    s32 idx = (sCenterSlotIdx + raw_index + 5) % 5;
+    HallOfFameStatueSlot* slot = &sStatueSlots[idx];
+    HallOfFameModelPose* pose = &sSpeciesModelPoses[slot->speciesId - 1];
 
-    if (HallOfFame_HasSpeciesRecord(temp_s0->speciesId) == 0) {
+    if (HallOfFame_HasSpeciesRecord(slot->speciesId) == 0) {
         return;
     }
 
-    temp_s0->displayObj.effectSlot = 0xFF;
-    Model_InitDisplayObject(&temp_s0->displayObj, 0, temp_s0->speciesId, temp_s0->loadedModel->nodes[0]);
+    slot->displayObj.effectSlot = 0xFF;
+    Model_InitDisplayObject(&slot->displayObj, 0, slot->speciesId, slot->loadedModel->nodes[0]);
 
-    if (temp_s0->speciesId == 144) {
-        ModelAnim_SetAnimation(&temp_s0->displayObj, 11);
+    if (slot->speciesId == ARTICUNO) {
+        ModelAnim_SetAnimation(&slot->displayObj, 11);
     } else {
-        ModelAnim_SetAnimation(&temp_s0->displayObj, 1);
+        ModelAnim_SetAnimation(&slot->displayObj, 1);
     }
 
-    temp_s0->displayObj.node.renderFlags &= ~0x40;
-    Vec3f_SetComponentsDuplicate(&temp_s0->displayObj.scale, temp_s1->scale, temp_s1->scale, temp_s1->scale);
+    slot->displayObj.node.renderFlags &= ~0x40;
+    Vec3f_SetComponentsDuplicate(&slot->displayObj.scale, pose->scale, pose->scale, pose->scale);
 
     temp_fs0 = (tmp * 6.283f) / 65536.0f;
-    temp_s0->displayObj.position.x =
-        ((-temp_s1->offsetX * __cosf(temp_fs0)) - (__sinf(temp_fs0) * temp_s1->offsetZ)) + (arg0 * 600);
-    temp_s0->displayObj.position.y = temp_s1->offsetY;
-    temp_s0->displayObj.position.z = (temp_s1->offsetX * __sinf(temp_fs0)) - (__cosf(temp_fs0) * temp_s1->offsetZ);
+    slot->displayObj.position.x =
+        ((-pose->offsetX * __cosf(temp_fs0)) - (__sinf(temp_fs0) * pose->offsetZ)) + (raw_index * 600);
+    slot->displayObj.position.y = pose->offsetY;
+    slot->displayObj.position.z = (pose->offsetX * __sinf(temp_fs0)) - (__cosf(temp_fs0) * pose->offsetZ);
 
-    temp_s0->displayObj.rotation.y = tmp;
-    temp_s0->displayObj.transformAnim.frameFixed = temp_s1->animFrame << 0x10;
-    temp_s0->displayObj.transformAnim.speedFixed = 0;
-    temp_s0->displayObj.textureMode = sStatueTextureMode;
+    slot->displayObj.rotation.y = tmp;
+    slot->displayObj.transformAnim.frameFixed = pose->animFrame << 0x10;
+    slot->displayObj.transformAnim.speedFixed = 0;
+    slot->displayObj.textureMode = sStatueTextureMode;
 }
 
 /**
  * Spawns both the 3D Pokemon statue and its 3D nameplate pedestal for the given relative
  * carousel slot offset (-2..+2).
  */
-void HallOfFame_SpawnCarouselSlot(s16 arg0) {
-    s32 sp1C = (sCenterSlotIdx + arg0 + 5) % 5;
+void HallOfFame_SpawnCarouselSlot(s16 raw_index) {
+    s32 sp1C = (sCenterSlotIdx + raw_index + 5) % 5;
 
-    HallOfFame_InitStatueModel(arg0);
-    HallOfFame_SpawnPedestal(sp1C, arg0 * 600.0f);
+    HallOfFame_InitStatueModel(raw_index);
+    HallOfFame_SpawnPedestal(sp1C, raw_index * 600.0f);
 }
 
 /**
@@ -2374,10 +2375,10 @@ void HallOfFame_RequestStatueModelLoad(s16 arg0) {
 void HallOfFame_LoadCenterStatueVariant(s16 arg0) {
     arg1_func_80010CA8 sp54;
     s16 temp_s1 = ((sSelectedSpeciesIdx + arg0 + sCarouselSpeciesCount) % sCarouselSpeciesCount) + 1;
-    unk_func_800228F0 sp2C;
+    HallOfFameRecord sp2C;
 
     if (HallOfFame_HasSpeciesRecord(temp_s1) != 0) {
-        VictoryPalace_LoadSpeciesRecord(&sp2C, temp_s1);
+        HallOfFame_LoadSpeciesRecord(&sp2C, temp_s1);
         Model_ComputeNicknameColorVariantFromRecord(&sp54, &sp2C, temp_s1);
     } else {
         sp54.raw = 0;
@@ -2861,28 +2862,28 @@ void HallOfFame_RunGallery(void) {
  * at pos_x and publishes its 0-based species index to D_800AF770[slot] for the 3D nameplate
  * glyph callback. Skips spawning an empty Mew (#151) pedestal if Mew is unobtained.
  */
-void HallOfFame_SpawnPedestal(s32 arg0, f32 arg1) {
-    if ((sStatueSlots[arg0].speciesId != 151) || (HallOfFame_HasSpeciesRecord(151) != 0)) {
-        DisplayObject* temp_s0 = &sPedestalObjects[arg0];
+void HallOfFame_SpawnPedestal(s32 effect_slot, f32 x) {
+    if ((sStatueSlots[effect_slot].speciesId != MEW) || (HallOfFame_HasSpeciesRecord(MEW) != 0)) {
+        DisplayObject* pedestal = &sPedestalObjects[effect_slot];
 
-        temp_s0->effectSlot = arg0;
-        Model_InitDisplayObject(temp_s0, 0, 0xB6, sPedestalModelAsset->nodes[0]);
-        temp_s0->node.renderFlags &= ~0x40;
-        temp_s0->rotation.x = 0;
-        temp_s0->rotation.y = 0;
-        temp_s0->rotation.z = 0;
-        temp_s0->scale.x = 5.0f;
-        temp_s0->scale.y = 5.0f;
-        temp_s0->scale.z = 5.0f;
-        temp_s0->position.x = arg1;
-        temp_s0->position.y = 0.0f;
-        temp_s0->position.z = 0.0f;
+        pedestal->effectSlot = effect_slot;
+        Model_InitDisplayObject(pedestal, 0, 0xB6, sPedestalModelAsset->nodes[0]);
+        pedestal->node.renderFlags &= ~0x40;
+        pedestal->rotation.x = 0;
+        pedestal->rotation.y = 0;
+        pedestal->rotation.z = 0;
+        pedestal->scale.x = 5.0f;
+        pedestal->scale.y = 5.0f;
+        pedestal->scale.z = 5.0f;
+        pedestal->position.x = x;
+        pedestal->position.y = 0.0f;
+        pedestal->position.z = 0.0f;
 #if defined(VERSION_JP)
         ModelAnim_SetAnimation(temp_s0, 0);
         ModelAnim_ClearEventTrack(temp_s0);
 #endif
-        temp_s0->transformAnim.speedFixed = 0;
-        *(u8*)Util_ConvertAddrToVirtAddr(&D_800AF770[arg0]) = sStatueSlots[arg0].speciesId - 1;
+        pedestal->transformAnim.speedFixed = 0;
+        *(u8*)Util_ConvertAddrToVirtAddr(&D_800AF770[effect_slot]) = sStatueSlots[effect_slot].speciesId - 1;
     }
 }
 
@@ -2895,7 +2896,7 @@ void HallOfFame_SpawnPedestal(s32 arg0, f32 arg1) {
 void HallOfFame_InitGallery(void) {
     s32 i;
     s16 j;
-    MemoryBlock* temp_v0;
+    MemoryBlock* memory_block;
     unk_D_86002F30* temp_s0;
     DisplayObject* ptr;
     unk_D_86002F30* temp_s0_2;
@@ -2906,9 +2907,9 @@ void HallOfFame_InitGallery(void) {
     sCenterSlotIdx = 2;
     sSelectedSpeciesIdx = 0;
 
-    temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
-    sSceneRootNode = process_geo_layout(temp_v0, &sSceneGeoLayout);
-    MainPool_FinalizeAllocation(temp_v0);
+    memory_block = MainPool_AllocState(main_pool_get_available(), 0);
+    sSceneRootNode = process_geo_layout(memory_block, &sSceneGeoLayout);
+    MainPool_FinalizeAllocation(memory_block);
     ModelRenderer_InitDisplayRoots();
     PokeIcon_OpenModelArchives();
     PokeIcon_OpenModelArchive();

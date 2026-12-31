@@ -1335,8 +1335,8 @@ extern arg1_func_80019420* sBattleAnimResourceTablePointers[40];
 
 //@src/fragments/battle_engine/battle_engine_main.c
 s32 Battle_StageGeoDispatchCallback(s32 event, GraphNode* node);
-s32 Battle_StageLightAngleCallbackA(s32 event, unk_D_86002F34_alt18* light);
-s32 Battle_StageLightAngleCallbackB(s32 event, unk_D_86002F34_alt18* light);
+s32 Battle_StageLightAngleCallbackA(s32 event, LightNode* light);
+s32 Battle_StageLightAngleCallbackB(s32 event, LightNode* light);
 s32 Battle_StageMaterialTintCallback(s32 event, DisplayObject* object);
 void Battle_SetStageTintColor(u8 r, u8 g, u8 b);
 void Battle_SetStageScale(f32 scale);
