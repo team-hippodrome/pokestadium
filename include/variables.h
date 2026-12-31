@@ -70,7 +70,7 @@ typedef enum {
     STATE_FREE_BATTLE = 0x21,       // Free Battle
     STATE_VS_MEWTWO = 0x22,         // VS Mewtwo
     STATE_KIDS_CLUB = 0x23,         // Kids Club
-    STATE_VICTORY_PALACE = 0x24,    // Victory Palace
+    STATE_HALL_OF_FAME = 0x24,      // Hall of Fame (Victory Palace)
     STATE_POKEMON_LAB = 0x25,       // POKeMON Lab
     STATE_GB_TOWER = 0x26,          // GB Tower
     STATE_GYM_LEADER_CASTLE = 0x27, // Gym Leader Castle

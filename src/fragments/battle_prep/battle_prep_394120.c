@@ -60,10 +60,10 @@ static u32 sSceneGeoLayout[] = {
 };
 
 /**
- * Records each Pokémon on the player's roster with VictoryPalace_SaveSpeciesRecord (Hall of Fame),
+ * Records each Pokémon on the player's roster with HallOfFame_SaveSpeciesRecord (Hall of Fame),
  * then commits save record 0x13. For modes 3/6 only when modeSelection is 3, for mode 7 only when 9.
  */
-void BattlePrep_SaveVictoryPalaceRecords(void) {
+void BattlePrep_SaveHallOfFameRecords(void) {
     s16 remaining;
     ExtendedRosterInfo* roster_info;
     BattleMon* battle_mon;
@@ -81,7 +81,7 @@ void BattlePrep_SaveVictoryPalaceRecords(void) {
     }
 
     while (remaining-- > 0) {
-        VictoryPalace_SaveSpeciesRecord(battle_mon++, gSessionContext.mode, gSessionContext.inRound2);
+        HallOfFame_SaveSpeciesRecord(battle_mon++, gSessionContext.mode, gSessionContext.inRound2);
     }
 
     Save_CommitTypedRecord(0x13, 0);
@@ -1044,7 +1044,7 @@ s32 BattlePrep_ShowCupResult(void) {
                 }
             }
 
-            BattlePrep_SaveVictoryPalaceRecords();
+            BattlePrep_SaveHallOfFameRecords();
             BattlePrep_AdvanceGbTowerUnlock();
             BattlePrep_MarkModeCleared();
             BattlePrep_UpdateClearProgress();
@@ -1140,7 +1140,7 @@ s32 BattlePrep_ShowCastleResult(void) {
         if ((gSessionContext.roundOrDemoId == 4) || (gSessionContext.modeSelection == 9)) {
             BattlePrep_MarkModeCleared();
             BattlePrep_UpdateClearProgress();
-            BattlePrep_SaveVictoryPalaceRecords();
+            BattlePrep_SaveHallOfFameRecords();
             Save_CommitTypedRecord(0x14, 0);
             Save_FlushBank(2);
 

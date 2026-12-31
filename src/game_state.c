@@ -869,7 +869,7 @@ void State_Gallery(void) {
 }
 #endif
 
-void State_VictoryPalace(void) {
+void State_HallOfFame(void) {
     if (FRAGMENT_LOAD_AND_CALL(FRAGMENT_HALL_OF_FAME, 0, 0) == 1) {
         Stage_RunDemoScene(0x1A);
     }
@@ -1201,8 +1201,8 @@ void Game_Thread(UNUSED LEODiskID* arg) {
             case STATE_KIDS_CLUB:
                 State_KidsClub();
                 break;
-            case STATE_VICTORY_PALACE:
-                State_VictoryPalace();
+            case STATE_HALL_OF_FAME:
+                State_HallOfFame();
                 break;
             case STATE_POKEMON_LAB:
                 State_PokemonLab();

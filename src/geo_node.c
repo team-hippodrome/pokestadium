@@ -174,10 +174,10 @@ LightNode* GeoNode_CreateLight(MainPoolState* arg0, LightNode* arg1, s16 arg2, s
     }
 
     if (arg1 != NULL) {
-        arg1->unk_18.r = r;
-        arg1->unk_18.g = g;
-        arg1->unk_18.b = b;
-        arg1->unk_18.a = a;
+        arg1->color.r = r;
+        arg1->color.g = g;
+        arg1->color.b = b;
+        arg1->color.a = a;
         arg1->angleX = arg2;
         arg1->angleY = arg3;
         GeoNode_Init(&arg1->node, 0xB);

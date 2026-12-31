@@ -176,7 +176,7 @@ typedef struct BattlePrepRuleWindowLayout {
 extern unk_D_8006FF00 sRosterSpeciesIcons[];
 extern unk_D_8006FF00 sTeamIconsSpeciesIcons[];
 
-void BattlePrep_SaveVictoryPalaceRecords(void);
+void BattlePrep_SaveHallOfFameRecords(void);
 void BattlePrep_AdvanceGbTowerUnlock(void);
 void BattlePrep_MarkModeCleared(void);
 void BattlePrep_UpdateClearProgress(void);
