@@ -3,13 +3,13 @@
 # Undocumented code
 
 <!-- AUTO_UNDOCUMENTED:START -->
-- Functions defined in `src/` with a `/* ... */` comment: **2,133 / 7,920 (26.9%)**
-- Functions with a real name: **7,757 / 7,932 (97.8%)** (175 still `func_XXXXXXXX`)
-- Variables with a real name: **1,608 / 6,215 (25.9%)** (4,607 still `D_XXXXXXXX` / `jtbl_XXXXXXXX`)
-- Functions still using m2c `temp_*` / `var_*` locals: **1,604**
-- Functions with generic `arg0`, `arg1`, ... parameters: **3,673 / 7,920 (46.4%)**
-- Structs with generic fields (`unk_XX`, `pad`, `field_XX`): **777 / 1,099**
-- Struct fields with a real name: **3,089 / 7,293 (42.4%)**
+- Functions defined in `src/` with a `/* ... */` comment: **2,187 / 7,920 (27.6%)**
+- Functions with a real name: **7,758 / 7,932 (97.8%)** (174 still `func_XXXXXXXX`)
+- Variables with a real name: **1,618 / 6,137 (26.4%)** (4,519 still `D_XXXXXXXX` / `jtbl_XXXXXXXX`)
+- Functions still using m2c `temp_*` / `var_*` locals: **1,602**
+- Functions with generic `arg0`, `arg1`, ... parameters: **3,663 / 7,920 (46.2%)**
+- Structs with generic fields (`unk_XX`, `pad`, `field_XX`): **769 / 1,099**
+- Struct fields with a real name: **3,238 / 7,287 (44.4%)**
 - Raw `*(T *)(base + 0xNN)` offset accesses that bypass a struct field: **29**
 <!-- AUTO_UNDOCUMENTED:END -->
 
@@ -32,10 +32,10 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/lab_widget_tree/lab_widget_tree.c` | 123 | 122 | 4 | 12 | 42 | 123 | 0 |
 | `src/fragments/lab_pc_list/lab_pc_list_1CEA00.c` | 101 | 101 | 3 | 52 | 36 | 100 | 0 |
 | `src/fragments/minigame_select/minigame_select_27BCC0.c` | 52 | 51 | 2 | 171 | 26 | 25 | 0 |
-| `src/fragments/battle_engine/battle_engine_com_decision_logic.c` | 91 | 91 | 4 | 32 | 59 | 82 | 0 |
 | `src/fragments/transfer_pak_check/transfer_pak_check.c` | 57 | 57 | 0 | 130 | 28 | 38 | 0 |
-| `src/pokemon_stats.c` | 101 | 99 | 4 | 13 | 38 | 94 | 0 |
+| `src/pokemon_stats.c` | 101 | 99 | 4 | 12 | 38 | 93 | 0 |
 | `src/fragments/lab_pc/lab_pc_1AE680.c` | 74 | 74 | 3 | 64 | 30 | 72 | 0 |
+| `src/fragments/battle_engine/battle_engine_com_decision_logic.c` | 91 | 82 | 3 | 7 | 59 | 82 | 0 |
 | `src/fragments/lab_pc_icons/lab_pc_icons.c` | 63 | 63 | 1 | 90 | 14 | 62 | 0 |
 | `src/3D140_2.c` | 32 | 30 | 1 | 164 | 11 | 23 | 0 |
 | `src/fragments/battle_engine/battle_engine_shared_move_effects.c` | 153 | 120 | 1 | 1 | 1 | 97 | 0 |
@@ -51,8 +51,7 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/sandshrew_game/sandshrew_game.c` | 42 | 42 | 0 | 98 | 5 | 10 | 0 |
 | `src/fragments/sushi_game/sushi_game_1462A0.c` | 41 | 41 | 2 | 50 | 22 | 36 | 0 |
 | `src/fragments/metapod_game/metapod_game.c` | 59 | 59 | 2 | 54 | 16 | 12 | 0 |
-| `src/fragments/victory_palace/victory_palace.c` | 44 | 44 | 7 | 66 | 9 | 17 | 0 |
-| `src/gb_data.c` | 27 | 27 | 1 | 91 | 1 | 23 | 0 |
+| `src/gb_data.c` | 27 | 27 | 1 | 90 | 1 | 23 | 0 |
 | `src/fragments/pokedex/pokedex_214920.c` | 51 | 51 | 5 | 33 | 9 | 41 | 0 |
 | `src/gb_audio.c` | 44 | 44 | 1 | 38 | 15 | 39 | 0 |
 | `src/save_data.c` | 64 | 64 | 1 | 3 | 21 | 47 | 0 |
@@ -64,9 +63,9 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/33FE0.c` | 44 | 44 | 20 | 28 | 20 | 11 | 0 |
 | `src/fragments/gallery_backgrounds/gallery_backgrounds_2A1B50.c` | 42 | 42 | 1 | 28 | 12 | 37 | 0 |
 | `src/fragments/battle_engine/battle_engine_flame_and_explosion_effects.c` | 77 | 50 | 3 | 1 | 3 | 59 | 0 |
-| `src/fragments/61/fragment61_2D78B0.c` | 43 | 43 | 0 | 18 | 20 | 29 | 0 |
 | `src/fragments/pokemon_lab/pokemon_lab.c` | 27 | 27 | 0 | 50 | 7 | 26 | 0 |
 | `src/fragments/rattata_game/rattata_game.c` | 30 | 30 | 2 | 56 | 10 | 11 | 0 |
+| `src/fragments/61/fragment61_2D78B0.c` | 43 | 43 | 0 | 15 | 20 | 29 | 0 |
 | `src/fragments/rental_team_selection/rental_team_selection_2E5430.c` | 43 | 43 | 1 | 6 | 14 | 43 | 0 |
 | `src/fragments/trade_machine/trade_machine_28ED00.c` | 36 | 36 | 0 | 27 | 11 | 30 | 0 |
 | `src/fragments/gallery_snap/gallery_snap.c` | 28 | 28 | 2 | 46 | 14 | 13 | 0 |
@@ -76,7 +75,6 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/libnumus/player.c` | 104 | 68 | 0 | 0 | 13 | 18 | 0 |
 | `src/3D140.c` | 12 | 12 | 3 | 74 | 1 | 7 | 0 |
 | `src/fragments/magikarp_game/magikarp_game.c` | 30 | 30 | 2 | 49 | 7 | 9 | 0 |
-| `src/fragments/battle_engine/battle_engine_mechanics.c` | 54 | 0 | 4 | 50 | 23 | 17 | 0 |
 | `src/fragments/battle_engine/battle_engine_battle_phases.c` | 118 | 86 | 0 | 7 | 0 | 0 | 0 |
 | `src/fragments/gallery_film_select/gallery_film_select.c` | 27 | 27 | 0 | 35 | 11 | 20 | 0 |
 | `src/fragments/lab_pc_list/lab_pc_list_1E46B0.c` | 27 | 27 | 0 | 17 | 22 | 26 | 0 |
@@ -84,6 +82,7 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/status_icons.c` | 2 | 2 | 0 | 88 | 0 | 1 | 0 |
 | `src/fragments/drowzee_game/drowzee_game.c` | 20 | 20 | 0 | 51 | 8 | 9 | 0 |
 | `src/fragments/battle_engine/battle_engine_camera.c` | 81 | 79 | 0 | 3 | 0 | 2 | 0 |
+| `src/fragments/battle_engine/battle_engine_mechanics.c` | 54 | 0 | 4 | 39 | 23 | 17 | 0 |
 | `src/fragments/dynamo_game/dynamo_game.c` | 16 | 16 | 0 | 55 | 7 | 5 | 0 |
 | `src/fragments/transfer_pak_select/transfer_pak_select.c` | 24 | 24 | 2 | 36 | 10 | 11 | 0 |
 | `src/fragments/gb_tower_emulator/jp/audio_heap.c` | 26 | 0 | 2 | 57 | 3 | 19 | 0 |
@@ -115,7 +114,7 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/trade_machine/trade_machine_287ED0.c` | 32 | 32 | 1 | 16 | 4 | 10 | 0 |
 | `src/fragments/trade_machine/trade_machine_291D60.c` | 26 | 26 | 1 | 8 | 8 | 20 | 0 |
 | `src/table_view.c` | 25 | 25 | 0 | 2 | 14 | 22 | 0 |
-| `src/fragments/battle_engine/battle_engine_helper.c` | 59 | 59 | 0 | 0 | 0 | 0 | 0 |
+| `src/fragments/battle_engine/battle_engine_helper.c` | 59 | 58 | 0 | 0 | 0 | 0 | 0 |
 | `src/fragments/minigame_actor_framework/minigame_actor_framework_1189B0.c` | 23 | 23 | 3 | 19 | 2 | 11 | 0 |
 | `src/game_state.c` | 38 | 38 | 1 | 7 | 1 | 10 | 0 |
 | `src/fragments/battle_engine/battle_engine_hud.c` | 54 | 50 | 5 | 0 | 0 | 1 | 0 |
@@ -140,18 +139,18 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/battle_engine/battle_engine_electric_burst_effects.c` | 28 | 22 | 0 | 0 | 0 | 21 | 0 |
 | `src/fragments/battle_engine/battle_engine_lasso.c` | 14 | 10 | 0 | 12 | 11 | 10 | 0 |
 | `src/fragments/free_battle_rules/free_battle_rules.c` | 35 | 34 | 1 | 4 | 3 | 1 | 0 |
-| `src/fragments/trade_machine/trade_machine_28D1A0.c` | 14 | 14 | 0 | 14 | 5 | 10 | 0 |
 | `src/scheduler.c` | 24 | 24 | 1 | 1 | 7 | 10 | 0 |
 | `src/audio_loop_point.c` | 6 | 6 | 0 | 30 | 2 | 4 | 0 |
 | `src/fragments/battle_engine/battle_engine_debug_strings.inc.c` | 0 | 0 | 0 | 42 | 0 | 0 | 0 |
 | `src/fragments/minigame_actor_framework/minigame_actor_framework_1193E0.c` | 8 | 8 | 0 | 34 | 0 | 0 | 0 |
+| `src/fragments/trade_machine/trade_machine_28D1A0.c` | 14 | 14 | 0 | 13 | 5 | 10 | 0 |
 | `src/geo_layout.c` | 41 | 38 | 0 | 1 | 2 | 1 | 0 |
 | `src/session.c` | 19 | 18 | 0 | 2 | 8 | 14 | 0 |
 | `src/rsp.c` | 20 | 20 | 0 | 5 | 2 | 14 | 0 |
 | `src/fragments/battle_engine/battle_engine_328F10.c` | 24 | 24 | 0 | 0 | 2 | 14 | 0 |
-| `src/fragments/rental_team_selection/rental_team_selection_2E2C20.c` | 15 | 15 | 1 | 6 | 3 | 15 | 0 |
 | `src/fragments/gb_tower_emulator/jp/gb_emu_loading_screen.c` | 5 | 1 | 0 | 35 | 1 | 2 | 0 |
 | `src/fragments/lab_pc_list/lab_pc_list_1E4EA0.c` | 15 | 15 | 0 | 2 | 7 | 15 | 0 |
+| `src/fragments/rental_team_selection/rental_team_selection_2E2C20.c` | 15 | 15 | 1 | 5 | 3 | 15 | 0 |
 | `src/ui_graphics.c` | 17 | 17 | 0 | 14 | 5 | 3 | 0 |
 | `src/fragments/model_callback_library/model_callback_library_2558B0.c` | 13 | 7 | 0 | 10 | 9 | 12 | 0 |
 | `src/audio_stream.c` | 7 | 7 | 1 | 19 | 4 | 6 | 0 |
@@ -167,10 +166,11 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/battle_engine/battle_engine_ribbon_mesh_and_surf_grid.c` | 14 | 6 | 0 | 12 | 8 | 9 | 0 |
 | `src/fragments/gallery_backgrounds/gallery_backgrounds_2A3F60.c` | 13 | 13 | 0 | 10 | 4 | 8 | 0 |
 | `src/fragments/gb_tower_emulator/jp/audio_thread.c` | 24 | 0 | 3 | 21 | 0 | 11 | 0 |
-| `src/fragments/battle_engine/battle_engine_main.c` | 26 | 26 | 4 | 3 | 0 | 1 | 0 |
+| `src/fragments/victory_palace/victory_palace.c` | 44 | 0 | 7 | 13 | 7 | 8 | 0 |
 | `src/model_renderer_callbacks.c` | 11 | 11 | 2 | 13 | 4 | 4 | 0 |
 | `src/poke_icon_preview.c` | 11 | 11 | 1 | 5 | 6 | 11 | 0 |
 | `src/battle_hud.c` | 11 | 11 | 0 | 15 | 0 | 7 | 0 |
+| `src/fragments/battle_engine/battle_engine_main.c` | 26 | 26 | 3 | 3 | 0 | 1 | 0 |
 | `src/fragments/area_select/area_select.c` | 32 | 30 | 1 | 0 | 0 | 1 | 0 |
 | `src/fragments/battle_engine/battle_engine_messages.c` | 25 | 24 | 1 | 5 | 1 | 0 | 0 |
 | `src/fragments/minigame_shared_graphics/minigame_shared_graphics.c` | 9 | 9 | 2 | 11 | 2 | 7 | 0 |
@@ -194,12 +194,12 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/rental_hub/rental_hub.c` | 17 | 17 | 0 | 4 | 2 | 2 | 0 |
 | `src/fragments/snap_print_club_background_select/snap_print_club_background_select.c` | 10 | 10 | 1 | 9 | 2 | 3 | 0 |
 | `src/33E30.c` | 5 | 5 | 0 | 14 | 0 | 5 | 0 |
-| `src/fragments/battle_engine/battle_engine_move_mechanics.c` | 38 | 0 | 0 | 23 | 1 | 0 | 0 |
 | `src/fragments/dynamo_game/dynamo_game_1.c` | 2 | 2 | 0 | 19 | 2 | 1 | 0 |
 | `src/fragments/minigame_sample7_viewer/minigame_sample7_viewer.c` | 10 | 10 | 0 | 10 | 1 | 3 | 0 |
 | `src/fragments/minigame_sample8_viewer/minigame_sample8_viewer.c` | 10 | 10 | 0 | 10 | 1 | 3 | 0 |
 | `src/model_animation_events.c` | 12 | 12 | 0 | 2 | 4 | 6 | 0 |
 | `src/fragments/battle_engine/battle_engine_lingering_fall_particles.c` | 14 | 12 | 1 | 0 | 0 | 10 | 0 |
+| `src/fragments/battle_engine/battle_engine_move_mechanics.c` | 38 | 0 | 0 | 22 | 1 | 0 | 0 |
 | `src/fragments/rental_rules/rental_rules_2C13F0.c` | 19 | 19 | 0 | 3 | 0 | 1 | 0 |
 | `src/vector_math.c` | 10 | 10 | 0 | 2 | 4 | 7 | 0 |
 | `src/fragments/battle_engine/battle_engine_356730.c` | 8 | 8 | 0 | 2 | 6 | 6 | 0 |
@@ -263,7 +263,6 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/audio_sound_state.c` | 5 | 5 | 0 | 0 | 1 | 2 | 0 |
 | `src/controller_ram.c` | 4 | 4 | 0 | 3 | 0 | 1 | 0 |
 | `src/fragments/battle_engine/battle_engine_status_animation.c` | 8 | 8 | 0 | 0 | 0 | 0 | 0 |
-| `src/fragments/battle_order_select/battle_order_select.c` | 36 | 1 | 0 | 6 | 0 | 1 | 0 |
 | `src/fragments/event_battle/event_battle.c` | 59 | 4 | 0 | 3 | 0 | 1 | 0 |
 | `src/fragments/gb_tower_emulator/jp/audio_effects.c` | 7 | 0 | 0 | 3 | 0 | 5 | 0 |
 | `src/fragments/lab_pc/lab_pc_1A8590.c` | 4 | 4 | 0 | 1 | 1 | 2 | 0 |
@@ -272,6 +271,7 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/lab_item.c` | 3 | 3 | 0 | 3 | 0 | 2 | 0 |
 | `src/text_system.c` | 7 | 7 | 0 | 0 | 0 | 1 | 0 |
 | `src/fragments/battle_engine/battle_engine_effect_render_pipeline.c` | 4 | 4 | 0 | 2 | 0 | 1 | 0 |
+| `src/fragments/battle_order_select/battle_order_select.c` | 36 | 1 | 0 | 5 | 0 | 1 | 0 |
 | `src/fragments/demo_scenes/demo_scenes_160CB0.c` | 7 | 0 | 0 | 0 | 0 | 7 | 0 |
 | `src/fragments/demo_scenes/demo_scenes_168110.c` | 12 | 0 | 0 | 0 | 0 | 7 | 0 |
 | `src/libnaudio/n_mainbus.c` | 1 | 1 | 0 | 6 | 0 | 0 | 0 |
@@ -404,10 +404,7 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `RattataRacer` | `src/fragments/rattata_game/rattata_game.h` | 30 | 30 |
 | `unk_D_8122B2C0` | `include/global.h` | 120 | 30 |
 | `unk_D_84229EB0` | `src/fragments/rental_team_selection/rental_team_selection.h` | 29 | 29 |
-| `RentalCarouselState` | `src/fragments/rental_team_selection/rental_team_selection.h` | 26 | 26 |
 | `unk_func_88205880_0098_008` | `src/fragments/lab_widget_tree/lab_widget_tree.h` | 26 | 26 |
-| `BattleAiScoredMove` | `src/fragments/battle_engine/battle_engine.h` | 23 | 23 |
-| `RentalTeamTray` | `src/fragments/rental_team_selection/rental_team_selection.h` | 23 | 23 |
 | `RibbonMesh` | `src/fragments/battle_engine/battle_engine.h` | 23 | 23 |
 | `DoubleTextureTrail` | `src/fragments/battle_engine/battle_engine.h` | 22 | 22 |
 | `unk_func_8821421C_02C_06C_02C` | `src/fragments/lab_pc/lab_pc.h` | 22 | 22 |
@@ -421,7 +418,6 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `unk_D_843C3508` | `src/fragments/battle_engine/battle_engine.h` | 20 | 20 |
 | `unk_D_861054C0` | `src/fragments/clefairy_game/clefairy_game.c` | 20 | 20 |
 | `unk_func_8830867C` | `src/fragments/lab_pc_list/lab_pc_list.h` | 20 | 20 |
-| `BattleMonRuntime` | `src/3D140.h` | 51 | 19 |
 | `unk_D_86404778` | `src/fragments/drowzee_game/drowzee_game.h` | 19 | 19 |
 | `unk_func_8820B12C_02C` | `src/fragments/lab_pc/lab_pc.h` | 19 | 19 |
 | `unk_func_88203ED8` | `src/fragments/lab_widget_tree/lab_widget_tree.h` | 18 | 18 |
@@ -435,4 +431,8 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `unk_D_800FCF60` | `src/gb_audio_render.c` | 16 | 16 |
 | `unk_D_82508B30` | `src/fragments/minigame_select/minigame_select.h` | 16 | 16 |
 | `unk_D_82F20A88` | `src/fragments/trade_machine/trade_machine.h` | 16 | 16 |
-| `unk_D_843C5568` | `src/fragments/battle_engine/battle_engine.h` | 16 | 16 |
+| `unk_func_8001B1FC` | `src/poke_icon.h` | 16 | 16 |
+| `unk_func_80031270` | `src/gallery.h` | 16 | 16 |
+| `BattleAnimEffectSlot` | `src/fragments/particle_math/particle_math.h` | 15 | 15 |
+| `MagikarpPlayer` | `src/fragments/magikarp_game/magikarp_game.c` | 15 | 15 |
+| `unk_D_81304008` | `src/fragments/transfer_pak_select/transfer_pak_select.h` | 15 | 15 |
