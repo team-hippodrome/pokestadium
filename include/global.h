@@ -350,12 +350,12 @@ typedef struct unk_D_86002F34_alt17 {
 } unk_D_86002F34_alt17; // size = 0x18
 
 // Light node (type 0xB), built by GeoNode_CreateLight and drawn by func_80013D34.
-typedef struct unk_D_86002F34_alt18 {
+typedef struct LightNode {
     /* 0x00 */ GraphNode node;
-    /* 0x18 */ Color_RGBA8_u32 unk_18;
-    /* 0x1C */ s16 unk_1C;
-    /* 0x1E */ s16 unk_1E;
-} unk_D_86002F34_alt18; // size = 0x20
+    /* 0x18 */ Color_RGBA8_u32 color;
+    /* 0x1C */ s16 angleX;
+    /* 0x1E */ s16 angleY;
+} LightNode; // size = 0x20
 
 // Ambient light node (type 0xD), built by GeoNode_CreateAmbientLight and drawn by Geo_NodeAmbientLight.
 typedef struct unk_D_86002F34_alt19 {

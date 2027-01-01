@@ -167,19 +167,19 @@ unk_D_8690A610* GeoNode_CreateFog(s32 arg0, unk_D_8690A610* arg1, s16 arg2, s16 
     return arg1;
 }
 
-unk_D_86002F34_alt18* GeoNode_CreateLight(MainPoolState* arg0, unk_D_86002F34_alt18* arg1, s16 arg2, s16 arg3, u8 r,
+LightNode* GeoNode_CreateLight(MainPoolState* arg0, LightNode* arg1, s16 arg2, s16 arg3, u8 r,
                                           u8 g, u8 b, u8 a) {
     if (arg0 != NULL) {
-        arg1 = MainPool_AllocAligned(arg0, sizeof(unk_D_86002F34_alt18), 4);
+        arg1 = MainPool_AllocAligned(arg0, sizeof(LightNode), 4);
     }
 
     if (arg1 != NULL) {
-        arg1->unk_18.r = r;
-        arg1->unk_18.g = g;
-        arg1->unk_18.b = b;
-        arg1->unk_18.a = a;
-        arg1->unk_1C = arg2;
-        arg1->unk_1E = arg3;
+        arg1->color.r = r;
+        arg1->color.g = g;
+        arg1->color.b = b;
+        arg1->color.a = a;
+        arg1->angleX = arg2;
+        arg1->angleY = arg3;
         GeoNode_Init(&arg1->node, 0xB);
     }
 

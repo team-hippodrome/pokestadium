@@ -218,7 +218,7 @@ static u32 sCeremonyGeoLayout[] = {
  * relative to the current camera: the eye's angles around the look-at target, offset by +0x2000 / -0x2000.
  */
 s32 ClearCeremony_LightAngleCallbackA(s32 arg0, GraphNode* arg1) {
-    unk_D_86002F34_alt18* ptr = (unk_D_86002F34_alt18*)arg1;
+    LightNode* ptr = (LightNode*)arg1;
     f32 sp28;
     s16 sp26;
     s16 sp24;
@@ -226,8 +226,8 @@ s32 ClearCeremony_LightAngleCallbackA(s32 arg0, GraphNode* arg1) {
     if (arg0 == 2) {
         Vec3f_CalculateDistanceAngles(&D_8006F088->view.targetPosition, &D_8006F088->view.eyePosition, &sp28, &sp26,
                                       &sp24);
-        ptr->unk_1C = sp26 + 0x2000;
-        ptr->unk_1E = sp24 - 0x2000;
+        ptr->angleX = sp26 + 0x2000;
+        ptr->angleY = sp24 - 0x2000;
     }
 
     return 0;
@@ -238,7 +238,7 @@ s32 ClearCeremony_LightAngleCallbackA(s32 arg0, GraphNode* arg1) {
  * by 0x6000, so the two lights stay fixed relative to the orbiting camera.
  */
 s32 ClearCeremony_LightAngleCallbackB(s32 arg0, GraphNode* arg1) {
-    unk_D_86002F34_alt18* ptr = (unk_D_86002F34_alt18*)arg1;
+    LightNode* ptr = (LightNode*)arg1;
     f32 sp28;
     s16 sp26;
     s16 sp24;
@@ -246,8 +246,8 @@ s32 ClearCeremony_LightAngleCallbackB(s32 arg0, GraphNode* arg1) {
     if (arg0 == 2) {
         Vec3f_CalculateDistanceAngles(&D_8006F088->view.targetPosition, &D_8006F088->view.eyePosition, &sp28, &sp26,
                                       &sp24);
-        ptr->unk_1C = -0x2000 - sp26;
-        ptr->unk_1E = sp24 + 0x6000;
+        ptr->angleX = -0x2000 - sp26;
+        ptr->angleY = sp24 + 0x6000;
     }
 
     return 0;

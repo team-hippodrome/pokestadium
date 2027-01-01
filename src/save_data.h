@@ -103,7 +103,7 @@ typedef struct unk_D_800AE4E8_004_2_0DC0_002 {
     /* 0x01 */ u8 unk_01;
     /* 0x02 */ u16 unk_02;
 #if defined(VERSION_JP)
-    // VictoryPalace_SaveSpeciesRecord transcodes the two names into 0x04 and 0x0A.
+    // HallOfFame_SaveSpeciesRecord transcodes the two names into 0x04 and 0x0A.
     //@src/pokemon_stats.c
     /* 0x04 */ char unk_04[6];
     /* 0x0A */ char unk_0A[6];

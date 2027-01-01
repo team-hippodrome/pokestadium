@@ -1101,7 +1101,8 @@ extern u8 gInternalIndexToDex[];
 
 #if !defined(POKEMON_STATS_HEAD_ONLY)
 #if !defined(VERSION_JP)
-static char D_800AC890[4][0x20];
+// Default trainer role labels loaded from string table 0x11: 0="NINTEN", 1="TRAINER", 2="DEMO", 3="COM".
+static char sPlayerLabels[4][0x20];
 #endif
 static GbSavePort sGbSavePorts[4];
 static u32 D_800ACA70;
@@ -1176,27 +1177,27 @@ void Pokemon_SetDisplayNameFromOt(BattleMon* arg0) {
 }
 #endif
 
-s32 VictoryPalace_LoadSpeciesRecord(unk_func_800228F0* arg0, u16 arg1) {
+s32 HallOfFame_LoadSpeciesRecord(HallOfFameRecord* arg0, u16 arg1) {
     unk_func_800228F0_sp24 sp24;
     s32 var_v1;
 
     var_v1 = 0;
     if ((Deck_ReadSaveEntry(0x13, 0, arg1 - 1, &sp24) != 0) && (sp24.unk_00 != 0)) {
-        arg0->unk_00 = sp24.unk_00;
-        arg0->unk_01 = sp24.unk_01;
-        arg0->unk_02 = sp24.unk_02;
-        Text_UntranscodeFixedName(arg0->unk_04, &sp24.unk_04[0]);
+        arg0->cupAndRound = sp24.unk_00;
+        arg0->level = sp24.unk_01;
+        arg0->otId = sp24.unk_02;
+        Text_UntranscodeFixedName(arg0->nickname, &sp24.unk_04[0]);
 #if defined(VERSION_JP)
-        Text_UntranscodeFixedName(arg0->unk_14, &sp24.unk_04[6]);
+        Text_UntranscodeFixedName(arg0->otName, &sp24.unk_04[6]);
 #else
-        Text_UntranscodeFixedName(arg0->unk_14, &sp24.unk_04[0xB]);
+        Text_UntranscodeFixedName(arg0->otName, &sp24.unk_04[0xB]);
 #endif
         var_v1 = 1;
     }
     return var_v1;
 }
 
-void VictoryPalace_SaveSpeciesRecord(BattleMon* arg0, s16 arg1, u8 arg2) {
+void HallOfFame_SaveSpeciesRecord(BattleMon* arg0, s16 arg1, u8 arg2) {
     unk_D_800AE4E8_004_2_0DC0_002 sp24;
 
     if (arg2) {
@@ -1479,16 +1480,16 @@ s32 Deck_WriteEntries(u8* arg0, s32 arg1, DeckHandle* arg2) {
 void Text_LoadPlayerLabels(void) {
     char** sp1C = Text_GetStringTable(0x11);
 
-    HAL_Strcpy(D_800AC890[0], Text_GetString(NULL, 0, sp1C, 0));
-    HAL_Strcpy(D_800AC890[1], Text_GetString(NULL, 0, sp1C, 1));
-    HAL_Strcpy(D_800AC890[2], Text_GetString(NULL, 0, sp1C, 2));
-    HAL_Strcpy(D_800AC890[3], Text_GetString(NULL, 0, sp1C, 3));
+    HAL_Strcpy(sPlayerLabels[0], Text_GetString(NULL, 0, sp1C, 0));
+    HAL_Strcpy(sPlayerLabels[1], Text_GetString(NULL, 0, sp1C, 1));
+    HAL_Strcpy(sPlayerLabels[2], Text_GetString(NULL, 0, sp1C, 2));
+    HAL_Strcpy(sPlayerLabels[3], Text_GetString(NULL, 0, sp1C, 3));
 }
 #endif
 
 #if !defined(VERSION_JP)
-char* Text_GetPlayerLabel(s32 arg0) {
-    return D_800AC890[arg0];
+char* Text_GetPlayerLabel(s32 label_id) {
+    return sPlayerLabels[label_id];
 }
 #endif
 

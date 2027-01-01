@@ -232,7 +232,7 @@ s16 RuleWizard_VsMewtwo(s16 arg0);
 void State_VsMewtwo(void);
 void State_KidsClub(void);
 void State_Gallery(void);
-void State_VictoryPalace(void);
+void State_HallOfFame(void);
 void State_GbTower(void);
 s16 RuleWizard_GymLeaderCastle(s16 arg0, s16 arg1);
 void State_GymLeaderCastle(void);

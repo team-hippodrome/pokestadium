@@ -603,7 +603,7 @@ void Geo_NodeFog(GraphNode* arg0) {
 }
 
 void func_80013D34(GraphNode* arg0) {
-    unk_D_86002F34_alt18* arg = (unk_D_86002F34_alt18*)arg0;
+    LightNode* arg = (LightNode*)arg0;
     Light* light;
     Ambient* ambient;
 
@@ -614,24 +614,24 @@ void func_80013D34(GraphNode* arg0) {
     light = &D_8006F090->lights->l[D_8006F090->unk_1C];
     ambient = &D_8006F090->lights->a;
 
-    *(u32*)light->l.col = arg->unk_18.rgba;
-    *(u32*)light->l.colc = arg->unk_18.rgba;
+    *(u32*)light->l.col = arg->color.rgba;
+    *(u32*)light->l.colc = arg->color.rgba;
 
-    light->l.dir[0] = (120.0f * COSS(arg->unk_1C)) * SINS(arg->unk_1E);
-    light->l.dir[1] = (120.0f) * SINS(arg->unk_1C);
-    light->l.dir[2] = (120.0f * COSS(arg->unk_1C)) * COSS(arg->unk_1E);
+    light->l.dir[0] = (120.0f * COSS(arg->angleX)) * SINS(arg->angleY);
+    light->l.dir[1] = (120.0f) * SINS(arg->angleX);
+    light->l.dir[2] = (120.0f * COSS(arg->angleX)) * COSS(arg->angleY);
 
-    ambient->l.col[0] += ((arg->unk_18.r * arg->unk_18.a) / 100);
+    ambient->l.col[0] += ((arg->color.r * arg->color.a) / 100);
     if (ambient->l.col[0] > 0xFF) {
         ambient->l.col[0] = 0xFF;
     }
 
-    ambient->l.col[1] += ((arg->unk_18.g * arg->unk_18.a) / 100);
+    ambient->l.col[1] += ((arg->color.g * arg->color.a) / 100);
     if (ambient->l.col[1] > 0xFF) {
         ambient->l.col[1] = 0xFF;
     }
 
-    ambient->l.col[2] += ((arg->unk_18.b * arg->unk_18.a) / 100);
+    ambient->l.col[2] += ((arg->color.b * arg->color.a) / 100);
     if (ambient->l.col[2] > 0xFF) {
         ambient->l.col[2] = 0xFF;
     }

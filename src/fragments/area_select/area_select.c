@@ -59,7 +59,7 @@ static s16 sAreaSelectGlowDiameter = 0;
 
 static s16 sAreaSelectStateIds[] = {
     STATE_STADIUM_MENU,   STATE_FREE_BATTLE, STATE_GYM_LEADER_CASTLE, STATE_VS_MEWTWO,   STATE_KIDS_CLUB,
-    STATE_VICTORY_PALACE, STATE_POKEMON_LAB, STATE_GB_TOWER,          STATE_MENU_SELECT,
+    STATE_HALL_OF_FAME, STATE_POKEMON_LAB, STATE_GB_TOWER,          STATE_MENU_SELECT,
 };
 
 // Banner entries 8/9 are Doduo/Dodrio Tower variants, not selectable-area indices.
