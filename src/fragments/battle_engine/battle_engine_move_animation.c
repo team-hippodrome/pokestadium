@@ -406,15 +406,15 @@ void Battle_MarkIllegalMoves(ActivePokemon* pokemon, u16 pokemon_id, SpeciesLear
             }
 
             for (i = 0; i < 10; i++) {
-                if ((red_blue_learnset->unk_00[i] != 0) && (pokemon_runtime->level >= red_blue_learnset->unk_00[i]) &&
-                    (red_blue_learnset->unk_0A[i] == pokemon_runtime->moves[move_index])) {
+                if ((red_blue_learnset->levels[i] != 0) && (pokemon_runtime->level >= red_blue_learnset->levels[i]) &&
+                    (red_blue_learnset->moves[i] == pokemon_runtime->moves[move_index])) {
                     pokemon->state.moveSlotIllegality[move_index] = 0;
                 }
             }
 
             for (i = 0; i < 10; i++) {
-                if ((yellow_learnset->unk_00[i] != 0) && (pokemon_runtime->level >= yellow_learnset->unk_00[i]) &&
-                    (yellow_learnset->unk_0A[i] == pokemon_runtime->moves[move_index])) {
+                if ((yellow_learnset->levels[i] != 0) && (pokemon_runtime->level >= yellow_learnset->levels[i]) &&
+                    (yellow_learnset->moves[i] == pokemon_runtime->moves[move_index])) {
                     pokemon->state.moveSlotIllegality[move_index] = 0;
                 }
             }

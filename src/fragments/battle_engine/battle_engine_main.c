@@ -639,16 +639,16 @@ void Battle_SelectComRoster(void) {
             } else {
                 number_of_pokemon_picked = 3;
             }
-            func_843831A0(player_roster, player_teammate_roster, com_roster, gSessionContext.aiDifficulty,
-                          order_of_picked_pokemon, gSessionContext.ruleCategory, number_of_pokemon_picked);
+            BattleAI_ChooseBattleOrder(player_roster, player_teammate_roster, com_roster, gSessionContext.aiDifficulty,
+                                       order_of_picked_pokemon, gSessionContext.ruleCategory, number_of_pokemon_picked);
         } else {
             if (gSessionContext.ruleCategory == RULE_CATEGORY_VS_MEWTWO) {
                 number_of_pokemon_picked = com_roster->rosterInfo->numberOfPokemonCanBePicked;
             } else {
                 number_of_pokemon_picked = 3;
             }
-            func_843831A0(player_roster, NULL, com_roster, com_roster->unk_018 & 0xFF, order_of_picked_pokemon,
-                          gSessionContext.ruleCategory, number_of_pokemon_picked);
+            BattleAI_ChooseBattleOrder(player_roster, NULL, com_roster, com_roster->unk_018 & 0xFF,
+                                       order_of_picked_pokemon, gSessionContext.ruleCategory, number_of_pokemon_picked);
         }
         Battle_CompleteRosterOrder(order_of_picked_pokemon, number_of_pokemon_picked);
         com_roster->numberOfPokemonBrought = number_of_pokemon_picked;

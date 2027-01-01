@@ -663,7 +663,7 @@ move_failed:
     if (sBattleUser->moveCache.effect < EFFECT_ATTACK_DOWN_33_PERCENT) {
         sConfused = 0;
         sStatCanBeChangedFurther = 0;
-        if (D_843C4DA9 == 0) {
+        if (sMoveDealtDamage == 0) {
             // But, it failed!
             BATTLE_QUEUE_MESSAGE0(sBattleMessageQueues->buffer[1], -0x59);
         }
@@ -916,7 +916,7 @@ void BattleEffect_Confuse(void) {
         }
     }
 
-    if (D_843C4DA9 == 0) {
+    if (sMoveDealtDamage == 0) {
         // But, it failed!
         BATTLE_QUEUE_MESSAGE0(sBattleMessageQueues->buffer[1], -0x44);
     }
@@ -1141,7 +1141,7 @@ void BattleEffect_Heal(void) {
             pending_status_condition = sBattleUser->pendingStatusCondition;
 
             sBattleUser->pendingStatusCondition = 2;
-            runtime->roster[state->rosterIndex + state->teamMemberIndex * 3] = 2;
+            runtime->restTurnsLeft[state->rosterIndex + state->teamMemberIndex * 3] = 2;
 
             if (pending_status_condition != 0) {
                 if (sBattleMechanicsSetting[0] == 1) {

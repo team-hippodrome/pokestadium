@@ -2353,7 +2353,7 @@ void GbSave_SaveBoxPokemon(unk_func_88205880_00D0* arg0, s32 arg1, s32 arg2, s32
     GbSaveCurrentBox* sp2C = GbSave_GetBoxEntry(arg1, arg2);
 
     if (sp2C != NULL) {
-        arg0->unk_000[0].unk_04 = arg0->unk_000[0].level;
+        arg0->unk_000[0].boxLevel = arg0->unk_000[0].level;
         Pokemon_ToGbRecord(arg0->unk_000, &sp2C->unk_020[arg3]);
         Text_TranscodeName(sp2C->unk_4B2[arg3], arg0->unk_000[0].nickname);
         _bcopy(arg0->unk_000[0].unk_3D, sp2C->unk_3FE[arg3], 3);
@@ -2366,7 +2366,7 @@ void GbSave_SaveBoxPokemon(unk_func_88205880_00D0* arg0, s32 arg1, s32 arg2, s32
     GbSaveCurrentBox* sp2C = GbSave_GetBoxEntry(arg1, arg2);
 
     if (sp2C != NULL) {
-        arg0->unk_000[0].unk_04 = arg0->unk_000[0].level;
+        arg0->unk_000[0].boxLevel = arg0->unk_000[0].level;
         Pokemon_ToGbRecord(arg0->unk_000, &sp2C->unk_016[arg3]);
         Text_TranscodeNameWrapper(sp2C->unk_386[arg3], arg0->unk_000[0].nickname);
         _bcopy(arg0->unk_000[0].unk_46, sp2C->unk_2AA[arg3], 0xB);

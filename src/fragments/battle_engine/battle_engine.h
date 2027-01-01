@@ -89,8 +89,8 @@ typedef struct MonCaptionState {
 } MonCaptionState; // size = 0x88
 
 typedef struct SpeciesLearnsetBuffer {
-    /* 0x00 */ u8 unk_00[10];
-    /* 0x0A */ u8 unk_0A[4];
+    /* 0x00 */ u8 levels[10];
+    /* 0x0A */ u8 moves[4];
     /* 0x0E */ char unk0E[0x12];
 } SpeciesLearnsetBuffer; // size = 0x20
 
@@ -1057,76 +1057,77 @@ typedef struct StatStageMultiplier {
     /* 0x01 */ u8 divisor;
 } StatStageMultiplier; // size = 0x2
 
+// One type matchup of sTypeEffects. Pairs that are not listed are neutral; attackType 0xFF ends the list.
 typedef struct TypeEffectivenessEntry {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
+    /* 0x00 */ u8 attackType;
+    /* 0x01 */ u8 defenseType;
+    /* 0x02 */ u8 multiplier; // Tenths: 0, 5 or 20.
 } TypeEffectivenessEntry; // size = 0x3
 
+// The COM's copy of one Pokemon on either team, filled in by BattleAI_InitTeamContext.
 typedef struct BattleAiMonState {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
+    /* 0x00 */ u8 teamSlot;   // Index in its trainer's team.
+    /* 0x01 */ u8 knownMoves; // Bit per move slot, set once used (low nibble) or known from the start (high nibble).
+    /* 0x02 */ u8 lastUsedMove;
     /* 0x03 */ u8 unk_03;
     /* 0x04 */ u8 unk_04;
-    /* 0x05 */ u8 unk_05[1];
+    /* 0x05 */ u8 rememberedMoves[1]; // Last damaging move used against each opposing slot.
     /* 0x06 */ char unk06[0xC];
-    /* 0x12 */ BattleMonRuntime unk_12;
+    /* 0x12 */ BattleMonRuntime runtime;
 } BattleAiMonState; // size = 0x76
 
+// The COM's view of one team. The counts are per trainer, since Free Battle allows two on a side.
 typedef struct BattleAiTeamState {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01[2];
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ u8 unk_04[2];
-    /* 0x06 */ u8 unk_06;
-    /* 0x07 */ u8 unk_07[1];
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ u8 unk_09;
-    /* 0x0A */ u8 unk_0A[1];
-    /* 0x0B */ char unk0B[0x5];
-    /* 0x10 */ u8 unk_10;
+    /* 0x00 */ u8 trainerCount;
+    /* 0x01 */ u8 broughtCounts[2]; // A second trainer's Pokemon start at mons[broughtCounts[0]].
+    /* 0x03 */ u8 totalBrought;
+    /* 0x04 */ u8 pickedCounts[2];
+    /* 0x06 */ u8 totalPicked;
+    /* 0x07 */ u8 revealedCounts[2]; // Picked Pokemon that have been seen in battle.
+    /* 0x09 */ u8 totalRevealed;
+    /* 0x0A */ u8 revealedSlots[6];
+    /* 0x10 */ u8 activeSlot; // Index in mons.
     /* 0x11 */ u8 unk_11;
-    /* 0x12 */ u8 unk_12;
-    /* 0x13 */ u8 unk_13;
-    /* 0x14 */ BattleAiMonState unk_14[1];
+    /* 0x12 */ u8 difficulty; // Configuration index passed to BattleAI_LoadConfiguration.
+    /* 0x13 */ u8 advantage; // 0: at least twice as many usable Pokemon as the other team, 1: neither, 2: at most half.
+    /* 0x14 */ BattleAiMonState mons[1];
 } BattleAiTeamState; // size >= 0x8A
 
-typedef struct unk_D_843C5568 {
-    /* 0x000 */ u8 unk_000;
+// One side's data; the fields from 0x002 on are also accessed as a BattleAiTeamState.
+typedef struct BattleAiSideState {
+    /* 0x000 */ u8 aiSide; // Set in element 0 only: the COM's index in sActivePokemon.
     /* 0x001 */ u8 unk_001;
-    /* 0x002 */ u8 unk_002;
-    /* 0x003 */ u8 unk_003;
-    /* 0x004 */ u8 unk_004;
-    /* 0x005 */ u8 unk_005;
-    /* 0x006 */ u8 unk_006;
-    /* 0x007 */ u8 unk_007;
-    /* 0x008 */ u8 unk_008;
+    /* 0x002 */ u8 trainerCount;
+    /* 0x003 */ u8 broughtCounts[2];
+    /* 0x005 */ u8 totalBrought;
+    /* 0x006 */ u8 pickedCounts[2];
+    /* 0x008 */ u8 totalPicked;
     /* 0x009 */ char unk009[0x3];
-    /* 0x00C */ u8 unk_00C[1];
+    /* 0x00C */ u8 revealedSlots[1];
     /* 0x00D */ char unk00D[0x5];
-    /* 0x012 */ u8 unk_012;
+    /* 0x012 */ u8 activeSlot;
     /* 0x013 */ char unk013[0x3];
-    /* 0x016 */ BattleAiMonState unk_016[1];
+    /* 0x016 */ BattleAiMonState mons[1];
     /* 0x08C */ char unk08C[0x510];
-} unk_D_843C5568; // size = 0x59C
+} BattleAiSideState; // size = 0x59C
 
+// One candidate move of the COM, filled in by BattleAI_BuildMoveCandidateScores. Ratios are out of 255.
 typedef struct BattleAiScoredMove {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
+    /* 0x00 */ u8 moveId;
+    /* 0x01 */ u8 accuracy; // After both accuracy and evasion stages.
+    /* 0x02 */ u8 critChance;
+    /* 0x03 */ u8 effect;
     /* 0x04 */ u8 unk_04;
-    /* 0x05 */ u8 unk_05;
-    /* 0x06 */ u8 unk_06;
+    /* 0x05 */ u8 foeBestMove; // The foe's most damaging reply.
+    /* 0x06 */ u8 foeBestMoveAccuracy;
     /* 0x07 */ u8 unk_07;
     /* 0x08 */ u8 unk_08;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ s16 unk_0C;
+    /* 0x0A */ s16 damage;
+    /* 0x0C */ s16 damageRatio; // damage over the foe's current HP.
     /* 0x0E */ s16 unk_0E;
     /* 0x10 */ s16 unk_10;
-    /* 0x12 */ s16 unk_12;
-    /* 0x14 */ s16 unk_14;
+    /* 0x12 */ s16 foeDamage;
+    /* 0x14 */ s16 foeDamageRatio; // foeDamage over the user's current HP.
     /* 0x16 */ s16 unk_16;
     /* 0x18 */ s16 unk_18;
     /* 0x1A */ s16 unk_1A;
@@ -1134,26 +1135,36 @@ typedef struct BattleAiScoredMove {
     /* 0x1E */ s16 unk_1E;
     /* 0x20 */ s16 unk_20;
     /* 0x24 */ s32 unk_24;
-    /* 0x28 */ s32 unk_28;
+    /* 0x28 */ s32 score;
 } BattleAiScoredMove; // size = 0x2C
 
+// The levels at which a species learns moves[] in Red and Blue; level 0 ends the list.
 typedef struct SpeciesLevelUpLearnset {
-    /* 0x00 */ u8 unk_00[1];
-    /* 0x01 */ char unk01[9];
-    /* 0x0A */ u8 unk_0A[1];
-    /* 0x0B */ char unk0B[0x15];
+    /* 0x00 */ u8 levels[10];
+    /* 0x0A */ u8 moves[10];
+    /* 0x14 */ char unk14[0xC];
 } SpeciesLevelUpLearnset; // size = 0x20
 
 typedef struct AIDecisionScratch {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x04 */ s32 unk_04[1];
-    /* 0x08 */ char unk08[0xC];
+    /* 0x00 */ u8 switchChance; // Out of 255.
+    /* 0x01 */ u8 switchTarget; // Team slot.
+    /* 0x02 */ u8 moveCount;
+    /* 0x04 */ s32 moveScores[4];
 } AIDecisionScratch; // size = 0x14
 
 typedef struct AIDifficultyConfig {
-    /* 0x00 */ s32 unk_00;
+    // What this skill level does. Bits read so far:
+    // 0x00000004 expects the foe to switch out (sAiFoeSwitchPredicted).
+    // 0x00000008 works out the foe's stats from its status and stages, and its Speed from who moved first.
+    // 0x00000010 counts STAB and type matchups when it scores a move; 0x00000020 scores without them.
+    // 0x00000040 may switch; 0x00000080 chooses whom to switch to instead of drawing at random.
+    // 0x00000100 picks its battle order by score instead of at random.
+    // 0x00002000 expects the move the foe last used against the same Pokemon.
+    // 0x00080000 chooses which Pokemon leads instead of drawing at random.
+    // 0x00400000 scores the moves of its whole team before it decides.
+    // 0x01000000 weighs its choices with and without the predicted switch.
+    // 0x02000000 knows every move of the foe from the start.
+    /* 0x00 */ s32 flags;
     /* 0x04 */ u8 unk_04;
     /* 0x05 */ u8 unk_05;
     /* 0x06 */ u8 unk_06;
@@ -1170,31 +1181,33 @@ typedef struct AIDifficultyConfig {
     /* 0x11 */ char unk11[0x3];
 } AIDifficultyConfig; // size = 0x14
 
-typedef struct unk_D_843C60F0 {
+// Record of the COM's skill level, loaded from the ROM by BattleAI_LoadConfiguration.
+typedef struct BattleAiConfig {
     /* 0x00 */ u8 unk_00;
     /* 0x01 */ u8 unk_01;
     /* 0x02 */ u8 unk_02;
     /* 0x03 */ char unk03[0x9];
-    /* 0x0C */ AIDecisionScratch unk_0C[3];
-} unk_D_843C60F0; // size >= 0x48
+    /* 0x0C */ AIDifficultyConfig byAdvantage[3]; // By BattleAiTeamState.advantage.
+} BattleAiConfig; // size = 0x48
 
-typedef struct unk_D_843C6148 {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ u8 unk_04;
-    /* 0x05 */ u8 unk_05;
+typedef struct BattleAiMoveCache {
+    /* 0x00 */ u8 moveId;
+    /* 0x01 */ u8 effect;
+    /* 0x02 */ u8 power;
+    /* 0x03 */ u8 type;
+    /* 0x04 */ u8 accuracy;
+    /* 0x05 */ u8 pp;
     /* 0x06 */ char unk06[0x2];
-} unk_D_843C6148; // size <= 0x8
+} BattleAiMoveCache; // size <= 0x8
 
-typedef struct unk_func_8438220C {
-    /* 0x00 */ u8 unk_00;
+// Every move of one Pokemon on the COM's team against the active foe.
+typedef struct BattleAiCandidateScores {
+    /* 0x00 */ u8 moveCount;
     /* 0x01 */ char unk01[0x3];
-    /* 0x04 */ BattleAiScoredMove unk_04[4];
-    /* 0xB4 */ u8 unk_B4;
-    /* 0xB8 */ s32 unk_B8;
-} unk_func_8438220C; // size = 0xBC
+    /* 0x04 */ BattleAiScoredMove moves[4];
+    /* 0xB4 */ u8 bestMove;
+    /* 0xB8 */ s32 bestScore;
+} BattleAiCandidateScores; // size = 0xBC
 
 typedef struct unk_func_8437F85C_arg3 {
     /* 0x00 */ u8 unk_00[3][3];
@@ -1246,14 +1259,14 @@ extern u32 D_8438A648[];
 extern Gfx D_8438A980[];
 extern u8 sBattleMechanicsSetting[];
 extern StatStageMultiplier sStatStageMultipliers[];
-extern u8 D_8438ACD4[];
+extern u8 sAccuracyStageMultipliers[];
 extern u8 sTypeEffects[];
 extern u8* sSide1PokemonThumbnailImage;
 extern u8* sSide2PokemonThumbnailImage;
 
 extern u8 sBattleMoveFailed;
 extern u8 sBattleCritFlag;
-extern u8 D_843C4DA9;
+extern u8 sMoveDealtDamage;
 extern u8 D_843C4DAA;
 extern s32 sTypeEffectiveness;
 // extern unk_D_843C4E44 D_843C4E44;
@@ -3571,7 +3584,7 @@ s32 BattleAI_IsPriorityTableMove(u8 arg0, u8 arg1);
 u8 BattleAI_ScoreCategorySetLowPP(BattleAiMonState* arg0, BattleAiMonState* arg1);
 u8 BattleAI_ScoreCategorySetReady(BattleAiMonState* arg0, BattleAiMonState* arg1);
 u8 BattleAI_HasExactlyOneUsableCandidate(BattleAiTeamState* arg0);
-void BattleAI_InitializeOrderCandidates(TeamRoster* arg0, TeamRoster* arg1, TeamRoster* arg2, unk_D_843C5568* arg3,
+void BattleAI_InitializeOrderCandidates(TeamRoster* arg0, TeamRoster* arg1, TeamRoster* arg2, BattleAiSideState* arg3,
                                         s32 arg4);
 void BattleAI_UpdateRememberedMoveCandidate(BattleAiMonState* arg0, u8 arg1);
 u16 BattleAI_ScoreMove(BattleMonRuntime* arg0, BattleMonRuntime* arg1, u8 arg2);
@@ -3580,7 +3593,7 @@ s32 BattleAI_ScoreAllCandidateMoves(BattleAiMonState* arg0, BattleAiMonState* ar
 s32 BattleAI_ScoreAllCandidateMovesRatioToMaxHp(BattleAiMonState* arg0, BattleAiMonState* arg1, u8* arg2, u8 arg3);
 s32 BattleAI_ScoreAllCandidateMovesRatioToCurrentHp(BattleAiMonState* arg0, BattleAiMonState* arg1, u8* arg2, u8 arg3);
 void func_8437921C(void);
-u8 BattleAI_CalcStagedMovePower(BattleMonRuntime* arg0, BattleMonRuntime* arg1, u8 arg2, u8 arg3);
+u8 BattleAI_CalcStagedAccuracy(BattleMonRuntime* arg0, BattleMonRuntime* arg1, u8 arg2, u8 arg3);
 void BattleAI_ApplyInverseWeightScale(u8 arg0, u8* arg1);
 void BattleAI_BuildMoveCandidateScores(BattleAiMonState* arg0, BattleAiMonState* arg1, s32 arg2, u8 arg3, u8 arg4,
                                        BattleAiScoredMove* arg5);
@@ -3615,18 +3628,18 @@ u8 BattleAI_SelectBestSwitchCandidateIndex(BattleAiTeamState* arg0, BattleAiTeam
 u8 BattleAI_SelectBestAttackTargetIndex(BattleAiMonState* arg0, s32* arg1, s32* arg2, BattleAiTeamState* arg3, u8 arg4,
                                         s32 arg5);
 s32 BattleAI_ScoreSwitchUrgencyFromThreatMove(BattleAiMonState* arg0, BattleAiMonState* arg1, u8 arg2);
-s32 BattleAI_ComputeAttackTargetScore(unk_func_8438220C* arg0);
+s32 BattleAI_ComputeAttackTargetScore(BattleAiCandidateScores* arg0);
 s32 BattleAI_ScoreAttackOption(BattleAiMonState* arg0, BattleAiMonState* arg1, BattleAiTeamState* arg2, u8* arg3,
                                s32* arg4, s32* arg5, s32* arg6, s32* arg7, s32* arg8);
 s32 BattleAI_ScoreAttackOptionDoubles(BattleAiMonState* arg0, BattleAiMonState* arg1, BattleAiTeamState* arg2, u8* arg3,
-                                      unk_func_8438220C* arg4);
+                                      BattleAiCandidateScores* arg4);
 u8 BattleAI_ScoreAttackVsSwitch(BattleAiMonState* arg0, BattleAiMonState* arg1, BattleAiTeamState* arg2,
-                                BattleAiTeamState* arg3, u8* arg4, unk_func_8438220C* arg5);
+                                BattleAiTeamState* arg3, u8* arg4, BattleAiCandidateScores* arg5);
 u16 BattleAI_ApplyStatStageModifier(u16* arg0, u16 arg1, u8 arg2);
 void BattleAI_SimulateStatBoostGuess(BattleMonRuntime* arg0, BattleMonRuntime* arg1, u8 arg2, u8 arg3);
-void BattleAI_BuildAllCandidateMoveScores(unk_func_8438220C* arg0);
-void BattleAI_RefineAllCandidateMoveScores(unk_func_8438220C* arg0);
-u8 BattleAI_DecideFinalAction(unk_func_8438220C* arg0);
+void BattleAI_BuildAllCandidateMoveScores(BattleAiCandidateScores* arg0);
+void BattleAI_RefineAllCandidateMoveScores(BattleAiCandidateScores* arg0);
+u8 BattleAI_DecideFinalAction(BattleAiCandidateScores* arg0);
 s32 BattleAI_DecideAction(void);
 s32 BattleAI_ResolveTiedActionChoice(s32 arg0);
 s32 BattleAI_MatchesLastMoveCategory(u8 arg0, u8 arg1);
@@ -3636,8 +3649,8 @@ s32 BattleAI_IsRestrictedRandomMove(u8 arg0);
 s32 BattleAI_IsMoveExcludedForSpecies(BattleMonRuntime* arg0, s32 arg1, u8 arg2, u8 arg3);
 s32 BattleAI_IsMoveIneffective(BattleMonRuntime* arg0, BattleMonRuntime* arg1, u8 arg2);
 void BattleAI_SyncTeamStateFromRuntime(void);
-s32 func_843831A0(TeamRoster* arg0, TeamRoster* arg1, TeamRoster* arg2, s32 ai_difficulty, u8* arg4, s32 rule_category,
-                  s32 arg6);
+s32 BattleAI_ChooseBattleOrder(TeamRoster* arg0, TeamRoster* arg1, TeamRoster* arg2, s32 ai_difficulty, u8* arg4,
+                               s32 rule_category, s32 arg6);
 void BattleAI_RecordUsedMove(UNUSED s32 arg0, UNUSED s32 arg1, s32 arg2);
 s32 BattleAI_ChooseAction(UNUSED s32 arg0);
 void BattleAI_InitTrainerRecords(void);

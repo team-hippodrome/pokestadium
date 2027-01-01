@@ -342,12 +342,12 @@ void TeamSelection_Preview_DrawPokemonDetails(unk_D_8423D3A8* arg0, s32 arg1) {
             Font_SetActive(4, 0);
             Font_Printf(temp_s4 + 0x72, temp_s5 + 0x26, "タイプ１");
             Font_Printf(temp_s4 + 0x72, temp_s5 + 0x3A,
-                        D_80071D88[PokemonType_ToDisplayIndex(temp_s6->type1)].type_name);
+                        gTypeDisplayInfo[PokemonType_ToDisplayIndex(temp_s6->type1)].type_name);
 
             if (temp_s6->type1 != temp_s6->type2) {
                 Font_Printf(temp_s4 + 0xC2, temp_s5 + 0x26, "タイプ２");
                 Font_Printf(temp_s4 + 0xC2, temp_s5 + 0x3A,
-                            D_80071D88[PokemonType_ToDisplayIndex(temp_s6->type2)].type_name);
+                            gTypeDisplayInfo[PokemonType_ToDisplayIndex(temp_s6->type2)].type_name);
             }
 
             Font_SetActive(8, 2);

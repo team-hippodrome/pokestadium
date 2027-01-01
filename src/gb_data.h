@@ -65,7 +65,7 @@ extern ColoredString sStatusDisplayInfo[8];
 // JP's battle HUD indexes the status entries from here, one past sStatusDisplayInfo's empty first entry.
 extern ColoredString sStatusDisplayLabels[];
 #endif
-extern ColoredString D_80071D88[];
+extern ColoredString gTypeDisplayInfo[];
 
 typedef struct GbPokemonRecord {
     /* 0x00 */ u8 unk_00;

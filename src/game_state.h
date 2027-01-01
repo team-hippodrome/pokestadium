@@ -23,13 +23,13 @@ typedef struct unk_D_800AE520 {
 
 typedef struct BattleMonSpecies {
     /* 0x00 */ u8 id;
-    /* 0x01 */ u8 unk_01;
+    /* 0x01 */ u8 internalIndex; // Index number used by the Game Boy games.
 } BattleMonSpecies; // size = 0x2
 
 typedef struct BattleMon {
     /* 0x00 */ BattleMonSpecies species;
     /* 0x02 */ u16 hp;
-    /* 0x04 */ u8 unk_04;
+    /* 0x04 */ u8 boxLevel; // The Game Boy record has the level twice; this copy is the one kept in PC boxes.
     /* 0x05 */ u8 statusCondition;
     /* 0x06 */ u8 type1;
     /* 0x07 */ u8 type2;

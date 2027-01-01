@@ -334,15 +334,16 @@ void Trade_DrawInfoBox(unk_D_82F20A10* arg0) {
         Font_Printf(arg0->unk_04 + 0xE4, arg0->unk_06 + 0x28, "タイプ");
         Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         Font_Printf(arg0->unk_04 + 0x120, arg0->unk_06 + 0x28, "1/");
-        Gfx_SetEnvColor(D_80071D88[temp_s0].color.r, D_80071D88[temp_s0].color.g, D_80071D88[temp_s0].color.b, 0xFF);
-        Font_Printf(arg0->unk_04 + 0x120, arg0->unk_06 + 0x28, "  %s", D_80071D88[temp_s0].type_name);
+        Gfx_SetEnvColor(gTypeDisplayInfo[temp_s0].color.r, gTypeDisplayInfo[temp_s0].color.g,
+                        gTypeDisplayInfo[temp_s0].color.b, 0xFF);
+        Font_Printf(arg0->unk_04 + 0x120, arg0->unk_06 + 0x28, "  %s", gTypeDisplayInfo[temp_s0].type_name);
 
         if (sp11C->type1 != sp11C->type2) {
             Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             Font_Printf(arg0->unk_04 + 0x19E, arg0->unk_06 + 0x28, "2/");
-            Gfx_SetEnvColor(D_80071D88[temp_s1_2].color.r, D_80071D88[temp_s1_2].color.g, D_80071D88[temp_s1_2].color.b,
-                            0xFF);
-            Font_Printf(arg0->unk_04 + 0x19E, arg0->unk_06 + 0x28, "  %s", D_80071D88[temp_s1_2].type_name);
+            Gfx_SetEnvColor(gTypeDisplayInfo[temp_s1_2].color.r, gTypeDisplayInfo[temp_s1_2].color.g,
+                            gTypeDisplayInfo[temp_s1_2].color.b, 0xFF);
+            Font_Printf(arg0->unk_04 + 0x19E, arg0->unk_06 + 0x28, "  %s", gTypeDisplayInfo[temp_s1_2].type_name);
         }
 
         Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
@@ -380,14 +381,15 @@ void Trade_DrawInfoBox(unk_D_82F20A10* arg0) {
         Font_Printf(arg0->unk_04 + 0xE4, arg0->unk_06 + 0x28, Text_GetString(NULL, 0, gTradeStrings, 0xC));
         Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         Font_Printf(arg0->unk_04 + 0x120, arg0->unk_06 + 0x28, "1/");
-        Gfx_SetEnvColor(D_80071D88[temp_s0].color.r, D_80071D88[temp_s0].color.g, D_80071D88[temp_s0].color.b, 0xFF);
+        Gfx_SetEnvColor(gTypeDisplayInfo[temp_s0].color.r, gTypeDisplayInfo[temp_s0].color.g,
+                        gTypeDisplayInfo[temp_s0].color.b, 0xFF);
         Font_Printf(arg0->unk_04 + 0x13E, arg0->unk_06 + 0x28, "%s", Trade_GetTypeName(sp11C->type1));
 
         if (sp11C->type1 != sp11C->type2) {
             Gfx_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
             Font_Printf(arg0->unk_04 + 0x19E, arg0->unk_06 + 0x28, "2/");
-            Gfx_SetEnvColor(D_80071D88[temp_s1_2].color.r, D_80071D88[temp_s1_2].color.g, D_80071D88[temp_s1_2].color.b,
-                            0xFF);
+            Gfx_SetEnvColor(gTypeDisplayInfo[temp_s1_2].color.r, gTypeDisplayInfo[temp_s1_2].color.g,
+                            gTypeDisplayInfo[temp_s1_2].color.b, 0xFF);
             Font_Printf(arg0->unk_04 + 0x1BC, arg0->unk_06 + 0x28, "%s", Trade_GetTypeName(sp11C->type2));
         }
 
@@ -439,7 +441,7 @@ void Trade_DrawInfoBox(unk_D_82F20A10* arg0) {
                 }
 
                 if (Trade_IsMoveInvalid(sp11C->moves[i]) == 0) {
-                    sp70 = &D_80071D88[gMoveDisplayInfo[sp11C->moves[i] - 1].type].color;
+                    sp70 = &gTypeDisplayInfo[gMoveDisplayInfo[sp11C->moves[i] - 1].type].color;
 #if defined(VERSION_JP)
                     sp74 = gMoveDisplayInfo[sp11C->moves[i] - 1].name;
                 } else {

@@ -349,7 +349,7 @@ s32 LabPCList_CompareByPointer(unk_func_8830867C_02C_0CC_000* arg0, unk_func_883
 
 s32 LabPCList_CompareBySpeciesGroup(unk_func_8830867C_02C_0CC* arg0, unk_func_8830867C_02C_0CC* arg1) {
 #if defined(VERSION_JP)
-    s32 var_v1 = *(s32*)&arg0->unk_00[0]->unk_08.unk_04 - *(s32*)&arg1->unk_00[0]->unk_08.unk_04;
+    s32 var_v1 = *(s32*)&arg0->unk_00[0]->unk_08.boxLevel - *(s32*)&arg1->unk_00[0]->unk_08.boxLevel;
 #else
     s32 var_v1 = *(s32*)&arg0->unk_00[0]->unk_08 - *(s32*)&arg1->unk_00[0]->unk_08;
 #endif

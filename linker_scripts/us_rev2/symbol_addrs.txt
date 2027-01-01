@@ -900,7 +900,7 @@ D_2011C60 = 0x02011C60;
 D_20130A0 = 0x020130A0;
 D_84211B50 = 0x84211B80; // size:0x4D10
 D_B0000800 = 0xB0000800;
-D_842168A0 = 0x842168D0; // size:0x13610
+sRentalCarousel = 0x842168D0; // size:0x13610
 D_2029CE0 = 0x02029CE0;
 D_84210DA0 = 0x84210DD0; // size:0x38
 D_20068E0 = 0x020068E0;
@@ -1499,9 +1499,9 @@ sTrailPoints = 0x843976D8; // size:0x1900
 sWaterHeightMap = 0x84395260; // size:0x2410
 sWaterSurface = 0x8439CAF0; // size:0x1C14
 gBattleAI_ActivePokemon = 0x843C55F8; // size:0xB38
-D_843C60C0 = 0x843C6150; // size:0x28
-D_843C60F0 = 0x843C6180; // size:0x48
-D_843C5310 = 0x843C53A0; // size:0x240
+sAiDecisions = 0x843C6150; // size:0x28
+sAiConfig = 0x843C6180; // size:0x48
+sAiLearnsets = 0x843C53A0; // size:0x240
 
 // Semantic aliases introduced by the rental naming pass. Keep the original
 // address-based labels available for assembly that has not yet been renamed.

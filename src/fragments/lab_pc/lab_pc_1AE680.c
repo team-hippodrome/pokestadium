@@ -204,7 +204,7 @@ void func_88206110(BattleMon* arg0) {
 
     Pokemon_PrepareBattleMon(arg0);
 
-    arg0->unk_04 = arg0->level;
+    arg0->boxLevel = arg0->level;
 
 #if defined(VERSION_JP)
     HAL_Strcpy(arg0->nickname, D_8006FF00[arg0->species.id - 1].name);

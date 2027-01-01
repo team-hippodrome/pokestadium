@@ -419,6 +419,7 @@ void BattleScene_RebindParticipantTeamMember(ActivePokemon* pokemon, s32 team_me
     pokemon->thumbnail.tagTeam = state->teamMemberIndex;
 }
 
+/* Whether a Pokemon on the team is already frozen for Freeze Clause. It repeats the Rest test of Sleep Clause. */
 s32 Battle_FreezeClauseInEffect(ActivePokemon* active_pokemon) {
     s32 i;
     ActivePokemonState* state;
@@ -429,7 +430,7 @@ s32 Battle_FreezeClauseInEffect(ActivePokemon* active_pokemon) {
     for (i = 0; i < BattleScene_GetTeamMemberTeamSize(active_pokemon); i++) {
         pokemon = &active_pokemon->teamRoster->pokemonPicked[i];
         if ((pokemon->statusCondition & STATUS_FREEZE) &&
-            (active_pokemon->state.runtime.roster[state->rosterIndex + state->teamMemberIndex * 3] == 0)) {
+            (active_pokemon->state.runtime.restTurnsLeft[state->rosterIndex + state->teamMemberIndex * 3] == 0)) {
             return 1;
         }
     }
@@ -438,7 +439,8 @@ s32 Battle_FreezeClauseInEffect(ActivePokemon* active_pokemon) {
         for (i = 0; i < BattleScene_GetPartnerTeamSize(active_pokemon); i++) {
             pokemon = &active_pokemon->sessionTeams->tagTeamMember[state->teamMemberIndex == 0]->pokemonPicked[i];
             if ((pokemon->statusCondition & STATUS_FREEZE) &&
-                (active_pokemon->state.runtime.roster[state->rosterIndex + (state->teamMemberIndex == 0) * 3] == 0)) {
+                (active_pokemon->state.runtime.restTurnsLeft[state->rosterIndex + (state->teamMemberIndex == 0) * 3] ==
+                 0)) {
                 return 1;
             }
         }
@@ -447,6 +449,8 @@ s32 Battle_FreezeClauseInEffect(ActivePokemon* active_pokemon) {
     return 0;
 }
 
+/* Whether a Pokemon on the team is already asleep for Sleep Clause. Sleep from Rest is meant not to count. */
+//!bug restTurnsLeft is read for the active Pokemon, not for the sleeping one that is being checked.
 s32 Battle_SleepClauseInEffect(ActivePokemon* active_pokemon) {
     s32 i;
     ActivePokemonState* state;
@@ -457,7 +461,7 @@ s32 Battle_SleepClauseInEffect(ActivePokemon* active_pokemon) {
     for (i = 0; i < BattleScene_GetTeamMemberTeamSize(active_pokemon); i++) {
         pokemon = &active_pokemon->teamRoster->pokemonPicked[i];
         if ((pokemon->statusCondition & STATUS_SLEEP_MASK) &&
-            (active_pokemon->state.runtime.roster[state->rosterIndex + state->teamMemberIndex * 3] == 0)) {
+            (active_pokemon->state.runtime.restTurnsLeft[state->rosterIndex + state->teamMemberIndex * 3] == 0)) {
             return 1;
         }
     }
@@ -466,7 +470,8 @@ s32 Battle_SleepClauseInEffect(ActivePokemon* active_pokemon) {
         for (i = 0; i < BattleScene_GetPartnerTeamSize(active_pokemon); i++) {
             pokemon = &active_pokemon->sessionTeams->tagTeamMember[state->teamMemberIndex == 0]->pokemonPicked[i];
             if ((pokemon->statusCondition & STATUS_SLEEP_MASK) &&
-                (active_pokemon->state.runtime.roster[state->rosterIndex + (state->teamMemberIndex == 0) * 3] == 0)) {
+                (active_pokemon->state.runtime.restTurnsLeft[state->rosterIndex + (state->teamMemberIndex == 0) * 3] ==
+                 0)) {
                 return 1;
             }
         }

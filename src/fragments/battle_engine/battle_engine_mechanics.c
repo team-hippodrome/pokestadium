@@ -35,15 +35,15 @@ typedef struct unk_D_843C4DA0 {
     /* 0x30 */ char unk2E[0x1E];
 } unk_D_843C4DA0; // size = 0x4C
 
-static u16 D_843C4DA0;
-static u8 D_843C4DA2;
+static u16 sMultiHitDamageTotal; // Damage of the last move, summed over the strikes of a multi-hit move.
+static u8 sBattleRandomRoll;     // Last roll for accuracy, a critical hit, confusion or paralysis.
 static u8 D_843C4DA3;
 u8 sBattleMoveFailed;
 u8 sBattleCritFlag;
 static u8 D_843C4DA6;
 static u8 D_843C4DA7;
 static u8 D_843C4DA8;
-u8 D_843C4DA9;
+u8 sMoveDealtDamage; // Set once damage is resolved; a side effect that then fails shows no failure message.
 u8 D_843C4DAA;
 static u8 D_843C4DAB;
 static u8 D_843C4DAC;
@@ -53,7 +53,7 @@ static u8 D_843C4DAF;
 static u8 D_843C4DB0;
 static u8 D_843C4DB1;
 static u8 D_843C4DB2;
-static u8 D_843C4DB3;
+static u8 sMoveEffectiveness; // Bit 7: STAB; bits 0-6: type effectiveness in tenths.
 static u8 D_843C4DB4;
 static u8 D_843C4DB5;
 static u8 D_843C4DB6;
@@ -70,10 +70,11 @@ static u8 D_843C4DC0;
 static u8 D_843C4DC1;
 static u8 D_843C4DC2;
 u16 sBattleDamage;
-static u16 D_843C4DC6;
-static u16 D_843C4DC8;
-static u16 D_843C4DCA;
-static u16 D_843C4DCC;
+// Inputs of the damage formula in Battle_CalcDamage.
+static u16 sDamagePower;
+static u16 sDamageAttack;
+static u16 sDamageDefense;
+static u16 sDamageLevel;
 static s32 pad_D_843C4DD0;
 static s32 pad_D_843C4DD4;
 static s32 pad_D_843C4DD8;
@@ -90,8 +91,11 @@ BattleMonRuntime* sBattleUser;
 BattleMonRuntime* sBattleTarget;
 static BattleMonRuntime D_843C5240[2];
 
-// Byte 0 selects mechanics branches: 1 is the default; 2 changes sleep duration/clause handling.
-// The complete identities of the alternative profiles remain unresolved.
+// Byte 0 selects mechanics branches: 1 is the default, and nothing writes another value. Any other value makes
+// Focus Energy divide the critical-hit rate (Battle_CheckCriticalHit), uses the general stage table for accuracy
+// (ApplyAccuracyStageMultipliers), gives Struggle STAB and type matchups (Battle_ApplyTypeEffectAndSTAB) and repeats
+// the burn and paralysis stat cuts after every stat change (BattleEffect_LowerStat). 2 also changes sleep duration
+// and turns off Sleep Clause (BattleEffect_Sleep).
 u8 sBattleMechanicsSetting[] = {
     0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x0E, 0x4A, 0x00, 0x00,
     0x60, 0x69, 0x75, 0x78, 0x85, 0x00, 0x00, 0x00, 0x61, 0x64, 0x66, 0x68, 0x8C, 0x00, 0x00, 0x00,
@@ -99,12 +103,14 @@ u8 sBattleMechanicsSetting[] = {
     0x2F, 0x40, 0x44, 0x46, 0x47, 0x51, 0x59, 0x5A, 0x5B, 0x5C, 0x67, 0x6A, 0x6B, 0x6E, 0x6F, 0x76,
     0x7A, 0x80, 0x84, 0x8B, 0x8D, 0x91, 0x94, 0x96, 0x97, 0x9A, 0x9C, 0x9F, 0xA3, 0xA4, 0x00, 0x00,
 };
-static u8 D_8438ACB0[] = { 1, 0x20, 0x43, 0x54, 0x56 };
+// Effects that always fail against a Substitute: sleep (0x01 and 0x20), paralysis, Leech Seed and Disable.
+static u8 sSubstituteBlockedEffects[] = { 1, 0x20, 0x43, 0x54, 0x56 };
 StatStageMultiplier sStatStageMultipliers[] = {
     { 0x19, 0x64 }, { 0x1C, 0x64 }, { 0x21, 0x64 }, { 0x28, 0x64 }, { 0x32, 0x64 }, { 0x42, 0x64 }, { 0x01, 0x01 },
     { 0x0F, 0x0A }, { 0x02, 0x01 }, { 0x19, 0x0A }, { 0x03, 0x01 }, { 0x23, 0x0A }, { 0x04, 0x01 },
 };
-u8 D_8438ACD4[] = {
+// Accuracy and evasion stages, as StatStageMultiplier pairs.
+u8 sAccuracyStageMultipliers[] = {
     0x01, 0x03, 0x24, 0x64, 0x2B, 0x64, 0x01, 0x02, 0x42, 0x64, 0x4B, 0x64, 0x01,
     0x01, 0x85, 0x64, 0xA6, 0x64, 0x02, 0x01, 0xE9, 0x64, 0x85, 0x32, 0x03, 0x01,
 };
@@ -133,7 +139,8 @@ static u32 D_8438ADEC[] = {
 static u32 D_8438ADFC[] = {
     0x1B000000,
 };
-static u32 D_8438AE00[] = {
+// Super Fang and special damage, which skip the damage formula.
+static u32 sFixedDamageEffects[] = {
     0x28290000,
 };
 static u32 D_8438AE04[] = {
@@ -239,7 +246,7 @@ void Battle_ResetTransientRuntimeState(s32 arg0, s32 arg1) {
 
     ShowDamageMessage(arg0, arg1);
     D_843C4DC2 = 0;
-    D_843C4DB3 = 0;
+    sMoveEffectiveness = 0;
     sp1C->moveCache.moveId = 0;
     sp1C->lastMove = 0;
     sp18->lastMove = 0;
@@ -475,47 +482,47 @@ void ComputeAllPokemonStats(BattleMon* arg0) {
 /* Select damage power, offensive/defensive stats and level, including screens and critical hits. */
 void InitBattleParameters(void) {
     sBattleDamage = 0;
-    D_843C4DC6 = sBattleUser->moveCache.power;
-    if (D_843C4DC6) {
+    sDamagePower = sBattleUser->moveCache.power;
+    if (sDamagePower) {
         if (sBattleUser->moveCache.type < 0x14) {
-            D_843C4DCA = sBattleTarget->modifiedDefense;
+            sDamageDefense = sBattleTarget->modifiedDefense;
             if (sBattleTarget->uniqueStatusFlags & UNIQUE_STATUS_REFLECT) {
-                D_843C4DCA *= 2;
+                sDamageDefense *= 2;
             }
 
             if (sBattleCritFlag != 0) {
-                D_843C4DCA = sBattleTarget->unmodifiedDefense;
-                D_843C4DC8 = sBattleUser->unmodifiedAttack;
+                sDamageDefense = sBattleTarget->unmodifiedDefense;
+                sDamageAttack = sBattleUser->unmodifiedAttack;
             } else {
-                D_843C4DC8 = sBattleUser->modifiedAttack;
+                sDamageAttack = sBattleUser->modifiedAttack;
             }
         } else {
-            D_843C4DCA = sBattleTarget->modifiedSpecial;
+            sDamageDefense = sBattleTarget->modifiedSpecial;
             if (sBattleTarget->uniqueStatusFlags & UNIQUE_STATUS_LIGHT_SCREEN) {
-                D_843C4DCA *= 2;
+                sDamageDefense *= 2;
             }
 
             if (sBattleCritFlag != 0) {
-                D_843C4DCA = sBattleTarget->unmodifiedSpecial;
-                D_843C4DC8 = sBattleUser->unmodifiedSpecial;
+                sDamageDefense = sBattleTarget->unmodifiedSpecial;
+                sDamageAttack = sBattleUser->unmodifiedSpecial;
             } else {
-                D_843C4DC8 = sBattleUser->modifiedSpecial;
+                sDamageAttack = sBattleUser->modifiedSpecial;
             }
         }
 
-        if (D_843C4DC8 & 0xFF00) {
-            if (D_843C4DCA & 0xFF00) {
-                D_843C4DC8 >>= 2;
-                D_843C4DCA >>= 2;
-                if (D_843C4DC8 == 0) {
-                    D_843C4DC8 = 1;
+        if (sDamageAttack & 0xFF00) {
+            if (sDamageDefense & 0xFF00) {
+                sDamageAttack >>= 2;
+                sDamageDefense >>= 2;
+                if (sDamageAttack == 0) {
+                    sDamageAttack = 1;
                 }
             }
         }
 
-        D_843C4DCC = sBattleUser->level;
+        sDamageLevel = sBattleUser->level;
         if (sBattleCritFlag != 0) {
-            D_843C4DCC *= 2;
+            sDamageLevel *= 2;
         }
     }
 }
@@ -525,9 +532,9 @@ s32 Battle_CalcDamage(void) {
     s32 temp_v0 = sBattleUser->moveCache.effect;
 
     if (temp_v0 == 7) {
-        D_843C4DCA >>= 1;
-        if (D_843C4DCA == 0) {
-            D_843C4DCA = 1;
+        sDamageDefense >>= 1;
+        if (sDamageDefense == 0) {
+            sDamageDefense = 1;
         }
     }
 
@@ -536,12 +543,12 @@ s32 Battle_CalcDamage(void) {
             return Battle_CheckMoveSuccess();
         }
 
-        if (D_843C4DC6 == 0) {
+        if (sDamagePower == 0) {
             return 0;
         }
     }
 
-    sBattleDamage += (((((D_843C4DCC * 2) / 5) + 2) * D_843C4DC6 * D_843C4DC8) / D_843C4DCA) / 50;
+    sBattleDamage += (((((sDamageLevel * 2) / 5) + 2) * sDamagePower * sDamageAttack) / sDamageDefense) / 50;
     if (sBattleDamage > 0x3E4) {
         sBattleDamage = 0x3E4;
     }
@@ -632,7 +639,7 @@ void ApplyAccuracyStageMultipliers(void) {
     s32 idx2;
 
     if (sBattleMechanicsSetting[0] == 1) {
-        var_v0 = D_8438ACD4;
+        var_v0 = sAccuracyStageMultipliers;
     } else {
         var_v0 = sStatStageMultipliers;
     }
@@ -683,7 +690,8 @@ void HandleMoveEffectFlags(void) {
         }
 
         if (sBattleUser->moveCache.effect == 3 || sBattleUser->moveCache.effect == 8 ||
-            ((sBattleMechanicsSetting[0] == 1) && (IsByteInArray(sBattleUser->moveCache.effect, D_8438ACB0, 5) != 0))) {
+            ((sBattleMechanicsSetting[0] == 1) &&
+             (IsByteInArray(sBattleUser->moveCache.effect, sSubstituteBlockedEffects, 5) != 0))) {
             MarkAttackFailed();
             return;
         }
@@ -709,12 +717,12 @@ void HandleMoveEffectFlags(void) {
                 ApplyAccuracyStageMultipliers();
             }
 
-            D_843C4DA2 = Battle_RandomAccuracy();
-            if (D_843C4DA2 == 0xFF) {
-                D_843C4DA2 = Battle_RandomAccuracy();
+            sBattleRandomRoll = Battle_RandomAccuracy();
+            if (sBattleRandomRoll == 0xFF) {
+                sBattleRandomRoll = Battle_RandomAccuracy();
             }
 
-            if (D_843C4DA2 >= sBattleUser->moveCache.accuracy) {
+            if (sBattleRandomRoll >= sBattleUser->moveCache.accuracy) {
                 MarkAttackFailed();
             }
         }
@@ -880,7 +888,7 @@ void Battle_ApplyRageContinuation(void) {
 
 /* Queue the effectiveness response from the accumulated type-effectiveness category. */
 void Battle_QueueEffectivenessMessage(void) {
-    sTypeEffectiveness = D_843C4DB3 & 0x7F;
+    sTypeEffectiveness = sMoveEffectiveness & 0x7F;
     if (sTypeEffectiveness >= 0xB) {
         BATTLE_QUEUE_MESSAGE0(sBattleMessageQueues->buffer[1], 0x29);
     } else if (sTypeEffectiveness < 0xA) {
@@ -902,7 +910,7 @@ void Battle_QueueCriticalHitMessage(void) {
             sBattleScene.scene->hitReactionKind = BATTLE_HIT_REACTION_SUBSTITUTE;
             break;
     }
-    sp1C->unk_5B = sBattleCritFlag;
+    sp1C->critFlagTaken = sBattleCritFlag;
     sBattleCritFlag = 0;
 }
 
@@ -953,9 +961,9 @@ void Battle_ResolveMoveDamage(void) {
         default:
             if (sBattleUser->moveCache.power != 0) {
                 if (sBattleUser->immobilizedReason & 4) {
-                    D_843C4DA0 += sBattleDamage;
+                    sMultiHitDamageTotal += sBattleDamage;
                 } else {
-                    D_843C4DA0 = sBattleDamage;
+                    sMultiHitDamageTotal = sBattleDamage;
                 }
                 break;
             }
@@ -971,7 +979,7 @@ void Battle_ResolveMoveDamage(void) {
 void Battle_QueueMoveFailureAndApplyRecoil(void) {
     BattleMonRuntime* sp1C;
 
-    if (D_843C4DB3 & 0x7F) {
+    if (sMoveEffectiveness & 0x7F) {
         if (sBattleCritFlag == 0xFF) {
             BATTLE_SET_MESSAGE_TOKEN(0x19, Battle_GetActiveMonNickname(sActivePokemon[!sBattleScene.scene->actingSide]));
             BATTLE_QUEUE_MESSAGE1(sBattleMessageQueues->buffer[1], 0x19, Battle_GetActiveMonNickname(sActivePokemon[!sBattleScene.scene->actingSide]));
@@ -1180,18 +1188,19 @@ void Battle_ApplyTypeEffectAndSTAB(void) {
     if ((sBattleMechanicsSetting[0] != 1) || (sBattleUser->moveCache.moveId != STRUGGLE)) {
         if ((temp_t1 == temp_a1) || (temp_t1 == temp_a3)) {
             sBattleDamage += sBattleDamage >> 1;
-            D_843C4DB3 |= 0x80;
+            sMoveEffectiveness |= 0x80;
         }
 
         var_a3 = &sTypeEffects[0];
-        while (var_a3->unk_00 != 0xFF) {
-            if ((var_a3->unk_00 == temp_t1) && ((var_a3->unk_01 == var_v1) || (var_a3->unk_01 == temp_a0))) {
+        while (var_a3->attackType != 0xFF) {
+            if ((var_a3->attackType == temp_t1) &&
+                ((var_a3->defenseType == var_v1) || (var_a3->defenseType == temp_a0))) {
 #if defined(VERSION_JP)
                 // JP keeps the last matching multiplier instead of counting effectiveness steps.
-                D_843C4DB3 = (D_843C4DB3 & 0x80) + var_a3->unk_02;
+                sMoveEffectiveness = (sMoveEffectiveness & 0x80) + var_a3->multiplier;
 #else
-                if (var_a3->unk_02 != 0) {
-                    if (var_a3->unk_02 >= 0xB) {
+                if (var_a3->multiplier != 0) {
+                    if (var_a3->multiplier >= 0xB) {
                         var_v0++;
                     } else {
                         var_v0--;
@@ -1199,7 +1208,7 @@ void Battle_ApplyTypeEffectAndSTAB(void) {
                 }
 #endif
 
-                sBattleDamage = (sBattleDamage * var_a3->unk_02) / 10;
+                sBattleDamage = (sBattleDamage * var_a3->multiplier) / 10;
 
                 if (sBattleDamage == 0) {
                     sBattleMoveFailed = 1;
@@ -1212,7 +1221,7 @@ void Battle_ApplyTypeEffectAndSTAB(void) {
         switch (var_v0) {
             case 1:
             case 2:
-                D_843C4DB3 = (D_843C4DB3 & 0x80) + 5;
+                sMoveEffectiveness = (sMoveEffectiveness & 0x80) + 5;
                 break;
 
             case 3:
@@ -1220,7 +1229,7 @@ void Battle_ApplyTypeEffectAndSTAB(void) {
 
             case 4:
             case 5:
-                D_843C4DB3 = (D_843C4DB3 & 0x80) + 0x14;
+                sMoveEffectiveness = (sMoveEffectiveness & 0x80) + 0x14;
                 break;
         }
 #endif
@@ -1318,8 +1327,8 @@ s32 Battle_CheckCriticalHit(void) {
         sp18 = 1;
     }
 
-    D_843C4DA2 = Battle_Random();
-    if (D_843C4DA2 >= sp18) {
+    sBattleRandomRoll = Battle_Random();
+    if (sBattleRandomRoll >= sp18) {
         return 0;
     }
     sBattleCritFlag = 1;
@@ -1339,8 +1348,8 @@ s32 Battle_CheckMonCanAct(void) {
 
     if (sBattleUser->pendingStatusCondition & 7) {
         sBattleUser->pendingStatusCondition = (sBattleUser->pendingStatusCondition & 7) - 1;
-        if (temp_v1->roster[temp_v0->rosterIndex + temp_v0->teamMemberIndex * 3] != 0) {
-            temp_v1->roster[temp_v0->rosterIndex + temp_v0->teamMemberIndex * 3]--;
+        if (temp_v1->restTurnsLeft[temp_v0->rosterIndex + temp_v0->teamMemberIndex * 3] != 0) {
+            temp_v1->restTurnsLeft[temp_v0->rosterIndex + temp_v0->teamMemberIndex * 3]--;
         }
 
         if (sBattleUser->pendingStatusCondition != 0) {
@@ -1412,8 +1421,8 @@ s32 Battle_CheckMonCanAct(void) {
             Battle_QueueMoveCategoryMessage();
             BATTLE_SET_MESSAGE_TOKEN(0x19, Battle_GetActiveMonNickname(sActivePokemon[sBattleScene.scene->actingSide]));
             BATTLE_QUEUE_MESSAGE1(sBattleMessageQueues->buffer[5], 0xD, Battle_GetActiveMonNickname(sActivePokemon[sBattleScene.scene->actingSide]));
-            D_843C4DA2 = Battle_Random();
-            if (D_843C4DA2 >= 0x80) {
+            sBattleRandomRoll = Battle_Random();
+            if (sBattleRandomRoll >= 0x80) {
                 Battle_QueueMetronomeMoveMessage();
                 sBattleScene.scene->moveEffectKind = MOVE_PRESENTATION_CONFUSION_SELF_HIT;
                 sBattleUser->immobilizedReason &= 0x80;
@@ -1461,8 +1470,8 @@ s32 Battle_CheckMonCanAct(void) {
     }
 
     if (sBattleUser->pendingStatusCondition & 0x40) {
-        D_843C4DA2 = Battle_Random();
-        if (D_843C4DA2 < 0x3F) {
+        sBattleRandomRoll = Battle_Random();
+        if (sBattleRandomRoll < 0x3F) {
             BATTLE_SET_MESSAGE_TOKEN(0x19, Battle_GetActiveMonNickname(sActivePokemon[sBattleScene.scene->actingSide]));
             BATTLE_QUEUE_MESSAGE1(sBattleMessageQueues->buffer[1], 0x10, Battle_GetActiveMonNickname(sActivePokemon[sBattleScene.scene->actingSide]));
             sBattleScene.scene->moveEffectKind = MOVE_PRESENTATION_FULL_PARALYSIS;
@@ -1539,8 +1548,8 @@ void ProcessBattleTurn(void) {
     if (sBattleUser->usedMove != 0xFF) {
         sBattleMoveFailed = 0;
         D_843C4DB5 = 0;
-        D_843C4DA9 = 0;
-        D_843C4DB3 = 0xA;
+        sMoveDealtDamage = 0;
+        sMoveEffectiveness = 0xA;
 
         switch (Battle_CheckMonCanAct()) {
             case 2:
@@ -1578,7 +1587,7 @@ void ProcessBattleTurn(void) {
                     BattleEffect_ExecuteMoveEffect();
                 }
             case 4:
-                if (IsByteInArray(sBattleUser->moveCache.effect, D_8438AE00, 2) == 0) {
+                if (IsByteInArray(sBattleUser->moveCache.effect, sFixedDamageEffects, 2) == 0) {
                     Battle_CheckCriticalHit();
                     if (Battle_Effect_Counter() != 0) {
                         InitBattleParameters();
@@ -1635,7 +1644,7 @@ void ProcessBattleTurn(void) {
                             Battle_ResolveMoveDamage();
                             Battle_QueueCriticalHitMessage();
                             Battle_QueueEffectivenessMessage();
-                            D_843C4DA9 = 1;
+                            sMoveDealtDamage = 1;
                         }
                         if (IsByteInArray(sBattleUser->moveCache.effect, D_8438AE20, 0xA) != 0) {
                             BattleEffect_ExecuteMoveEffect();
@@ -1666,7 +1675,7 @@ void ProcessBattleTurn(void) {
                             BATTLE_QUEUE_MESSAGE1(sBattleMessageQueues->buffer[14], 4, sp2C);
                             sBattleScene.scene->hitReactionKind = BATTLE_HIT_REACTION_MULTI_HIT;
                             sBattleUser->effectCounter = 0;
-                            sBattleDamage = D_843C4DA0;
+                            sBattleDamage = sMultiHitDamageTotal;
                         }
                         if (sBattleUser->moveCache.effect == 0) {
                             break;
@@ -1921,7 +1930,7 @@ void Battle_ResolveMonAction(void) {
     sp1C->currentHp = 0xFFFF;
     sp18->currentHp = 0xFFFF;
 
-    D_843C4DA0 = 0;
+    sMultiHitDamageTotal = 0;
 
     Battle_ClearAllMessageQueues();
     Battle_StoreMajorStatus(sActivePokemon[0]);

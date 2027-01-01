@@ -26,7 +26,7 @@ typedef struct BattleMonRuntime {
     /* 0x12 */ u16 currentHp;
     /* 0x14 */ u8 unk_14;
     /* 0x15 */ u8 pendingStatusCondition;
-    /* 0x16 */ u8 roster[6];
+    /* 0x16 */ u8 restTurnsLeft[6]; // Per team slot: turns of sleep left from Rest (BattleEffect_Heal).
     /* 0x1C */ u8 types[2];
     /* 0x1E */ u8 unk_1E;
     /* 0x1F */ u8 moves[4];
@@ -62,7 +62,7 @@ typedef struct BattleMonRuntime {
     /* 0x58 */ u8 lastMove;
     /* 0x59 */ u8 substituteHp;
     /* 0x5A */ u8 usedMove;
-    /* 0x5B */ u8 unk_5B;
+    /* 0x5B */ u8 critFlagTaken;  // sBattleCritFlag of the last hit taken: 1 critical hit, 2 one-hit KO.
     /* 0x5C */ u8 statChanges[8]; // Six named stages, then two unnamed entries; 7 = neutral.
 } BattleMonRuntime; // size = 0x64
 
