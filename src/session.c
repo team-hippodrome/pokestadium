@@ -158,7 +158,7 @@ typedef struct Str9 {
 
 BattleMon* Pokemon_CreateDefault(BattleMon* arg0, u8 arg1, s16 arg2) {
     arg0->species.id = arg1;
-    arg0->unk_04 = 0;
+    arg0->boxLevel = 0;
     arg0->statusCondition = 0;
 
     arg0->type1 = gSpeciesData[arg1 - 1].type1;

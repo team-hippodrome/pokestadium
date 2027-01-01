@@ -1499,9 +1499,9 @@ sTrailPoints = 0x843976D8; // size:0x1900
 sWaterHeightMap = 0x84395260; // size:0x2410
 sWaterSurface = 0x8439CAF0; // size:0x1C14
 gBattleAI_ActivePokemon = 0x843C55F8; // size:0xB38
-D_843C60C0 = 0x843C6150; // size:0x28
-D_843C60F0 = 0x843C6180; // size:0x48
-D_843C5310 = 0x843C53A0; // size:0x240
+sAiDecisions = 0x843C6150; // size:0x28
+sAiConfig = 0x843C6180; // size:0x48
+sAiLearnsets = 0x843C53A0; // size:0x240
 
 // Semantic aliases introduced by the rental naming pass. Keep the original
 // address-based labels available for assembly that has not yet been renamed.

@@ -5,33 +5,35 @@
 
 /*AI logic*/
 
-SpeciesLevelUpLearnset D_843C5310[18];
-u8 D_843C5550[0x14];
-AIDifficultyConfig* D_843C5564;
-unk_D_843C5568 gBattleAI_ActivePokemon[2];
+SpeciesLevelUpLearnset sAiLearnsets[18];
+u8 sAiLearnsetSpecies[0x14];
+AIDifficultyConfig* sAiDifficulty;
+BattleAiSideState gBattleAI_ActivePokemon[2];
 s32 pad_D_843C60A0;
-BattleAiTeamState* D_843C60A4;
-BattleAiTeamState* D_843C60A8;
-BattleAiMonState* D_843C60AC;
-BattleAiMonState* D_843C60B0;
-BattleMonRuntime* D_843C60B4;
-BattleMonRuntime* D_843C60B8;
-s32 D_843C60BC;
-AIDecisionScratch D_843C60C0[2];
-u8 D_843C60E8;
-unk_D_843C60F0 D_843C60F0;
-u8 D_843C6138[2];
-u16 D_843C613A;
-u16 D_843C613C;
-u16 D_843C613E;
-u16 D_843C6140;
-u16 D_843C6142;
-u8 D_843C6144;
-unk_D_843C6148 D_843C6148;
-s32 D_843C6150;
-u32 D_843C6154;
+// The COM's side and its foe's: the teams, the active Pokemon on each, and the battle state inside those.
+BattleAiTeamState* sAiOwnTeam;
+BattleAiTeamState* sAiFoeTeam;
+BattleAiMonState* sAiOwnMon;
+BattleAiMonState* sAiFoeMon;
+BattleMonRuntime* sAiOwnRuntime;
+BattleMonRuntime* sAiFoeRuntime;
+s32 sAiFoeSwitchPredicted;         // Set while the COM scores its choices against a Pokemon it expects to come in.
+AIDecisionScratch sAiDecisions[2]; // [0] against the active foe, [1] against the predicted one.
+u8 sAiDecisionIndex;
+BattleAiConfig sAiConfig;
+u8 sLastRandomMove[2]; // Per side: the previous result of BattleAI_ResolveRandomMove.
+u16 sAiPredictedDamage;
+u16 sAiDamagePower;
+u16 sAiDamageAttack;
+u16 sAiDamageDefense;
+u16 sAiDamageLevel;
+u8 sAiCritExpected; // Set when the critical-hit chance is high enough to count on.
+BattleAiMoveCache sAiMoveCache;
+s32 sAiRandomLcg;
+u32 sAiRandomLfsr;
 
-s32 D_8438AFB0 = 0;
+// Predicted foe switches in a row that did not happen; each one halves the chance of predicting another.
+s32 sAiWrongSwitchPredictions = 0;
 
 static u8 D_8438AFB4[] = {
     0x05, 0x0D, 0x0E, 0x12, 0x19, 0x5C, 0x20, 0x22, 0x24, 0x26, 0x3D, 0x37, 0x3A, 0x3B, 0x3F, 0x06, 0x42, 0x44, 0x45,
@@ -89,15 +91,15 @@ s32 BattleAI_RandomBelowInclusive(s32 arg0) {
     var_v1_1 = (osGetCount() & 0xFF0) >> 4;
     var_v1_2 = var_v1_1;
     while (var_v1_2 > 0) {
-        D_843C6150 = (D_843C6150 * 0x49967AD5) + 0x3039;
-        if (D_843C6154 & 1) {
-            D_843C6154 ^= 0x8421;
+        sAiRandomLcg = (sAiRandomLcg * 0x49967AD5) + 0x3039;
+        if (sAiRandomLfsr & 1) {
+            sAiRandomLfsr ^= 0x8421;
         }
-        D_843C6154 >>= 1;
+        sAiRandomLfsr >>= 1;
         var_v1_2--;
     }
 
-    var_v1 = (D_843C6150 ^ D_843C6154) % (arg0 + 1);
+    var_v1 = (sAiRandomLcg ^ sAiRandomLfsr) % (arg0 + 1);
     if (var_v1 < 0) {
         var_v1 = 0;
     }
@@ -108,10 +110,11 @@ s32 BattleAI_RandomBelowInclusive(s32 arg0) {
 }
 
 void BattleAI_SeedRandomState(u8 arg0) {
-    D_843C6150 ^= (osGetCount() * arg0);
-    D_843C6154 = ~D_843C6150;
+    sAiRandomLcg ^= (osGetCount() * arg0);
+    sAiRandomLfsr = ~sAiRandomLcg;
 }
 
+/* Critical-hit chance out of 255, as Battle_CheckCriticalHit works it out. */
 u8 BattleAI_EstimateCriticalHitChance(BattleMonRuntime* arg0, BattleMonRuntime* arg1, u8 arg2) {
     s32 var_v1;
 
@@ -153,22 +156,25 @@ u8 BattleAI_EstimateCriticalHitChance(BattleMonRuntime* arg0, BattleMonRuntime* 
     return var_v1;
 }
 
+/* Replace the predicted damage of Super Fang and fixed-damage moves. arg0 is the user. */
+//!bug Super Fang halves the user's HP here; Battle_ResolveMoveDamage halves the target's.
+//@src/fragments/battle_engine/battle_engine_mechanics.c
 u16 BattleAI_ApplyMoveEffectDamageOverride(BattleMonRuntime* arg0, BattleMonRuntime* arg1) {
     s32 var_v0;
 
-    switch (D_843C6148.unk_01) {
+    switch (sAiMoveCache.effect) {
         case 38:
             break;
 
         case 40:
-            D_843C613A = arg0->displayHp / 2;
-            if (D_843C613A == 0) {
-                D_843C613A = 1;
+            sAiPredictedDamage = arg0->displayHp / 2;
+            if (sAiPredictedDamage == 0) {
+                sAiPredictedDamage = 1;
             }
             break;
 
         case 41:
-            switch (D_843C6148.unk_00) {
+            switch (sAiMoveCache.moveId) {
                 case 0x45:
                 case 0x65:
                     var_v0 = arg0->level;
@@ -187,134 +193,139 @@ u16 BattleAI_ApplyMoveEffectDamageOverride(BattleMonRuntime* arg0, BattleMonRunt
                     var_v0 = (var_v0 >> 1) + (var_v0 >> 2);
             }
 
-            D_843C613A = var_v0;
+            sAiPredictedDamage = var_v0;
             break;
 
         default:
-            if (D_843C6148.unk_02 == 0) {
-                return D_843C613A;
+            if (sAiMoveCache.power == 0) {
+                return sAiPredictedDamage;
             }
             break;
     }
 
-    return D_843C613A;
+    return sAiPredictedDamage;
 }
 
 void BattleAI_ClampDamageRatio(void) {
-    if (D_843C613A >= 2) {
-        D_843C613A = (D_843C613A * 0xFF) / 255;
+    if (sAiPredictedDamage >= 2) {
+        sAiPredictedDamage = (sAiPredictedDamage * 0xFF) / 255;
     }
 }
 
+/* Apply STAB and the type matchups to the predicted damage; Struggle has neither. */
 void BattleAI_ApplyTypeEffectAndStab(BattleMonRuntime* arg0, BattleMonRuntime* arg1) {
     TypeEffectivenessEntry* var_v0;
     u8 tmp1 = arg0->types[0];
     u8 tmp2 = arg0->types[1];
     u8 tmp11 = arg1->types[0];
     u8 tmp21 = arg1->types[1];
-    u8 tmp3 = D_843C6148.unk_03;
+    u8 tmp3 = sAiMoveCache.type;
 
-    if (D_843C6148.unk_00 != 0xA5) {
+    if (sAiMoveCache.moveId != 0xA5) {
         if ((tmp3 == tmp1) || (tmp3 == tmp2)) {
-            D_843C613A += D_843C613A >> 1;
+            sAiPredictedDamage += sAiPredictedDamage >> 1;
         }
 
         var_v0 = sTypeEffects;
-        while (var_v0->unk_00 != 0xFF) {
-            if ((var_v0->unk_00 == tmp3) && ((var_v0->unk_01 == tmp11) || (var_v0->unk_01 == tmp21))) {
-                D_843C613A = (D_843C613A * var_v0->unk_02) / 10;
+        while (var_v0->attackType != 0xFF) {
+            if ((var_v0->attackType == tmp3) && ((var_v0->defenseType == tmp11) || (var_v0->defenseType == tmp21))) {
+                sAiPredictedDamage = (sAiPredictedDamage * var_v0->multiplier) / 10;
             }
             var_v0++;
         }
     }
 }
 
+/* Cache a move and choose the stats and level it uses, as InitBattleParameters does. */
 void BattleAI_PrepareDamageCalcState(BattleMonRuntime* arg0, BattleMonRuntime* arg1, u8 arg2) {
     MoveData* temp_v0 = &gMoveData[arg2 - 1];
 
-    D_843C6148.unk_00 = temp_v0->moveId;
-    D_843C6148.unk_01 = temp_v0->effect;
-    D_843C6148.unk_02 = temp_v0->power;
-    D_843C6148.unk_03 = temp_v0->type;
-    D_843C6148.unk_04 = temp_v0->accuracy;
-    D_843C6148.unk_05 = temp_v0->pp;
+    sAiMoveCache.moveId = temp_v0->moveId;
+    sAiMoveCache.effect = temp_v0->effect;
+    sAiMoveCache.power = temp_v0->power;
+    sAiMoveCache.type = temp_v0->type;
+    sAiMoveCache.accuracy = temp_v0->accuracy;
+    sAiMoveCache.pp = temp_v0->pp;
 
-    D_843C613A = 0;
-    D_843C613C = D_843C6148.unk_02;
-    if (D_843C613C) {
-        if (D_843C6148.unk_03 < 0x14) {
-            D_843C6140 = arg1->modifiedDefense;
+    sAiPredictedDamage = 0;
+    sAiDamagePower = sAiMoveCache.power;
+    if (sAiDamagePower) {
+        if (sAiMoveCache.type < 0x14) {
+            sAiDamageDefense = arg1->modifiedDefense;
             if (arg1->uniqueStatusFlags & 4) {
-                D_843C6140 *= 2;
+                sAiDamageDefense *= 2;
             }
 
-            if (D_843C6144 != 0) {
-                D_843C6140 = arg1->unmodifiedDefense;
-                D_843C613E = arg0->unmodifiedAttack;
+            if (sAiCritExpected != 0) {
+                sAiDamageDefense = arg1->unmodifiedDefense;
+                sAiDamageAttack = arg0->unmodifiedAttack;
             } else {
-                D_843C613E = arg0->modifiedAttack;
+                sAiDamageAttack = arg0->modifiedAttack;
             }
         } else {
-            D_843C6140 = arg1->modifiedSpecial;
+            sAiDamageDefense = arg1->modifiedSpecial;
             if (arg1->uniqueStatusFlags & 2) {
-                D_843C6140 *= 2;
+                sAiDamageDefense *= 2;
             }
 
-            if (D_843C6144 != 0) {
-                D_843C6140 = arg1->unmodifiedSpecial;
-                D_843C613E = arg0->unmodifiedSpecial;
+            if (sAiCritExpected != 0) {
+                sAiDamageDefense = arg1->unmodifiedSpecial;
+                sAiDamageAttack = arg0->unmodifiedSpecial;
             } else {
-                D_843C613E = arg0->modifiedSpecial;
+                sAiDamageAttack = arg0->modifiedSpecial;
             }
         }
 
-        if (D_843C613E & 0xFF00) {
-            if (D_843C6140 & 0xFF00) {
-                D_843C613E >>= 2;
-                D_843C6140 >>= 2;
-                if (D_843C613E == 0) {
-                    D_843C613E = 1;
+        if (sAiDamageAttack & 0xFF00) {
+            if (sAiDamageDefense & 0xFF00) {
+                sAiDamageAttack >>= 2;
+                sAiDamageDefense >>= 2;
+                if (sAiDamageAttack == 0) {
+                    sAiDamageAttack = 1;
                 }
             }
         }
 
-        D_843C6142 = arg0->level;
-        if (D_843C6144 != 0) {
-            D_843C6142 *= 2;
+        sAiDamageLevel = arg0->level;
+        if (sAiCritExpected != 0) {
+            sAiDamageLevel *= 2;
         }
     }
 }
 
+/* The damage formula of Battle_CalcDamage on the predicted values. */
 void BattleAI_CalcDamage(BattleMonRuntime* arg0, BattleMonRuntime* arg1) {
-    u8 tmp = D_843C6148.unk_01;
+    u8 tmp = sAiMoveCache.effect;
 
     if (tmp == 7) {
-        D_843C6140 >>= 1;
-        if (D_843C6140 == 0) {
-            D_843C6140 = 1;
+        sAiDamageDefense >>= 1;
+        if (sAiDamageDefense == 0) {
+            sAiDamageDefense = 1;
         }
     }
 
-    if (D_843C6140 == 0) {
-        D_843C6140 = 1;
+    if (sAiDamageDefense == 0) {
+        sAiDamageDefense = 1;
     }
 
-    D_843C613A += (((((D_843C6142 * 2) / 5) + 2) * D_843C613C * D_843C613E) / D_843C6140) / 50;
+    sAiPredictedDamage +=
+        (((((sAiDamageLevel * 2) / 5) + 2) * sAiDamagePower * sAiDamageAttack) / sAiDamageDefense) / 50;
 
-    if (D_843C613A >= 0x3E5) {
-        D_843C613A = 0x3E4;
+    if (sAiPredictedDamage >= 0x3E5) {
+        sAiPredictedDamage = 0x3E4;
     }
 
-    if (D_843C613C != 0) {
-        D_843C613A += 2;
+    if (sAiDamagePower != 0) {
+        sAiPredictedDamage += 2;
     }
 }
 
+/* Predict the damage of move arg2 from arg0 to arg1; arg3 includes STAB and type matchups. */
 u16 BattleAI_PredictDamage(BattleMonRuntime* arg0, BattleMonRuntime* arg1, u8 arg2, u8 arg3) {
-    if (BattleAI_EstimateCriticalHitChance(arg0, arg1, arg2) >= (0xE6 - (D_843C5564->unk_04 / 2))) {
-        D_843C6144 = 1;
+    if (BattleAI_EstimateCriticalHitChance(arg0, arg1, arg2) >= (0xE6 - (sAiDifficulty->unk_04 / 2))) {
+        sAiCritExpected = 1;
     } else {
-        D_843C6144 = 0;
+        sAiCritExpected = 0;
     }
 
     BattleAI_PrepareDamageCalcState(arg0, arg1, arg2);
@@ -330,7 +341,7 @@ u16 BattleAI_PredictDamage(BattleMonRuntime* arg0, BattleMonRuntime* arg1, u8 ar
 
 void BattleAI_ResetTeamState(BattleAiMonState* arg0) {
     u8 i;
-    BattleMonRuntime* temp_v0 = &arg0->unk_12;
+    BattleMonRuntime* temp_v0 = &arg0->runtime;
 
     arg0->unk_04 = 0;
     for (i = 0; i < 6; i++) {
@@ -422,7 +433,7 @@ void BattleAI_AppendTrainerTeamSpecies(TeamRoster* arg0) {
     }
 
     i = 0;
-    while (i < 18 && D_843C5550[i] > 0) {
+    while (i < 18 && sAiLearnsetSpecies[i] > 0) {
         i++;
     }
 
@@ -432,17 +443,17 @@ void BattleAI_AppendTrainerTeamSpecies(TeamRoster* arg0) {
             break;
         }
         temp_a0 = arg0->pokemonPicked[j].species.id;
-        D_843C5550[temp_v0] = temp_a0;
-        Battle_DmaLoadLevelUpLearnset(temp_a0, &D_843C5310[temp_v0]);
+        sAiLearnsetSpecies[temp_v0] = temp_a0;
+        Battle_DmaLoadLevelUpLearnset(temp_a0, &sAiLearnsets[temp_v0]);
     }
 }
 
 s32 BattleAI_FindSpeciesIndex(s32 arg0) {
-    s32 temp_v0 = D_843C60A8->unk_03 + D_843C60A4->unk_03;
+    s32 temp_v0 = sAiFoeTeam->totalBrought + sAiOwnTeam->totalBrought;
     u8 i;
 
     for (i = 0; i < temp_v0; i++) {
-        if (arg0 == D_843C5550[i]) {
+        if (arg0 == sAiLearnsetSpecies[i]) {
             return i;
         }
     }
@@ -490,9 +501,9 @@ f32 Battle_GetTypeEffectiveness(u8 arg0, BattleMonRuntime* arg1) {
     u8 temp_a2 = arg1->types[1];
     f32 var_fv1 = 1.0f;
 
-    while (var_v0->unk_00 != 0xFF) {
-        if ((var_v0->unk_00 == arg0) && ((var_v0->unk_01 == temp_v1) || (var_v0->unk_01 == temp_a2))) {
-            var_fv1 *= var_v0->unk_02 / 10.0f;
+    while (var_v0->attackType != 0xFF) {
+        if ((var_v0->attackType == arg0) && ((var_v0->defenseType == temp_v1) || (var_v0->defenseType == temp_a2))) {
+            var_fv1 *= var_v0->multiplier / 10.0f;
         }
         var_v0++;
     }
@@ -507,23 +518,23 @@ s32 BattleAI_AllCandidatesResistType(u8 arg0, BattleAiTeamState* arg1) {
     s32 var_a0;
     u8 end;
 
-    for (i = 0; i < arg1->unk_00; i++) {
+    for (i = 0; i < arg1->trainerCount; i++) {
         if (i) {
-            var_s0 = arg1->unk_01[0];
+            var_s0 = arg1->broughtCounts[0];
         } else {
             var_s0 = 0;
         }
 
-        if (arg1->unk_04[i] == arg1->unk_07[i]) {
-            var_a0 = arg1->unk_04[i];
+        if (arg1->pickedCounts[i] == arg1->revealedCounts[i]) {
+            var_a0 = arg1->pickedCounts[i];
         } else {
-            var_a0 = arg1->unk_01[i];
+            var_a0 = arg1->broughtCounts[i];
         }
 
         end = (s32)var_a0 + var_s0;
         for (j = var_s0; j < end; j++) {
-            if ((arg1->unk_14[j].unk_12.displayHp > 0) &&
-                (Battle_GetTypeEffectiveness(arg0, &arg1->unk_14[j].unk_12) == 0.0f)) {
+            if ((arg1->mons[j].runtime.displayHp > 0) &&
+                (Battle_GetTypeEffectiveness(arg0, &arg1->mons[j].runtime) == 0.0f)) {
                 return 0;
             }
         }
@@ -578,13 +589,13 @@ s32 BattleAI_HasCandidateStatusMask(BattleAiTeamState* arg0, u8 arg1) {
     u8 end;
     u8 var_a1;
 
-    for (i = 0; i < arg0->unk_00; i++) {
-        var_a1 = (i) ? arg0->unk_01[0] : 0;
+    for (i = 0; i < arg0->trainerCount; i++) {
+        var_a1 = (i) ? arg0->broughtCounts[0] : 0;
 
-        end = arg0->unk_04[i] + var_a1;
+        end = arg0->pickedCounts[i] + var_a1;
 
         for (j = var_a1; j < end; j++) {
-            if ((arg0->unk_14[j].unk_12.pendingStatusCondition & arg1) && (arg0->unk_14[j].unk_12.displayHp > 0)) {
+            if ((arg0->mons[j].runtime.pendingStatusCondition & arg1) && (arg0->mons[j].runtime.displayHp > 0)) {
                 return 1;
             }
         }
@@ -599,11 +610,11 @@ u8 BattleAI_ClassifyMoveAvailability(BattleAiMonState* arg0, BattleAiMonState* a
     u8 temp_v0;
     BattleMonRuntime* sp30;
 
-    sp30 = &arg1->unk_12;
-    if (arg1 == D_843C60AC) {
-        sp36 = gBattleAI_ActivePokemon->unk_000;
+    sp30 = &arg1->runtime;
+    if (arg1 == sAiOwnMon) {
+        sp36 = gBattleAI_ActivePokemon->aiSide;
     } else {
-        sp36 = 1 - gBattleAI_ActivePokemon->unk_000;
+        sp36 = 1 - gBattleAI_ActivePokemon->aiSide;
     }
 
     if (arg0 == arg1) {
@@ -618,12 +629,12 @@ u8 BattleAI_ClassifyMoveAvailability(BattleAiMonState* arg0, BattleAiMonState* a
     temp_v0 = BattleAI_FindSpeciesIndex(sp30->id);
 
     for (i = 0; i < 4; i++) {
-        if ((arg1->unk_01 | (arg1->unk_01 >> 4)) & (1 << i) && (arg2 == sp30->moves[i])) {
+        if ((arg1->knownMoves | (arg1->knownMoves >> 4)) & (1 << i) && (arg2 == sp30->moves[i])) {
             return 2;
         }
     }
 
-    if (((arg1->unk_01 | (arg1->unk_01 >> 4)) ^ 0xF) != 0) {
+    if (((arg1->knownMoves | (arg1->knownMoves >> 4)) ^ 0xF) != 0) {
         for (i = 0; i < 4; i++) {
             if (arg2 == gSpeciesData[sp30->id - 1].startingMoves[i]) {
                 return 1;
@@ -640,8 +651,8 @@ u8 BattleAI_ClassifyMoveAvailability(BattleAiMonState* arg0, BattleAiMonState* a
             }
         }
 
-        for (i = 0; D_843C5310[temp_v0].unk_00[i] != 0 && sp30->level >= D_843C5310[temp_v0].unk_00[i]; i++) {
-            if (arg2 == D_843C5310[temp_v0].unk_0A[i]) {
+        for (i = 0; sAiLearnsets[temp_v0].levels[i] != 0 && sp30->level >= sAiLearnsets[temp_v0].levels[i]; i++) {
+            if (arg2 == sAiLearnsets[temp_v0].moves[i]) {
                 return 1;
             }
         }
@@ -915,18 +926,18 @@ u8 BattleAI_SelectBestHeuristicCandidate(BattleAiMonState* arg0, BattleAiTeamSta
 
     var_s4 = 0;
 
-    for (i = 0; i < arg1->unk_00; i++) {
-        var_v0 = (i != 0) ? arg1->unk_01[0] : 0;
+    for (i = 0; i < arg1->trainerCount; i++) {
+        var_v0 = (i != 0) ? arg1->broughtCounts[0] : 0;
 
-        if (arg1->unk_04[i] == arg1->unk_07[i]) {
-            var_a0 = arg1->unk_04[i];
+        if (arg1->pickedCounts[i] == arg1->revealedCounts[i]) {
+            var_a0 = arg1->pickedCounts[i];
         } else {
-            var_a0 = arg1->unk_01[i];
+            var_a0 = arg1->broughtCounts[i];
         }
 
         for (j = var_v0; j < var_a0 + var_v0; j++) {
-            if (arg1->unk_14[j].unk_12.displayHp > 0) {
-                temp_v0 = BattleAI_FindHeuristicMove(arg0, &arg1->unk_14[j], arg3, arg4);
+            if (arg1->mons[j].runtime.displayHp > 0) {
+                temp_v0 = BattleAI_FindHeuristicMove(arg0, &arg1->mons[j], arg3, arg4);
                 if (var_s4 < temp_v0) {
                     var_s4 = temp_v0;
                     *arg2 = j;
@@ -955,27 +966,27 @@ u8 BattleAI_ScoreCategorySetLowPP(BattleAiMonState* arg0, BattleAiMonState* arg1
     u8 sp25 = 0;
 
     temp_v0 = BattleAI_FindHeuristicMove(arg0, arg1, 0xA, &sp27);
-    if (temp_v0 && (arg1->unk_12.statChanges[0] < 0xD) && (sp25 < temp_v0)) {
+    if (temp_v0 && (arg1->runtime.statChanges[0] < 0xD) && (sp25 < temp_v0)) {
         sp25 = temp_v0;
     }
 
     temp_v0 = BattleAI_FindHeuristicMove(arg0, arg1, 0xB, &sp27);
-    if (temp_v0 && (arg1->unk_12.statChanges[1] < 0xD) && (sp25 < temp_v0)) {
+    if (temp_v0 && (arg1->runtime.statChanges[1] < 0xD) && (sp25 < temp_v0)) {
         sp25 = temp_v0;
     }
 
     temp_v0 = BattleAI_FindHeuristicMove(arg0, arg1, 0xC, &sp27);
-    if (temp_v0 && (arg1->unk_12.statChanges[2] < 0xD) && (sp25 < temp_v0)) {
+    if (temp_v0 && (arg1->runtime.statChanges[2] < 0xD) && (sp25 < temp_v0)) {
         sp25 = temp_v0;
     }
 
     temp_v0 = BattleAI_FindHeuristicMove(arg0, arg1, 0xD, &sp27);
-    if (temp_v0 && (arg1->unk_12.statChanges[3] < 0xD) && (sp25 < temp_v0)) {
+    if (temp_v0 && (arg1->runtime.statChanges[3] < 0xD) && (sp25 < temp_v0)) {
         sp25 = temp_v0;
     }
 
     temp_v0 = BattleAI_FindHeuristicMove(arg0, arg1, 0xE, &sp27);
-    if (temp_v0 && (arg1->unk_12.statChanges[5] < 0xD) && (sp25 < temp_v0)) {
+    if (temp_v0 && (arg1->runtime.statChanges[5] < 0xD) && (sp25 < temp_v0)) {
         sp25 = temp_v0;
     }
 
@@ -988,32 +999,32 @@ u8 BattleAI_ScoreCategorySetReady(BattleAiMonState* arg0, BattleAiMonState* arg1
     u8 sp2D = 0;
     UNUSED s32 pad[1];
 
-    if (arg0->unk_12.volatileStatusFlags & 0x12) {
+    if (arg0->runtime.volatileStatusFlags & 0x12) {
         return 0;
     }
 
     temp_v0 = BattleAI_FindHeuristicMove(arg0, arg1, 0x14, &sp2F);
-    if ((temp_v0 != 0) && (arg1->unk_12.statChanges[0] >= 2) && (sp2D < temp_v0)) {
+    if ((temp_v0 != 0) && (arg1->runtime.statChanges[0] >= 2) && (sp2D < temp_v0)) {
         sp2D = temp_v0;
     }
 
     temp_v0 = BattleAI_FindHeuristicMove(arg0, arg1, 0x15, &sp2F);
     if (temp_v0 != 0) {
-        if ((arg1->unk_12.statChanges[1] >= 2) && (sp2D < temp_v0)) {
+        if ((arg1->runtime.statChanges[1] >= 2) && (sp2D < temp_v0)) {
             sp2D = temp_v0;
         }
     }
 
     temp_v0 = BattleAI_FindHeuristicMove(arg0, arg1, 0x16, &sp2F);
     if (temp_v0 != 0) {
-        if ((arg1->unk_12.statChanges[2] >= 2) && (sp2D < temp_v0)) {
+        if ((arg1->runtime.statChanges[2] >= 2) && (sp2D < temp_v0)) {
             sp2D = temp_v0;
         }
     }
 
     temp_v0 = BattleAI_FindHeuristicMove(arg0, arg1, 0x18, &sp2F);
     if (temp_v0 != 0) {
-        if ((arg1->unk_12.statChanges[5] >= 2) && (sp2D < temp_v0)) {
+        if ((arg1->runtime.statChanges[5] >= 2) && (sp2D < temp_v0)) {
             sp2D = temp_v0;
         }
     }
@@ -1027,17 +1038,17 @@ u8 BattleAI_HasExactlyOneUsableCandidate(BattleAiTeamState* arg0) {
     u8 var_v0 = 0;
     u8 var_a2;
 
-    for (i = 0; i < arg0->unk_00; i++) {
+    for (i = 0; i < arg0->trainerCount; i++) {
         if (i) {
-            var_a2 = arg0->unk_01[0];
+            var_a2 = arg0->broughtCounts[0];
         } else {
             var_a2 = 0;
         }
 
-        temp_t2 = arg0->unk_04[i] + var_a2;
+        temp_t2 = arg0->pickedCounts[i] + var_a2;
 
         for (j = var_a2; j < temp_t2; j++) {
-            if (arg0->unk_14[j].unk_12.displayHp > 0) {
+            if (arg0->mons[j].runtime.displayHp > 0) {
                 var_v0++;
             }
         }
@@ -1049,7 +1060,7 @@ u8 BattleAI_HasExactlyOneUsableCandidate(BattleAiTeamState* arg0) {
     return 0;
 }
 
-void BattleAI_InitializeOrderCandidates(TeamRoster* arg0, TeamRoster* arg1, TeamRoster* arg2, unk_D_843C5568* arg3,
+void BattleAI_InitializeOrderCandidates(TeamRoster* arg0, TeamRoster* arg1, TeamRoster* arg2, BattleAiSideState* arg3,
                                         s32 arg4) {
     s32 i;
 
@@ -1062,55 +1073,56 @@ void BattleAI_InitializeOrderCandidates(TeamRoster* arg0, TeamRoster* arg1, Team
         case 6:
         case 7:
             for (i = 0; i < 2; i++) {
-                arg3[i].unk_002 = 1;
-                arg3[i].unk_003 = 6;
-                arg3[i].unk_004 = 0;
-                arg3[i].unk_005 = 6;
-                arg3[i].unk_006 = 3;
-                arg3[i].unk_007 = 0;
-                arg3[i].unk_008 = 3;
+                arg3[i].trainerCount = 1;
+                arg3[i].broughtCounts[0] = 6;
+                arg3[i].broughtCounts[1] = 0;
+                arg3[i].totalBrought = 6;
+                arg3[i].pickedCounts[0] = 3;
+                arg3[i].pickedCounts[1] = 0;
+                arg3[i].totalPicked = 3;
             }
             break;
 
         case 0:
         case 8:
             if (arg1 == NULL) {
-                arg3->unk_002 = 1;
-                arg3->unk_004 = 0;
-                arg3->unk_006 = arg0->numberOfPokemonBrought;
-                arg3->unk_007 = 0;
+                arg3->trainerCount = 1;
+                arg3->broughtCounts[1] = 0;
+                arg3->pickedCounts[0] = arg0->numberOfPokemonBrought;
+                arg3->pickedCounts[1] = 0;
             } else {
-                arg3->unk_002 = 2;
-                arg3->unk_006 = arg0->numberOfPokemonBrought;
-                arg3->unk_007 = arg1->numberOfPokemonBrought;
-                arg3->unk_004 = arg1->rosterInfo->numberOfPokemonCanBePicked;
+                arg3->trainerCount = 2;
+                arg3->pickedCounts[0] = arg0->numberOfPokemonBrought;
+                arg3->pickedCounts[1] = arg1->numberOfPokemonBrought;
+                arg3->broughtCounts[1] = arg1->rosterInfo->numberOfPokemonCanBePicked;
             }
 
-            arg3[0].unk_003 = arg0->rosterInfo->numberOfPokemonCanBePicked;
-            arg3[0].unk_005 = arg3[0].unk_003 + arg3[0].unk_004;
-            arg3[0].unk_008 = arg3[0].unk_006 + arg3[0].unk_007;
+            arg3[0].broughtCounts[0] = arg0->rosterInfo->numberOfPokemonCanBePicked;
+            arg3[0].totalBrought = arg3[0].broughtCounts[0] + arg3[0].broughtCounts[1];
+            arg3[0].totalPicked = arg3[0].pickedCounts[0] + arg3[0].pickedCounts[1];
 
-            arg3[1].unk_002 = 1;
-            arg3[1].unk_006 = arg2->numberOfPokemonBrought;
-            arg3[1].unk_004 = 0;
-            arg3[1].unk_007 = 0;
+            arg3[1].trainerCount = 1;
+            arg3[1].pickedCounts[0] = arg2->numberOfPokemonBrought;
+            arg3[1].broughtCounts[1] = 0;
+            arg3[1].pickedCounts[1] = 0;
 
-            arg3[1].unk_005 = arg3[1].unk_003 = arg3[1].unk_008 = arg3[1].unk_006;
+            arg3[1].totalBrought = arg3[1].broughtCounts[0] = arg3[1].totalPicked = arg3[1].pickedCounts[0];
             break;
     }
 }
 
 void BattleAI_UpdateRememberedMoveCandidate(BattleAiMonState* arg0, u8 arg1) {
-    u8 sp2F = arg0->unk_02;
+    u8 sp2F = arg0->lastUsedMove;
     UNUSED s32 pad;
 
-    if ((sp2F > 0) && (sp2F < 0xA6) && (sp2F != arg0->unk_05[arg1])) {
-        if (!(arg0->unk_12.pendingStatusCondition & 7) && !(arg0->unk_12.pendingStatusCondition & 0x20) && !(arg0->unk_12.volatileStatusFlags & 0x20)) {
+    if ((sp2F > 0) && (sp2F < 0xA6) && (sp2F != arg0->rememberedMoves[arg1])) {
+        if (!(arg0->runtime.pendingStatusCondition & 7) && !(arg0->runtime.pendingStatusCondition & 0x20) &&
+            !(arg0->runtime.volatileStatusFlags & 0x20)) {
             if (gMoveData[sp2F - 1].power != 0) {
-                if (Battle_GetTypeEffectiveness(gMoveData[sp2F - 1].type, &arg0->unk_12) != 0.0f) {
+                if (Battle_GetTypeEffectiveness(gMoveData[sp2F - 1].type, &arg0->runtime) != 0.0f) {
                     if ((gMoveData[sp2F - 1].effect != 7) && (gMoveData[sp2F - 1].effect != 0x26) &&
                         (gMoveData[sp2F - 1].effect != 0x28)) {
-                        arg0->unk_05[arg1] = sp2F;
+                        arg0->rememberedMoves[arg1] = sp2F;
                     }
                 }
             }
@@ -1121,9 +1133,9 @@ void BattleAI_UpdateRememberedMoveCandidate(BattleAiMonState* arg0, u8 arg1) {
 u16 BattleAI_ScoreMove(BattleMonRuntime* arg0, BattleMonRuntime* arg1, u8 arg2) {
     u16 var_v0;
 
-    if (D_843C5564->unk_00 & 0x10) {
+    if (sAiDifficulty->flags & 0x10) {
         var_v0 = BattleAI_PredictDamage(arg0, arg1, arg2, 1);
-    } else if (D_843C5564->unk_00 & 0x20) {
+    } else if (sAiDifficulty->flags & 0x20) {
         var_v0 = BattleAI_PredictDamage(arg0, arg1, arg2, 0);
     } else {
         var_v0 = BattleAI_PredictDamage(arg0, arg1, arg2, 1);
@@ -1148,7 +1160,7 @@ u16 BattleAI_ScoreMove(BattleMonRuntime* arg0, BattleMonRuntime* arg1, u8 arg2) 
 
         case 0x26:
             if ((arg0->modifiedSpeed >= arg1->modifiedSpeed) &&
-                (!(D_843C5564->unk_00 & 0x10) ||
+                (!(sAiDifficulty->flags & 0x10) ||
                  (Battle_GetTypeEffectiveness(gMoveData[arg2 - 1].type, arg1) != 0.0f))) {
                 var_v0 = 0x3E7;
             } else {
@@ -1301,7 +1313,7 @@ s32 BattleAI_ScoreAllCandidateMoves(BattleAiMonState* arg0, BattleAiMonState* ar
 
     spD6 = 0;
     *arg2 = 0;
-    temp_s2 = &arg0->unk_12;
+    temp_s2 = &arg0->runtime;
     spDE = BattleAI_FindSpeciesIndex(temp_s2->id);
 
     if (temp_s2->immobilizedReason & 1) {
@@ -1327,55 +1339,56 @@ s32 BattleAI_ScoreAllCandidateMoves(BattleAiMonState* arg0, BattleAiMonState* ar
                 break;
 
             default:
-                spD6 = BattleAI_ScoreMove(temp_s2, &arg1->unk_12, 0x75);
+                spD6 = BattleAI_ScoreMove(temp_s2, &arg1->runtime, 0x75);
                 break;
         }
     } else if (temp_s2->immobilizedReason & 2) {
-        i = (arg0 == D_843C60AC) ? gBattleAI_ActivePokemon->unk_000 : 1 - gBattleAI_ActivePokemon->unk_000;
+        i = (arg0 == sAiOwnMon) ? gBattleAI_ActivePokemon->aiSide : 1 - gBattleAI_ActivePokemon->aiSide;
         *arg2 = sActivePokemon[i]->state.runtime.usedMove;
-        spD6 = BattleAI_ScoreMove(temp_s2, &arg1->unk_12, *arg2);
+        spD6 = BattleAI_ScoreMove(temp_s2, &arg1->runtime, *arg2);
     } else if ((temp_s2->immobilizedReason & 0x10) || (temp_s2->immobilizedReason & 0x20) ||
                (temp_s2->immobilizedReason & 0x40)) {
-        i = (arg0 == D_843C60AC) ? gBattleAI_ActivePokemon->unk_000 : 1 - gBattleAI_ActivePokemon->unk_000;
+        i = (arg0 == sAiOwnMon) ? gBattleAI_ActivePokemon->aiSide : 1 - gBattleAI_ActivePokemon->aiSide;
         *arg2 = sActivePokemon[i]->state.runtime.usedMove;
-        spD6 = BattleAI_ScoreMove(temp_s2, &arg1->unk_12, *arg2);
+        spD6 = BattleAI_ScoreMove(temp_s2, &arg1->runtime, *arg2);
 
         if (arg3 == 0xC) {
             _bcopy(arg0, &sp60, sizeof(BattleAiMonState));
-            sp60.unk_12.immobilizedReason &= ~0x30;
+            sp60.runtime.immobilizedReason &= ~0x30;
             spD6 += BattleAI_ScoreAllCandidateMoves(&sp60, arg1, arg2, 0xB);
         }
     } else if (temp_s2->volatileStatusFlags & 0x20) {
         *arg2 = 0x3F;
         if (arg3 == 0xC) {
             _bcopy(arg0, &sp60, sizeof(BattleAiMonState));
-            sp60.unk_12.volatileStatusFlags &= ~0x20;
+            sp60.runtime.volatileStatusFlags &= ~0x20;
             spD6 = BattleAI_ScoreAllCandidateMoves(&sp60, arg1, arg2, 0xB);
         } else {
             spD6 = 0;
         }
     } else if (temp_s2->volatileStatusFlags & 0x40) {
         *arg2 = 0x63;
-        spD6 = BattleAI_ScoreMove(temp_s2, &arg1->unk_12, 0x63);
-    } else if (((arg0->unk_01 | (arg0->unk_01 >> 4)) ^ 0xF) != 0) {
+        spD6 = BattleAI_ScoreMove(temp_s2, &arg1->runtime, 0x63);
+    } else if (((arg0->knownMoves | (arg0->knownMoves >> 4)) ^ 0xF) != 0) {
         for (i = 0; i < 4; i++) {
-            if ((arg0->unk_01 | (arg0->unk_01 >> 4)) & (1 << i)) {
-                BattleAI_PickBestMove(temp_s2, &arg1->unk_12, &spD6, arg2, temp_s2->moves[i], arg3);
+            if ((arg0->knownMoves | (arg0->knownMoves >> 4)) & (1 << i)) {
+                BattleAI_PickBestMove(temp_s2, &arg1->runtime, &spD6, arg2, temp_s2->moves[i], arg3);
             }
         }
 
-        if (D_843C5564->unk_00 & 0x2000) {
-            if (arg0->unk_05[arg1->unk_00] != 0) {
-                BattleAI_PickBestMove(temp_s2, &arg1->unk_12, &spD6, arg2, arg0->unk_05[arg1->unk_00], arg3);
+        if (sAiDifficulty->flags & 0x2000) {
+            if (arg0->rememberedMoves[arg1->teamSlot] != 0) {
+                BattleAI_PickBestMove(temp_s2, &arg1->runtime, &spD6, arg2, arg0->rememberedMoves[arg1->teamSlot],
+                                      arg3);
             }
         }
 
         if (spD6 == 0) {
             for (i = 0; i < 4 && (tmp = gSpeciesData[temp_s2->id - 1].startingMoves[i]); i++) {
-                BattleAI_PickBestMove(temp_s2, &arg1->unk_12, &spD6, arg2, tmp, arg3);
+                BattleAI_PickBestMove(temp_s2, &arg1->runtime, &spD6, arg2, tmp, arg3);
             }
 
-            if (temp_s2 == D_843C60B8) {
+            if (temp_s2 == sAiFoeRuntime) {
                 var_v0_2 = 0;
             } else {
                 var_v0_2 = 1;
@@ -1384,7 +1397,7 @@ s32 BattleAI_ScoreAllCandidateMoves(BattleAiMonState* arg0, BattleAiMonState* ar
             if (sPlayerTagTeam[var_v0_2]->firstPartner != 0) {
                 for (i = 0; i < 4 && (tmp = gSpeciesData[sPlayerTagTeam[var_v0_2]->firstPartner - 1].startingMoves[i]);
                      i++) {
-                    BattleAI_PickBestMove(temp_s2, &arg1->unk_12, &spD6, arg2, tmp, arg3);
+                    BattleAI_PickBestMove(temp_s2, &arg1->runtime, &spD6, arg2, tmp, arg3);
                 }
             }
 
@@ -1392,22 +1405,22 @@ s32 BattleAI_ScoreAllCandidateMoves(BattleAiMonState* arg0, BattleAiMonState* ar
                 for (i = 0;
                      i < 4 && (tmp = gSpeciesData[sPlayerTagTeam[var_v0_2]->secondPartner - 1].startingMoves[i]) != 0;
                      i++) {
-                    BattleAI_PickBestMove(temp_s2, &arg1->unk_12, &spD6, arg2, tmp, arg3);
+                    BattleAI_PickBestMove(temp_s2, &arg1->runtime, &spD6, arg2, tmp, arg3);
                 }
             }
 
             for (i = 0; i < 10; i++) {
-                if ((D_843C5310[spDE].unk_00[i] != 0) && (temp_s2->level >= D_843C5310[spDE].unk_00[i])) {
-                    tmp = D_843C5310[spDE].unk_0A[i];
-                    BattleAI_PickBestMove(temp_s2, &arg1->unk_12, &spD6, arg2, tmp, arg3);
+                if ((sAiLearnsets[spDE].levels[i] != 0) && (temp_s2->level >= sAiLearnsets[spDE].levels[i])) {
+                    tmp = sAiLearnsets[spDE].moves[i];
+                    BattleAI_PickBestMove(temp_s2, &arg1->runtime, &spD6, arg2, tmp, arg3);
                 }
             }
 
             for (i = 1; i < 0x38; i++) {
                 if ((BattleAI_IsTypeMatchupAllowed(temp_s2->id, i) != 0) &&
-                    (BattleAI_IsThresholdMet((D_843C5564->unk_00 & 0xC000u) >> 0xE, i) != 0)) {
+                    (BattleAI_IsThresholdMet((sAiDifficulty->flags & 0xC000u) >> 0xE, i) != 0)) {
                     tmp = D_8438AFB4[i - 1];
-                    BattleAI_PickBestMove(temp_s2, &arg1->unk_12, &spD6, arg2, tmp, arg3);
+                    BattleAI_PickBestMove(temp_s2, &arg1->runtime, &spD6, arg2, tmp, arg3);
                 }
             }
         }
@@ -1415,7 +1428,7 @@ s32 BattleAI_ScoreAllCandidateMoves(BattleAiMonState* arg0, BattleAiMonState* ar
         tmp = temp_s2->moves[0];
         for (i = 0; i < 4 && (tmp = temp_s2->moves[i]); i++) {
             if (temp_s2->pp[i] > 0) {
-                BattleAI_PickBestMove(temp_s2, &arg1->unk_12, &spD6, arg2, tmp, arg3);
+                BattleAI_PickBestMove(temp_s2, &arg1->runtime, &spD6, arg2, tmp, arg3);
             }
         }
     }
@@ -1423,17 +1436,18 @@ s32 BattleAI_ScoreAllCandidateMoves(BattleAiMonState* arg0, BattleAiMonState* ar
 }
 
 s32 BattleAI_ScoreAllCandidateMovesRatioToMaxHp(BattleAiMonState* arg0, BattleAiMonState* arg1, u8* arg2, u8 arg3) {
-    return BattleAI_ScaleSignedRatio(BattleAI_ScoreAllCandidateMoves(arg0, arg1, arg2, arg3), arg1->unk_12.maxHp);
+    return BattleAI_ScaleSignedRatio(BattleAI_ScoreAllCandidateMoves(arg0, arg1, arg2, arg3), arg1->runtime.maxHp);
 }
 
 s32 BattleAI_ScoreAllCandidateMovesRatioToCurrentHp(BattleAiMonState* arg0, BattleAiMonState* arg1, u8* arg2, u8 arg3) {
-    return BattleAI_ScaleSignedRatio(BattleAI_ScoreAllCandidateMoves(arg0, arg1, arg2, arg3), arg1->unk_12.displayHp);
+    return BattleAI_ScaleSignedRatio(BattleAI_ScoreAllCandidateMoves(arg0, arg1, arg2, arg3), arg1->runtime.displayHp);
 }
 
 void func_8437921C(void) {
 }
 
-u8 BattleAI_CalcStagedMovePower(BattleMonRuntime* arg0, BattleMonRuntime* arg1, u8 arg2, u8 arg3) {
+/* Accuracy of move arg2 after stages, paralysis and confusion; without arg3 the move itself counts as 255. */
+u8 BattleAI_CalcStagedAccuracy(BattleMonRuntime* arg0, BattleMonRuntime* arg1, u8 arg2, u8 arg3) {
     s32 var_t0;
     s32 var_a3;
     StatStageMultiplier* var_a0;
@@ -1445,7 +1459,7 @@ u8 BattleAI_CalcStagedMovePower(BattleMonRuntime* arg0, BattleMonRuntime* arg1, 
     }
 
     if (sBattleMechanicsSetting[0] == 1) {
-        var_a0 = D_8438ACD4;
+        var_a0 = sAccuracyStageMultipliers;
     } else {
         var_a0 = &sStatStageMultipliers->multiplier;
     }
@@ -1525,19 +1539,19 @@ void BattleAI_BuildMoveCandidateScores(BattleAiMonState* arg0, BattleAiMonState*
     UNUSED s32 pad;
     s16 var_s1;
 
-    var_s3 = &arg1->unk_12;
-    var_s0 = &arg0->unk_12;
+    var_s3 = &arg1->runtime;
+    var_s0 = &arg0->runtime;
 
-    if ((arg2 != 0) && (D_843C60BC == 0)) {
+    if ((arg2 != 0) && (sAiFoeSwitchPredicted == 0)) {
         sp102 = BattleAI_ScoreMove(var_s3, var_s0, arg3);
     } else {
         sp102 = 0;
-        var_s3 = &arg1->unk_12;
-        var_s0 = &arg0->unk_12;
+        var_s3 = &arg1->runtime;
+        var_s0 = &arg0->runtime;
     }
 
-    if ((arg2 != 0) && (D_843C60BC == 0)) {
-        spF9 = BattleAI_CalcStagedMovePower(var_s3, var_s0, arg3, 0);
+    if ((arg2 != 0) && (sAiFoeSwitchPredicted == 0)) {
+        spF9 = BattleAI_CalcStagedAccuracy(var_s3, var_s0, arg3, 0);
     } else {
         spF9 = 0;
     }
@@ -1549,7 +1563,7 @@ void BattleAI_BuildMoveCandidateScores(BattleAiMonState* arg0, BattleAiMonState*
         var_s3->volatileStatusFlags &= 0xFFDF;
     }
 
-    if (D_843C60BC != 0) {
+    if (sAiFoeSwitchPredicted != 0) {
         if ((var_s0->pendingStatusCondition & 7) && (BattleAI_RandomBelowInclusive(2) != 0)) {
             var_s0->pendingStatusCondition = 0;
         }
@@ -1558,10 +1572,10 @@ void BattleAI_BuildMoveCandidateScores(BattleAiMonState* arg0, BattleAiMonState*
     }
 
     sp100 = BattleAI_ScoreAllCandidateMoves(arg1, arg0, &spF7, 0xB);
-    spF8 = BattleAI_CalcStagedMovePower(var_s3, var_s0, spF7, 0);
+    spF8 = BattleAI_CalcStagedAccuracy(var_s3, var_s0, spF7, 0);
     spF6 = spF7;
 
-    if (arg0 == D_843C60B0) {
+    if (arg0 == sAiFoeMon) {
         BattleAI_ScoreAllCandidateMoves(arg0, arg1, &spF5, 0xB);
     }
 
@@ -1571,51 +1585,51 @@ void BattleAI_BuildMoveCandidateScores(BattleAiMonState* arg0, BattleAiMonState*
         spFA = spF8;
         spF7 = spF6;
 
-        if (arg0 == D_843C60B0) {
+        if (arg0 == sAiFoeMon) {
             var_s2 = &arg5[i];
-            var_s2->unk_00 = spF5;
+            var_s2->moveId = spF5;
         } else {
             var_s2 = &arg5[i];
-            var_s2->unk_00 = var_s0->moves[i];
+            var_s2->moveId = var_s0->moves[i];
         }
 
-        var_s2->unk_05 = spF7;
-        if ((var_s2->unk_00 == 0x77) && (var_s0->modifiedSpeed >= var_s3->modifiedSpeed)) {
+        var_s2->foeBestMove = spF7;
+        if ((var_s2->moveId == 0x77) && (var_s0->modifiedSpeed >= var_s3->modifiedSpeed)) {
             if (var_s3->lastMove != 0) {
-                var_s2->unk_00 = var_s3->lastMove;
+                var_s2->moveId = var_s3->lastMove;
             }
         }
 
-        var_s1 = BattleAI_ScoreMove(var_s0, var_s3, var_s2->unk_00);
-        spFB = BattleAI_CalcStagedMovePower(var_s0, var_s3, var_s2->unk_00, 1);
-        var_s2->unk_02 = BattleAI_EstimateCriticalHitChance(var_s0, var_s3, var_s2->unk_00);
+        var_s1 = BattleAI_ScoreMove(var_s0, var_s3, var_s2->moveId);
+        spFB = BattleAI_CalcStagedAccuracy(var_s0, var_s3, var_s2->moveId, 1);
+        var_s2->critChance = BattleAI_EstimateCriticalHitChance(var_s0, var_s3, var_s2->moveId);
 
-        var_s2->unk_03 = gMoveData[var_s2->unk_00 - 1].effect;
+        var_s2->effect = gMoveData[var_s2->moveId - 1].effect;
         var_s2->unk_16 = 0;
         var_s2->unk_04 = 0xFF;
         var_s2->unk_0E = var_s2->unk_16;
 
-        if ((var_s2->unk_03 != 0x26) && (var_s2->unk_03 != 0x28) && (var_s2->unk_03 != 0x29) && (var_s1 > 0)) {
-            var_s1 = var_s1 * ((((D_843C5564->unk_04 / 255.0f) * 38.0f) + 217.0f) / 255.0f);
+        if ((var_s2->effect != 0x26) && (var_s2->effect != 0x28) && (var_s2->effect != 0x29) && (var_s1 > 0)) {
+            var_s1 = var_s1 * ((((sAiDifficulty->unk_04 / 255.0f) * 38.0f) + 217.0f) / 255.0f);
             if (var_s1 == 0) {
                 var_s1 += 1;
             }
         }
 
 #if defined(VERSION_JP)
-        if ((var_s3->immobilizedReason & 0x40) && (var_s0->modifiedSpeed >= var_s3->modifiedSpeed) && (var_s2->unk_03 != 0x27) &&
-            (var_s2->unk_03 != 0x2B)) {
+        if ((var_s3->immobilizedReason & 0x40) && (var_s0->modifiedSpeed >= var_s3->modifiedSpeed) &&
+            (var_s2->effect != 0x27) && (var_s2->effect != 0x2B)) {
 #else
-        if ((var_s3->immobilizedReason & 0x40) && (var_s0->modifiedSpeed >= var_s3->modifiedSpeed) && (var_s2->unk_03 != 0x27) &&
-            (var_s2->unk_03 != 0x2B) && (var_s2->unk_03 != 0x11)) {
+        if ((var_s3->immobilizedReason & 0x40) && (var_s0->modifiedSpeed >= var_s3->modifiedSpeed) &&
+            (var_s2->effect != 0x27) && (var_s2->effect != 0x2B) && (var_s2->effect != 0x11)) {
 #endif
             var_s1 = 0;
         }
 
-        if (((D_843C60BC != 0) && (arg2 == 0)) || ((var_s3->pendingStatusCondition & 7) != 0) ||
+        if (((sAiFoeSwitchPredicted != 0) && (arg2 == 0)) || ((var_s3->pendingStatusCondition & 7) != 0) ||
             ((var_s0->immobilizedReason & 0x20) && (var_s0->effectTurnsLeft != 0)) ||
-            ((var_s3->pendingStatusCondition & 0x20) && (gMoveData[var_s2->unk_00 - 1].effect != 4) &&
-             (gMoveData[var_s2->unk_00 - 1].effect != 0x22))) {
+            ((var_s3->pendingStatusCondition & 0x20) && (gMoveData[var_s2->moveId - 1].effect != 4) &&
+             (gMoveData[var_s2->moveId - 1].effect != 0x22))) {
             var_s4 = 0;
             sp102 = 0;
         }
@@ -1633,9 +1647,9 @@ void BattleAI_BuildMoveCandidateScores(BattleAiMonState* arg0, BattleAiMonState*
             }
         }
 
-        switch (gMoveData[var_s2->unk_00 - 1].effect) {
+        switch (gMoveData[var_s2->moveId - 1].effect) {
             case 0x0:
-                switch (var_s2->unk_00) {
+                switch (var_s2->moveId) {
                     case 0x44:
                         if (var_s4 < var_s0->displayHp) {
                             if (gMoveData[spF7 - 1].type < 2) {
@@ -1705,8 +1719,8 @@ void BattleAI_BuildMoveCandidateScores(BattleAiMonState* arg0, BattleAiMonState*
 
             case 0x27:
             case 0x2B:
-                if ((D_843C60BC != 0) && (var_s1 != 0)) {
-                    if (BattleAI_AllCandidatesResistType(gMoveData[var_s2->unk_00 - 1].type, D_843C60A8) == 0) {
+                if ((sAiFoeSwitchPredicted != 0) && (var_s1 != 0)) {
+                    if (BattleAI_AllCandidatesResistType(gMoveData[var_s2->moveId - 1].type, sAiFoeTeam) == 0) {
                         var_s1 = 0;
                     } else {
                         var_s1 *= 0.75;
@@ -1725,7 +1739,7 @@ void BattleAI_BuildMoveCandidateScores(BattleAiMonState* arg0, BattleAiMonState*
                     spFB++;
                 }
 
-                if ((var_s2->unk_00 != 0x5B) && (var_s2->unk_00 != 0x13)) {
+                if ((var_s2->moveId != 0x5B) && (var_s2->moveId != 0x13)) {
                     if (var_s0->modifiedSpeed >= var_s3->modifiedSpeed) {
                         if ((BattleAI_FindHeuristicMove(arg0, arg1, 3, &sp10E) == 2) &&
                             !(var_s3->immobilizedReason & 0x50)) {
@@ -1839,7 +1853,7 @@ void BattleAI_BuildMoveCandidateScores(BattleAiMonState* arg0, BattleAiMonState*
                     }
                 } else {
                     var_s1 = BattleAI_ScoreMove(var_s0, var_s3, spF7);
-                    spFB = BattleAI_CalcStagedMovePower(var_s0, var_s3, spF7, 1);
+                    spFB = BattleAI_CalcStagedAccuracy(var_s0, var_s3, spF7, 1);
                     if ((arg2 != 0) && (sp102 >= spFC)) {
                         BattleAI_ApplyInverseWeightScale(spF9, &spFB);
                     }
@@ -1919,7 +1933,7 @@ void BattleAI_BuildMoveCandidateScores(BattleAiMonState* arg0, BattleAiMonState*
                             BattleAI_ApplyInverseWeightScale(spFB, &spFA);
                         }
                     } else {
-                        if (D_843C60BC != 0) {
+                        if (sAiFoeSwitchPredicted != 0) {
                             var_s4 = BattleAI_ScoreAllCandidateMoves(arg1, arg0, &spF7, 0xB);
                         } else {
                             var_s4 = BattleAI_ScoreAllCandidateMoves(arg1, arg0, &spF7, 0xC);
@@ -1933,7 +1947,7 @@ void BattleAI_BuildMoveCandidateScores(BattleAiMonState* arg0, BattleAiMonState*
                     if ((var_s1 >= var_s3->displayHp) && (sBattleMechanicsSetting[0] != 1)) {
                         BattleAI_ApplyInverseWeightScale(spFB, &spFA);
                     } else {
-                        arg1->unk_12.volatileStatusFlags &= 0xFFDF;
+                        arg1->runtime.volatileStatusFlags &= 0xFFDF;
                         var_s4 += BattleAI_ScoreAllCandidateMoves(arg1, arg0, &spF7, 0xB);
                     }
                 }
@@ -2089,7 +2103,7 @@ void BattleAI_BuildMoveCandidateScores(BattleAiMonState* arg0, BattleAiMonState*
             }
 
             var_s2->unk_16 += var_v1;
-            var_s2->unk_0E -= (var_s2->unk_00 != 0x9C) ? var_v1 : ((var_s0->maxHp >> 4) <= 0) ? 1 : var_s0->maxHp >> 4;
+            var_s2->unk_0E -= (var_s2->moveId != 0x9C) ? var_v1 : ((var_s0->maxHp >> 4) <= 0) ? 1 : var_s0->maxHp >> 4;
         }
 
         if (var_s3->volatileStatusFlags & 0x80) {
@@ -2117,14 +2131,14 @@ void BattleAI_BuildMoveCandidateScores(BattleAiMonState* arg0, BattleAiMonState*
             }
         }
 
-        var_s2->unk_0A = var_s1;
-        var_s2->unk_01 = spFB;
-        var_s2->unk_0C = BattleAI_ScaleSignedRatio(var_s1, var_s3->displayHp);
+        var_s2->damage = var_s1;
+        var_s2->accuracy = spFB;
+        var_s2->damageRatio = BattleAI_ScaleSignedRatio(var_s1, var_s3->displayHp);
         var_s2->unk_10 = BattleAI_ScaleSignedRatio(var_s2->unk_0E, var_s3->displayHp);
-        var_s2->unk_05 = spF7;
-        var_s2->unk_12 = var_s4;
-        var_s2->unk_06 = spFA;
-        var_s2->unk_14 = BattleAI_ScaleSignedRatio(var_s4, var_s0->displayHp);
+        var_s2->foeBestMove = spF7;
+        var_s2->foeDamage = var_s4;
+        var_s2->foeBestMoveAccuracy = spFA;
+        var_s2->foeDamageRatio = BattleAI_ScaleSignedRatio(var_s4, var_s0->displayHp);
         var_s2->unk_18 = BattleAI_ScaleSignedRatio(var_s2->unk_16, var_s0->displayHp);
         var_s2->unk_1A = var_s7;
         var_s2->unk_1C = BattleAI_ScaleSignedRatio(var_s7, var_s0->displayHp);
@@ -2133,12 +2147,12 @@ void BattleAI_BuildMoveCandidateScores(BattleAiMonState* arg0, BattleAiMonState*
         var_s2->unk_08 = spF9;
         var_s2->unk_20 = BattleAI_ScaleSignedRatio(sp102, spFC);
 
-        if ((var_s2->unk_0C + var_s2->unk_10) >= 0x100) {
-            var_s2->unk_0C = 0xFF - var_s2->unk_10;
+        if ((var_s2->damageRatio + var_s2->unk_10) >= 0x100) {
+            var_s2->damageRatio = 0xFF - var_s2->unk_10;
         }
 
-        if (0xFF < var_s2->unk_14 + (var_s2->unk_18 - var_s2->unk_1C)) {
-            var_s2->unk_14 = 0xFF - (var_s2->unk_18 - var_s2->unk_1C);
+        if (0xFF < var_s2->foeDamageRatio + (var_s2->unk_18 - var_s2->unk_1C)) {
+            var_s2->foeDamageRatio = 0xFF - (var_s2->unk_18 - var_s2->unk_1C);
         }
         var_s0->displayHp = spFC;
     }
@@ -2149,7 +2163,7 @@ s32 BattleAI_HasScoredMoveAtValue(BattleAiScoredMove* arg0, u8 arg1, u8 arg2) {
     u8 i;
 
     for (i = 0; i < arg1; i++) {
-        if ((arg2 == arg0[i].unk_0C) && (gMoveData[arg0[i].unk_00 - 1].effect != 0x26)) {
+        if ((arg2 == arg0[i].damageRatio) && (gMoveData[arg0[i].moveId - 1].effect != 0x26)) {
             return 1;
         }
     }
@@ -2162,12 +2176,12 @@ s32 BattleAI_IsCandidateScoreBelowPeers(BattleAiScoredMove* arg0, u8 arg1, u8 ar
     s32 var_v1 = 0;
 
     for (i = 0; i < arg2; i++) {
-        if ((arg3 < arg0[i].unk_0C) && (gMoveData[arg0[i].unk_00 - 1].effect != 0x26)) {
+        if ((arg3 < arg0[i].damageRatio) && (gMoveData[arg0[i].moveId - 1].effect != 0x26)) {
             var_v1 = 1;
         }
     }
 
-    if (arg3 < arg0[arg1].unk_0C) {
+    if (arg3 < arg0[arg1].damageRatio) {
         var_v1 = 0;
     }
     return var_v1;
@@ -2187,7 +2201,7 @@ u8 BattleAI_HasOtherCandidateAtLeastScore(BattleAiScoredMove* arg0, u8 arg1, u8 
 
     for (i = 0; i < arg2; i++) {
         if (i != arg1) {
-            if ((arg0[i].unk_0C >= arg3) && (gMoveData[arg0[i].unk_00 - 1].effect != 0x26)) {
+            if ((arg0[i].damageRatio >= arg3) && (gMoveData[arg0[i].moveId - 1].effect != 0x26)) {
                 var_v1 = 1;
             }
         }
@@ -2238,36 +2252,36 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
     s32 tmp5;
     MoveData* sp9C;
     u8 sp64;
-    sp58 = D_843C5564->unk_09;
-    spBA = D_843C5564->unk_0E;
-    temp_t0 = D_843C5564->unk_0A;
-    spB5 = D_843C5564->unk_0B;
-    spB7 = D_843C5564->unk_0C;
-    spB6 = D_843C5564->unk_0D;
-    sp78 = D_843C5564->unk_0F;
-    spB4 = D_843C5564->unk_10;
-    temp_fp = &arg0->unk_14[arg0->unk_10];
-    temp_s4 = &arg1->unk_14[arg1->unk_10];
-    oppMon = &temp_s4->unk_12;
-    temp_s6 = &temp_fp->unk_12;
+    sp58 = sAiDifficulty->unk_09;
+    spBA = sAiDifficulty->unk_0E;
+    temp_t0 = sAiDifficulty->unk_0A;
+    spB5 = sAiDifficulty->unk_0B;
+    spB7 = sAiDifficulty->unk_0C;
+    spB6 = sAiDifficulty->unk_0D;
+    sp78 = sAiDifficulty->unk_0F;
+    spB4 = sAiDifficulty->unk_10;
+    temp_fp = &arg0->mons[arg0->activeSlot];
+    temp_s4 = &arg1->mons[arg1->activeSlot];
+    oppMon = &temp_s4->runtime;
+    temp_s6 = &temp_fp->runtime;
     for (i = 0; i < arg2; i++) {
         spFC = 0;
         spF8 = 0;
         temp_s7 = &arg3[i];
-        sp9C = &gMoveData[temp_s7->unk_00] - 1;
+        sp9C = &gMoveData[temp_s7->moveId] - 1;
         var_s5 = 1;
-        temp_s0 = BattleAI_IsPriorityTableMove(temp_s6->id, temp_s7->unk_00);
+        temp_s0 = BattleAI_IsPriorityTableMove(temp_s6->id, temp_s7->moveId);
         var_s1 = (((BattleAI_RandomBelowInclusive(4) * temp_s0) * sp78) * 3) / 2;
-        switch (temp_s7->unk_03) {
+        switch (temp_s7->effect) {
             case 0x0:
                 temp_s3 = oppMon;
                 if (arg4) {
-                    switch (temp_s7->unk_00) {
+                    switch (temp_s7->moveId) {
                         case 0x44:
                             if (temp_s3->immobilizedReason & 0x80) {
                                 var_s1 += spBA * 2;
                             }
-                            if (BattleAI_HasOtherCandidateAtLeastScore(arg3, i, arg2, temp_s7->unk_0C * 2) != 0) {
+                            if (BattleAI_HasOtherCandidateAtLeastScore(arg3, i, arg2, temp_s7->damageRatio * 2) != 0) {
                                 var_s1 = 1;
                             }
                             break;
@@ -2320,7 +2334,7 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                 if ((((temp_s3->pendingStatusCondition == 0) && (temp_s3->types[0] != 3)) && (temp_s3->types[1] != 3)) &&
                     (!(temp_s3->volatileStatusFlags & 0x10))) {
                     if (arg4) {
-                        if (temp_s7->unk_00 == 0x5C) {
+                        if (temp_s7->moveId == 0x5C) {
                             // FAKE: the "* 1"s are needed to match
                             var_s1 += (spB7 * 1);
                             var_s1 += (spB7 * 1) * BattleAI_HasExactlyOneUsableCandidate(arg1);
@@ -2340,16 +2354,17 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                         }
                         if ((((temp_s6->modifiedSpeed >= temp_s3->modifiedSpeed) &&
                               (BattleAI_HasScoredMoveAtValue(arg3, arg2, 0xFF) != 0)) ||
-                             ((temp_s4->unk_02 != 0xA5) &&
+                             ((temp_s4->lastUsedMove != 0xA5) &&
                               ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2) ||
                                (BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x9C) == 2)))) ||
-                            ((((temp_s7->unk_14 >= 0x9A) && (BattleAI_HasExactlyOneUsableCandidate(arg0) != 0)) &&
+                            ((((temp_s7->foeDamageRatio >= 0x9A) &&
+                               (BattleAI_HasExactlyOneUsableCandidate(arg0) != 0)) &&
                               (temp_s6->statChanges[5] == 7)) &&
                              (temp_s3->statChanges[4] == 7))) {
                             var_s1 = 1;
                         }
                     } else {
-                        if (temp_s7->unk_00 == 0x5C) {
+                        if (temp_s7->moveId == 0x5C) {
                             var_s1 += spB7 * 4;
                         }
                         var_s1 += spB7 * 2;
@@ -2367,13 +2382,13 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                     (!(temp_s3->volatileStatusFlags & 0x10))) {
                     if (arg4) {
                         var_s1 += spB7 * 2;
-                        if ((temp_s7->unk_14 >= 0x9A) && (BattleAI_HasExactlyOneUsableCandidate(arg0) != 0)) {
+                        if ((temp_s7->foeDamageRatio >= 0x9A) && (BattleAI_HasExactlyOneUsableCandidate(arg0) != 0)) {
                             var_s1 -= temp_t0 * 2;
                         }
                         if (BattleAI_IsCandidateScoreBelowPeers(arg3, i, arg2, 0xB2) != 0) {
                             var_s1 -= temp_t0 * 2;
                         }
-                        if (((temp_s4->unk_02 != 0xA5) &&
+                        if (((temp_s4->lastUsedMove != 0xA5) &&
                              ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2) ||
                               (BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x9C) == 2))) ||
                             (BattleAI_HasScoredMoveAtValue(arg3, arg2, 0xFF) != 0)) {
@@ -2399,7 +2414,7 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                         var_s1 += spB7 * 3;
                         if (((BattleAI_HasExactlyOneUsableCandidate(arg0) != 0) &&
                              (BattleAI_IsCandidateScoreBelowPeers(arg3, i, arg2, 0x4D) == 0)) &&
-                            (temp_s7->unk_14 >= 0x4E)) {
+                            (temp_s7->foeDamageRatio >= 0x4E)) {
                             var_s1 += spB7 * 3;
                         }
                         if (BattleAI_IsCandidateScoreBelowPeers(arg3, i, arg2, 0xB2) != 0) {
@@ -2440,14 +2455,14 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                             }
                         }
                         if ((BattleAI_SelectBestHeuristicCandidate(temp_fp, arg0, &sp103, 1, &sp104) != 0) &&
-                            (temp_s3->modifiedSpeed >= arg0->unk_14[sp103].unk_12.modifiedSpeed)) {
+                            (temp_s3->modifiedSpeed >= arg0->mons[sp103].runtime.modifiedSpeed)) {
                             var_s1 += spBA * 3;
                         }
                         var_s1 += spB7 * 5;
                         if (BattleAI_IsCandidateScoreBelowPeers(arg3, i, arg2, 0xB2) != 0) {
                             var_s1 -= temp_t0 * 5;
                         }
-                        if (((temp_s4->unk_02 != 0xA5) &&
+                        if (((temp_s4->lastUsedMove != 0xA5) &&
                              ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x9C) == 2) ||
                               (BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2))) ||
                             (BattleAI_HasScoredMoveAtValue(arg3, arg2, 0xFF) != 0)) {
@@ -2498,17 +2513,17 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                     if ((temp_s6->statChanges[0] < 0xD) && (temp_s6->modifiedAttack < 0x3E7)) {
                         var_s0 = 1;
                         var_s1 += spB7 * 6;
-                        if (temp_s7->unk_14 >= 0x9A) {
+                        if (temp_s7->foeDamageRatio >= 0x9A) {
                             var_s1 -= temp_t0 * 6;
                         } else if (BattleAI_ClassifyMoveAvailability(temp_fp, temp_fp, 0x3F) != 0) {
                             var_s1 += spBA * 5;
                         }
-                        if (temp_s7->unk_14 == 0xFF) {
+                        if (temp_s7->foeDamageRatio == 0xFF) {
                             var_s1 -= temp_t0 * 6;
                         }
                         var_s1 *= (0xD - temp_s6->statChanges[0]) / 12.0f;
                         for (j = 0; j < arg2; j++) {
-                            if ((gMoveData[arg3[j].unk_00 - 1].type < 0xA) && (arg3[j].unk_0A != 0)) {
+                            if ((gMoveData[arg3[j].moveId - 1].type < 0xA) && (arg3[j].damage != 0)) {
                                 var_s0 = 0;
                             }
                         }
@@ -2517,7 +2532,7 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                             var_s1 = 1;
                         }
                         if ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2) &&
-                            (temp_s4->unk_02 != 0xA5)) {
+                            (temp_s4->lastUsedMove != 0xA5)) {
                             var_s1 = 1;
                         }
                     } else {
@@ -2530,7 +2545,7 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                     var_s0 = 1;
                     var_s1 += spB7 * 4;
                     for (j = 0; j < arg2; j++) {
-                        if ((gMoveData[arg3[j].unk_00 - 1].type < 0xA) && (arg3[j].unk_0A != 0)) {
+                        if ((gMoveData[arg3[j].moveId - 1].type < 0xA) && (arg3[j].damage != 0)) {
                             var_s0 = 0;
                         }
                     }
@@ -2551,27 +2566,28 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                 if (arg4) {
                     if ((temp_s6->statChanges[1] < 0xD) && (temp_s6->modifiedDefense < 0x3E7)) {
                         var_s1 += spB6 * 6;
-                        if (temp_s7->unk_14 >= 0x9A) {
+                        if (temp_s7->foeDamageRatio >= 0x9A) {
                             var_s1 -= temp_t0 * 6;
-                        } else if (gMoveData[temp_s7->unk_05 - 1].type < 0xA) {
+                        } else if (gMoveData[temp_s7->foeBestMove - 1].type < 0xA) {
                             var_s1 += spB6 * 6;
                         }
-                        if (temp_s7->unk_14 == 0xFF) {
+                        if (temp_s7->foeDamageRatio == 0xFF) {
                             var_s1 -= temp_t0 * 6;
                         }
                         var_s1 *= (0xD - temp_s6->statChanges[1]) / 12.0f;
-                        if ((BattleAI_HasExactlyOneUsableCandidate(arg1) != 0) && (temp_s4->unk_12.pendingStatusCondition & 0x20)) {
+                        if ((BattleAI_HasExactlyOneUsableCandidate(arg1) != 0) &&
+                            (temp_s4->runtime.pendingStatusCondition & 0x20)) {
                             var_s1 = 1;
                         }
                         if ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2) &&
-                            (temp_s4->unk_02 != 0xA5)) {
+                            (temp_s4->lastUsedMove != 0xA5)) {
                             var_s1 = 1;
                         }
                     } else {
                         spF8 = 1;
                     }
                 } else {
-                    if (gMoveData[temp_s7->unk_05 - 1].type < 0xA) {
+                    if (gMoveData[temp_s7->foeBestMove - 1].type < 0xA) {
                         var_s1 += spB6 * 4;
                     }
                     var_s1 += spB6 * 4;
@@ -2597,14 +2613,14 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                                 }
                             }
                         }
-                        if (temp_s7->unk_14 >= 0x9A) {
+                        if (temp_s7->foeDamageRatio >= 0x9A) {
                             var_s1 -= (temp_t0 * 3) * var_s5;
                         }
-                        if (temp_s7->unk_14 == 0xFF) {
+                        if (temp_s7->foeDamageRatio == 0xFF) {
                             var_s1 -= (temp_t0 * 3) * var_s5;
                         }
                         if ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2) &&
-                            (temp_s4->unk_02 != 0xA5)) {
+                            (temp_s4->lastUsedMove != 0xA5)) {
                             var_s1 = 1;
                         }
                         if ((BattleAI_HasExactlyOneUsableCandidate(arg1) != 0) &&
@@ -2632,24 +2648,24 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                 if (arg4) {
                     if ((temp_s6->statChanges[3] < 0xD) && (temp_s6->modifiedSpecial < 0x3E7)) {
                         var_s1 += spB7 * 7;
-                        if (temp_s7->unk_14 >= 0x9A) {
+                        if (temp_s7->foeDamageRatio >= 0x9A) {
                             var_s1 -= temp_t0 * 7;
-                        } else if (gMoveData[temp_s7->unk_05 - 1].type >= 0xB) {
+                        } else if (gMoveData[temp_s7->foeBestMove - 1].type >= 0xB) {
                             var_s1 += spB6 * 7;
                         }
-                        if (temp_s7->unk_14 == 0xFF) {
+                        if (temp_s7->foeDamageRatio == 0xFF) {
                             var_s1 -= temp_t0 * 7;
                         }
                         var_s1 *= (0xD - temp_s6->statChanges[3]) / 12.0f;
                         if ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2) &&
-                            (temp_s4->unk_02 != 0xA5)) {
+                            (temp_s4->lastUsedMove != 0xA5)) {
                             var_s1 = 1;
                         }
                     } else {
                         spF8 = 1;
                     }
                 } else {
-                    if (gMoveData[temp_s7->unk_05 - 1].type >= 0xB) {
+                    if (gMoveData[temp_s7->foeBestMove - 1].type >= 0xB) {
                         var_s1 += spB6 * 2;
                     }
                     var_s1 += spB7 * 2;
@@ -2676,11 +2692,11 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                             var_s1 = 1;
                         }
                         if ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2) &&
-                            (temp_s4->unk_02 != 0xA5)) {
+                            (temp_s4->lastUsedMove != 0xA5)) {
                             var_s1 = 1;
                         }
                         if ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x81) == 2) &&
-                            (temp_s7->unk_05 == 0x81)) {
+                            (temp_s7->foeBestMove == 0x81)) {
                             var_s1 = 1;
                         }
                         var_s1 *= (0xD - temp_s6->statChanges[5]) / 12.0f;
@@ -2702,7 +2718,7 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                         if (BattleAI_IsCandidateScoreBelowPeers(arg3, i, arg2, 0x99) != 0) {
                             var_s1 -= temp_t0 * 5;
                         }
-                        if ((temp_s7->unk_14 >= 0x9A) && (BattleAI_HasExactlyOneUsableCandidate(arg0) != 0)) {
+                        if ((temp_s7->foeDamageRatio >= 0x9A) && (BattleAI_HasExactlyOneUsableCandidate(arg0) != 0)) {
                             var_s1 -= temp_t0 * 5;
                         }
                         var_s1 *= (temp_s3->statChanges[0] - 1) / 12.0f;
@@ -2713,7 +2729,7 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                             var_s1 = 1;
                         }
                         if ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2) &&
-                            (temp_s4->unk_02 != 0xA5)) {
+                            (temp_s4->lastUsedMove != 0xA5)) {
                             var_s1 = 1;
                         }
                     } else {
@@ -2725,7 +2741,7 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                 break;
 
             case 0x3B:
-                if (temp_s4->unk_12.statChanges[1] >= 3) {
+                if (temp_s4->runtime.statChanges[1] >= 3) {
                     var_s5 = 2;
                 }
 
@@ -2739,7 +2755,7 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                         if (temp_s3->immobilizedReason & 0x80) {
                             var_s1 += spBA * 5;
                         }
-                        if ((temp_s7->unk_14 >= 0x9A) && (BattleAI_HasExactlyOneUsableCandidate(arg0) != 0)) {
+                        if ((temp_s7->foeDamageRatio >= 0x9A) && (BattleAI_HasExactlyOneUsableCandidate(arg0) != 0)) {
                             var_s1 -= temp_t0 * 5;
                         }
                         if (BattleAI_IsCandidateScoreBelowPeers(arg3, i, arg2, 0x99) != 0) {
@@ -2750,7 +2766,7 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                             var_s1 = 1;
                         }
                         if ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2) &&
-                            (temp_s4->unk_02 != 0xA5)) {
+                            (temp_s4->lastUsedMove != 0xA5)) {
                             var_s1 = 1;
                         }
                     } else {
@@ -2780,8 +2796,8 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                             }
                         }
                         if (BattleAI_SelectBestHeuristicCandidate(temp_fp, arg0, &sp103, 1, &sp104) != 0) {
-                            if ((BattleAI_ScaleStatLow(temp_s3) < arg0->unk_14[sp103].unk_12.modifiedSpeed) &&
-                                (temp_s3->modifiedSpeed >= arg0->unk_14[sp103].unk_12.modifiedSpeed)) {
+                            if ((BattleAI_ScaleStatLow(temp_s3) < arg0->mons[sp103].runtime.modifiedSpeed) &&
+                                (temp_s3->modifiedSpeed >= arg0->mons[sp103].runtime.modifiedSpeed)) {
                                 var_s1 += spBA * 3;
                             }
                         }
@@ -2796,7 +2812,7 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                             var_s1 = 1;
                         }
                         if ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2) &&
-                            (temp_s4->unk_02 != 0xA5)) {
+                            (temp_s4->lastUsedMove != 0xA5)) {
                             var_s1 = 1;
                         }
                     } else {
@@ -2818,18 +2834,18 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                         var_s1 += spB6 * 7;
                         if (BattleAI_IsCandidateScoreBelowPeers(arg3, i, arg2, 0x99) != 0) {
                             var_s1 -= temp_t0 * 7;
-                        } else if (gMoveData[temp_s7->unk_05 - 1].type >= 0xB) {
+                        } else if (gMoveData[temp_s7->foeBestMove - 1].type >= 0xB) {
                             var_s1 += spB6 * 7;
                         }
                         if (BattleAI_HasScoredMoveAtValue(arg3, arg2, 0xFF) != 0) {
                             var_s1 -= temp_t0 * 7;
                         }
                         var_s1 *= (temp_s3->statChanges[3] - 1) / 12.0f;
-                        if ((BattleAI_HasExactlyOneUsableCandidate(arg0) != 0) && (temp_s7->unk_14 >= 0xE7)) {
+                        if ((BattleAI_HasExactlyOneUsableCandidate(arg0) != 0) && (temp_s7->foeDamageRatio >= 0xE7)) {
                             var_s1 = 1;
                         }
                         if ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2) &&
-                            (temp_s4->unk_02 != 0xA5)) {
+                            (temp_s4->lastUsedMove != 0xA5)) {
                             var_s1 = 1;
                         }
                     } else {
@@ -2859,11 +2875,11 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                             var_s1 = 1;
                         }
                         if ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2) &&
-                            (temp_s4->unk_02 != 0xA5)) {
+                            (temp_s4->lastUsedMove != 0xA5)) {
                             var_s1 = 1;
                         }
                         if ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x81) == 2) &&
-                            (temp_s7->unk_05 == 0x81)) {
+                            (temp_s7->foeBestMove == 0x81)) {
                             var_s1 = 1;
                         }
                     } else {
@@ -2879,11 +2895,11 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                 if (arg4) {
                     if ((temp_s3->types[0] != temp_s6->types[0]) || (temp_s3->types[1] != temp_s6->types[1])) {
                         var_s1 += spB4 * 3;
-                        if ((Battle_GetTypeEffectiveness(gMoveData[temp_s7->unk_05 - 1].type, temp_s6) -
-                             Battle_GetTypeEffectiveness(gMoveData[temp_s7->unk_05 - 1].type, temp_s3)) > 0.0) {
+                        if ((Battle_GetTypeEffectiveness(gMoveData[temp_s7->foeBestMove - 1].type, temp_s6) -
+                             Battle_GetTypeEffectiveness(gMoveData[temp_s7->foeBestMove - 1].type, temp_s3)) > 0.0) {
                             var_s1 += spB6 * 3;
                         }
-                        if (temp_s7->unk_14 >= 0x9A) {
+                        if (temp_s7->foeDamageRatio >= 0x9A) {
                             var_s1 -= temp_t0 * 3;
                         }
                     }
@@ -3005,7 +3021,7 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                         if (BattleAI_IsCandidateScoreBelowPeers(arg3, i, arg2, 0x99) != 0) {
                             var_s1 -= temp_t0 * 3;
                         }
-                        if (temp_s7->unk_14 >= 0x81) {
+                        if (temp_s7->foeDamageRatio >= 0x81) {
                             var_s1 = 1;
                         }
                     }
@@ -3024,9 +3040,11 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                             }
                         }
 
-                        if (!((((f32)temp_s6->displayHp) / temp_s6->maxHp) < ((D_843C5564->unk_08 + 0x33) / 255.0f))) {
+                        if (!((((f32)temp_s6->displayHp) / temp_s6->maxHp) <
+                              ((sAiDifficulty->unk_08 + 0x33) / 255.0f))) {
                             var_s1 += spB6 * 2;
-                            if ((BattleAI_HasExactlyOneUsableCandidate(arg1) != 0) && (temp_s4->unk_12.pendingStatusCondition & 0x20)) {
+                            if ((BattleAI_HasExactlyOneUsableCandidate(arg1) != 0) &&
+                                (temp_s4->runtime.pendingStatusCondition & 0x20)) {
                                 var_s1 = 1;
                             }
                         }
@@ -3043,12 +3061,12 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                     if (!(temp_s6->volatileStatusFlags & 4)) {
                         if (sBattleMechanicsSetting[0] == 1) {
                             var_s1 += spB7 * 3;
-                            if (temp_s7->unk_14 >= 0x9A) {
+                            if (temp_s7->foeDamageRatio >= 0x9A) {
                                 var_s1 -= temp_t0 * 3;
                             }
                         }
                         if ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2) &&
-                            (temp_s4->unk_02 != 0xA5)) {
+                            (temp_s4->lastUsedMove != 0xA5)) {
                             var_s1 /= 2;
                         }
                     } else {
@@ -3090,16 +3108,16 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                 if (arg4) {
                     if (temp_s6->displayHp != temp_s6->maxHp) {
                         var_s1 = 1;
-                        switch (temp_s7->unk_00) {
+                        switch (temp_s7->moveId) {
                             case 0x69:
 
                             case 0x87:
                                 temp_s3 = oppMon;
                                 if ((temp_s3->modifiedSpeed < temp_s6->modifiedSpeed) ||
                                     ((temp_s6->modifiedSpeed == temp_s3->modifiedSpeed) && (BattleAI_RandomBelowInclusive(1) != 0))) {
-                                    if (BattleAI_ScaleSignedRatio(temp_s6->displayHp - temp_s7->unk_16, temp_s6->maxHp) >=
-                                        (D_843C5564->unk_08 + 0x33)) {
-                                        if (((((temp_s6->displayHp - temp_s7->unk_16) - temp_s7->unk_12) -
+                                    if (BattleAI_ScaleSignedRatio(temp_s6->displayHp - temp_s7->unk_16,
+                                                                  temp_s6->maxHp) >= (sAiDifficulty->unk_08 + 0x33)) {
+                                        if (((((temp_s6->displayHp - temp_s7->unk_16) - temp_s7->foeDamage) -
                                               (((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x62) != 0) &&
                                                 (BattleAI_RandomBelowInclusive(1) != 0))
                                                    ? (BattleAI_ScoreMove(temp_s3, temp_s6, 0x62))
@@ -3109,9 +3127,9 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                                         }
                                     }
                                     var_s1 = (spB6 * 7) + 1;
-                                } else if (BattleAI_ScaleSignedRatio(
-                                               (temp_s6->displayHp - temp_s7->unk_12) - temp_s7->unk_16, temp_s6->maxHp) <
-                                           (D_843C5564->unk_08 + 0x33)) {
+                                } else if (BattleAI_ScaleSignedRatio((temp_s6->displayHp - temp_s7->foeDamage) -
+                                                                         temp_s7->unk_16,
+                                                                     temp_s6->maxHp) < (sAiDifficulty->unk_08 + 0x33)) {
                                     var_s1 = (spB6 * 7) + 1;
                                 }
                                 break;
@@ -3120,9 +3138,9 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                                 temp_s3 = oppMon;
                                 if ((temp_s3->modifiedSpeed < temp_s6->modifiedSpeed) ||
                                     ((temp_s6->modifiedSpeed == temp_s3->modifiedSpeed) && (BattleAI_RandomBelowInclusive(1) != 0))) {
-                                    if ((BattleAI_ScaleSignedRatio(temp_s6->displayHp - temp_s7->unk_16, temp_s6->maxHp) <
-                                         (D_843C5564->unk_08 - 0x33)) ||
-                                        (((((temp_s6->displayHp - temp_s7->unk_16) - temp_s7->unk_12) -
+                                    if ((BattleAI_ScaleSignedRatio(temp_s6->displayHp - temp_s7->unk_16,
+                                                                   temp_s6->maxHp) < (sAiDifficulty->unk_08 - 0x33)) ||
+                                        (((((temp_s6->displayHp - temp_s7->unk_16) - temp_s7->foeDamage) -
                                            (((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x62) != 0) &&
                                              (BattleAI_RandomBelowInclusive(1) != 0))
                                                 ? (BattleAI_ScoreMove(temp_s3, temp_s6, 0x62))
@@ -3131,9 +3149,9 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                                         var_s1 = (spB6 * 7) + 1;
                                     }
                                 } else {
-                                    if (BattleAI_ScaleSignedRatio(
-                                            (temp_s6->displayHp - temp_s7->unk_12) - temp_s7->unk_16, temp_s6->maxHp) <
-                                        (D_843C5564->unk_08 - 0x33)) {
+                                    if (BattleAI_ScaleSignedRatio((temp_s6->displayHp - temp_s7->foeDamage) -
+                                                                      temp_s7->unk_16,
+                                                                  temp_s6->maxHp) < (sAiDifficulty->unk_08 - 0x33)) {
                                         var_s1 = (spB6 * 7) + 1;
                                     }
                                     if ((BattleAI_FindHeuristicMove(temp_fp, temp_s4, 1, &sp104) == 2) &&
@@ -3157,7 +3175,7 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                                     default:
                                         break;
                                 }
-                                if (temp_s7->unk_14 >= 0x81) {
+                                if (temp_s7->foeDamageRatio >= 0x81) {
                                     var_s1 >>= 1;
                                 }
                                 break;
@@ -3166,7 +3184,7 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                         if (BattleAI_HasExactlyOneUsableCandidate(arg0) != 0) {
                             var_s1 *= 2;
                         }
-                        if (temp_s7->unk_14 >= 0x81) {
+                        if (temp_s7->foeDamageRatio >= 0x81) {
                             var_s1 >>= 1;
                         }
                     } else {
@@ -3181,8 +3199,9 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                 temp_s3 = oppMon;
                 if (((temp_s3->uniqueStatusFlags & 8) != 0) || (temp_s3->id == 0x84)) {
                     if ((temp_s3->uniqueStatusFlags & 8) != 0) {
-                        if (((temp_s3 == D_843C60B8) ? ((sActivePokemon[0]->state.transformedIntoSpecies ^ 0x84) != 0)
-                                                     : ((sActivePokemon[1]->state.transformedIntoSpecies ^ 0x84) != 0)) == 0) {
+                        if (((temp_s3 == sAiFoeRuntime)
+                                 ? ((sActivePokemon[0]->state.transformedIntoSpecies ^ 0x84) != 0)
+                                 : ((sActivePokemon[1]->state.transformedIntoSpecies ^ 0x84) != 0)) == 0) {
                             break;
                         }
                     } else {
@@ -3196,27 +3215,28 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                 if (arg4) {
                     if (!(temp_s6->uniqueStatusFlags & 2)) {
                         var_s1 += spB6 * 7;
-                        if (gMoveData[temp_s7->unk_05 - 1].type >= 0xB) {
+                        if (gMoveData[temp_s7->foeBestMove - 1].type >= 0xB) {
                             var_s1 += spB6 * 7;
                         }
-                        if (temp_s7->unk_14 >= 0x9A) {
+                        if (temp_s7->foeDamageRatio >= 0x9A) {
                             var_s1 -= temp_t0 * 7;
                         }
-                        if (temp_s7->unk_14 == 0xFF) {
+                        if (temp_s7->foeDamageRatio == 0xFF) {
                             var_s1 -= temp_t0 * 7;
                         }
                         if ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2) &&
-                            (temp_s4->unk_02 != 0xA5)) {
+                            (temp_s4->lastUsedMove != 0xA5)) {
                             var_s1 = 1;
                         }
-                        if ((BattleAI_HasExactlyOneUsableCandidate(arg1) != 0) && (temp_s4->unk_12.pendingStatusCondition & 0x20)) {
+                        if ((BattleAI_HasExactlyOneUsableCandidate(arg1) != 0) &&
+                            (temp_s4->runtime.pendingStatusCondition & 0x20)) {
                             var_s1 = 1;
                         }
                     } else {
                         spF8 = 1;
                     }
                 } else {
-                    if (gMoveData[temp_s7->unk_05 - 1].type >= 0xB) {
+                    if (gMoveData[temp_s7->foeBestMove - 1].type >= 0xB) {
                         var_s1 += spB6 * 3;
                     }
                     var_s1 += spB6 * 3;
@@ -3227,27 +3247,28 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                 if (arg4) {
                     if (!(temp_s6->uniqueStatusFlags & 4)) {
                         var_s1 += spB6 * 6;
-                        if (gMoveData[temp_s7->unk_05 - 1].type < 0xA) {
+                        if (gMoveData[temp_s7->foeBestMove - 1].type < 0xA) {
                             var_s1 += spB6 * 6;
                         }
-                        if (temp_s7->unk_14 >= 0x9A) {
+                        if (temp_s7->foeDamageRatio >= 0x9A) {
                             var_s1 -= temp_t0 * 6;
                         }
-                        if (temp_s7->unk_14 == 0xFF) {
+                        if (temp_s7->foeDamageRatio == 0xFF) {
                             var_s1 -= temp_t0 * 6;
                         }
                         if ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2) &&
-                            (temp_s4->unk_02 != 0xA5)) {
+                            (temp_s4->lastUsedMove != 0xA5)) {
                             var_s1 = 1;
                         }
-                        if ((BattleAI_HasExactlyOneUsableCandidate(arg1) != 0) && (temp_s4->unk_12.pendingStatusCondition & 0x20)) {
+                        if ((BattleAI_HasExactlyOneUsableCandidate(arg1) != 0) &&
+                            (temp_s4->runtime.pendingStatusCondition & 0x20)) {
                             var_s1 = 1;
                         }
                     } else {
                         spF8 = 1;
                     }
                 } else {
-                    if (gMoveData[temp_s7->unk_05 - 1].type < 0xA) {
+                    if (gMoveData[temp_s7->foeBestMove - 1].type < 0xA) {
                         var_s1 += spB6 * 3;
                     }
                     var_s1 += spB6 * 3;
@@ -3258,7 +3279,9 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                 if (((temp_s6->maxHp >> 2) < temp_s6->displayHp) && (!(temp_s6->volatileStatusFlags & 0x10))) {
                     if ((BattleAI_HasExactlyOneUsableCandidate(arg0) != 0) &&
                         (BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x90) == 0)) {
-                        if ((((D_843C60BC == 0) || ((D_843C60BC != 0) && (temp_s4->unk_12.modifiedSpeed >= temp_s6->modifiedSpeed))) &&
+                        if ((((sAiFoeSwitchPredicted == 0) ||
+                              ((sAiFoeSwitchPredicted != 0) &&
+                               (temp_s4->runtime.modifiedSpeed >= temp_s6->modifiedSpeed))) &&
                              (temp_s6->pendingStatusCondition == 0)) &&
                             ((BattleAI_FindHeuristicMove(temp_fp, temp_s4, 4, &sp104) == 2) ||
                              ((BattleAI_FindHeuristicMove(temp_fp, temp_s4, 4, &sp104) == 1) &&
@@ -3268,7 +3291,7 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                                 var_s1 += spB6 * 7;
                             }
                         }
-                        if (BattleAI_ScaleSignedRatio(temp_s7->unk_12, temp_s6->maxHp) < 0x3F) {
+                        if (BattleAI_ScaleSignedRatio(temp_s7->foeDamage, temp_s6->maxHp) < 0x3F) {
                             var_s1 += spB6 * 7;
                             if (BattleAI_FindHeuristicMove(temp_fp, temp_fp, 2, &sp104) == 2) {
                                 var_s1 += spB6 * 7;
@@ -3291,7 +3314,8 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                     if (BattleAI_IsCandidateScoreBelowPeers(arg3, i, arg2, 0xB2) != 0) {
                         var_s1 -= temp_t0 * 3;
                     }
-                    if ((temp_s7->unk_14 >= 0xFB) && (temp_s6->modifiedSpeed < temp_s4->unk_12.modifiedSpeed)) {
+                    if ((temp_s7->foeDamageRatio >= 0xFB) &&
+                        (temp_s6->modifiedSpeed < temp_s4->runtime.modifiedSpeed)) {
                         var_s1 -= temp_t0 * 3;
                     }
                 } else {
@@ -3322,7 +3346,7 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                         if (temp_s3->uniqueStatusFlags & 1) {
                             var_s1 += spBA * 3;
                         }
-                        if ((temp_s7->unk_14 >= 0x9A) && (BattleAI_HasExactlyOneUsableCandidate(arg0) != 0)) {
+                        if ((temp_s7->foeDamageRatio >= 0x9A) && (BattleAI_HasExactlyOneUsableCandidate(arg0) != 0)) {
                             var_s1 -= temp_t0 * 3;
                         }
                         if (BattleAI_FindHeuristicMove(temp_fp, temp_s4, 0, &sp104) != 0) {
@@ -3335,7 +3359,7 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                             var_s1 = 1;
                         }
                         if ((BattleAI_ClassifyMoveAvailability(temp_fp, temp_s4, 0x72) == 2) &&
-                            (temp_s4->unk_02 != 0xA5)) {
+                            (temp_s4->lastUsedMove != 0xA5)) {
                             var_s1 = 1;
                         }
                     } else {
@@ -3348,26 +3372,26 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
                 break;
 
             case 0x56:
-                if ((arg4 != 0) && (temp_s4->unk_12.disabledMove != 0)) {
+                if ((arg4 != 0) && (temp_s4->runtime.disabledMove != 0)) {
                     spF8 = 1;
                 }
                 break;
         }
 
-        var_s0_4 = ((temp_s7->unk_01 + sp58) > 0xFF) ? (0xFF) : (temp_s7->unk_01 + sp58);
-        spC0 = ((temp_s7->unk_06 - sp58) < 0) ? (0) : (temp_s7->unk_06 - sp58);
+        var_s0_4 = ((temp_s7->accuracy + sp58) > 0xFF) ? (0xFF) : (temp_s7->accuracy + sp58);
+        spC0 = ((temp_s7->foeBestMoveAccuracy - sp58) < 0) ? (0) : (temp_s7->foeBestMoveAccuracy - sp58);
         var_s2 = ((temp_s7->unk_08 - sp58) < 0) ? (0) : (temp_s7->unk_08 - sp58);
-        if (((temp_s4->unk_03 != 0) && (sp9C->type < 2)) && (temp_s7->unk_0C < 0xFF)) {
+        if (((temp_s4->unk_03 != 0) && (sp9C->type < 2)) && (temp_s7->damageRatio < 0xFF)) {
             var_s0_4 *= (BattleAI_RandomBelowInclusive(3) * 0x55) / 255.0f;
         }
-        if (((temp_s7->unk_00 == 0x44) && (temp_fp->unk_03 != 0)) && (!(temp_s4->unk_12.immobilizedReason & 0x80))) {
+        if (((temp_s7->moveId == 0x44) && (temp_fp->unk_03 != 0)) && (!(temp_s4->runtime.immobilizedReason & 0x80))) {
             var_s0_4 = (BattleAI_RandomBelowInclusive(2) * var_s0_4) / 2;
         }
-        temp_s7->unk_01 = var_s0_4;
-        temp_s7->unk_06 = spC0;
+        temp_s7->accuracy = var_s0_4;
+        temp_s7->foeBestMoveAccuracy = spC0;
         temp_s7->unk_08 = var_s2;
-        if (((temp_s7->unk_03 >= 0x12) && (temp_s7->unk_03 < 0x1A)) ||
-            ((temp_s7->unk_03 >= 0x3A) && (temp_s7->unk_03 < 0x42))) {
+        if (((temp_s7->effect >= 0x12) && (temp_s7->effect < 0x1A)) ||
+            ((temp_s7->effect >= 0x3A) && (temp_s7->effect < 0x42))) {
             temp_s3 = oppMon;
             if (temp_s3->volatileStatusFlags & 0x12) {
                 var_s1 = 0;
@@ -3385,37 +3409,36 @@ void BattleAI_ApplyTypeResistance(BattleAiTeamState* arg0, BattleAiTeamState* ar
             var_s1 = 0;
         }
         temp_s7->unk_24 = var_s1;
-        tmp1 = temp_s7->unk_0C * (temp_t0 * 0x11);
+        tmp1 = temp_s7->damageRatio * (temp_t0 * 0x11);
         tmp2 = temp_s7->unk_10 * (temp_t0 * 0x11);
         tmp3 = temp_s7->unk_04 * var_s1;
-        tmp4 = temp_s7->unk_14 * (spB5 * 0x14);
+        tmp4 = temp_s7->foeDamageRatio * (spB5 * 0x14);
         tmp5 = temp_s7->unk_18 * (spB5 * 0x14);
         tmp6 = temp_s7->unk_1C * (spB5 * 0x14);
         tmp7 = temp_s7->unk_20 * (spB5 * 0x14);
-        temp_s7->unk_28 =
-            ((((((tmp1 + tmp6) + tmp3) * (var_s0_4 / 255.0f)) + tmp2) - (tmp4 * (spC0 / 255.0f))) - tmp5) -
-            (tmp7 * (var_s2 / 255.0f));
+        temp_s7->score = ((((((tmp1 + tmp6) + tmp3) * (var_s0_4 / 255.0f)) + tmp2) - (tmp4 * (spC0 / 255.0f))) - tmp5) -
+                         (tmp7 * (var_s2 / 255.0f));
         if (arg4) {
-            if (!(D_843C5564->unk_00 & 0x30)) {
-                temp_s7->unk_28 = BattleAI_RandomBelowInclusive(0xFE) + 1;
-                if (gMoveData[temp_s7->unk_00 - 1].power == 0) {
+            if (!(sAiDifficulty->flags & 0x30)) {
+                temp_s7->score = BattleAI_RandomBelowInclusive(0xFE) + 1;
+                if (gMoveData[temp_s7->moveId - 1].power == 0) {
                     if (spF8 != 0) {
-                        temp_s7->unk_28 = 0;
+                        temp_s7->score = 0;
                     }
                 } else {
-                    if (((gMoveData[temp_s7->unk_00 - 1].effect != 0x28) &&
-                         (gMoveData[temp_s7->unk_00 - 1].effect != 0x29)) &&
-                        (Battle_GetTypeEffectiveness(gMoveData[temp_s7->unk_00 - 1].type, oppMon) == 0.0f)) {
-                        temp_s7->unk_28 = 0;
+                    if (((gMoveData[temp_s7->moveId - 1].effect != 0x28) &&
+                         (gMoveData[temp_s7->moveId - 1].effect != 0x29)) &&
+                        (Battle_GetTypeEffectiveness(gMoveData[temp_s7->moveId - 1].type, oppMon) == 0.0f)) {
+                        temp_s7->score = 0;
                     }
                     if (spFC != 0) {
-                        temp_s7->unk_28 = -1;
+                        temp_s7->score = -1;
                     }
                 }
             } else if ((((spFC != 0) || (temp_s6->pp[i] <= 0)) ||
-                        ((spF8 != 0) && ((sp9C->power == 0) || (temp_s7->unk_0A == 0)))) ||
+                        ((spF8 != 0) && ((sp9C->power == 0) || (temp_s7->damage == 0)))) ||
                        ((sp9C->power != 0) && (Battle_GetTypeEffectiveness(sp9C->type, oppMon) == 0.0f))) {
-                temp_s7->unk_28 = -0x06666666;
+                temp_s7->score = -0x06666666;
             }
         }
     }
@@ -3427,7 +3450,7 @@ s32 BattleAI_IsScoreBetter(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 
     if (arg0 == arg1) {
-        if (D_843C5564->unk_00 & 0x1000) {
+        if (sAiDifficulty->flags & 0x1000) {
             if (arg3 < arg2) {
                 return 1;
             }
@@ -3456,8 +3479,8 @@ s32 BattleAI_SelectBestScoredMove(BattleAiMonState* arg0, UNUSED BattleAiMonStat
     s32 var_s5;
     s32 tmp;
 
-    sp5B = D_843C5564->unk_06;
-    if ((D_843C5564->unk_00 & 0x200000) && (arg0->unk_04 != 1) && (arg0->unk_12.pp[0] > 0)) {
+    sp5B = sAiDifficulty->unk_06;
+    if ((sAiDifficulty->flags & 0x200000) && (arg0->unk_04 != 1) && (arg0->runtime.pp[0] > 0)) {
         return 0;
     }
 
@@ -3468,49 +3491,49 @@ s32 BattleAI_SelectBestScoredMove(BattleAiMonState* arg0, UNUSED BattleAiMonStat
     sp6C = 0;
     sp70 = ptr->disabledMove * 0;
 
-    D_843C60C0[D_843C60E8].unk_02 = arg2;
+    sAiDecisions[sAiDecisionIndex].moveCount = arg2;
 
-    ptr = &arg0->unk_12;
+    ptr = &arg0->runtime;
     for (i = 0; i < arg2; i++) {
-        D_843C60C0[D_843C60E8].unk_04[i] = arg3[i].unk_28;
+        sAiDecisions[sAiDecisionIndex].moveScores[i] = arg3[i].score;
 
-        if ((ptr->pp[i] > 0) && (arg3[i].unk_00 != ptr->disabledMove)) {
-            if (BattleAI_IsScoreBetter(arg3[i].unk_28, var_s5, arg3[i].unk_0A, var_s3) != 0) {
+        if ((ptr->pp[i] > 0) && (arg3[i].moveId != ptr->disabledMove)) {
+            if (BattleAI_IsScoreBetter(arg3[i].score, var_s5, arg3[i].damage, var_s3) != 0) {
                 var_s4 = var_s5;
                 var_s2 = var_s3;
-                var_s5 = arg3[i].unk_28;
-                var_s3 = arg3[i].unk_0A;
+                var_s5 = arg3[i].score;
+                var_s3 = arg3[i].damage;
                 sp6C = sp70;
                 sp70 = i;
-            } else if (BattleAI_IsScoreBetter(arg3[i].unk_28, var_s4, arg3[i].unk_0A, var_s2) != 0) {
-                var_s4 = arg3[i].unk_28;
-                var_s2 = arg3[i].unk_0A;
+            } else if (BattleAI_IsScoreBetter(arg3[i].score, var_s4, arg3[i].damage, var_s2) != 0) {
+                var_s4 = arg3[i].score;
+                var_s2 = arg3[i].damage;
                 sp6C = i;
             }
         }
     }
 
     if (arg2 >= 2) {
-        ptr = &arg0->unk_12;
+        ptr = &arg0->runtime;
         var_v1 = 0;
         for (i = 0; i < arg2; i++) {
-            if ((ptr->pp[i] > 0) && (arg3[i].unk_03 != 0x38)) {
+            if ((ptr->pp[i] > 0) && (arg3[i].effect != 0x38)) {
                 var_v1 = 1;
             }
         }
 
         for (i = 0; i < arg2 - 1; i++) {
-            if (arg3[i].unk_28 != arg3[i + 1].unk_28) {
+            if (arg3[i].score != arg3[i + 1].score) {
                 var_v1 = 0;
             }
         }
 
         if (var_v1) {
-            ptr = &arg0->unk_12;
+            ptr = &arg0->runtime;
             do {
-                if (D_843C5564->unk_06) {}
+                if (sAiDifficulty->unk_06) {}
                 i = BattleAI_RandomBelowInclusive(arg2 - 1);
-            } while (arg3[i].unk_03 == 0x38 || ptr->pp[0, i] <= 0);
+            } while (arg3[i].effect == 0x38 || ptr->pp[0, i] <= 0);
 
             if (sp6C == i) {
                 sp6C = sp70;
@@ -3520,9 +3543,9 @@ s32 BattleAI_SelectBestScoredMove(BattleAiMonState* arg0, UNUSED BattleAiMonStat
     }
 
     if (BattleAI_RandomBelowInclusive(0xFE) < sp5B) {
-        tmp = arg0->unk_12.pp[sp6C];
+        tmp = arg0->runtime.pp[sp6C];
 
-        if ((tmp != 0) && (tmp > 0) && ((arg3[sp6C].unk_24 >= 2) || (arg3[sp6C].unk_0A != 0))) {
+        if ((tmp != 0) && (tmp > 0) && ((arg3[sp6C].unk_24 >= 2) || (arg3[sp6C].damage != 0))) {
             return sp6C;
         }
     }
@@ -3533,15 +3556,15 @@ s32 BattleAI_ChooseMoveForCandidate(void) {
     u8 i;
     BattleAiScoredMove sp2C[4];
 
-    for (i = 0; i < 4 && D_843C60B4->moves[i] != 0; i++) {}
+    for (i = 0; i < 4 && sAiOwnRuntime->moves[i] != 0; i++) {}
 
-    BattleAI_BuildMoveCandidateScores(D_843C60AC, D_843C60B0, 0, 0, i, sp2C);
-    BattleAI_ApplyTypeResistance(D_843C60A4, D_843C60A8, i, sp2C, 1);
-    return BattleAI_SelectBestScoredMove(D_843C60AC, D_843C60B0, i, sp2C);
+    BattleAI_BuildMoveCandidateScores(sAiOwnMon, sAiFoeMon, 0, 0, i, sp2C);
+    BattleAI_ApplyTypeResistance(sAiOwnTeam, sAiFoeTeam, i, sp2C, 1);
+    return BattleAI_SelectBestScoredMove(sAiOwnMon, sAiFoeMon, i, sp2C);
 }
 
 u16 BattleAI_ComputeDifficultyThreshold(u8 arg0, u8 arg1) {
-    u8 sp1C = (0xFF - D_843C5564->unk_04) / 17;
+    u8 sp1C = (0xFF - sAiDifficulty->unk_04) / 17;
     u32 temp_t0 = (sp1C << 0xC) + 0xFFF;
 
     return (((((s32)sqrtf(temp_t0) / 4) + ((arg0 + sp1C) * 2)) * arg1) / 100) + 5;
@@ -3571,82 +3594,86 @@ void BattleAI_InitTeamContext(TeamRoster* arg0, TeamRoster* arg1, BattleAiTeamSt
         sp64[1] = NULL;
     }
 
-    for (i = 0; i < arg2->unk_00; i++) {
+    for (i = 0; i < arg2->trainerCount; i++) {
         temp_s7 = sp64[i];
         if (i) {
-            var_v1 = arg2->unk_01[0];
+            var_v1 = arg2->broughtCounts[0];
         } else {
             var_v1 = 0;
         }
 
-        for (j = 0; j < arg2->unk_01[i]; j++) {
+        for (j = 0; j < arg2->broughtCounts[i]; j++) {
             sp73 = temp_s7[j].level;
             sp6C = &gSpeciesData[temp_s7[j].species.id - 1];
 
-            arg2->unk_14[j + var_v1].unk_00 = j;
-            arg2->unk_14[j + var_v1].unk_04 = 0;
-            arg2->unk_14[j + var_v1].unk_12.id = temp_s7[j].species.id;
-            arg2->unk_14[j + var_v1].unk_12.types[0] = temp_s7[j].type1;
-            arg2->unk_14[j + var_v1].unk_12.types[1] = temp_s7[j].type2;
-            arg2->unk_14[j + var_v1].unk_12.level = temp_s7[j].level;
+            arg2->mons[j + var_v1].teamSlot = j;
+            arg2->mons[j + var_v1].unk_04 = 0;
+            arg2->mons[j + var_v1].runtime.id = temp_s7[j].species.id;
+            arg2->mons[j + var_v1].runtime.types[0] = temp_s7[j].type1;
+            arg2->mons[j + var_v1].runtime.types[1] = temp_s7[j].type2;
+            arg2->mons[j + var_v1].runtime.level = temp_s7[j].level;
 
-            _bcopy(temp_s7[j].moves, &arg2->unk_14[j + var_v1].unk_12.moves[0], 4);
+            _bcopy(temp_s7[j].moves, &arg2->mons[j + var_v1].runtime.moves[0], 4);
 
             for (k = 0; k < 4; k++) {
                 if (arg3) {
-                    arg2->unk_14[j + var_v1].unk_12.pp[k] =
-                        BattleAI_GetPpWeight(arg2->unk_14[j + var_v1].unk_12.moves[k]);
+                    arg2->mons[j + var_v1].runtime.pp[k] =
+                        BattleAI_GetPpWeight(arg2->mons[j + var_v1].runtime.moves[k]);
                 } else {
-                    arg2->unk_14[j + var_v1].unk_12.pp[k] = temp_s7[j].pp[k] & 0x3F;
+                    arg2->mons[j + var_v1].runtime.pp[k] = temp_s7[j].pp[k] & 0x3F;
                 }
             }
 
             for (k = 0; k < 6; k++) {
-                arg2->unk_14[j + var_v1].unk_12.statChanges[k] = 7;
+                arg2->mons[j + var_v1].runtime.statChanges[k] = 7;
             }
 
-            if (!arg3 && (D_843C5564->unk_00 & 0x02000000)) {
-                arg2->unk_14[j + var_v1].unk_01 = 0xF0;
+            if (!arg3 && (sAiDifficulty->flags & 0x02000000)) {
+                arg2->mons[j + var_v1].knownMoves = 0xF0;
             } else {
-                arg2->unk_14[j + var_v1].unk_01 = 0;
+                arg2->mons[j + var_v1].knownMoves = 0;
             }
 
             if (arg3) {
-                arg2->unk_14[j + var_v1].unk_12.maxHp =
+                arg2->mons[j + var_v1].runtime.maxHp =
                     BattleAI_ComputeDifficultyThreshold(sp6C->baseHitPoints, sp73) + sp73 + 5;
             } else {
-                arg2->unk_14[j + var_v1].unk_12.maxHp = temp_s7[j].maxHp;
+                arg2->mons[j + var_v1].runtime.maxHp = temp_s7[j].maxHp;
             }
 
             if (arg3) {
-                arg2->unk_14[j + var_v1].unk_12.modifiedAttack = BattleAI_ComputeDifficultyThreshold(sp6C->baseAttack, sp73);
+                arg2->mons[j + var_v1].runtime.modifiedAttack =
+                    BattleAI_ComputeDifficultyThreshold(sp6C->baseAttack, sp73);
             } else {
-                arg2->unk_14[j + var_v1].unk_12.modifiedAttack = temp_s7[j].attack;
+                arg2->mons[j + var_v1].runtime.modifiedAttack = temp_s7[j].attack;
             }
 
             if (arg3) {
-                arg2->unk_14[j + var_v1].unk_12.modifiedDefense = BattleAI_ComputeDifficultyThreshold(sp6C->baseDefense, sp73);
+                arg2->mons[j + var_v1].runtime.modifiedDefense =
+                    BattleAI_ComputeDifficultyThreshold(sp6C->baseDefense, sp73);
             } else {
-                arg2->unk_14[j + var_v1].unk_12.modifiedDefense = temp_s7[j].defense;
+                arg2->mons[j + var_v1].runtime.modifiedDefense = temp_s7[j].defense;
             }
 
             if (arg3) {
-                arg2->unk_14[j + var_v1].unk_12.modifiedSpeed = BattleAI_ComputeDifficultyThreshold(sp6C->baseSpeed, sp73);
+                arg2->mons[j + var_v1].runtime.modifiedSpeed =
+                    BattleAI_ComputeDifficultyThreshold(sp6C->baseSpeed, sp73);
             } else {
-                arg2->unk_14[j + var_v1].unk_12.modifiedSpeed = temp_s7[j].speed;
+                arg2->mons[j + var_v1].runtime.modifiedSpeed = temp_s7[j].speed;
             }
 
             if (arg3) {
-                arg2->unk_14[j + var_v1].unk_12.modifiedSpecial = BattleAI_ComputeDifficultyThreshold(sp6C->baseSpecial, sp73);
+                arg2->mons[j + var_v1].runtime.modifiedSpecial =
+                    BattleAI_ComputeDifficultyThreshold(sp6C->baseSpecial, sp73);
             } else {
-                arg2->unk_14[j + var_v1].unk_12.modifiedSpecial = temp_s7[j].special;
+                arg2->mons[j + var_v1].runtime.modifiedSpecial = temp_s7[j].special;
             }
 
-            arg2->unk_14[j + var_v1].unk_12.displayHp = arg2->unk_14[j + var_v1].unk_12.maxHp;
-            arg2->unk_14[j + var_v1].unk_12.unmodifiedAttack = arg2->unk_14[j + var_v1].unk_12.modifiedAttack;
-            arg2->unk_14[j + var_v1].unk_12.unmodifiedDefense = arg2->unk_14[j + var_v1].unk_12.modifiedDefense;
-            arg2->unk_14[j + var_v1].unk_12.unmodifiedSpeed = arg2->unk_14[j + var_v1].unk_12.modifiedSpeed;
-            arg2->unk_14[j + var_v1].unk_12.unmodifiedSpecial = arg2->unk_14[j + var_v1].unk_12.modifiedSpecial;
+            arg2->mons[j + var_v1].runtime.displayHp = arg2->mons[j + var_v1].runtime.maxHp;
+            arg2->mons[j + var_v1].runtime.unmodifiedAttack = arg2->mons[j + var_v1].runtime.modifiedAttack;
+            arg2->mons[j + var_v1].runtime.unmodifiedDefense = arg2->mons[j + var_v1].runtime.modifiedDefense;
+            arg2->mons[j + var_v1].runtime.unmodifiedSpeed = arg2->mons[j + var_v1].runtime.modifiedSpeed;
+            arg2->mons[j + var_v1].runtime.unmodifiedSpecial = arg2->mons[j + var_v1].runtime.modifiedSpecial;
         }
     }
 }
@@ -3744,11 +3771,11 @@ s32 BattleAI_MeetsHpBudgetConstraint(BattleAiTeamState* arg0, u8* arg1, u8 arg2,
 
     var_v1 = 0;
 
-    for (i = 0; i < arg0->unk_03 - 2; i++) {
-        for (j = i + 1; j < arg0->unk_03 - 1; j++) {
-            for (k = j + 1; k < arg0->unk_03; k++) {
+    for (i = 0; i < arg0->totalBrought - 2; i++) {
+        for (j = i + 1; j < arg0->totalBrought - 1; j++) {
+            for (k = j + 1; k < arg0->totalBrought; k++) {
                 if (var_a2 >=
-                    (arg0->unk_14[i].unk_12.level + arg0->unk_14[j].unk_12.level + arg0->unk_14[k].unk_12.level)) {
+                    (arg0->mons[i].runtime.level + arg0->mons[j].runtime.level + arg0->mons[k].runtime.level)) {
                     var_v1 = 1;
                 }
             }
@@ -3759,7 +3786,7 @@ s32 BattleAI_MeetsHpBudgetConstraint(BattleAiTeamState* arg0, u8* arg1, u8 arg2,
         var_t1 = 0;
 
         for (i = 0; i < arg2; i++) {
-            temp_t0 = arg0->unk_14[arg1[i]].unk_12.level;
+            temp_t0 = arg0->mons[arg1[i]].runtime.level;
             if (temp_t0 < var_t0) {
                 return 0;
             }
@@ -3783,11 +3810,11 @@ s32 BattleAI_IsCandidateEligible(BattleAiTeamState* arg0, u8* arg1, u8 arg2, u8 
     s32 sp1C = 0;
 
     if (BattleAI_MeetsHpBudgetConstraint(arg0, arg1, arg2, arg3) != 0) {
-        if (D_843C5564->unk_00 & 0x800000) {
+        if (sAiDifficulty->flags & 0x800000) {
             if (BattleAI_IsSpeciesInList(arg0, arg1, arg2, 0) != 0) {
                 sp1C = 1;
             }
-        } else if (D_843C5564->unk_00 & 0x100000) {
+        } else if (sAiDifficulty->flags & 0x100000) {
             if (BattleAI_IsSpeciesUnselected(arg0, arg1, arg2) != 0) {
                 sp1C = 1;
             }
@@ -3815,8 +3842,8 @@ s32 BattleAI_GroupSharesTypeWeakness(BattleAiTeamState* arg0, u8* arg1, u8 arg2)
     TypeEffectivenessEntry* var_a3;
 
     for (j = 0; j < arg2; j++) {
-        sp28[j].unk_00 = arg0->unk_14[arg1[j]].unk_12.types[0];
-        sp28[j].unk_01 = arg0->unk_14[arg1[j]].unk_12.types[1];
+        sp28[j].unk_00 = arg0->mons[arg1[j]].runtime.types[0];
+        sp28[j].unk_01 = arg0->mons[arg1[j]].runtime.types[1];
     }
 
     for (i = 0; i < 9; i++) {
@@ -3826,10 +3853,10 @@ s32 BattleAI_GroupSharesTypeWeakness(BattleAiTeamState* arg0, u8* arg1, u8 arg2)
             var_fv0 = 1.0f;
 
             var_a3 = &sTypeEffects[0];
-            while (var_a3->unk_00 != 0xFF) {
-                if ((var_a3->unk_00 == i) &&
-                    ((var_a3->unk_01 == sp28[j].unk_00) || (var_a3->unk_01 == sp28[j].unk_01))) {
-                    var_fv0 = (var_a3->unk_02 * var_fv0) / 10.0f;
+            while (var_a3->attackType != 0xFF) {
+                if ((var_a3->attackType == i) &&
+                    ((var_a3->defenseType == sp28[j].unk_00) || (var_a3->defenseType == sp28[j].unk_01))) {
+                    var_fv0 = (var_a3->multiplier * var_fv0) / 10.0f;
                 }
                 var_a3++;
             }
@@ -3855,10 +3882,10 @@ s32 BattleAI_GroupSharesTypeWeakness(BattleAiTeamState* arg0, u8* arg1, u8 arg2)
             var_fv0 = 1.0f;
 
             var_a3 = &sTypeEffects[0];
-            while (var_a3->unk_00 != 0xFF) {
-                if ((var_a3->unk_00 == i) &&
-                    ((var_a3->unk_01 == sp28[j].unk_00) || (var_a3->unk_01 == sp28[j].unk_01))) {
-                    var_fv0 = (var_a3->unk_02 * var_fv0) / 10.0f;
+            while (var_a3->attackType != 0xFF) {
+                if ((var_a3->attackType == i) &&
+                    ((var_a3->defenseType == sp28[j].unk_00) || (var_a3->defenseType == sp28[j].unk_01))) {
+                    var_fv0 = (var_a3->multiplier * var_fv0) / 10.0f;
                 }
                 var_a3++;
             }
@@ -3907,21 +3934,21 @@ s32 BattleAI_ScoreAllTeamCandidates(BattleAiTeamState* arg0, BattleAiTeamState* 
     sp135 = 0;
     sp12C = 0x80000002;
 
-    for (i = 0; i < arg0->unk_00; i++) {
-        sp13E = (i) ? arg0->unk_01[0] : 0;
-        sp5C = arg0->unk_01[i] + sp13E;
+    for (i = 0; i < arg0->trainerCount; i++) {
+        sp13E = (i) ? arg0->broughtCounts[0] : 0;
+        sp5C = arg0->broughtCounts[i] + sp13E;
 
         for (j = sp13E; j < sp5C; j++) {
-            temp_s7 = &arg0->unk_14[j];
-            arg0->unk_10 = j;
-            temp_s3 = &temp_s7->unk_12;
+            temp_s7 = &arg0->mons[j];
+            arg0->activeSlot = j;
+            temp_s3 = &temp_s7->runtime;
             arg3[j] = 0;
 
             if (arg2 != NULL) {
-                for (k = 0; k < arg1->unk_06; k++) {
+                for (k = 0; k < arg1->totalPicked; k++) {
                     tmp = arg2[k];
-                    arg1->unk_10 = tmp;
-                    if (temp_s7 == D_843C60B0) {
+                    arg1->activeSlot = tmp;
+                    if (temp_s7 == sAiFoeMon) {
                         var_s2 = var_s0 = 1;
                     } else {
                         for (var_s0 = 0; var_s0 < 4 && temp_s3->moves[var_s0] != 0; var_s0++) {}
@@ -3933,24 +3960,24 @@ s32 BattleAI_ScoreAllTeamCandidates(BattleAiTeamState* arg0, BattleAiTeamState* 
                         }
                     }
 
-                    BattleAI_BuildMoveCandidateScores(temp_s7, &arg1->unk_14[tmp], 0, 0, var_s0, sp74);
+                    BattleAI_BuildMoveCandidateScores(temp_s7, &arg1->mons[tmp], 0, 0, var_s0, sp74);
                     BattleAI_ApplyTypeResistance(arg0, arg1, var_s0, sp74, 0);
 
                     var_v0 = 0;
                     for (m = 0; m < var_s2; m++) {
-                        var_v0 += sp74[m].unk_28;
+                        var_v0 += sp74[m].score;
                     }
                     var_v0 /= var_s2;
                     arg3[j] += var_v0;
                 }
             } else {
-                for (k = 0; k < arg1->unk_00; k++) {
-                    var_v1_2 = (k) ? arg1->unk_01[0] : 0;
-                    temp_fp = arg1->unk_01[k] + var_v1_2;
+                for (k = 0; k < arg1->trainerCount; k++) {
+                    var_v1_2 = (k) ? arg1->broughtCounts[0] : 0;
+                    temp_fp = arg1->broughtCounts[k] + var_v1_2;
 
                     for (tmp = var_v1_2; tmp < temp_fp; tmp++) {
-                        arg1->unk_10 = tmp;
-                        if (temp_s7 == D_843C60B0) {
+                        arg1->activeSlot = tmp;
+                        if (temp_s7 == sAiFoeMon) {
                             var_s2 = var_s0 = 1;
                         } else {
                             for (var_s0 = 0; var_s0 < 4 && temp_s3->moves[var_s0] != 0; var_s0++) {}
@@ -3962,12 +3989,12 @@ s32 BattleAI_ScoreAllTeamCandidates(BattleAiTeamState* arg0, BattleAiTeamState* 
                             }
                         }
 
-                        BattleAI_BuildMoveCandidateScores(temp_s7, &arg1->unk_14[tmp], 0, 0, var_s0, sp74);
+                        BattleAI_BuildMoveCandidateScores(temp_s7, &arg1->mons[tmp], 0, 0, var_s0, sp74);
                         BattleAI_ApplyTypeResistance(arg0, arg1, var_s0, sp74, 0);
 
                         var_v0 = 0;
                         for (m = 0; m < var_s2; m++) {
-                            var_v0 += sp74[m].unk_28;
+                            var_v0 += sp74[m].score;
                         }
 
                         var_v0 /= var_s2;
@@ -3988,7 +4015,7 @@ s32 BattleAI_ScoreAllTeamCandidates(BattleAiTeamState* arg0, BattleAiTeamState* 
         }
     }
 
-    if ((D_843C5564->unk_00 & 0x100000) && (BattleAI_RandomBelowInclusive(1) != 0)) {
+    if ((sAiDifficulty->flags & 0x100000) && (BattleAI_RandomBelowInclusive(1) != 0)) {
         arg0->unk_11 = sp134;
     } else {
         arg0->unk_11 = sp135;
@@ -4070,10 +4097,10 @@ void BattleAI_SelectRandomFallbackOrder(BattleAiTeamState* arg0, u8* arg1, s32 a
     s32 var_s2;
 
     do {
-        for (i = 0; i < arg0->unk_06; i++) {
+        for (i = 0; i < arg0->totalPicked; i++) {
             do {
                 var_s2 = 1;
-                arg1[i] = BattleAI_RandomBelowInclusive(arg0->unk_03 - 1);
+                arg1[i] = BattleAI_RandomBelowInclusive(arg0->totalBrought - 1);
 
                 for (j = 0; j < i; j++) {
                     if ((i != j) && (arg1[i] == arg1[j])) {
@@ -4082,28 +4109,28 @@ void BattleAI_SelectRandomFallbackOrder(BattleAiTeamState* arg0, u8* arg1, s32 a
                 }
             } while (var_s2 == 0);
         }
-    } while (BattleAI_MeetsHpBudgetConstraint(arg0, arg1, arg0->unk_06, arg2) == 0);
+    } while (BattleAI_MeetsHpBudgetConstraint(arg0, arg1, arg0->totalPicked, arg2) == 0);
 }
 
 s32 BattleAI_SelectRandomUsableCandidate(BattleAiTeamState* arg0) {
     s32 var_v1;
 
-    if ((arg0->unk_14[arg0->unk_10].unk_12.displayHp > 0) && (BattleAI_HasExactlyOneUsableCandidate(arg0) != 0)) {
+    if ((arg0->mons[arg0->activeSlot].runtime.displayHp > 0) && (BattleAI_HasExactlyOneUsableCandidate(arg0) != 0)) {
         return 0;
     }
 
     do {
-        var_v1 = BattleAI_RandomBelowInclusive(arg0->unk_06 - 1);
+        var_v1 = BattleAI_RandomBelowInclusive(arg0->totalPicked - 1);
 #if defined(VERSION_US_REV2) || (defined(VERSION_PAL_LATE) && !defined(VERSION_DE))
-        if (arg0->unk_00 == 2 && (arg0->unk_04[0] - 1) < var_v1) {
-            var_v1 = BattleAI_RandomBelowInclusive(arg0->unk_04[1] - 1) + arg0->unk_01[0];
+        if (arg0->trainerCount == 2 && (arg0->pickedCounts[0] - 1) < var_v1) {
+            var_v1 = BattleAI_RandomBelowInclusive(arg0->pickedCounts[1] - 1) + arg0->broughtCounts[0];
         }
 #else
-        if (arg0->unk_04[0] < var_v1) {
-            var_v1 += arg0->unk_01[0];
+        if (arg0->pickedCounts[0] < var_v1) {
+            var_v1 += arg0->broughtCounts[0];
         }
 #endif
-    } while (arg0->unk_14[var_v1].unk_12.displayHp <= 0 || var_v1 == arg0->unk_10);
+    } while (arg0->mons[var_v1].runtime.displayHp <= 0 || var_v1 == arg0->activeSlot);
 
     return var_v1;
 }
@@ -4159,9 +4186,9 @@ s32 BattleAI_SelectTeamOrder(BattleAiTeamState* arg0, u8* arg1, s32* arg2, u8 ar
 
     sp76 = 0;
 
-    for (i = 0; i < arg0->unk_00; i++) {
+    for (i = 0; i < arg0->trainerCount; i++) {
         if (i) {
-            spBA = arg0->unk_04[0];
+            spBA = arg0->pickedCounts[0];
             // Empty blocks. Their count changes the weight of the webs that span them, which decides
             // the s7/s8 assignment of arg0 and &sp90.
             if (1) {}
@@ -4177,7 +4204,7 @@ s32 BattleAI_SelectTeamOrder(BattleAiTeamState* arg0, u8* arg1, s32* arg2, u8 ar
         }
 
         if (i) {
-            var_a3 = arg0->unk_01[0];
+            var_a3 = arg0->broughtCounts[0];
         } else {
             var_a3 = 0;
         }
@@ -4186,17 +4213,17 @@ s32 BattleAI_SelectTeamOrder(BattleAiTeamState* arg0, u8* arg1, s32* arg2, u8 ar
             sp94[j] = 0x80000002;
         }
 
-        temp_l = arg0->unk_04[i];
+        temp_l = arg0->pickedCounts[i];
         // Copy so the line below reads m: the else branch's (s32)var_a3 then becomes a separate web,
         // numbered after (s32)m, which orders that loop's preheader.
         m = var_a3;
-        if ((s32)temp_l < arg0->unk_01[i]) {
+        if ((s32)temp_l < arg0->broughtCounts[i]) {
             if (temp_l == 3) {
                 // Discarded read. It leaves i's live range one register short at the j-loop guard, so
                 // IDO ends i's register range before the guard and stores i to its stack home earlier.
                 if (arg1) {}
                 var_s2 = 0;
-                temp_v0_2 = arg0->unk_01[i] + m;
+                temp_v0_2 = arg0->broughtCounts[i] + m;
                 // Block boundary before the loop; it moves temp_v0_2 - 1 to the target's spill slot.
                 if (1) {}
 
@@ -4209,7 +4236,7 @@ s32 BattleAI_SelectTeamOrder(BattleAiTeamState* arg0, u8* arg1, s32* arg2, u8 ar
                             sp90[1] = k;
                             sp90[2] = l;
 
-                            if ((D_843C5564->unk_00 & 0x800) &&
+                            if ((sAiDifficulty->flags & 0x800) &&
                                 (BattleAI_GroupSharesTypeWeakness(arg0, sp90, 3) != 0)) {
                                 var_s0 -= fabsf(var_s0) * 0.2;
                             }
@@ -4233,12 +4260,12 @@ s32 BattleAI_SelectTeamOrder(BattleAiTeamState* arg0, u8* arg1, s32* arg2, u8 ar
                     var_a0_3 = 1;
                     var_a1 = var_s2;
                     // Discarded read; it only steers register allocation.
-                    if (D_843C5564->unk_00) {}
-                    if (D_843C5564->unk_00 & 0x10000) {
+                    if (sAiDifficulty->flags) {}
+                    if (sAiDifficulty->flags & 0x10000) {
                         var_a0_3 = 2;
                     }
 
-                    if (D_843C5564->unk_00 & 0x20000) {
+                    if (sAiDifficulty->flags & 0x20000) {
                         var_a0_3 *= 4;
                     }
 
@@ -4260,7 +4287,7 @@ s32 BattleAI_SelectTeamOrder(BattleAiTeamState* arg0, u8* arg1, s32* arg2, u8 ar
                 continue;
             }
         } else {
-            for (m = 0; m < arg0->unk_01[i]; m++) {
+            for (m = 0; m < arg0->broughtCounts[i]; m++) {
                 arg1[m + spBA] = m + var_a3;
                 // No-op pair; it only steers register allocation.
                 m++;
@@ -4301,24 +4328,24 @@ s32 BattleAI_SelectLeadFromScoredGroup(BattleAiTeamState* arg0, BattleAiTeamStat
     sp120 = 0x80000002;
     sp124 = 0x80000002;
 
-    for (i = 0; i < arg0->unk_06; i++) {
+    for (i = 0; i < arg0->totalPicked; i++) {
         if (sp124 < arg4[arg2[i]]) {
             sp13C = i;
             sp124 = arg4[arg2[i]];
         }
 
-        if (sp12A < arg0->unk_14[arg2[i]].unk_12.modifiedSpeed) {
+        if (sp12A < arg0->mons[arg2[i]].runtime.modifiedSpeed) {
             sp13B = i;
-            sp12A = arg0->unk_14[arg2[i]].unk_12.modifiedSpeed;
+            sp12A = arg0->mons[arg2[i]].runtime.modifiedSpeed;
         }
 
         if (arg3 != NULL) {
-            arg0->unk_10 = arg2[i];
-            temp_s6 = &arg0->unk_14[arg2[i]];
-            arg1->unk_10 = *arg3;
+            arg0->activeSlot = arg2[i];
+            temp_s6 = &arg0->mons[arg2[i]];
+            arg1->activeSlot = *arg3;
 
-            temp_s7 = &arg1->unk_14[*arg3];
-            temp_v0 = &temp_s6->unk_12;
+            temp_s7 = &arg1->mons[*arg3];
+            temp_v0 = &temp_s6->runtime;
 
             for (var_s1 = 0; var_s1 < 4 && temp_v0->moves[var_s1] != 0; var_s1++) {}
 
@@ -4328,7 +4355,7 @@ s32 BattleAI_SelectLeadFromScoredGroup(BattleAiTeamState* arg0, BattleAiTeamStat
 
                 var_v0 = 0;
                 for (j = 0; j < var_s1; j++) {
-                    var_v0 += sp6C[j].unk_28;
+                    var_v0 += sp6C[j].score;
                 }
 
                 var_v0 /= var_s1;
@@ -4343,10 +4370,10 @@ s32 BattleAI_SelectLeadFromScoredGroup(BattleAiTeamState* arg0, BattleAiTeamStat
     var_s2 = 0x80000002;
     sp12F = 0;
 
-    for (i = 0; i < arg0->unk_06; i++) {
+    for (i = 0; i < arg0->totalPicked; i++) {
         var_s0_2 = 0;
         if (sp13C == i) {
-            if (D_843C5564->unk_00 & 0x40000) {
+            if (sAiDifficulty->flags & 0x40000) {
                 var_s0_2 = -0x3E7;
             } else {
                 var_s0_2 = 0xC;
@@ -4357,7 +4384,7 @@ s32 BattleAI_SelectLeadFromScoredGroup(BattleAiTeamState* arg0, BattleAiTeamStat
             var_s0_2 += 7;
         }
 
-        var_s0_2 += BattleAI_FindHeuristicMove(&arg0->unk_14[arg2[i]], &arg0->unk_14[arg2[i]], 0, &sp12D) * 0xA;
+        var_s0_2 += BattleAI_FindHeuristicMove(&arg0->mons[arg2[i]], &arg0->mons[arg2[i]], 0, &sp12D) * 0xA;
         if ((arg3 != NULL) && (sp13A == i)) {
             var_s0_2 += 0x23;
         }
@@ -4368,11 +4395,11 @@ s32 BattleAI_SelectLeadFromScoredGroup(BattleAiTeamState* arg0, BattleAiTeamStat
         }
     }
 
-    if (!(D_843C5564->unk_00 & 0x80000)) {
-        sp12F = BattleAI_RandomBelowInclusive(arg0->unk_06 - 1);
+    if (!(sAiDifficulty->flags & 0x80000)) {
+        sp12F = BattleAI_RandomBelowInclusive(arg0->totalPicked - 1);
     }
 
-    if ((sp12F < 0) || (sp12F >= arg0->unk_06)) {
+    if ((sp12F < 0) || (sp12F >= arg0->totalPicked)) {
         sp12F = 0;
     }
 
@@ -4412,45 +4439,45 @@ void BattleAI_UpdateTeamAdvantageBias(void) {
     var_v0 = 0;
     var_v1 = 0;
 
-    for (i = 0; i < D_843C60A4->unk_00; i++) {
+    for (i = 0; i < sAiOwnTeam->trainerCount; i++) {
         if (i != 0) {
-            var_t0 = D_843C60A4->unk_01[0];
+            var_t0 = sAiOwnTeam->broughtCounts[0];
         } else {
             var_t0 = 0;
         }
-        temp_t1 = D_843C60A4->unk_04[i] + var_t0;
+        temp_t1 = sAiOwnTeam->pickedCounts[i] + var_t0;
 
         for (j = var_t0; j < temp_t1; j++) {
-            if (D_843C60A4->unk_14[j].unk_12.displayHp > 0) {
+            if (sAiOwnTeam->mons[j].runtime.displayHp > 0) {
                 var_v1++;
             }
         }
     }
 
-    for (i = 0; i < D_843C60A8->unk_00; i++) {
+    for (i = 0; i < sAiFoeTeam->trainerCount; i++) {
         if (i != 0) {
-            var_t0 = D_843C60A8->unk_01[0];
+            var_t0 = sAiFoeTeam->broughtCounts[0];
         } else {
             var_t0 = 0;
         }
-        temp_t1 = D_843C60A8->unk_04[i] + var_t0;
+        temp_t1 = sAiFoeTeam->pickedCounts[i] + var_t0;
 
         for (j = var_t0; j < temp_t1; j++) {
-            if (D_843C60A8->unk_14[j].unk_12.displayHp > 0) {
+            if (sAiFoeTeam->mons[j].runtime.displayHp > 0) {
                 var_v0++;
             }
         }
     }
 
     if (var_v1 >= (var_v0 * 2)) {
-        D_843C60A4->unk_13 = 0;
-        D_843C60A8->unk_13 = 2;
+        sAiOwnTeam->advantage = 0;
+        sAiFoeTeam->advantage = 2;
     } else if (var_v0 >= (var_v1 * 2)) {
-        D_843C60A4->unk_13 = 2;
-        D_843C60A8->unk_13 = 0;
+        sAiOwnTeam->advantage = 2;
+        sAiFoeTeam->advantage = 0;
     } else {
-        D_843C60A8->unk_13 = 1;
-        D_843C60A4->unk_13 = D_843C60A8->unk_13;
+        sAiFoeTeam->advantage = 1;
+        sAiOwnTeam->advantage = sAiFoeTeam->advantage;
     }
 }
 
@@ -4479,37 +4506,37 @@ u8 BattleAI_SelectBestSwitchCandidateIndex(BattleAiTeamState* arg0, BattleAiTeam
     sp8F = 0;
     var_fs1 = -3.4028235e38f;
 
-    for (i = 0; i < arg0->unk_00; i++) {
-        var_a1 = i ? arg0->unk_01[0] : 0;
+    for (i = 0; i < arg0->trainerCount; i++) {
+        var_a1 = i ? arg0->broughtCounts[0] : 0;
 
-        if (arg0->unk_04[i] == arg0->unk_07[i]) {
-            var_a0 = arg0->unk_04[i];
+        if (arg0->pickedCounts[i] == arg0->revealedCounts[i]) {
+            var_a0 = arg0->pickedCounts[i];
         } else {
-            var_a0 = arg0->unk_01[i];
+            var_a0 = arg0->broughtCounts[i];
         }
 
         for (j = var_a1; j < var_a0 + var_a1; j++) {
             var_s4 = 0;
             var_s5 = 0;
-            if ((arg0->unk_14[j].unk_12.displayHp > 0) &&
-                (!(arg0->unk_14[j].unk_12.pendingStatusCondition & 0x20) || (BattleAI_HasExactlyOneUsableCandidate(arg0) != 0))) {
-                for (k = 0; k < arg1->unk_00; k++) {
+            if ((arg0->mons[j].runtime.displayHp > 0) && (!(arg0->mons[j].runtime.pendingStatusCondition & 0x20) ||
+                                                          (BattleAI_HasExactlyOneUsableCandidate(arg0) != 0))) {
+                for (k = 0; k < arg1->trainerCount; k++) {
                     if (k) {
-                        var_a2 = arg1->unk_01[0];
+                        var_a2 = arg1->broughtCounts[0];
                     } else {
                         var_a2 = 0;
                     }
 
-                    if (arg1->unk_04[k] == arg1->unk_07[k]) {
-                        sp90 = arg1->unk_04[k];
+                    if (arg1->pickedCounts[k] == arg1->revealedCounts[k]) {
+                        sp90 = arg1->pickedCounts[k];
                     } else {
-                        sp90 = arg1->unk_01[k];
+                        sp90 = arg1->broughtCounts[k];
                     }
 
                     for (l = var_a2; l < sp90 + var_a2; l++) {
-                        temp_s0 = &arg0->unk_14[j];
-                        temp_s1 = &arg1->unk_14[l];
-                        if (arg1->unk_14[l].unk_12.displayHp > 0) {
+                        temp_s0 = &arg0->mons[j];
+                        temp_s1 = &arg1->mons[l];
+                        if (arg1->mons[l].runtime.displayHp > 0) {
                             var_s5 += BattleAI_ScoreAllCandidateMovesRatioToCurrentHp(temp_s0, temp_s1, &sp8E, 0xA);
                             var_s4 += BattleAI_ScoreAllCandidateMovesRatioToCurrentHp(temp_s1, temp_s0, &sp8E, 0xA);
                         }
@@ -4550,23 +4577,23 @@ u8 BattleAI_SelectBestAttackTargetIndex(BattleAiMonState* arg0, s32* arg1, s32* 
     *arg2 = 0;
     *arg1 = 0;
 
-    for (i = 0; i < arg3->unk_00; i++) {
-        var_a1 = (i) ? arg3->unk_01[0] : 0;
+    for (i = 0; i < arg3->trainerCount; i++) {
+        var_a1 = (i) ? arg3->broughtCounts[0] : 0;
 
-        if (arg3->unk_04[i] == arg3->unk_07[i]) {
-            var_a0 = arg3->unk_04[i];
+        if (arg3->pickedCounts[i] == arg3->revealedCounts[i]) {
+            var_a0 = arg3->pickedCounts[i];
         } else {
-            var_a0 = arg3->unk_01[i];
+            var_a0 = arg3->broughtCounts[i];
         }
         temp_v1_2 = var_a1 + (0, var_a0);
 
         for (j = var_a1; j < temp_v1_2; j++) {
-            if ((j != arg3->unk_10) && (arg3->unk_14[j].unk_12.displayHp > 0)) {
-                temp_s5 = &arg0->unk_12;
-                ptr = &arg3->unk_14[j].unk_12;
+            if ((j != arg3->activeSlot) && (arg3->mons[j].runtime.displayHp > 0)) {
+                temp_s5 = &arg0->runtime;
+                ptr = &arg3->mons[j].runtime;
 
-                if ((arg5 != 0) && (D_843C60BC == 0)) {
-                    var_s3 = BattleAI_ScoreMove(temp_s5, &arg3->unk_14[j].unk_12, arg4);
+                if ((arg5 != 0) && (sAiFoeSwitchPredicted == 0)) {
+                    var_s3 = BattleAI_ScoreMove(temp_s5, &arg3->mons[j].runtime, arg4);
                 } else {
                     var_s3 = 0;
                 }
@@ -4574,16 +4601,16 @@ u8 BattleAI_SelectBestAttackTargetIndex(BattleAiMonState* arg0, s32* arg1, s32* 
 
                 if (temp_s5->modifiedSpeed < ptr->modifiedSpeed) {
                     // clang-format off
-                    if (var_s3 < ptr->displayHp) { var_s1 = BattleAI_ScoreAllCandidateMoves(&arg3->unk_14[j], arg0, &sp6F, 4); } else { var_s1 = 0; }
+                    if (var_s3 < ptr->displayHp) { var_s1 = BattleAI_ScoreAllCandidateMoves(&arg3->mons[j], arg0, &sp6F, 4); } else { var_s1 = 0; }
                     // clang-format on
 
                     if (var_s1 < temp_s5->displayHp) {
-                        var_s3 += BattleAI_ScoreAllCandidateMoves(arg0, &arg3->unk_14[j], &sp6E, 4);
+                        var_s3 += BattleAI_ScoreAllCandidateMoves(arg0, &arg3->mons[j], &sp6E, 4);
                     }
                 } else {
-                    var_s3 += BattleAI_ScoreAllCandidateMoves(arg0, &arg3->unk_14[j], &sp6E, 4);
+                    var_s3 += BattleAI_ScoreAllCandidateMoves(arg0, &arg3->mons[j], &sp6E, 4);
                     if (var_s3 < ptr->displayHp) {
-                        var_s1 = BattleAI_ScoreAllCandidateMoves(&arg3->unk_14[j], arg0, &sp6F, 4);
+                        var_s1 = BattleAI_ScoreAllCandidateMoves(&arg3->mons[j], arg0, &sp6F, 4);
                     } else {
                         var_s1 = 0;
                     }
@@ -4626,8 +4653,8 @@ u8 BattleAI_SelectBestAttackTargetIndex(BattleAiMonState* arg0, s32* arg1, s32* 
 s32 BattleAI_ScoreSwitchUrgencyFromThreatMove(BattleAiMonState* arg0, BattleAiMonState* arg1, u8 arg2) {
     u8 sp2F;
     u16 temp_v0;
-    BattleMonRuntime* sp20 = &arg0->unk_12;
-    BattleMonRuntime* sp1C = &arg1->unk_12;
+    BattleMonRuntime* sp20 = &arg0->runtime;
+    BattleMonRuntime* sp1C = &arg1->runtime;
 
     if (BattleAI_FindHeuristicMove(arg0, arg0, 0, &sp2F) != 0) {
         if ((BattleAI_ScoreMove(sp20, sp1C, sp2F) != 0) && (sp1C->modifiedSpeed < sp20->modifiedSpeed)) {
@@ -4645,31 +4672,32 @@ s32 BattleAI_ScoreSwitchUrgencyFromThreatMove(BattleAiMonState* arg0, BattleAiMo
     return 0;
 }
 
-s32 BattleAI_ComputeAttackTargetScore(unk_func_8438220C* arg0) {
-    s32 idx = arg0->unk_B4;
-    BattleAiScoredMove* temp_s0 = &arg0->unk_04[idx];
-    s32 temp_v0 = D_843C5564->unk_0A * 0x11;
-    s32 temp_s1 = D_843C5564->unk_0B * 0x14;
+s32 BattleAI_ComputeAttackTargetScore(BattleAiCandidateScores* arg0) {
+    s32 idx = arg0->bestMove;
+    BattleAiScoredMove* temp_s0 = &arg0->moves[idx];
+    s32 temp_v0 = sAiDifficulty->unk_0A * 0x11;
+    s32 temp_s1 = sAiDifficulty->unk_0B * 0x14;
     s32 var_a0;
-    s32 sp40 = temp_s0->unk_0C * temp_v0;
+    s32 sp40 = temp_s0->damageRatio * temp_v0;
     s32 sp3C = temp_s0->unk_10 * temp_v0;
     s32 sp38 = temp_s0->unk_04 * temp_s0->unk_24;
-    s32 sp34 = BattleAI_ScaleSignedRatio(temp_s0->unk_12, D_843C60B4->maxHp) * temp_s1;
-    s32 sp30 = BattleAI_ScaleSignedRatio(temp_s0->unk_16, D_843C60B4->maxHp) * temp_s1;
-    s32 sp2C = BattleAI_ScaleSignedRatio(temp_s0->unk_1A, D_843C60B4->maxHp) * temp_s1;
-    s32 temp_v0_2 = BattleAI_ScaleSignedRatio(temp_s0->unk_1E, D_843C60B4->maxHp);
+    s32 sp34 = BattleAI_ScaleSignedRatio(temp_s0->foeDamage, sAiOwnRuntime->maxHp) * temp_s1;
+    s32 sp30 = BattleAI_ScaleSignedRatio(temp_s0->unk_16, sAiOwnRuntime->maxHp) * temp_s1;
+    s32 sp2C = BattleAI_ScaleSignedRatio(temp_s0->unk_1A, sAiOwnRuntime->maxHp) * temp_s1;
+    s32 temp_v0_2 = BattleAI_ScaleSignedRatio(temp_s0->unk_1E, sAiOwnRuntime->maxHp);
     s32 temp_ft4;
 
-    temp_ft4 =
-        (((((sp40 + sp2C + sp38) * (temp_s0->unk_01 / 255.0f)) + sp3C) - (sp34 * (temp_s0->unk_06 / 255.0f))) - sp30) -
-        ((temp_v0_2 * temp_s1) * (temp_s0->unk_08 / 255.0f));
+    temp_ft4 = (((((sp40 + sp2C + sp38) * (temp_s0->accuracy / 255.0f)) + sp3C) -
+                 (sp34 * (temp_s0->foeBestMoveAccuracy / 255.0f))) -
+                sp30) -
+               ((temp_v0_2 * temp_s1) * (temp_s0->unk_08 / 255.0f));
     if (temp_ft4 >= 0) {
         var_a0 = temp_ft4;
     } else {
         var_a0 = -temp_ft4;
     }
 
-    return ((var_a0 * (D_843C5564->unk_07 - 0x80)) / 500) + (0, temp_ft4);
+    return ((var_a0 * (sAiDifficulty->unk_07 - 0x80)) / 500) + (0, temp_ft4);
 }
 
 s32 BattleAI_ScoreAttackOption(BattleAiMonState* arg0, BattleAiMonState* arg1, BattleAiTeamState* arg2, u8* arg3,
@@ -4678,15 +4706,15 @@ s32 BattleAI_ScoreAttackOption(BattleAiMonState* arg0, BattleAiMonState* arg1, B
     u8 sp43;
     UNUSED s32 pad[2];
 
-    if (arg1->unk_12.displayHp > 0) {
+    if (arg1->runtime.displayHp > 0) {
         *arg5 = BattleAI_ScoreAllCandidateMovesRatioToCurrentHp(arg0, arg1, &sp43, 4);
-        if (D_843C60BC != 0) {
+        if (sAiFoeSwitchPredicted != 0) {
             *arg6 = 0;
         } else {
             *arg6 = BattleAI_ScoreAllCandidateMovesRatioToMaxHp(arg1, arg0, &sp43, 0xB);
         }
 
-        if (arg0->unk_12.modifiedSpeed >= arg1->unk_12.modifiedSpeed) {
+        if (arg0->runtime.modifiedSpeed >= arg1->runtime.modifiedSpeed) {
             if (*arg5 >= 0xFF) {
                 *arg6 = 0;
             }
@@ -4695,7 +4723,7 @@ s32 BattleAI_ScoreAttackOption(BattleAiMonState* arg0, BattleAiMonState* arg1, B
         }
     }
 
-    *arg3 = BattleAI_SelectBestAttackTargetIndex(arg1, arg7, arg8, arg2, sp43, arg0->unk_12.displayHp != 0);
+    *arg3 = BattleAI_SelectBestAttackTargetIndex(arg1, arg7, arg8, arg2, sp43, arg0->runtime.displayHp != 0);
     if (*arg3 == 0xFF) {
         *arg3 = 0;
         *arg4 = 1;
@@ -4706,22 +4734,22 @@ s32 BattleAI_ScoreAttackOption(BattleAiMonState* arg0, BattleAiMonState* arg1, B
         sp44 = 0x34;
     }
 
-    if ((*arg5 == 0) && (*arg7 != 0) && !(arg1->unk_12.pendingStatusCondition & 0x27)) {
+    if ((*arg5 == 0) && (*arg7 != 0) && !(arg1->runtime.pendingStatusCondition & 0x27)) {
         sp44 += 0x80;
     }
 
-    if ((*arg5 - *arg6) < ((*arg7 - *arg8) - D_843C5564->unk_07)) {
+    if ((*arg5 - *arg6) < ((*arg7 - *arg8) - sAiDifficulty->unk_07)) {
         sp44 += 0x99;
     }
 
-    if (IsByteInArray(*arg3, arg2->unk_0A, arg2->unk_09) == 0) {
+    if (IsByteInArray(*arg3, arg2->revealedSlots, arg2->totalRevealed) == 0) {
         sp44 /= 2;
     }
     return sp44;
 }
 
 s32 BattleAI_ScoreAttackOptionDoubles(BattleAiMonState* arg0, BattleAiMonState* arg1, BattleAiTeamState* arg2, u8* arg3,
-                                      unk_func_8438220C* arg4) {
+                                      BattleAiCandidateScores* arg4) {
     u8 i;
     u8 j;
     s32 sp40;
@@ -4733,23 +4761,23 @@ s32 BattleAI_ScoreAttackOptionDoubles(BattleAiMonState* arg0, BattleAiMonState* 
     sp40 = 0;
     var_s2 = 0x80000002;
 
-    for (i = 0; i < arg2->unk_00; i++) {
-        var_v1 = (i) ? arg2->unk_01[0] : 0;
-        temp_s4 = arg2->unk_04[i] + var_v1;
+    for (i = 0; i < arg2->trainerCount; i++) {
+        var_v1 = (i) ? arg2->broughtCounts[0] : 0;
+        temp_s4 = arg2->pickedCounts[i] + var_v1;
 
         for (j = var_v1; j < temp_s4; j++) {
-            if ((arg2->unk_14[j].unk_12.displayHp > 0) && (j != arg2->unk_10)) {
-                if ((var_s2 < arg4[j].unk_B8) ||
-                    ((var_s2 == arg4[j].unk_B8) && (BattleAI_RandomBelowInclusive(1) != 0))) {
-                    var_s2 = arg4[j].unk_B8;
+            if ((arg2->mons[j].runtime.displayHp > 0) && (j != arg2->activeSlot)) {
+                if ((var_s2 < arg4[j].bestScore) ||
+                    ((var_s2 == arg4[j].bestScore) && (BattleAI_RandomBelowInclusive(1) != 0))) {
+                    var_s2 = arg4[j].bestScore;
                     *arg3 = j;
                 }
             }
         }
     }
 
-    if (arg0->unk_12.displayHp > 0) {
-        var_v1_2 = BattleAI_ComputeAttackTargetScore(&arg4[arg0->unk_00]);
+    if (arg0->runtime.displayHp > 0) {
+        var_v1_2 = BattleAI_ComputeAttackTargetScore(&arg4[arg0->teamSlot]);
     } else {
         var_v1_2 = 0x80000002;
     }
@@ -4761,7 +4789,7 @@ s32 BattleAI_ScoreAttackOptionDoubles(BattleAiMonState* arg0, BattleAiMonState* 
 }
 
 u8 BattleAI_ScoreAttackVsSwitch(BattleAiMonState* arg0, BattleAiMonState* arg1, BattleAiTeamState* arg2,
-                                BattleAiTeamState* arg3, u8* arg4, unk_func_8438220C* arg5) {
+                                BattleAiTeamState* arg3, u8* arg4, BattleAiCandidateScores* arg5) {
     s32 sp6C;
     UNUSED u8 sp6B;
     UNUSED u8 sp6A;
@@ -4771,8 +4799,8 @@ u8 BattleAI_ScoreAttackVsSwitch(BattleAiMonState* arg0, BattleAiMonState* arg1, 
     s32 sp60;
     s32 sp5C;
     s32 sp58;
-    BattleMonRuntime* sp40 = &arg0->unk_12;
-    BattleMonRuntime* sp3C = &arg1->unk_12;
+    BattleMonRuntime* sp40 = &arg0->runtime;
+    BattleMonRuntime* sp3C = &arg1->runtime;
     s32 sp4C;
 
     sp4C = 0;
@@ -4792,7 +4820,7 @@ u8 BattleAI_ScoreAttackVsSwitch(BattleAiMonState* arg0, BattleAiMonState* arg1, 
         return 0;
     }
 
-    if (D_843C5564->unk_00 & 0x80) {
+    if (sAiDifficulty->flags & 0x80) {
         if (sp3C->displayHp == 0) {
             if (sp40->displayHp == 0) {
                 *arg4 = BattleAI_SelectBestSwitchCandidateIndex(arg2, arg3);
@@ -4800,7 +4828,7 @@ u8 BattleAI_ScoreAttackVsSwitch(BattleAiMonState* arg0, BattleAiMonState* arg1, 
                 sp4C = 1;
             }
         } else {
-            if ((D_843C5564->unk_00 & 0x400000) && (arg5 != NULL)) {
+            if ((sAiDifficulty->flags & 0x400000) && (arg5 != NULL)) {
                 sp6C = BattleAI_ScoreAttackOptionDoubles(arg0, arg1, arg2, arg4, arg5);
             } else {
                 sp6C = BattleAI_ScoreAttackOption(arg0, arg1, arg2, arg4, &sp4C, &sp64, &sp60, &sp5C, &sp58);
@@ -4810,13 +4838,13 @@ u8 BattleAI_ScoreAttackVsSwitch(BattleAiMonState* arg0, BattleAiMonState* arg1, 
                 sp6C += BattleAI_ScoreCategorySetLowPP(arg0, arg1) * 0x64;
                 sp6C += 0x1A;
             } else {
-                if ((BattleAI_ScaleSignedRatio(sp40->displayHp, sp40->maxHp) < D_843C5564->unk_08) &&
-                    (!(D_843C5564->unk_00 & 0x400000) ||
-                     ((arg5 != NULL) && (arg5[*arg4].unk_04[arg5[*arg4].unk_B4].unk_1E == 0)))) {
-                    if (D_843C5564->unk_00 & 0x200) {
+                if ((BattleAI_ScaleSignedRatio(sp40->displayHp, sp40->maxHp) < sAiDifficulty->unk_08) &&
+                    (!(sAiDifficulty->flags & 0x400000) ||
+                     ((arg5 != NULL) && (arg5[*arg4].moves[arg5[*arg4].bestMove].unk_1E == 0)))) {
+                    if (sAiDifficulty->flags & 0x200) {
                         sp4C = 1;
-                    } else if (D_843C5564->unk_08 < BattleAI_ScaleSignedRatio(arg2->unk_14[*arg4].unk_12.displayHp,
-                                                                              arg2->unk_14[*arg4].unk_12.maxHp)) {
+                    } else if (sAiDifficulty->unk_08 < BattleAI_ScaleSignedRatio(arg2->mons[*arg4].runtime.displayHp,
+                                                                                 arg2->mons[*arg4].runtime.maxHp)) {
                         sp6C += 0x64;
                     }
                 }
@@ -4824,8 +4852,8 @@ u8 BattleAI_ScoreAttackVsSwitch(BattleAiMonState* arg0, BattleAiMonState* arg1, 
                 if ((sp3C->immobilizedReason & 0x20) && (sp40->modifiedSpeed < sp3C->modifiedSpeed)) {
                     sp6C += 0x80;
                 } else {
-                    if ((D_843C5564->unk_00 & 0x400000) && (arg5 != NULL)) {
-                        if (arg5[arg0->unk_00].unk_04[arg5[arg0->unk_00].unk_B4].unk_0C >= 0xFB) {
+                    if ((sAiDifficulty->flags & 0x400000) && (arg5 != NULL)) {
+                        if (arg5[arg0->teamSlot].moves[arg5[arg0->teamSlot].bestMove].damageRatio >= 0xFB) {
                             sp6C -= 0xFF;
                         }
                     } else if (sp64 >= 0xFA) {
@@ -4873,24 +4901,24 @@ u8 BattleAI_ScoreAttackVsSwitch(BattleAiMonState* arg0, BattleAiMonState* arg1, 
                     sp6C -= 0x4D;
                 }
 
-                if (!(D_843C5564->unk_00 & 0x400000) && (sp60 < sp58)) {
+                if (!(sAiDifficulty->flags & 0x400000) && (sp60 < sp58)) {
                     sp6C -= BattleAI_ScoreSwitchUrgencyFromThreatMove(arg0, arg1, sp69);
                 }
             }
         }
 
-        sp6C += D_843C5564->unk_05;
+        sp6C += sAiDifficulty->unk_05;
         sp6C -= 0x7F;
     } else {
         *arg4 = BattleAI_SelectRandomUsableCandidate(arg2);
         sp6C = 0x3F;
     }
 
-    if ((arg2->unk_14[*arg4].unk_12.displayHp == 0) || (*arg4 < 0) || (*arg4 >= arg2->unk_06)) {
+    if ((arg2->mons[*arg4].runtime.displayHp == 0) || (*arg4 < 0) || (*arg4 >= arg2->totalPicked)) {
         *arg4 = BattleAI_SelectRandomUsableCandidate(arg2);
     }
 
-    if (!(D_843C5564->unk_00 & 0x40)) {
+    if (!(sAiDifficulty->flags & 0x40)) {
         sp6C = 0;
     }
 
@@ -4961,88 +4989,88 @@ void BattleAI_SimulateStatBoostGuess(BattleMonRuntime* arg0, BattleMonRuntime* a
     }
 }
 
-void BattleAI_BuildAllCandidateMoveScores(unk_func_8438220C* arg0) {
+void BattleAI_BuildAllCandidateMoveScores(BattleAiCandidateScores* arg0) {
     u8 i;
     u8 sp5E;
     u8 j;
     BattleMonRuntime* temp_a0;
     BattleAiMonState* temp_s1;
 
-    if (D_843C60B4->displayHp > 0) {
-        BattleAI_ScoreAllCandidateMoves(D_843C60B0, D_843C60AC, &sp5E, 0xB);
+    if (sAiOwnRuntime->displayHp > 0) {
+        BattleAI_ScoreAllCandidateMoves(sAiFoeMon, sAiOwnMon, &sp5E, 0xB);
     }
 
-    for (i = 0; i < D_843C60A4->unk_06; i++) {
-        temp_s1 = &D_843C60A4->unk_14[i];
-        temp_a0 = &temp_s1->unk_12;
+    for (i = 0; i < sAiOwnTeam->totalPicked; i++) {
+        temp_s1 = &sAiOwnTeam->mons[i];
+        temp_a0 = &temp_s1->runtime;
 
         if (temp_a0->displayHp > 0) {
             for (j = 0; j < 4 && temp_a0->moves[j] != 0; j++) {}
 
-            arg0[i].unk_00 = j;
-            BattleAI_BuildMoveCandidateScores(temp_s1, D_843C60B0, i != D_843C60AC->unk_00 && D_843C60B4->displayHp > 0,
-                                              sp5E, j, arg0[i].unk_04);
+            arg0[i].moveCount = j;
+            BattleAI_BuildMoveCandidateScores(
+                temp_s1, sAiFoeMon, i != sAiOwnMon->teamSlot && sAiOwnRuntime->displayHp > 0, sp5E, j, arg0[i].moves);
         }
     }
 }
 
-void BattleAI_RefineAllCandidateMoveScores(unk_func_8438220C* arg0) {
+void BattleAI_RefineAllCandidateMoveScores(BattleAiCandidateScores* arg0) {
     u8 i;
     u8 j;
     u8 sp4D;
-    unk_func_8438220C* temp_s1;
+    BattleAiCandidateScores* temp_s1;
 
-    sp4D = D_843C60A4->unk_10;
+    sp4D = sAiOwnTeam->activeSlot;
 
-    for (i = 0; i < D_843C60A4->unk_06; i++) {
-        D_843C60A4->unk_10 = i;
+    for (i = 0; i < sAiOwnTeam->totalPicked; i++) {
+        sAiOwnTeam->activeSlot = i;
 
         temp_s1 = &arg0[i];
-        temp_s1->unk_B8 = 0x80000002;
+        temp_s1->bestScore = 0x80000002;
 
-        if (D_843C60A4->unk_14[i].unk_12.displayHp > 0) {
-            BattleAI_ApplyTypeResistance(D_843C60A4, D_843C60A8, temp_s1->unk_00, temp_s1->unk_04, 1);
+        if (sAiOwnTeam->mons[i].runtime.displayHp > 0) {
+            BattleAI_ApplyTypeResistance(sAiOwnTeam, sAiFoeTeam, temp_s1->moveCount, temp_s1->moves, 1);
 
-            for (j = 0; j < temp_s1->unk_00; j++) {
-                if (temp_s1->unk_B8 < temp_s1->unk_04[j].unk_28) {
-                    temp_s1->unk_B8 = temp_s1->unk_04[j].unk_28;
-                    temp_s1->unk_B4 = j;
+            for (j = 0; j < temp_s1->moveCount; j++) {
+                if (temp_s1->bestScore < temp_s1->moves[j].score) {
+                    temp_s1->bestScore = temp_s1->moves[j].score;
+                    temp_s1->bestMove = j;
                 }
             }
         }
     }
 
-    D_843C60A4->unk_10 = sp4D;
+    sAiOwnTeam->activeSlot = sp4D;
 }
 
-u8 BattleAI_DecideFinalAction(unk_func_8438220C* arg0) {
+u8 BattleAI_DecideFinalAction(BattleAiCandidateScores* arg0) {
     UNUSED u8 pad;
     u8 sp3E = 0;
     s32 sp38;
     UNUSED s32 pad2[2];
     u8 sp2F = 0;
 
-    if (D_843C60B4->displayHp > 0) {
-        sp2F = BattleAI_SelectBestScoredMove(D_843C60AC, D_843C60B0, arg0[D_843C60AC->unk_00].unk_00,
-                                             arg0[D_843C60AC->unk_00].unk_04);
+    if (sAiOwnRuntime->displayHp > 0) {
+        sp2F = BattleAI_SelectBestScoredMove(sAiOwnMon, sAiFoeMon, arg0[sAiOwnMon->teamSlot].moveCount,
+                                             arg0[sAiOwnMon->teamSlot].moves);
     }
 
-    if ((BattleAI_HasExactlyOneUsableCandidate(D_843C60A4) != 0) && (D_843C60B4->displayHp > 0)) {
+    if ((BattleAI_HasExactlyOneUsableCandidate(sAiOwnTeam) != 0) && (sAiOwnRuntime->displayHp > 0)) {
         return sp2F;
     }
 
-    sp38 = BattleAI_ScoreAttackVsSwitch(D_843C60AC, D_843C60B0, D_843C60A4, D_843C60A8, &sp3E, arg0);
-    D_843C60C0[D_843C60E8].unk_00 = sp38;
-    D_843C60C0[D_843C60E8].unk_01 = sp3E;
+    sp38 = BattleAI_ScoreAttackVsSwitch(sAiOwnMon, sAiFoeMon, sAiOwnTeam, sAiFoeTeam, &sp3E, arg0);
+    sAiDecisions[sAiDecisionIndex].switchChance = sp38;
+    sAiDecisions[sAiDecisionIndex].switchTarget = sp3E;
 
-    if ((BattleAI_RandomBelowInclusive(0xFE) < sp38) && (sp3E != D_843C60A4->unk_10)) {
+    if ((BattleAI_RandomBelowInclusive(0xFE) < sp38) && (sp3E != sAiOwnTeam->activeSlot)) {
         return sp3E + 4;
     }
     return sp2F;
 }
 
 s32 BattleAI_DecideAction(void) {
-    unk_func_8438220C sp18[6];
+    BattleAiCandidateScores sp18[6];
 
     BattleAI_BuildAllCandidateMoveScores(sp18);
     BattleAI_RefineAllCandidateMoveScores(sp18);
@@ -5066,22 +5094,22 @@ s32 BattleAI_ResolveTiedActionChoice(s32 arg0) {
 
     var_v0 = 0xF999999B;
     var_s2 = 0x80000002;
-    var_fp = BattleAI_SelectRandomUsableMoveSlot(D_843C60B4);
-    BattleAI_SelectRandomUsableCandidate(D_843C60A4);
+    var_fp = BattleAI_SelectRandomUsableMoveSlot(sAiOwnRuntime);
+    BattleAI_SelectRandomUsableCandidate(sAiOwnTeam);
 
-    if (D_843C60C0[0].unk_01 == D_843C60C0[1].unk_01) {
-        var_v0_2 = D_843C60C0[1].unk_00 * arg0;
+    if (sAiDecisions[0].switchTarget == sAiDecisions[1].switchTarget) {
+        var_v0_2 = sAiDecisions[1].switchChance * arg0;
         var_s6 = max - arg0;
-        var_a0 = D_843C60C0[0].unk_00 * var_s6;
-        sp5E = D_843C60C0[0].unk_01;
+        var_a0 = sAiDecisions[0].switchChance * var_s6;
+        sp5E = sAiDecisions[0].switchTarget;
     } else {
-        var_v0_2 = D_843C60C0[1].unk_00 * arg0;
+        var_v0_2 = sAiDecisions[1].switchChance * arg0;
         var_s6 = max - arg0;
-        var_a0 = D_843C60C0[0].unk_00 * var_s6;
+        var_a0 = sAiDecisions[0].switchChance * var_s6;
         if (var_v0_2 < var_a0) {
-            sp5E = D_843C60C0[0].unk_01;
+            sp5E = sAiDecisions[0].switchTarget;
         } else {
-            sp5E = D_843C60C0[1].unk_01;
+            sp5E = sAiDecisions[1].switchTarget;
         }
     }
 
@@ -5091,9 +5119,9 @@ s32 BattleAI_ResolveTiedActionChoice(s32 arg0) {
         sp4C = var_v0_2;
     }
 
-    for (i = 0; i < D_843C60C0[0].unk_02; i++) {
-        temp_v1 = D_843C60C0[1].unk_04[i];
-        temp_a0 = D_843C60C0[0].unk_04[i];
+    for (i = 0; i < sAiDecisions[0].moveCount; i++) {
+        temp_v1 = sAiDecisions[1].moveScores[i];
+        temp_a0 = sAiDecisions[0].moveScores[i];
         if ((temp_v1 + temp_a0) < var_v0) {
             var_s0 = -0x06666666;
         } else {
@@ -5103,7 +5131,7 @@ s32 BattleAI_ResolveTiedActionChoice(s32 arg0) {
 #if defined(VERSION_JP)
         if ((var_s2 < var_s0) || ((var_s0 == var_s2) && (BattleAI_RandomBelowInclusive(1) != 0))) {
 #else
-        if ((D_843C60B4->pp[i] > 0) &&
+        if ((sAiOwnRuntime->pp[i] > 0) &&
             ((var_s2 < var_s0) || ((var_s0 == var_s2) && (BattleAI_RandomBelowInclusive(1) != 0)))) {
 #endif
             var_s2 = var_s0;
@@ -5111,7 +5139,7 @@ s32 BattleAI_ResolveTiedActionChoice(s32 arg0) {
         }
     }
 
-    if ((BattleAI_RandomBelowInclusive(0xFE) < ((sp4C / 255) & 0xFFFF)) || (D_843C60B4->displayHp == 0)) {
+    if ((BattleAI_RandomBelowInclusive(0xFE) < ((sp4C / 255) & 0xFFFF)) || (sAiOwnRuntime->displayHp == 0)) {
         return sp5E + 4;
     }
     return var_fp;
@@ -5121,13 +5149,13 @@ s32 BattleAI_MatchesLastMoveCategory(u8 arg0, u8 arg1) {
     UNUSED s32 pad;
     MoveData* sp18;
 
-    if (D_843C6138[arg0] == 0) {
+    if (sLastRandomMove[arg0] == 0) {
         return 0;
     }
 
-    sp18 = &gMoveData[D_843C6138[arg0] - 1];
+    sp18 = &gMoveData[sLastRandomMove[arg0] - 1];
 
-    if (arg1 == D_843C6138[arg0]) {
+    if (arg1 == sLastRandomMove[arg0]) {
         return 1;
     }
 
@@ -5139,7 +5167,7 @@ s32 BattleAI_MatchesLastMoveCategory(u8 arg0, u8 arg1) {
 }
 
 s32 BattleAI_IsDiscouragedRepeatCategory(u8 arg0, u8 arg1) {
-    if (D_843C6138[arg0] == 0) {
+    if (sLastRandomMove[arg0] == 0) {
         return 0;
     }
 
@@ -5188,8 +5216,8 @@ s32 BattleAI_IsMoveExcludedForSpecies(BattleMonRuntime* arg0, s32 arg1, u8 arg2,
         }
     }
 
-    for (i = 0; D_843C5310[arg2].unk_00[i] != 0 && arg0->level >= D_843C5310[arg2].unk_00[i]; i++) {
-        if (arg3 == D_843C5310[arg2].unk_0A[i]) {
+    for (i = 0; sAiLearnsets[arg2].levels[i] != 0 && arg0->level >= sAiLearnsets[arg2].levels[i]; i++) {
+        if (arg3 == sAiLearnsets[arg2].moves[i]) {
             return 0;
         }
     }
@@ -5307,20 +5335,20 @@ void BattleAI_SyncTeamStateFromRuntime(void) {
     u8 var_v1;
     BattleMonRuntime* temp_s2;
     BattleMonRuntime* temp_s0;
-    unk_D_843C5568* var_s3;
+    BattleAiSideState* var_s3;
 
     for (i = 0; i < 2; i++) {
         temp_s2 = &sActivePokemon[i]->state.runtime;
         if (sActivePokemon[i]->state.ownerTeamMemberIndex != 0) {
             var_s3 = &gBattleAI_ActivePokemon[i];
-            var_v1 = var_s3->unk_003;
+            var_v1 = var_s3->broughtCounts[0];
         } else {
             var_s3 = &gBattleAI_ActivePokemon[i];
             var_v1 = 0;
         }
 
-        var_s3->unk_012 = sActivePokemon[i]->state.rosterIndex + var_v1;
-        temp_s0 = &var_s3->unk_016[var_s3->unk_012].unk_12;
+        var_s3->activeSlot = sActivePokemon[i]->state.rosterIndex + var_v1;
+        temp_s0 = &var_s3->mons[var_s3->activeSlot].runtime;
 
         temp_s0->displayHp = temp_s2->displayHp;
         temp_s0->maxHp = temp_s2->maxHp;
@@ -5343,7 +5371,7 @@ void BattleAI_SyncTeamStateFromRuntime(void) {
         _bcopy(temp_s2->statChanges, temp_s0->statChanges, 6);
 
         if ((temp_s2->uniqueStatusFlags & 8) && (temp_s2->usedMove == 0x90)) {
-            gBattleAI_ActivePokemon[1 - i].unk_016[gBattleAI_ActivePokemon[1 - i].unk_012].unk_01 = 15;
+            gBattleAI_ActivePokemon[1 - i].mons[gBattleAI_ActivePokemon[1 - i].activeSlot].knownMoves = 15;
 
             temp_s0->modifiedAttack = temp_s2->modifiedAttack;
             temp_s0->modifiedDefense = temp_s2->modifiedDefense;
@@ -5353,7 +5381,7 @@ void BattleAI_SyncTeamStateFromRuntime(void) {
             temp_s0->unmodifiedDefense = temp_s2->unmodifiedDefense;
             temp_s0->unmodifiedSpeed = temp_s2->unmodifiedSpeed;
             temp_s0->unmodifiedSpecial = temp_s2->unmodifiedSpecial;
-        } else if (D_843C5564->unk_00 & 8) {
+        } else if (sAiDifficulty->flags & 8) {
             temp_s0->modifiedAttack = (temp_s0->pendingStatusCondition & 0x10) ? temp_s0->unmodifiedAttack >> 1 : temp_s0->unmodifiedAttack;
 
             if (temp_s0->modifiedAttack == 0) {
@@ -5372,24 +5400,24 @@ void BattleAI_SyncTeamStateFromRuntime(void) {
             BattleAI_ApplyStatStageModifier(&temp_s0->modifiedSpecial, temp_s0->unmodifiedSpecial, temp_s0->statChanges[3]);
         }
 
-        if (i == gBattleAI_ActivePokemon[0].unk_000) {
+        if (i == gBattleAI_ActivePokemon[0].aiSide) {
             for (j = 0; j < 4; j++) {
                 temp_s0->pp[j] = temp_s2->pp[j] & 0x3F;
             }
         }
 
-        for (j = 0; j < gBattleAI_ActivePokemon[i].unk_008; j++) {
-            temp_s0 = &gBattleAI_ActivePokemon[i].unk_016[j].unk_12;
+        for (j = 0; j < gBattleAI_ActivePokemon[i].totalPicked; j++) {
+            temp_s0 = &gBattleAI_ActivePokemon[i].mons[j].runtime;
             temp_s0->displayHp = sActivePokemon[i]->teamRoster->pokemonPicked[j].hp;
 
-            if ((temp_s0->displayHp > 0) && (gBattleAI_ActivePokemon[i].unk_012 != j)) {
-                BattleAI_ResetTeamState(&gBattleAI_ActivePokemon[i].unk_016[j]);
+            if ((temp_s0->displayHp > 0) && (gBattleAI_ActivePokemon[i].activeSlot != j)) {
+                BattleAI_ResetTeamState(&gBattleAI_ActivePokemon[i].mons[j]);
                 temp_s0->modifiedAttack = temp_s0->unmodifiedAttack;
                 temp_s0->modifiedDefense = temp_s0->unmodifiedDefense;
                 temp_s0->modifiedSpeed = temp_s0->unmodifiedSpeed;
                 temp_s0->modifiedSpecial = temp_s0->unmodifiedSpecial;
 
-                if (D_843C5564->unk_00 & 8) {
+                if (sAiDifficulty->flags & 8) {
                     temp_s0->modifiedAttack = (temp_s0->pendingStatusCondition & 0x10) ? temp_s0->unmodifiedAttack >> 2 : temp_s0->unmodifiedAttack;
 
                     if (temp_s0->modifiedAttack == 0) {
@@ -5406,73 +5434,74 @@ void BattleAI_SyncTeamStateFromRuntime(void) {
         }
     }
 
-    if (D_843C60A8->unk_09 < D_843C60A8->unk_06) {
+    if (sAiFoeTeam->totalRevealed < sAiFoeTeam->totalPicked) {
         var_a2 = 0;
-        for (i = 0; i < D_843C60A8->unk_09; i++) {
-            if (D_843C60A8->unk_10 == D_843C60A8->unk_0A[i]) {
+        for (i = 0; i < sAiFoeTeam->totalRevealed; i++) {
+            if (sAiFoeTeam->activeSlot == sAiFoeTeam->revealedSlots[i]) {
                 var_a2 = 1;
             }
         }
 
         if (var_a2 == 0) {
-            D_843C60A8->unk_0A[D_843C60A8->unk_09] = D_843C60A8->unk_10;
-            if (D_843C60A8->unk_10 < D_843C60A8->unk_01[0]) {
-                D_843C60A8->unk_07[0]++;
+            sAiFoeTeam->revealedSlots[sAiFoeTeam->totalRevealed] = sAiFoeTeam->activeSlot;
+            if (sAiFoeTeam->activeSlot < sAiFoeTeam->broughtCounts[0]) {
+                sAiFoeTeam->revealedCounts[0]++;
             } else {
-                D_843C60A8->unk_08++;
+                sAiFoeTeam->revealedCounts[1]++;
             }
-            D_843C60A8->unk_09++;
+            sAiFoeTeam->totalRevealed++;
         }
     }
 
-    for (i = 0; i < D_843C60A8->unk_00; i++) {
+    for (i = 0; i < sAiFoeTeam->trainerCount; i++) {
         if (i) {
-            var_v0 = D_843C60A8->unk_01[0];
+            var_v0 = sAiFoeTeam->broughtCounts[0];
         } else {
             var_v0 = 0;
         }
 
-        for (j = 0; j < D_843C60A8->unk_04[i]; j++) {
+        for (j = 0; j < sAiFoeTeam->pickedCounts[i]; j++) {
             temp_v1_5 = j + var_v0;
             var_a2 = 1;
-            D_843C60A8->unk_14[temp_v1_5].unk_12.displayHp = sActivePokemon[1 - gBattleAI_ActivePokemon[0].unk_000]
-                                                                 ->sessionTeams->tagTeamMember[i]
-                                                                 ->pokemonPicked[j]
-                                                                 .hp;
-            if (D_843C60A8->unk_14[temp_v1_5].unk_12.displayHp == 0) {
+            sAiFoeTeam->mons[temp_v1_5].runtime.displayHp = sActivePokemon[1 - gBattleAI_ActivePokemon[0].aiSide]
+                                                                ->sessionTeams->tagTeamMember[i]
+                                                                ->pokemonPicked[j]
+                                                                .hp;
+            if (sAiFoeTeam->mons[temp_v1_5].runtime.displayHp == 0) {
                 var_a2 = 0;
-                for (k = 0; k < D_843C60A8->unk_09; k++) {
-                    if (temp_v1_5 == D_843C60A8->unk_0A[k]) {
+                for (k = 0; k < sAiFoeTeam->totalRevealed; k++) {
+                    if (temp_v1_5 == sAiFoeTeam->revealedSlots[k]) {
                         var_a2 = 1;
                     }
                 }
             }
 
             if (var_a2 == 0) {
-                D_843C60A8->unk_0A[D_843C60A8->unk_09] = temp_v1_5;
-                if (temp_v1_5 < D_843C60A8->unk_01[0]) {
-                    D_843C60A8->unk_07[0]++;
+                sAiFoeTeam->revealedSlots[sAiFoeTeam->totalRevealed] = temp_v1_5;
+                if (temp_v1_5 < sAiFoeTeam->broughtCounts[0]) {
+                    sAiFoeTeam->revealedCounts[0]++;
                 } else {
-                    D_843C60A8->unk_08++;
+                    sAiFoeTeam->revealedCounts[1]++;
                 }
-                D_843C60A8->unk_09++;
+                sAiFoeTeam->totalRevealed++;
             }
         }
     }
 }
 
-s32 func_843831A0(TeamRoster* arg0, TeamRoster* arg1, TeamRoster* ai_roster, s32 ai_difficulty, u8* arg4,
-                  s32 rule_category, s32 arg6) {
+/* Choose which brought Pokemon the COM picks and in what order, writing slots to arg4. */
+s32 BattleAI_ChooseBattleOrder(TeamRoster* arg0, TeamRoster* arg1, TeamRoster* ai_roster, s32 ai_difficulty, u8* arg4,
+                               s32 rule_category, s32 arg6) {
     u8 i;
     u8 j;
     u8 sp40[4];
     u8 sp38[8];
 
     if (ai_difficulty < 0xFF) {
-        BattleAI_LoadConfiguration(ai_difficulty, &D_843C60F0);
+        BattleAI_LoadConfiguration(ai_difficulty, &sAiConfig);
     }
     bzero(gBattleAI_ActivePokemon, sizeof(gBattleAI_ActivePokemon) + 2); //!bug: Clears two bytes beyond the array.
-    gBattleAI_ActivePokemon->unk_000 = 1;
+    gBattleAI_ActivePokemon->aiSide = 1;
     BattleAI_SeedRandomState(0x35);
 
     for (i = 0; i < 6; i++) {
@@ -5481,162 +5510,173 @@ s32 func_843831A0(TeamRoster* arg0, TeamRoster* arg1, TeamRoster* ai_roster, s32
 
     BattleAI_InitializeOrderCandidates(arg0, arg1, ai_roster, gBattleAI_ActivePokemon, rule_category);
 
-    D_843C60A4 = &gBattleAI_ActivePokemon[gBattleAI_ActivePokemon->unk_000].unk_002;
-    D_843C60A8 = &gBattleAI_ActivePokemon[1 - gBattleAI_ActivePokemon->unk_000].unk_002;
-    D_843C60A4->unk_12 = ai_difficulty;
-    D_843C60A4->unk_13 = 1;
-    D_843C60A4->unk_07[0] = D_843C60A4->unk_09 = D_843C60A4->unk_06;
+    sAiOwnTeam = &gBattleAI_ActivePokemon[gBattleAI_ActivePokemon->aiSide].trainerCount;
+    sAiFoeTeam = &gBattleAI_ActivePokemon[1 - gBattleAI_ActivePokemon->aiSide].trainerCount;
+    sAiOwnTeam->difficulty = ai_difficulty;
+    sAiOwnTeam->advantage = 1;
+    sAiOwnTeam->revealedCounts[0] = sAiOwnTeam->totalRevealed = sAiOwnTeam->totalPicked;
 
-    for (i = 0; i < D_843C60A4->unk_09; i++) {
-        if (!D_843C60A8) {}
+    for (i = 0; i < sAiOwnTeam->totalRevealed; i++) {
+        if (!sAiFoeTeam) {}
 
-        D_843C60A4->unk_0A[i] = i;
+        sAiOwnTeam->revealedSlots[i] = i;
     }
 
-    if (D_843C60A8->unk_06 == D_843C60A8->unk_03) {
-        for (i = 0; i < D_843C60A8->unk_06; i++) {
-            D_843C60A8->unk_0A[i] = i;
+    if (sAiFoeTeam->totalPicked == sAiFoeTeam->totalBrought) {
+        for (i = 0; i < sAiFoeTeam->totalPicked; i++) {
+            sAiFoeTeam->revealedSlots[i] = i;
         }
-        D_843C60A8->unk_09 = D_843C60A8->unk_06;
-        D_843C60A8->unk_07[0] = D_843C60A8->unk_04[0];
-        D_843C60A8->unk_08 = D_843C60A8->unk_04[1];
+        sAiFoeTeam->totalRevealed = sAiFoeTeam->totalPicked;
+        sAiFoeTeam->revealedCounts[0] = sAiFoeTeam->pickedCounts[0];
+        sAiFoeTeam->revealedCounts[1] = sAiFoeTeam->pickedCounts[1];
     } else {
-        D_843C60A8->unk_09 = 0;
+        sAiFoeTeam->totalRevealed = 0;
     }
 
-    D_843C5564 = &D_843C60F0.unk_0C[1];
+    sAiDifficulty = &sAiConfig.byAdvantage[1];
 
-    BattleAI_InitTeamContext(arg0, arg1, &gBattleAI_ActivePokemon->unk_002, gBattleAI_ActivePokemon->unk_000);
-    BattleAI_InitTeamContext(ai_roster, NULL, &gBattleAI_ActivePokemon[1].unk_002,
-                             1 - gBattleAI_ActivePokemon->unk_000);
+    BattleAI_InitTeamContext(arg0, arg1, &gBattleAI_ActivePokemon->trainerCount, gBattleAI_ActivePokemon->aiSide);
+    BattleAI_InitTeamContext(ai_roster, NULL, &gBattleAI_ActivePokemon[1].trainerCount,
+                             1 - gBattleAI_ActivePokemon->aiSide);
     BattleAI_AppendTrainerTeamSpecies(arg0);
     BattleAI_AppendTrainerTeamSpecies(arg1);
     BattleAI_AppendTrainerTeamSpecies(ai_roster);
 
-    if (D_843C5564->unk_00 & 0x100) {
-        if (D_843C5564->unk_00 & 1) {
-            if (BattleAI_TryBuildScoredOrder(D_843C60A8, D_843C60A4, sp38, NULL, rule_category) == 0) {
+    if (sAiDifficulty->flags & 0x100) {
+        if (sAiDifficulty->flags & 1) {
+            if (BattleAI_TryBuildScoredOrder(sAiFoeTeam, sAiOwnTeam, sp38, NULL, rule_category) == 0) {
                 return 0;
             }
 
-            if (BattleAI_TryBuildScoredOrder(D_843C60A4, D_843C60A8, sp40, sp38, rule_category) == 0) {
+            if (BattleAI_TryBuildScoredOrder(sAiOwnTeam, sAiFoeTeam, sp40, sp38, rule_category) == 0) {
                 return 0;
             }
 
-            if ((BattleAI_RandomBelowInclusive(1) != 0) && (D_843C5564->unk_00 & 2)) {
+            if ((BattleAI_RandomBelowInclusive(1) != 0) && (sAiDifficulty->flags & 2)) {
                 if (0) {}
 
-                if (BattleAI_TryBuildScoredOrder(D_843C60A8, D_843C60A4, sp38, sp40, rule_category) == 0) {
+                if (BattleAI_TryBuildScoredOrder(sAiFoeTeam, sAiOwnTeam, sp38, sp40, rule_category) == 0) {
                     return 0;
                 }
 
-                if (BattleAI_TryBuildScoredOrder(D_843C60A4, D_843C60A8, sp40, sp38, rule_category) == 0) {
+                if (BattleAI_TryBuildScoredOrder(sAiOwnTeam, sAiFoeTeam, sp40, sp38, rule_category) == 0) {
                     return 0;
                 }
             }
         } else {
-            for (i = 0; i < D_843C60A8->unk_06; i++) {
+            for (i = 0; i < sAiFoeTeam->totalPicked; i++) {
                 sp38[i] = i;
             }
 
-            if (BattleAI_TryBuildScoredOrder(D_843C60A4, D_843C60A8, sp40, NULL, rule_category) == 0) {
+            if (BattleAI_TryBuildScoredOrder(sAiOwnTeam, sAiFoeTeam, sp40, NULL, rule_category) == 0) {
                 return 0;
             }
         }
     } else {
-        BattleAI_SelectRandomFallbackOrder(D_843C60A4, &sp40, rule_category);
+        BattleAI_SelectRandomFallbackOrder(sAiOwnTeam, &sp40, rule_category);
     }
 
-    for (i = 0; i < D_843C60A4->unk_06; i++) {
-        if ((sp40[i] < 0) || ((D_843C60A4->unk_03 - 1) < sp40[i])) {
+    for (i = 0; i < sAiOwnTeam->totalPicked; i++) {
+        if ((sp40[i] < 0) || ((sAiOwnTeam->totalBrought - 1) < sp40[i])) {
             for (j = 0; j < 6; j++) {
                 arg4[j] = j;
             }
             return 0;
         } else {
             arg4[i] = sp40[i];
-            gBattleAI_ActivePokemon[gBattleAI_ActivePokemon->unk_000].unk_00C[i] = i;
+            gBattleAI_ActivePokemon[gBattleAI_ActivePokemon->aiSide].revealedSlots[i] = i;
         }
     }
 
     return 1;
 }
 
+/*
+ * Note the moves both sides use this turn and correct the foe's estimated Speed by who goes first.
+ * arg2: 0 when the COM goes first, 1 when the foe does, 2 when a switch takes the turn (Battle_StartTurn).
+ */
 void BattleAI_RecordUsedMove(UNUSED s32 arg0, UNUSED s32 arg1, s32 arg2) {
     u8 i;
 
-    D_843C60AC->unk_02 = sActivePokemon[gBattleAI_ActivePokemon->unk_000]->state.runtime.usedMove;
-    D_843C60B0->unk_02 = sActivePokemon[1 - gBattleAI_ActivePokemon->unk_000]->state.runtime.usedMove;
+    sAiOwnMon->lastUsedMove = sActivePokemon[gBattleAI_ActivePokemon->aiSide]->state.runtime.usedMove;
+    sAiFoeMon->lastUsedMove = sActivePokemon[1 - gBattleAI_ActivePokemon->aiSide]->state.runtime.usedMove;
 
     for (i = 0; i < 4; i++) {
-        if (D_843C60B0->unk_02 == D_843C60B8->moves[i]) {
-            D_843C60B0->unk_01 |= 1 << i;
-            D_843C60B8->pp[i]--;
-            if (D_843C60B8->pp[i] < 0) {
-                D_843C60B8->pp[i] = 0;
+        if (sAiFoeMon->lastUsedMove == sAiFoeRuntime->moves[i]) {
+            sAiFoeMon->knownMoves |= 1 << i;
+            sAiFoeRuntime->pp[i]--;
+            if (sAiFoeRuntime->pp[i] < 0) {
+                sAiFoeRuntime->pp[i] = 0;
             }
         }
     }
 
-    if (D_843C60B0->unk_02 == 0xA5) {
+    if (sAiFoeMon->lastUsedMove == 0xA5) {
         for (i = 0; i < 4; i++) {
-            D_843C60B8->pp[i] = 0;
+            sAiFoeRuntime->pp[i] = 0;
         }
     }
 
-    if (((arg2 == 0) || (arg2 == 1)) && !(D_843C60B8->volatileStatusFlags & 0x20)) {
-        BattleAI_UpdateRememberedMoveCandidate(D_843C60B0, D_843C60A4->unk_10);
+    if (((arg2 == 0) || (arg2 == 1)) && !(sAiFoeRuntime->volatileStatusFlags & 0x20)) {
+        BattleAI_UpdateRememberedMoveCandidate(sAiFoeMon, sAiOwnTeam->activeSlot);
     } else {
-        D_843C60AC->unk_02 = 0;
-        D_843C60B0->unk_02 = D_843C60AC->unk_02;
+        sAiOwnMon->lastUsedMove = 0;
+        sAiFoeMon->lastUsedMove = sAiOwnMon->lastUsedMove;
     }
 
     for (i = 0; i < 4; i++) {
-        if (D_843C60AC->unk_02 == D_843C60B4->moves[i]) {
-            D_843C60AC->unk_01 |= 1 << i;
+        if (sAiOwnMon->lastUsedMove == sAiOwnRuntime->moves[i]) {
+            sAiOwnMon->knownMoves |= 1 << i;
         }
     }
 
-    if (D_843C5564->unk_00 & 0x400) {
-        BattleAI_SimulateStatBoostGuess(
-            D_843C60B8, &sActivePokemon[1 - gBattleAI_ActivePokemon->unk_000]->state.runtime, D_843C60B0->unk_02, 1);
-        BattleAI_SimulateStatBoostGuess(
-            D_843C60B8, &sActivePokemon[1 - gBattleAI_ActivePokemon->unk_000]->state.runtime, D_843C60AC->unk_02, 0);
+    if (sAiDifficulty->flags & 0x400) {
+        BattleAI_SimulateStatBoostGuess(sAiFoeRuntime,
+                                        &sActivePokemon[1 - gBattleAI_ActivePokemon->aiSide]->state.runtime,
+                                        sAiFoeMon->lastUsedMove, 1);
+        BattleAI_SimulateStatBoostGuess(sAiFoeRuntime,
+                                        &sActivePokemon[1 - gBattleAI_ActivePokemon->aiSide]->state.runtime,
+                                        sAiOwnMon->lastUsedMove, 0);
     }
 
-    if ((arg2 == 0) && (D_843C5564->unk_00 & 8)) {
-        if ((D_843C60B4->modifiedSpeed < D_843C60B8->modifiedSpeed) && (D_843C60AC->unk_02 != 0x62) && (D_843C60B0->unk_02 != 0x44)) {
-            D_843C60B8->modifiedSpeed = D_843C60B4->modifiedSpeed - 1;
-            if (D_843C60B8->pendingStatusCondition & 0x40) {
-                D_843C60B8->unmodifiedSpeed = D_843C60B8->modifiedSpeed * 4;
+    if ((arg2 == 0) && (sAiDifficulty->flags & 8)) {
+        if ((sAiOwnRuntime->modifiedSpeed < sAiFoeRuntime->modifiedSpeed) && (sAiOwnMon->lastUsedMove != 0x62) &&
+            (sAiFoeMon->lastUsedMove != 0x44)) {
+            sAiFoeRuntime->modifiedSpeed = sAiOwnRuntime->modifiedSpeed - 1;
+            if (sAiFoeRuntime->pendingStatusCondition & 0x40) {
+                sAiFoeRuntime->unmodifiedSpeed = sAiFoeRuntime->modifiedSpeed * 4;
             } else {
-                D_843C60B8->unmodifiedSpeed = D_843C60B8->modifiedSpeed;
+                sAiFoeRuntime->unmodifiedSpeed = sAiFoeRuntime->modifiedSpeed;
             }
-            D_843C60B8->unmodifiedSpeed = (D_843C60B8->unmodifiedSpeed * sStatStageMultipliers[D_843C60B8->statChanges[2] - 1].divisor) /
-                                 sStatStageMultipliers[D_843C60B8->statChanges[2] - 1].multiplier;
+            sAiFoeRuntime->unmodifiedSpeed =
+                (sAiFoeRuntime->unmodifiedSpeed * sStatStageMultipliers[sAiFoeRuntime->statChanges[2] - 1].divisor) /
+                sStatStageMultipliers[sAiFoeRuntime->statChanges[2] - 1].multiplier;
         }
     }
 
-    if ((arg2 == 1) && (D_843C5564->unk_00 & 8)) {
-        if ((D_843C60B8->modifiedSpeed < D_843C60B4->modifiedSpeed) && (D_843C60B0->unk_02 != 0x62) && (D_843C60AC->unk_02 != 0x44)) {
-            D_843C60B8->modifiedSpeed = D_843C60B4->modifiedSpeed + 1;
-            if (D_843C60B8->pendingStatusCondition & 0x40) {
-                D_843C60B8->unmodifiedSpeed = D_843C60B8->modifiedSpeed * 4;
+    if ((arg2 == 1) && (sAiDifficulty->flags & 8)) {
+        if ((sAiFoeRuntime->modifiedSpeed < sAiOwnRuntime->modifiedSpeed) && (sAiFoeMon->lastUsedMove != 0x62) &&
+            (sAiOwnMon->lastUsedMove != 0x44)) {
+            sAiFoeRuntime->modifiedSpeed = sAiOwnRuntime->modifiedSpeed + 1;
+            if (sAiFoeRuntime->pendingStatusCondition & 0x40) {
+                sAiFoeRuntime->unmodifiedSpeed = sAiFoeRuntime->modifiedSpeed * 4;
             } else {
-                D_843C60B8->unmodifiedSpeed = D_843C60B8->modifiedSpeed;
+                sAiFoeRuntime->unmodifiedSpeed = sAiFoeRuntime->modifiedSpeed;
             }
-            D_843C60B8->unmodifiedSpeed = (D_843C60B8->unmodifiedSpeed * sStatStageMultipliers[D_843C60B8->statChanges[2] - 1].divisor) /
-                                 sStatStageMultipliers[D_843C60B8->statChanges[2] - 1].multiplier;
+            sAiFoeRuntime->unmodifiedSpeed =
+                (sAiFoeRuntime->unmodifiedSpeed * sStatStageMultipliers[sAiFoeRuntime->statChanges[2] - 1].divisor) /
+                sStatStageMultipliers[sAiFoeRuntime->statChanges[2] - 1].multiplier;
         }
     }
 
     for (i = 0; i < 2; i++) {
         if (sActivePokemon[i]->state.runtime.usedMove == 0x44) {
-            gBattleAI_ActivePokemon[i].unk_016[gBattleAI_ActivePokemon[i].unk_012].unk_03 = 2;
+            gBattleAI_ActivePokemon[i].mons[gBattleAI_ActivePokemon[i].activeSlot].unk_03 = 2;
         }
     }
 }
 
+/* Choose the COM's action: a move slot from 0 to 3, or 4 plus the slot of the Pokemon to switch to. */
 s32 BattleAI_ChooseAction(UNUSED s32 arg0) {
     s32 sp44;
     u8 var_v1;
@@ -5653,72 +5693,74 @@ s32 BattleAI_ChooseAction(UNUSED s32 arg0) {
         sp30 = sActivePokemon[1]->sessionTeams->tagTeamMember[0];
         if (sActivePokemon[0]->sessionTeams->tagTeamSize == 2) {
             temp_v00 = sActivePokemon[0]->sessionTeams->tagTeamMember[1];
-            BattleAI_InitTeamContext(temp_v0, temp_v00, D_843C60A8, 1);
+            BattleAI_InitTeamContext(temp_v0, temp_v00, sAiFoeTeam, 1);
         } else {
-            BattleAI_InitTeamContext(temp_v0, NULL, D_843C60A8, 1);
+            BattleAI_InitTeamContext(temp_v0, NULL, sAiFoeTeam, 1);
         }
-        BattleAI_InitTeamContext(sp30, NULL, D_843C60A4, 0);
+        BattleAI_InitTeamContext(sp30, NULL, sAiOwnTeam, 0);
         gBattleAI_ActivePokemon[0].unk_001 = 2;
     }
 
-    if (D_843C60BC != 0) {
+    if (sAiFoeSwitchPredicted != 0) {
         if (sActivePokemon[0]->state.ownerTeamMemberIndex != 0) {
-            var_v1 = gBattleAI_ActivePokemon[0].unk_003;
+            var_v1 = gBattleAI_ActivePokemon[0].broughtCounts[0];
         } else {
             var_v1 = 0;
         }
 
-        if (D_843C60A8->unk_10 != (sActivePokemon[0]->state.rosterIndex + var_v1)) {
-            D_8438AFB0 += 1;
+        if (sAiFoeTeam->activeSlot != (sActivePokemon[0]->state.rosterIndex + var_v1)) {
+            sAiWrongSwitchPredictions += 1;
             goto label1;
         }
     }
-    D_8438AFB0 = 0;
+    sAiWrongSwitchPredictions = 0;
 
 label1:
     BattleAI_SyncTeamStateFromRuntime();
-    D_843C60AC = &D_843C60A4->unk_14[D_843C60A4->unk_10];
-    D_843C60B0 = &D_843C60A8->unk_14[D_843C60A8->unk_10];
-    D_843C60B4 = &D_843C60AC->unk_12;
-    D_843C60B8 = &D_843C60B0->unk_12;
+    sAiOwnMon = &sAiOwnTeam->mons[sAiOwnTeam->activeSlot];
+    sAiFoeMon = &sAiFoeTeam->mons[sAiFoeTeam->activeSlot];
+    sAiOwnRuntime = &sAiOwnMon->runtime;
+    sAiFoeRuntime = &sAiFoeMon->runtime;
     BattleAI_UpdateTeamAdvantageBias();
-    D_843C5564 = &D_843C60F0.unk_0C[D_843C60A4->unk_13];
-    bzero(D_843C60C0, sizeof(AIDecisionScratch) * 2);
-    D_843C60E8 = 0;
+    sAiDifficulty = &sAiConfig.byAdvantage[sAiOwnTeam->advantage];
+    bzero(sAiDecisions, sizeof(AIDecisionScratch) * 2);
+    sAiDecisionIndex = 0;
 
-    if (D_843C5564->unk_00 & 0x400000) {
+    if (sAiDifficulty->flags & 0x400000) {
         sp44 = BattleAI_DecideAction();
     } else {
-        D_843C60C0[D_843C60E8].unk_00 =
-            BattleAI_ScoreAttackVsSwitch(D_843C60AC, D_843C60B0, D_843C60A4, D_843C60A8, &sp3F, 0);
-        D_843C60C0[D_843C60E8].unk_01 = sp3F;
-        if (BattleAI_RandomBelowInclusive(0xFE) < D_843C60C0[D_843C60E8].unk_00) {
-            sp44 = D_843C60C0[D_843C60E8].unk_01 + 4;
+        sAiDecisions[sAiDecisionIndex].switchChance =
+            BattleAI_ScoreAttackVsSwitch(sAiOwnMon, sAiFoeMon, sAiOwnTeam, sAiFoeTeam, &sp3F, 0);
+        sAiDecisions[sAiDecisionIndex].switchTarget = sp3F;
+        if (BattleAI_RandomBelowInclusive(0xFE) < sAiDecisions[sAiDecisionIndex].switchChance) {
+            sp44 = sAiDecisions[sAiDecisionIndex].switchTarget + 4;
         } else {
             sp44 = BattleAI_ChooseMoveForCandidate();
         }
     }
 
-    D_843C60BC = 0;
-    if ((D_843C60B8->displayHp != 0) && (D_843C5564->unk_00 & 4)) {
-        if ((D_843C5564->unk_08 + 0x33) < BattleAI_ScaleSignedRatio(D_843C60B4->displayHp, D_843C60B4->maxHp)) {
-            sp42 = BattleAI_ScoreAttackVsSwitch(D_843C60B0, D_843C60AC, D_843C60A8, D_843C60A4, &sp40, 0) >> D_8438AFB0;
+    sAiFoeSwitchPredicted = 0;
+    if ((sAiFoeRuntime->displayHp != 0) && (sAiDifficulty->flags & 4)) {
+        if ((sAiDifficulty->unk_08 + 0x33) <
+            BattleAI_ScaleSignedRatio(sAiOwnRuntime->displayHp, sAiOwnRuntime->maxHp)) {
+            sp42 = BattleAI_ScoreAttackVsSwitch(sAiFoeMon, sAiOwnMon, sAiFoeTeam, sAiOwnTeam, &sp40, 0) >>
+                   sAiWrongSwitchPredictions;
             if (BattleAI_RandomBelowInclusive(0xFE) < sp42) {
-                D_843C60A8->unk_10 = sp40;
-                D_843C60B0 = &D_843C60A8->unk_14[sp40];
-                D_843C60B8 = &D_843C60B0->unk_12;
-                D_843C60BC = 1;
-                D_843C60E8++;
-                if (D_843C5564->unk_00 & 0x400000) {
+                sAiFoeTeam->activeSlot = sp40;
+                sAiFoeMon = &sAiFoeTeam->mons[sp40];
+                sAiFoeRuntime = &sAiFoeMon->runtime;
+                sAiFoeSwitchPredicted = 1;
+                sAiDecisionIndex++;
+                if (sAiDifficulty->flags & 0x400000) {
                     sp44 = BattleAI_DecideAction();
                 } else {
                     // clang-format off
-                    sp41 = BattleAI_ScoreAttackVsSwitch(D_843C60AC, D_843C60B0, D_843C60A4, D_843C60A8, &sp3F, 0); D_843C60C0[D_843C60E8].unk_00 = sp41;
+                    sp41 = BattleAI_ScoreAttackVsSwitch(sAiOwnMon, sAiFoeMon, sAiOwnTeam, sAiFoeTeam, &sp3F, 0); sAiDecisions[sAiDecisionIndex].switchChance = sp41;
                     // clang-format on
-                    D_843C60C0[D_843C60E8].unk_01 = sp3F;
+                    sAiDecisions[sAiDecisionIndex].switchTarget = sp3F;
 
                     if (BattleAI_RandomBelowInclusive(0xFE) < sp41) {
-                        sp44 = D_843C60C0[D_843C60E8].unk_01 + 4;
+                        sp44 = sAiDecisions[sAiDecisionIndex].switchTarget + 4;
                     } else {
                         sp44 = BattleAI_ChooseMoveForCandidate();
                     }
@@ -5727,29 +5769,29 @@ label1:
         }
     }
 
-    if ((D_843C5564->unk_00 & 0x01000000) && (D_843C60E8 != 0) &&
-        (!(D_843C5564->unk_00 & 0x200000) || (D_843C60AC->unk_04 == 1))) {
+    if ((sAiDifficulty->flags & 0x01000000) && (sAiDecisionIndex != 0) &&
+        (!(sAiDifficulty->flags & 0x200000) || (sAiOwnMon->unk_04 == 1))) {
         sp44 = BattleAI_ResolveTiedActionChoice(sp42);
     }
 
-    D_843C60AC->unk_04 = 1;
-    if (((D_843C60B4->displayHp == 0) && (sp44 < 4)) || ((D_843C60A4->unk_06 + 3) < sp44)) {
-        sp44 = BattleAI_SelectRandomUsableCandidate(D_843C60A4) + 4;
+    sAiOwnMon->unk_04 = 1;
+    if (((sAiOwnRuntime->displayHp == 0) && (sp44 < 4)) || ((sAiOwnTeam->totalPicked + 3) < sp44)) {
+        sp44 = BattleAI_SelectRandomUsableCandidate(sAiOwnTeam) + 4;
     }
 
 #if defined(VERSION_JP)
-    if ((sp44 >= 0) && ((sp44 >= 4) || (D_843C60B4->moves[sp44] != 0))) {
+    if ((sp44 >= 0) && ((sp44 >= 4) || (sAiOwnRuntime->moves[sp44] != 0))) {
 #else
-    if ((sp44 >= 0) && ((sp44 >= 4) || ((D_843C60B4->moves[sp44] != 0) && (D_843C60B4->pp[sp44] != 0)))) {
+    if ((sp44 >= 0) && ((sp44 >= 4) || ((sAiOwnRuntime->moves[sp44] != 0) && (sAiOwnRuntime->pp[sp44] != 0)))) {
 #endif
-        if ((D_843C60B4->displayHp != 0) && (sp44 >= 4)) {
-            if (BattleAI_HasExactlyOneUsableCandidate(D_843C60A4) != 0) {
+        if ((sAiOwnRuntime->displayHp != 0) && (sp44 >= 4)) {
+            if (BattleAI_HasExactlyOneUsableCandidate(sAiOwnTeam) != 0) {
                 goto block_44;
             }
         }
     } else {
     block_44:
-        sp44 = BattleAI_SelectRandomUsableMoveSlot(D_843C60B4);
+        sp44 = BattleAI_SelectRandomUsableMoveSlot(sAiOwnRuntime);
     }
     return sp44;
 }
@@ -5759,10 +5801,10 @@ void BattleAI_InitTrainerRecords(void) {
     u8 temp_a0;
 
     for (i = 0; i < 2; i++) {
-        D_843C6138[i] = 0;
+        sLastRandomMove[i] = 0;
         temp_a0 = sActivePokemon[i]->state.runtime.id;
-        D_843C5550[i] = temp_a0;
-        Battle_DmaLoadLevelUpLearnset(temp_a0, &D_843C5310[i]);
+        sAiLearnsetSpecies[i] = temp_a0;
+        Battle_DmaLoadLevelUpLearnset(temp_a0, &sAiLearnsets[i]);
     }
 }
 
@@ -5806,6 +5848,6 @@ s32 BattleAI_ResolveRandomMove(s32 arg0, s32 arg1) {
         }
     }
 
-    D_843C6138[arg0] = var_s0;
+    sLastRandomMove[arg0] = var_s0;
     return var_s0;
 }

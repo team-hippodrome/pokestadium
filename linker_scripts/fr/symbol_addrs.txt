@@ -1523,9 +1523,9 @@ sTrailPoints = 0x843976D8; //
 sWaterHeightMap = 0x84395260; //
 sWaterSurface = 0x8439CAF0; //
 gBattleAI_ActivePokemon = 0x843C55F8; //
-D_843C60C0 = 0x843C6150; //
-D_843C60F0 = 0x843C6180; //
-D_843C5310 = 0x843C53A0; //
+sAiDecisions = 0x843C6150; //
+sAiConfig = 0x843C6180; //
+sAiLearnsets = 0x843C53A0; //
 
 // Semantic aliases introduced by the rental naming pass. Keep the original
 // address-based labels available for assembly that has not yet been renamed.

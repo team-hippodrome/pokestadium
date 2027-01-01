@@ -1199,10 +1199,10 @@ char* Text_GetTmHmName(s32 arg0, char* arg1) {
 
 void Pokemon_FromGbRecord(BattleMon* arg0, GbPokemonRecord* arg1) {
     arg0->species.id = Species_FromInternalIndex(arg1->unk_00);
-    arg0->species.unk_01 = arg1->unk_00;
+    arg0->species.internalIndex = arg1->unk_00;
     arg0->hp = GbData_ReadU16BE(arg1->unk_01);
 
-    arg0->unk_04 = arg1->unk_03;
+    arg0->boxLevel = arg1->unk_03;
     arg0->statusCondition = arg1->unk_04;
     arg0->type1 = arg1->unk_05;
     arg0->type2 = arg1->unk_06;
@@ -1235,12 +1235,12 @@ void Pokemon_ToGbRecord(BattleMon* arg0, GbPokemonRecord* arg1) {
     if (Species_ToInternalIndex(arg0->species.id) & 0xFF) {
         arg1->unk_00 = Species_ToInternalIndex(arg0->species.id);
     } else {
-        arg1->unk_00 = arg0->species.unk_01;
+        arg1->unk_00 = arg0->species.internalIndex;
     }
 
     GbData_WriteU16BE(arg1->unk_01, (u16)arg0->hp);
 
-    arg1->unk_03 = arg0->unk_04;
+    arg1->unk_03 = arg0->boxLevel;
     arg1->unk_04 = arg0->statusCondition;
     arg1->unk_05 = arg0->type1;
     arg1->unk_06 = arg0->type2;
