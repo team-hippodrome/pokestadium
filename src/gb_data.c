@@ -636,7 +636,7 @@ ColoredString sStatusDisplayInfo[8] = {
     { (char*)sStatusNames[6], { 0xFF, 0xFF, 0x00, 0xFF } }, // #FFFF00
 };
 
-ColoredString D_80071D88[17] = {
+ColoredString gTypeDisplayInfo[17] = {
     { (char*)sTypeNames[0], { 0xF0, 0xF0, 0xF0, 0xFF } }, // #F0F0F0
     { (char*)sTypeNames[1], { 0xF0, 0x96, 0x32, 0xFF } }, // #F09632
     { (char*)sTypeNames[2], { 0x50, 0x96, 0xF0, 0xFF } }, // #5096F0

@@ -760,13 +760,14 @@ void BattleMenu_DrawOrderSelectPanel_MonDetail(BattleOrderInputState* input_stat
     type_index = PokemonType_ToDisplayIndex(pokemon_to_summarize->type1);
     Gfx_SetEnvColor(sPokemonTypeStyles[type_index].color.r, sPokemonTypeStyles[type_index].color.g,
                     sPokemonTypeStyles[type_index].color.b, 0xFF);
-    Font_Printf(x + 122, y + 47, D_80071D88[PokemonType_ToDisplayIndex(pokemon_to_summarize->type1)].type_name);
+    Font_Printf(x + 122, y + 47, gTypeDisplayInfo[PokemonType_ToDisplayIndex(pokemon_to_summarize->type1)].type_name);
 
     if (pokemon_to_summarize->type1 != pokemon_to_summarize->type2) {
         type_index = PokemonType_ToDisplayIndex(pokemon_to_summarize->type2);
         Gfx_SetEnvColor(sPokemonTypeStyles[type_index].color.r, sPokemonTypeStyles[type_index].color.g,
                         sPokemonTypeStyles[type_index].color.b, 0xFF);
-        Font_Printf(x + 122, y + 67, D_80071D88[PokemonType_ToDisplayIndex(pokemon_to_summarize->type2)].type_name);
+        Font_Printf(x + 122, y + 67,
+                    gTypeDisplayInfo[PokemonType_ToDisplayIndex(pokemon_to_summarize->type2)].type_name);
     }
 
     Font_SetActive(4, -4);
